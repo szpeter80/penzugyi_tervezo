@@ -21,24 +21,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
-
-      - name: Build
-        run: npm run build
-
-      - name: Disable Jekyll
-        run: touch dist/.nojekyll
+      - name: Prepare static site
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          LATEST_HTML=$(ls -1 public/penzugyi_tervezo_v*.html | sort | tail -n 1)
+          test -f "$LATEST_HTML"
+          echo "Deploying $LATEST_HTML as index.html"
+          cp "$LATEST_HTML" _site/index.html
+          cp "$LATEST_HTML" "_site/$(basename "$LATEST_HTML")"
+          touch _site/.nojekyll
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./_site
 
   deploy:
     environment:
