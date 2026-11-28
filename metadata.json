@@ -1,0 +1,6 @@
+{
+  "name": "Pénzügyi Tervező",
+  "description": "Átfogó személyes pénzügyi tervező alkalmazás bevétel-kiadás, megtakarítás és lakáshitel kalkulátorral.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
