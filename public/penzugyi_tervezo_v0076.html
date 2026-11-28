@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v75)</title>
+  <title>Pénzügyi Tervező (v76)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -254,9 +254,9 @@
           <h1 class="text-sm sm:text-lg font-bold tracking-tight text-white whitespace-nowrap">
             Pénzügyi Tervező
           </h1>
-          <button id="headerAppVersion" type="button" title="Program verzió: v75 | Adat verzió: v5" aria-label="Program verzió és Feature flags"
+          <button id="headerAppVersion" type="button" title="Program verzió: v76 | Adat verzió: v5" aria-label="Program verzió és Feature flags"
             class="px-2 py-0.5 rounded-md text-[11px] font-bold tracking-wider bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700/80 hover:border-sky-500/60 shrink-0 select-none transition cursor-pointer">
-            v75
+            v76
           </button>
         </div>
 
@@ -402,7 +402,7 @@
             <div class="space-y-1.5">
               <label for="dataFullName" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Teljes név</label>
               <input id="dataFullName" type="text" data-client-field="fullName"
-                placeholder="Pl. Minta János / Minta Éva"
+                placeholder="Teljes név"
                 class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-white focus:bg-white text-sm font-semibold text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition" />
             </div>
 
@@ -412,7 +412,7 @@
               <div class="relative" data-hu-date-picker data-min-year="1925" data-max-year-offset="0" data-default-year="1990">
                 <input id="dataBirthDate" type="hidden" data-client-field="birthDate" />
                 <input id="dataBirthDateDisplay" type="text" data-hu-date-display inputmode="numeric" maxlength="10" autocomplete="off"
-                  placeholder="ÉÉÉÉ.HH.NN (pl. 1985.04.19)"
+                  placeholder="ÉÉÉÉ.HH.NN"
                   class="w-full pl-3 pr-16 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-white focus:bg-white text-sm font-semibold text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition tabular-nums" />
                 <div class="absolute right-1.5 inset-y-0 flex items-center gap-0.5">
                   <button type="button" data-hu-date-clear title="Dátum törlése" aria-label="Dátum törlése"
@@ -467,7 +467,7 @@
               <div class="relative" data-hu-date-picker data-min-year="1970" data-max-year-offset="1" data-default-year="current">
                 <input id="dataEmploymentStartDate" type="hidden" data-client-field="employmentStartDate" />
                 <input id="dataEmploymentStartDateDisplay" type="text" data-hu-date-display inputmode="numeric" maxlength="10" autocomplete="off"
-                  placeholder="ÉÉÉÉ.HH.NN (pl. 2021.03.01)"
+                  placeholder="ÉÉÉÉ.HH.NN"
                   class="w-full pl-3 pr-16 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-white focus:bg-white text-sm font-semibold text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition tabular-nums" />
                 <div class="absolute right-1.5 inset-y-0 flex items-center gap-0.5">
                   <button type="button" data-hu-date-clear title="Dátum törlése" aria-label="Dátum törlése"
@@ -613,7 +613,7 @@
           <div class="pt-4 border-t border-slate-200/80 space-y-1.5">
             <label for="dataNotes" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Megjegyzések</label>
             <textarea id="dataNotes" rows="3" data-client-field="notes"
-              placeholder="Bármilyen kiegészítő információ az ügyfélről..."
+              placeholder="Megjegyzés..."
               class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-white focus:bg-white text-sm text-slate-700 focus:text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition resize-y min-h-[76px]"></textarea>
           </div>
         </div>
@@ -832,7 +832,7 @@
                 <span>Kész</span>
               </button>
             </div>
-            <input id="inputSavingsGoalName" type="text" placeholder="Cél megnevezése (pl. Lakásvásárlás)"
+            <input id="inputSavingsGoalName" type="text" placeholder="Megtakarítási cél megnevezése"
               aria-label="Megtakarítási cél megnevezése"
               class="w-full bg-slate-50 text-slate-800 text-xs font-semibold px-2 py-1 rounded-lg border border-slate-300 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200" />
           </div>
@@ -1870,22 +1870,22 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
             <div>
               <label for="carMake" class="block text-[11px] font-semibold text-slate-600 mb-1">Gyártmány <span class="text-slate-400 font-normal">(D.1)</span></label>
-              <input id="carMake" type="text" placeholder="pl. Opel"
+              <input id="carMake" type="text" placeholder="Gyártmány"
                 class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
             </div>
             <div>
               <label for="carModel" class="block text-[11px] font-semibold text-slate-600 mb-1">Típus / modell <span class="text-slate-400 font-normal">(D.3)</span></label>
-              <input id="carModel" type="text" placeholder="pl. Corsa-C"
+              <input id="carModel" type="text" placeholder="Típus / modell"
                 class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
             </div>
             <div>
               <label for="carPlate" class="block text-[11px] font-semibold text-slate-600 mb-1">Rendszám <span class="text-slate-400 font-normal">(A)</span></label>
-              <input id="carPlate" type="text" placeholder="ABC-123" maxlength="12"
+              <input id="carPlate" type="text" placeholder="AAA-000" maxlength="12"
                 class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold uppercase focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
             </div>
             <div>
               <label for="carYear" class="block text-[11px] font-semibold text-slate-600 mb-1">Gyártási év <span class="text-slate-400 font-normal">(B)</span></label>
-              <input id="carYear" type="number" min="1950" max="2035" step="1" placeholder="2018"
+              <input id="carYear" type="number" min="1950" max="2035" step="1" placeholder="ÉÉÉÉ"
                 class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
             </div>
 
@@ -1895,7 +1895,7 @@
                 <span id="carPowerHpHint" class="text-[10.5px] font-semibold text-slate-400 tabular-nums">— LE</span>
               </div>
               <div class="relative">
-                <input id="carPowerKw" type="number" min="0" max="1500" step="1" placeholder="92"
+                <input id="carPowerKw" type="number" min="0" max="1500" step="1" placeholder="0"
                   class="w-full pl-3 pr-10 py-2 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">kW</span>
               </div>
@@ -1903,7 +1903,7 @@
             <div>
               <label for="carDisplacementCc" class="block text-[11px] font-semibold text-slate-600 mb-1">Hengerűrtartalom <span class="text-slate-400 font-normal">(P.1)</span></label>
               <div class="relative">
-                <input id="carDisplacementCc" type="number" min="0" max="10000" step="1" placeholder="1796"
+                <input id="carDisplacementCc" type="number" min="0" max="10000" step="1" placeholder="0"
                   class="w-full pl-3 pr-12 py-2 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">cm³</span>
               </div>
@@ -1947,13 +1947,13 @@
             </div>
             <div>
               <label for="carSeats" class="block text-[11px] font-semibold text-slate-600 mb-1">Ülések száma <span class="text-slate-400 font-normal">(S.1)</span></label>
-              <input id="carSeats" type="number" min="1" max="15" step="1" placeholder="5"
+              <input id="carSeats" type="number" min="1" max="15" step="1" placeholder="0"
                 class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
             </div>
             <div>
               <label for="carGrossWeight" class="block text-[11px] font-semibold text-slate-600 mb-1">Össztömeg <span class="text-slate-400 font-normal">(F.1)</span></label>
               <div class="relative">
-                <input id="carGrossWeight" type="number" min="0" max="10000" step="1" placeholder="1555"
+                <input id="carGrossWeight" type="number" min="0" max="10000" step="1" placeholder="0"
                   class="w-full pl-3 pr-9 py-2 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">kg</span>
               </div>
@@ -1961,7 +1961,7 @@
             <div>
               <label for="carCurbWeight" class="block text-[11px] font-semibold text-slate-600 mb-1">Saját tömeg <span class="text-slate-400 font-normal">(G)</span></label>
               <div class="relative">
-                <input id="carCurbWeight" type="number" min="0" max="10000" step="1" placeholder="1110"
+                <input id="carCurbWeight" type="number" min="0" max="10000" step="1" placeholder="0"
                   class="w-full pl-3 pr-9 py-2 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">kg</span>
               </div>
@@ -1991,7 +1991,7 @@
             <div>
               <label for="carOdometerKm" class="block text-[11px] font-semibold text-slate-600 mb-1">Óraállás</label>
               <div class="relative">
-                <input id="carOdometerKm" type="number" min="0" max="2000000" step="1" placeholder="207019"
+                <input id="carOdometerKm" type="number" min="0" max="2000000" step="1" placeholder="0"
                   class="w-full pl-3 pr-10 py-2 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">km</span>
               </div>
@@ -2003,7 +2003,7 @@
             <div>
               <label for="carCurrentValueEft" class="block text-[11px] font-semibold text-slate-600 mb-1">Becsült jelenlegi piaci érték</label>
               <div class="relative">
-                <input id="carCurrentValueEft" type="number" min="0" max="999999" step="10" placeholder="1200"
+                <input id="carCurrentValueEft" type="number" min="0" max="999999" step="10" placeholder="0"
                   class="w-full pl-3 pr-10 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">eFt</span>
               </div>
@@ -2011,7 +2011,7 @@
             <div>
               <label for="carDepreciationPctOwned" class="block text-[11px] font-semibold text-slate-600 mb-1">Éves értékvesztés</label>
               <div class="relative">
-                <input id="carDepreciationPctOwned" type="number" min="0" max="50" step="0.5" placeholder="8"
+                <input id="carDepreciationPctOwned" type="number" min="0" max="50" step="0.5" placeholder="0"
                   class="w-full pl-3 pr-8 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">%</span>
               </div>
@@ -2086,7 +2086,7 @@
             <div>
               <label for="carPurchasePriceEft" class="block text-[11px] font-semibold text-slate-600 mb-1">Jármű vételára</label>
               <div class="relative">
-                <input id="carPurchasePriceEft" type="number" min="0" max="999999" step="50" placeholder="3500"
+                <input id="carPurchasePriceEft" type="number" min="0" max="999999" step="50" placeholder="0"
                   class="w-full pl-3 pr-10 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">eFt</span>
               </div>
@@ -2094,7 +2094,7 @@
             <div>
               <label for="carDepreciationPctPurchase" class="block text-[11px] font-semibold text-slate-600 mb-1">Éves értékvesztés</label>
               <div class="relative">
-                <input id="carDepreciationPctPurchase" type="number" min="0" max="50" step="0.5" placeholder="10"
+                <input id="carDepreciationPctPurchase" type="number" min="0" max="50" step="0.5" placeholder="0"
                   class="w-full pl-3 pr-8 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">%</span>
               </div>
@@ -2252,7 +2252,7 @@
             <div>
               <label for="carAnnualKm" class="block text-[11px] font-semibold text-slate-600 mb-1">Éves futás</label>
               <div class="relative">
-                <input id="carAnnualKm" type="number" min="0" max="300000" step="500" placeholder="12000"
+                <input id="carAnnualKm" type="number" min="0" max="300000" step="500" placeholder="0"
                   class="w-full pl-3 pr-10 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">km</span>
               </div>
@@ -2260,7 +2260,7 @@
             <div>
               <label for="carConsumption" class="block text-[11px] font-semibold text-slate-600 mb-1">Átlagfogyasztás</label>
               <div class="relative">
-                <input id="carConsumption" type="number" min="0" max="50" step="0.1" placeholder="7.2"
+                <input id="carConsumption" type="number" min="0" max="50" step="0.1" placeholder="0"
                   class="w-full pl-3 pr-14 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
                 <span id="carConsumptionUnit" class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">l/100</span>
               </div>
@@ -2268,7 +2268,7 @@
             <div>
               <label for="carFuelPrice" class="block text-[11px] font-semibold text-slate-600 mb-1">Üzemanyag egységár</label>
               <div class="relative">
-                <input id="carFuelPrice" type="number" min="0" max="5000" step="5" placeholder="610"
+                <input id="carFuelPrice" type="number" min="0" max="5000" step="5" placeholder="0"
                   class="w-full pl-3 pr-14 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
                 <span id="carFuelPriceUnit" class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">Ft/l</span>
               </div>
@@ -2490,7 +2490,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v75</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v76</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v5</strong></span>
     </div>
@@ -2788,15 +2788,15 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v75), fájlnévben "vxxxx" formátum (v0075)
-      const APP_VERSION_NUM = 75;
+      // Felületen "vX" formátum (v76), fájlnévben "vxxxx" formátum (v0076)
+      const APP_VERSION_NUM = 76;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 5;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v75';
-      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
+      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v76';
+      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
       const TARGET_SAVINGS_EFT = 250; // Tervezett havi állampapír-befizetés (250 eFt)
       const MAX_PERIOD_DIGITS = 5;
       const MAX_PERIOD_AMOUNT = 99999; // Terv mező (gyakorisághoz tartozó összeg, max. 5 jegyű eFt)
@@ -3015,7 +3015,7 @@
         { bg: 'bg-orange-600', dot: 'bg-orange-600', hex: '#ea580c' }
       ];
 
-      // Minta ügyfél előre feltöltött alapadatai (minden összeg eFt-ban)
+      // Alapértelmezett kiindulási adatok (minden összeg eFt-ban)
       function getDefaultData() {
         return {
           appVersion: APP_VERSION,
@@ -3031,7 +3031,7 @@
               periodAmount: 275,
               amount: 275,
               actual: null,
-              note: 'Határozatlan idejű munkaviszony (5 éve jelenlegi munkáltatónál), főállású alkalmazotti nettó munkabér.'
+              note: 'Főállású nettó bér'
             },
             {
               id: 'inc_2',
@@ -3041,7 +3041,7 @@
               periodAmount: 300,
               amount: 300,
               actual: null,
-              note: 'Rendszeres havi kiegészítő szakmai tevékenységből származó jövedelem.'
+              note: 'Rendszeres mellékjövedelem'
             }
           ],
           expenseGroups: [
@@ -3059,7 +3059,7 @@
                   periodAmount: 40,
                   amount: 40,
                   actual: null,
-                  note: 'Havi átlagos közüzemi díjak (áram, víz, fűtés, hulladékszállítás).'
+                  note: 'Áram, víz, fűtés'
                 },
                 {
                   id: 'exp_2',
@@ -3069,7 +3069,7 @@
                   periodAmount: 20,
                   amount: 20,
                   actual: null,
-                  note: 'Havi alapvető élelmiszer- és háztartási bevásárlás.'
+                  note: 'Napi bevásárlás'
                 },
                 {
                   id: 'exp_3',
@@ -3079,7 +3079,7 @@
                   periodAmount: 20,
                   amount: 20,
                   actual: null,
-                  note: 'Rendszeres gyógyszerek, vitaminok és egészségmegőrzési kiadások.'
+                  note: 'Gyógyszer, vitamin'
                 }
               ]
             },
@@ -3097,7 +3097,7 @@
                   periodAmount: 60,
                   amount: 60,
                   actual: null,
-                  note: 'Saját személygépkocsi havi üzemanyagköltsége (ingázás és magánhasználat).'
+                  note: 'Havi tankolás'
                 },
                 {
                   id: 'exp_5',
@@ -3107,26 +3107,16 @@
                   periodAmount: 120,
                   amount: 10,
                   actual: null,
-                  note: 'Éves szerviz-, biztosítási és karbantartási tartalék havira visszaszámolva.'
+                  note: 'Szerviz, biztosítás'
                 }
               ]
             },
             {
               id: 'grp_3',
-              name: 'Családi támogatás és öngondoskodás',
+              name: 'Öngondoskodás',
               enabled: true,
               collapsed: false,
               items: [
-                {
-                  id: 'exp_6',
-                  enabled: true,
-                  name: 'Édesanyának nyújtott támogatás / torna',
-                  frequency: 'monthly',
-                  periodAmount: 40,
-                  amount: 40,
-                  actual: null,
-                  note: 'Rendszeres havi családi hozzájárulás és gyógytorna költsége.'
-                },
                 {
                   id: 'exp_7',
                   enabled: true,
@@ -3135,7 +3125,7 @@
                   periodAmount: 38,
                   amount: 38,
                   actual: null,
-                  note: 'Havi rendszeres nyugdíjbiztosítási díjfizetés (külön kezelt megtakarítási szerződés).'
+                  note: 'Nyugdíjcélú megtakarítás'
                 }
               ]
             },
@@ -3153,7 +3143,7 @@
                   periodAmount: 36,
                   amount: 36,
                   actual: null,
-                  note: 'Havi mobil-előfizetés és adatforgalmi díj.'
+                  note: 'Mobil, internet'
                 },
                 {
                   id: 'exp_9',
@@ -3163,7 +3153,7 @@
                   periodAmount: 30,
                   amount: 30,
                   actual: null,
-                  note: 'Szabadidős programok, ruházkodás és eseti személyes kiadások.'
+                  note: 'Szabadidő, egyéb'
                 },
                 {
                   id: 'exp_10',
@@ -3173,7 +3163,7 @@
                   periodAmount: 8,
                   amount: 8,
                   actual: null,
-                  note: 'Havi digitális streaming előfizetések díja.'
+                  note: 'Streaming előfizetések'
                 }
               ]
             }
@@ -7576,7 +7566,7 @@
                 <div class="w-full sm:w-44 shrink-0">
                   <div class="relative flex items-center">
                     <input type="text" data-child-field="yearMonthInput" inputmode="numeric" value="${escapeHtml(ymVal)}"
-                      placeholder="ÉÉÉÉ.HH (pl. 2018.05)" maxlength="7"
+                      placeholder="ÉÉÉÉ.HH" maxlength="7"
                       class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm font-bold text-slate-900 focus:border-sky-500 focus:outline-none transition tabular-nums" />
                   </div>
                 </div>
@@ -7651,7 +7641,7 @@
                 <div class="flex-1 sm:max-w-[240px]">
                   <div class="relative flex items-center">
                     <input type="text" data-planned-field="yearMonthInput" inputmode="numeric" value="${escapeHtml(ymVal)}"
-                      placeholder="ÉÉÉÉ.HH (pl. 2027.06)" maxlength="7"
+                      placeholder="ÉÉÉÉ.HH" maxlength="7"
                       class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm font-bold text-slate-900 focus:border-indigo-500 focus:outline-none transition tabular-nums" />
                   </div>
                 </div>
@@ -9885,7 +9875,7 @@
   // LAKÁSHITEL KALKULÁTOR MODUL
   // ═══════════════════════════════════════════════════════════════════════
   const HitelModule = (function () {
-      // --- Szabó András kiindulási alapértelmezett modell ---
+      // --- Kiindulási alapértelmezett modell ---
       function createSampleState() {
         return {
           clientName: '',
@@ -9896,11 +9886,11 @@
           termYears: 19,
           ratePeriod: 'fixed_10', // 'fixed_all' | 'fixed_10' | 'fixed_5'
           maxBankAge: 70,
-          buyerAge: 51,
+          buyerAge: 40,
           appraisalDiscountPct: 10,
           officialIncome: 275000,
           cashIncome: 300000,
-          livingExpenses: 302000,
+          livingExpenses: 262000,
           bankJtmBufferPct: 45,
           monthlyExtraActive: true,
           monthlyExtraAmount: 10000,
