@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v74)</title>
+  <title>Pénzügyi Tervező (v75)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -254,9 +254,9 @@
           <h1 class="text-sm sm:text-lg font-bold tracking-tight text-white whitespace-nowrap">
             Pénzügyi Tervező
           </h1>
-          <button id="headerAppVersion" type="button" title="Program verzió: v74 | Adat verzió: v5" aria-label="Program verzió és Feature flagz"
+          <button id="headerAppVersion" type="button" title="Program verzió: v75 | Adat verzió: v5" aria-label="Program verzió és Feature flags"
             class="px-2 py-0.5 rounded-md text-[11px] font-bold tracking-wider bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700/80 hover:border-sky-500/60 shrink-0 select-none transition cursor-pointer">
-            v74
+            v75
           </button>
         </div>
 
@@ -2490,7 +2490,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v74</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v75</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v5</strong></span>
     </div>
@@ -2732,12 +2732,12 @@
     </div>
   </div>
 
-  <!-- FEATURE FLAGZ MODÁL (a fejléc verziószámára kattintva nyílik) -->
+  <!-- FEATURE FLAGS MODÁL (a fejléc verziószámára kattintva nyílik) -->
   <div id="featureFlagsModal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4"
     role="dialog" aria-modal="true" aria-labelledby="featureFlagsModalTitle">
     <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[85vh]">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
-        <h3 id="featureFlagsModalTitle" class="text-base font-bold text-slate-900">Feature flagz</h3>
+        <h3 id="featureFlagsModalTitle" class="text-base font-bold text-slate-900">Feature flags</h3>
         <button id="btnCloseFeatureFlagsModal" type="button" aria-label="Bezárás"
           class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition cursor-pointer">
           ✕
@@ -2788,15 +2788,15 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v74), fájlnévben "vxxxx" formátum (v0074)
-      const APP_VERSION_NUM = 74;
+      // Felületen "vX" formátum (v75), fájlnévben "vxxxx" formátum (v0075)
+      const APP_VERSION_NUM = 75;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 5;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v74';
-      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
+      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v75';
+      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
       const TARGET_SAVINGS_EFT = 250; // Tervezett havi állampapír-befizetés (250 eFt)
       const MAX_PERIOD_DIGITS = 5;
       const MAX_PERIOD_AMOUNT = 99999; // Terv mező (gyakorisághoz tartozó összeg, max. 5 jegyű eFt)
@@ -12560,7 +12560,7 @@
       }
 
       // ═══════════════════════════════════════════════════════════════
-      // FEATURE FLAGZ – FEJLÉC VERZIÓSZÁMRÓL NYITHATÓ
+      // FEATURE FLAGS – FEJLÉC VERZIÓSZÁMRÓL NYITHATÓ
       // ═══════════════════════════════════════════════════════════════
       const FEATURE_FLAGS_STORAGE_KEY = 'penzugyi_tervezo_feature_flags_v1';
       const FEATURE_FLAG_DEFINITIONS = [
