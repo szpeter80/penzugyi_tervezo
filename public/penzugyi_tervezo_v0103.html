@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v101)</title>
+  <title>Pénzügyi Tervező (v103)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -254,9 +254,9 @@
           <h1 class="text-sm sm:text-lg font-bold tracking-tight text-white whitespace-nowrap select-none">
             Pénzügyi Tervező
           </h1>
-          <button id="headerAppVersion" type="button" title="Program verzió: v101 | Adat verzió: v5" aria-label="Program verzió és Szerviz menü"
+          <button id="headerAppVersion" type="button" title="Program verzió: v103 | Adat verzió: v5" aria-label="Program verzió és Szerviz menü"
             class="px-2 py-0.5 rounded-md text-[11px] font-bold tracking-wider bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700/80 hover:border-sky-500/60 shrink-0 select-none transition cursor-pointer">
-            v101
+            v103
           </button>
         </div>
 
@@ -677,7 +677,7 @@
         </div>
         <div class="mt-2 pt-1.5 border-t border-slate-100 space-y-0.5 text-[11px] sm:text-xs">
           <div class="flex items-baseline justify-between gap-2">
-            <span class="text-slate-500">Megtakarítási cél</span>
+            <span class="text-slate-500">Rendszeres befektetés</span>
             <span id="kpiExpenseSavingsGoal" class="font-semibold text-slate-800 tabular-nums whitespace-nowrap">0 eFt</span>
           </div>
           <div class="flex items-baseline justify-between gap-2">
@@ -719,7 +719,7 @@
             Bevételek (eFt)
           </h2>
           <button id="btnAddIncome" type="button"
-            class="no-print inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-700 text-white shadow-2xs transition cursor-pointer">
+            class="no-print inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 hover:border-slate-300 shadow-2xs transition cursor-pointer">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
             </svg>
@@ -762,7 +762,7 @@
             Kiadások (eFt)
           </h2>
           <button id="btnBlockAddGroup" type="button"
-            class="no-print inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white shadow-2xs transition cursor-pointer">
+            class="no-print inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 hover:border-slate-300 shadow-2xs transition cursor-pointer">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
             </svg>
@@ -2532,7 +2532,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v101</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v103</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v5</strong></span>
     </div>
@@ -2712,6 +2712,13 @@
             </svg>
             <span id="btnCopyServiceAppLinkLabel">Másolás</span>
           </button>
+          <button id="btnShowServiceAppQr" type="button" aria-label="QR-kód megjelenítése" title="QR-kód megjelenítése"
+            class="inline-flex items-center justify-center shrink-0 p-1.5 rounded-lg text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200/80 transition cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5ZM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5ZM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 13.5 9.375v-4.5Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 6.75h.75v.75h-.75v-.75ZM6.75 16.5h.75v.75h-.75v-.75ZM16.5 6.75h.75v.75h-.75v-.75ZM13.5 13.5h.75v.75h-.75v-.75ZM13.5 19.5h.75v.75h-.75v-.75ZM19.5 13.5h.75v.75h-.75v-.75ZM19.5 19.5h.75v.75h-.75v-.75ZM16.5 16.5h.75v.75h-.75v-.75Z" />
+            </svg>
+          </button>
         </div>
       </div>
 
@@ -2731,6 +2738,34 @@
       <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
         <span id="featureFlagsVersionNote" class="text-[11px] font-medium text-slate-500"></span>
         <button id="btnDoneFeatureFlagsModal" type="button"
+          class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 shadow-xs transition cursor-pointer">
+          Bezárás
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALKALMAZÁS QR-KÓD MODÁL (távolról / TV-ről is könnyen beolvasható vektoros SVG) -->
+  <div id="serviceAppQrModal" class="no-print fixed inset-0 z-[60] hidden bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4"
+    role="dialog" aria-modal="true" aria-labelledby="serviceAppQrModalTitle">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
+        <h3 id="serviceAppQrModalTitle" class="text-base font-bold text-slate-900">Alkalmazás QR-kódja</h3>
+        <button id="btnCloseServiceAppQrModal" type="button" aria-label="Bezárás"
+          class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition cursor-pointer">
+          ✕
+        </button>
+      </div>
+      <div class="px-6 py-6 flex flex-col items-center justify-center gap-4 bg-white">
+        <div id="serviceAppQrContainer" class="w-64 h-64 sm:w-80 sm:h-80 max-w-full aspect-square rounded-xl border border-slate-200 bg-white p-2 flex items-center justify-center">
+        </div>
+        <a id="serviceAppQrUrlText" href="https://szpeter80.github.io/penzugyi_tervezo/" target="_blank" rel="noopener noreferrer"
+          class="text-sm font-semibold text-slate-800 hover:text-sky-700 hover:underline text-center break-all">
+          https://szpeter80.github.io/penzugyi_tervezo/
+        </a>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-end">
+        <button id="btnDoneServiceAppQrModal" type="button"
           class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 shadow-xs transition cursor-pointer">
           Bezárás
         </button>
@@ -2770,16 +2805,17 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v101), fájlnévben "vxxxx" formátum (v0101)
-      const APP_VERSION_NUM = 101;
+      // Felületen "vX" formátum (v103), fájlnévben "vxxxx" formátum (v0103)
+      const APP_VERSION_NUM = 103;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 5;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v101';
-      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v100', 'szabo_andras_cashflow_eft_v99', 'szabo_andras_cashflow_eft_v98', 'szabo_andras_cashflow_eft_v97', 'szabo_andras_cashflow_eft_v96', 'szabo_andras_cashflow_eft_v95', 'szabo_andras_cashflow_eft_v94', 'szabo_andras_cashflow_eft_v93', 'szabo_andras_cashflow_eft_v92', 'szabo_andras_cashflow_eft_v91', 'szabo_andras_cashflow_eft_v90', 'szabo_andras_cashflow_eft_v89', 'szabo_andras_cashflow_eft_v88', 'szabo_andras_cashflow_eft_v87', 'szabo_andras_cashflow_eft_v86', 'szabo_andras_cashflow_eft_v85', 'szabo_andras_cashflow_eft_v84', 'szabo_andras_cashflow_eft_v83', 'szabo_andras_cashflow_eft_v82', 'szabo_andras_cashflow_eft_v81', 'szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
-      const TARGET_SAVINGS_EFT = 0; // Kezdeti havi megtakarítási cél (0 eFt)
+      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v103';
+      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v102', 'szabo_andras_cashflow_eft_v101', 'szabo_andras_cashflow_eft_v100', 'szabo_andras_cashflow_eft_v99', 'szabo_andras_cashflow_eft_v98', 'szabo_andras_cashflow_eft_v97', 'szabo_andras_cashflow_eft_v96', 'szabo_andras_cashflow_eft_v95', 'szabo_andras_cashflow_eft_v94', 'szabo_andras_cashflow_eft_v93', 'szabo_andras_cashflow_eft_v92', 'szabo_andras_cashflow_eft_v91', 'szabo_andras_cashflow_eft_v90', 'szabo_andras_cashflow_eft_v89', 'szabo_andras_cashflow_eft_v88', 'szabo_andras_cashflow_eft_v87', 'szabo_andras_cashflow_eft_v86', 'szabo_andras_cashflow_eft_v85', 'szabo_andras_cashflow_eft_v84', 'szabo_andras_cashflow_eft_v83', 'szabo_andras_cashflow_eft_v82', 'szabo_andras_cashflow_eft_v81', 'szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
+      const TARGET_SAVINGS_EFT = 0; // Kezdeti havi rendszeres befektetés (0 eFt)
+      const DEFAULT_SAVINGS_GOAL_NOTE = 'Havi rendszerességű befizetés a hosszú távú megtakarításba';
       const MAX_PERIOD_DIGITS = 5;
       const MAX_PERIOD_AMOUNT = 99999; // Terv mező (gyakorisághoz tartozó összeg, max. 5 jegyű eFt)
       const MAX_ACTUAL_DIGITS = 5;
@@ -3051,7 +3087,7 @@
           clientName: '',
           monthlySavingsGoalEft: 0,
           monthlySavingsGoalActual: null,
-          monthlySavingsGoalNote: '',
+          monthlySavingsGoalNote: DEFAULT_SAVINGS_GOAL_NOTE,
           incomes: [
             createDefaultCashflowItem('inc', 'Munkabér (nettó)', 0),
             createDefaultCashflowItem('inc', 'Egyéb jövedelem', 0)
@@ -3138,10 +3174,14 @@
       function loadState() {
         try {
           let raw = localStorage.getItem(STORAGE_KEY);
+          let loadedFromLegacy = false;
           if (!raw) {
             for (const legacyKey of LEGACY_STORAGE_KEYS) {
               raw = localStorage.getItem(legacyKey);
-              if (raw) break;
+              if (raw) {
+                loadedFromLegacy = true;
+                break;
+              }
             }
           }
           if (!raw) return getDefaultData();
@@ -3158,7 +3198,9 @@
           parsed.monthlySavingsGoalActual = (parsed.monthlySavingsGoalActual !== null && parsed.monthlySavingsGoalActual !== undefined && String(parsed.monthlySavingsGoalActual).trim() !== '')
             ? sanitizeOptionalCashflowAmount(parsed.monthlySavingsGoalActual, MAX_ACTUAL_DIGITS, MAX_ACTUAL_AMOUNT).numeric
             : null;
-          parsed.monthlySavingsGoalNote = typeof parsed.monthlySavingsGoalNote === 'string' ? parsed.monthlySavingsGoalNote : '';
+          parsed.monthlySavingsGoalNote = typeof parsed.monthlySavingsGoalNote === 'string'
+            ? (loadedFromLegacy && parsed.monthlySavingsGoalNote === '' ? DEFAULT_SAVINGS_GOAL_NOTE : parsed.monthlySavingsGoalNote)
+            : DEFAULT_SAVINGS_GOAL_NOTE;
           const sourceDataVersionNum = extractDataVersionNum(parsed);
           parsed.incomes = parsed.incomes.map(inc => normalizeCashflowItem(inc, 'inc', sourceDataVersionNum));
           parsed.expenseGroups = parsed.expenseGroups.map(grp => ({
@@ -3651,7 +3693,7 @@
               </div>
               <div>
                 <button type="button" data-action="empty-add-income"
-                  class="no-print inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-700 text-white shadow-2xs transition cursor-pointer">
+                  class="no-print inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 hover:border-slate-300 shadow-2xs transition cursor-pointer">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                   </svg>
@@ -3771,18 +3813,20 @@
         }).join('');
       }
 
-      // Fix, nem törölhető és nem kikapcsolható első elem a Kiadások blokkon belül: Megtakarítási cél
+      // Fix, nem törölhető és nem kikapcsolható első elem a Kiadások blokkon belül: Rendszeres befektetés
       function renderFixedSavingsGoalCardHtml() {
         const goalVal = Math.max(0, Number(appState.monthlySavingsGoalEft) || 0);
         const actualVal = (appState.monthlySavingsGoalActual !== null && appState.monthlySavingsGoalActual !== undefined)
           ? appState.monthlySavingsGoalActual
           : '';
-        const noteVal = typeof appState.monthlySavingsGoalNote === 'string' ? appState.monthlySavingsGoalNote : '';
+        const noteVal = typeof appState.monthlySavingsGoalNote === 'string'
+          ? appState.monthlySavingsGoalNote
+          : DEFAULT_SAVINGS_GOAL_NOTE;
         const variance = computeVarianceMeta(goalVal, appState.monthlySavingsGoalActual, 'savings', 'monthly');
         const actualInputClass = getActualInputClass(true, variance.tone);
 
         return `
-          <div data-savings-goal-card="1" class="rounded-2xl border border-slate-300 border-l-4 border-l-slate-700 bg-slate-50/75 shadow-2xs overflow-hidden">
+          <div data-savings-goal-card="1" class="rounded-2xl border border-slate-300 bg-slate-50/75 shadow-2xs overflow-hidden">
             <div class="hidden md:flex items-center gap-2 lg:gap-2.5 px-4 sm:px-5 py-1.5 bg-slate-100/90 border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
               <div class="w-12 text-center shrink-0">Fix</div>
               <div class="w-[17%] lg:w-[19%] shrink-0 px-2">Megnevezés</div>
@@ -3804,7 +3848,7 @@
 
                 <div class="flex-1 min-w-0 md:flex-none md:w-[17%] lg:w-[19%] shrink-0">
                   <div class="w-full text-sm sm:text-base font-bold text-slate-900 px-1.5 sm:px-2 py-1.5 select-none">
-                    Megtakarítási cél
+                    Rendszeres befektetés
                   </div>
                 </div>
               </div>
@@ -3822,7 +3866,7 @@
                   <span class="md:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Terv</span>
                   <div class="relative flex items-center">
                     <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="${MAX_PERIOD_DIGITS}" autocomplete="off" data-field="periodAmount" data-savings-goal-plan="1" value="${goalVal}"
-                      aria-label="Megtakarítási cél tervezett havi összege ezer forintban"
+                      aria-label="Rendszeres befektetés tervezett havi összege ezer forintban"
                       class="w-full bg-white hover:bg-slate-50 focus:bg-white text-sm sm:text-[15px] font-bold text-right text-slate-900 pl-1.5 pr-7 sm:pr-8 py-1.5 rounded-lg border border-slate-300 focus:border-slate-700 focus:outline-none transition tabular-nums" />
                     <span class="absolute right-1.5 sm:right-2 text-[11px] font-semibold text-slate-400 pointer-events-none">eFt</span>
                   </div>
@@ -3833,7 +3877,7 @@
                   <div class="relative flex items-center">
                     <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="${MAX_ACTUAL_DIGITS}" autocomplete="off" data-field="actual" data-savings-goal-actual="1" value="${actualVal}" placeholder="—"
                       title="${escapeHtml(variance.title)}"
-                      aria-label="Megtakarítási cél tényleges havi összege ezer forintban"
+                      aria-label="Rendszeres befektetés tényleges havi összege ezer forintban"
                       class="${actualInputClass}" />
                     <span class="absolute right-1.5 sm:right-2 text-[11px] font-semibold text-slate-400 pointer-events-none">eFt</span>
                   </div>
@@ -3877,7 +3921,7 @@
               </div>
               <div>
                 <button type="button" data-action="empty-add-group"
-                  class="no-print inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white shadow-2xs transition cursor-pointer">
+                  class="no-print inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 hover:border-slate-300 shadow-2xs transition cursor-pointer">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                   </svg>
@@ -4039,7 +4083,7 @@
                   </div>
 
                   <button type="button" data-action="add-expense-to-group"
-                    class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-sky-50 text-sky-700 border border-slate-200 hover:border-sky-300 shadow-2xs transition cursor-pointer">
+                    class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 hover:border-slate-300 shadow-2xs transition cursor-pointer">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                     </svg>
@@ -4711,6 +4755,10 @@
           extractDataVersionNum(parsed),
           extractDataVersionNum(candidate)
         );
+        const importedAppVersionRaw = candidate.appVersionNumber || (parsed && parsed.appVersionNumber)
+          || candidate.appVersion || (parsed && parsed.appVersion) || '';
+        const importedAppVersionMatch = String(importedAppVersionRaw).match(/(\d+)/);
+        const importedAppVersionNum = importedAppVersionMatch ? parseInt(importedAppVersionMatch[1], 10) : 0;
         appState = {
           appVersion: APP_VERSION,
           dataVersion: DATA_VERSION,
@@ -4721,7 +4769,11 @@
           monthlySavingsGoalActual: (candidate.monthlySavingsGoalActual !== null && candidate.monthlySavingsGoalActual !== undefined && String(candidate.monthlySavingsGoalActual).trim() !== '')
             ? sanitizeOptionalCashflowAmount(candidate.monthlySavingsGoalActual, MAX_ACTUAL_DIGITS, MAX_ACTUAL_AMOUNT).numeric
             : null,
-          monthlySavingsGoalNote: typeof candidate.monthlySavingsGoalNote === 'string' ? candidate.monthlySavingsGoalNote : '',
+          monthlySavingsGoalNote: typeof candidate.monthlySavingsGoalNote === 'string'
+            ? (candidate.monthlySavingsGoalNote === '' && importedAppVersionNum > 0 && importedAppVersionNum < 103
+                ? DEFAULT_SAVINGS_GOAL_NOTE
+                : candidate.monthlySavingsGoalNote)
+            : DEFAULT_SAVINGS_GOAL_NOTE,
           activeTabId: VALID_TAB_IDS.has(parsed.activeTabId) ? parsed.activeTabId : activeTabId,
           incomes: candidate.incomes.map(inc => normalizeCashflowItem(inc, 'inc', importedDataVersionNum)),
           expenseGroups: candidate.expenseGroups.map(grp => ({
@@ -5400,7 +5452,7 @@
           ? 'font-weight:400;color:#666666;'
           : 'font-weight:700;color:#000000;';
         const fixedSavingsGoalPrintHtml = `
-          <div data-pdf-block="1" class="pdf-keep-together" style="margin-bottom:9px;border:1.5px solid #222222;border-left:4px solid #111111;border-radius:6px;overflow:hidden;background:#ffffff;break-inside:avoid;page-break-inside:avoid;">
+          <div data-pdf-block="1" class="pdf-keep-together" style="margin-bottom:9px;border:1.5px solid #222222;border-radius:6px;overflow:hidden;background:#ffffff;break-inside:avoid;page-break-inside:avoid;">
             <table style="width:100%;border-collapse:collapse;font-size:10.5px;">
               <thead>
                 <tr style="background:#f3f4f6;border-bottom:1px solid #999999;color:#333333;font-size:9px;text-transform:uppercase;letter-spacing:0.04em;">
@@ -5414,7 +5466,7 @@
               </thead>
               <tbody>
                 <tr data-pdf-row="1" style="background:#ffffff;color:#000000;break-inside:avoid;page-break-inside:avoid;">
-                  <td style="padding:5.5px 7px;vertical-align:top;font-weight:700;width:165px;line-height:1.35;">Megtakarítási cél</td>
+                  <td style="padding:5.5px 7px;vertical-align:top;font-weight:700;width:165px;line-height:1.35;">Rendszeres befektetés</td>
                   <td style="padding:5.5px 6px;vertical-align:top;white-space:nowrap;width:72px;line-height:1.35;color:#333333;">Havi</td>
                   <td style="padding:5.5px 6px;vertical-align:top;text-align:right;font-weight:700;white-space:nowrap;width:66px;line-height:1.35;">${formatEft(totals.monthlySavingsGoalEft)}</td>
                   <td style="padding:5.5px 6px;vertical-align:top;text-align:right;white-space:nowrap;width:66px;line-height:1.35;${savingsGoalActualStyle}">${savingsGoalActualStr}</td>
@@ -5439,7 +5491,7 @@
                 <div style="font-size:9.5px;font-weight:600;color:#444444;line-height:1.25;">2. Havi kiadás</div>
                 <div style="font-size:16px;font-weight:700;color:#000000;margin-top:4px;line-height:1.2;">${formatEft(totals.totalExpense)}</div>
                 <div style="margin-top:4px;padding-top:3px;border-top:1px solid #d4d4d4;font-size:8.5px;color:#333333;line-height:1.35;">
-                  <div style="display:flex;justify-content:space-between;gap:4px;"><span>Megtakarítási cél:</span><strong style="color:#000000;">${formatEft(totals.monthlySavingsGoalEft)}</strong></div>
+                  <div style="display:flex;justify-content:space-between;gap:4px;"><span>Rendszeres befektetés:</span><strong style="color:#000000;">${formatEft(totals.monthlySavingsGoalEft)}</strong></div>
                   <div style="display:flex;justify-content:space-between;gap:4px;"><span>Hónapban elköltve:</span><strong style="color:#000000;">${formatEft(totals.monthlyRegularExpense)}</strong></div>
                   <div style="display:flex;justify-content:space-between;gap:4px;"><span>Perselybe tenni későbbre:</span><strong style="color:#000000;">${formatEft(totals.sinkingFundExpense)}</strong></div>
                 </div>
@@ -6518,7 +6570,7 @@
               [
                 { text: '2. Havi kiadás', fontSize: 7.5, bold: true, color: '#444444' },
                 { text: formatEft(totals.totalExpense), fontSize: 12.5, bold: true, color: '#000000', margin: [0, 3, 0, 0] },
-                { text: [{ text: 'Megtakarítási cél: ', color: '#333333' }, { text: formatEft(totals.monthlySavingsGoalEft), bold: true, color: '#000000' }], fontSize: 6.8, margin: [0, 3, 0, 0] },
+                { text: [{ text: 'Rendszeres befektetés: ', color: '#333333' }, { text: formatEft(totals.monthlySavingsGoalEft), bold: true, color: '#000000' }], fontSize: 6.8, margin: [0, 3, 0, 0] },
                 { text: [{ text: 'Hónapban elköltve: ', color: '#333333' }, { text: formatEft(totals.monthlyRegularExpense), bold: true, color: '#000000' }], fontSize: 6.8, margin: [0, 1, 0, 0] },
                 { text: [{ text: 'Perselybe tenni későbbre: ', color: '#333333' }, { text: formatEft(totals.sinkingFundExpense), bold: true, color: '#000000' }], fontSize: 6.8, margin: [0, 1, 0, 0] }
               ],
@@ -6604,7 +6656,7 @@
           }
         });
 
-        // Fix első kiadási elem: Megtakarítási cél
+        // Fix első kiadási elem: Rendszeres befektetés
         const pdfSavingsActualStr = (appState.monthlySavingsGoalActual !== null && appState.monthlySavingsGoalActual !== undefined)
           ? formatEft(appState.monthlySavingsGoalActual)
           : '—';
@@ -6626,7 +6678,7 @@
                 { text: 'MEGJEGYZÉS', fontSize: 7, bold: true, color: '#333333', fillColor: '#f3f4f6' }
               ],
               [
-                { text: 'Megtakarítási cél', bold: true, color: '#000000' },
+                { text: 'Rendszeres befektetés', bold: true, color: '#000000' },
                 { text: 'Havi', color: '#333333', noWrap: true },
                 { text: formatEft(totals.monthlySavingsGoalEft), bold: true, alignment: 'right', color: '#000000', noWrap: true },
                 { text: pdfSavingsActualStr, bold: pdfSavingsVar.tone !== 'empty', alignment: 'right', color: pdfSavingsVar.tone === 'empty' ? '#666666' : '#000000', noWrap: true },
@@ -6638,7 +6690,7 @@
           layout: {
             ...dataTableLayout,
             hLineWidth: (i, node) => (i === 0 || i === node.table.body.length ? 1.2 : 0.75),
-            vLineWidth: (i, node) => (i === 0 ? 2.2 : (i === node.table.widths.length ? 1.2 : 0.5)),
+            vLineWidth: (i, node) => (i === 0 || i === node.table.widths.length ? 1.2 : 0.5),
             hLineColor: (i, node) => (i === 0 || i === node.table.body.length ? '#222222' : '#999999'),
             vLineColor: (i, node) => (i === 0 || i === node.table.widths.length ? '#222222' : '#cccccc')
           }
@@ -9778,7 +9830,7 @@
             ? 'flex items-center gap-1 bg-slate-100/90 border border-slate-200 rounded-lg px-2 py-1 shrink-0 transition-colors'
             : 'flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1 shrink-0 transition-colors focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-200';
           wrapEl.title = isLinked
-            ? 'A Bevétel és kiadás tervező „Megtakarítási cél” mezőjéhez kapcsolva'
+            ? 'A Bevétel és kiadás tervező „Rendszeres befektetés” mezőjéhez kapcsolva'
             : '';
         }
       }
@@ -13075,7 +13127,240 @@
         const appLinkEl = document.getElementById('serviceMenuAppLink');
         const btnCopyAppLink = document.getElementById('btnCopyServiceAppLink');
         const btnCopyAppLinkLabel = document.getElementById('btnCopyServiceAppLinkLabel');
+        const btnShowAppQr = document.getElementById('btnShowServiceAppQr');
+        const qrModal = document.getElementById('serviceAppQrModal');
+        const btnCloseQrModal = document.getElementById('btnCloseServiceAppQrModal');
+        const btnDoneQrModal = document.getElementById('btnDoneServiceAppQrModal');
+        const qrContainer = document.getElementById('serviceAppQrContainer');
+        const qrUrlTextEl = document.getElementById('serviceAppQrUrlText');
         let copyFeedbackTimer = null;
+
+        // Offline ISO/IEC 18004 (Version 4-M, 33×33) vektoros QR-kód SVG generátor
+        function buildQrSvgMarkup(text) {
+          const GF_EXP = new Uint8Array(512);
+          const GF_LOG = new Uint8Array(256);
+          let gx = 1;
+          for (let i = 0; i < 255; i++) {
+            GF_EXP[i] = gx;
+            GF_LOG[gx] = i;
+            gx <<= 1;
+            if (gx & 0x100) gx ^= 0x11d;
+          }
+          for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+          const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
+          const rsRemainder = (data, ecCount) => {
+            let gen = [1];
+            for (let i = 0; i < ecCount; i++) {
+              const next = new Array(gen.length + 1).fill(0);
+              const f = GF_EXP[i];
+              for (let j = 0; j < gen.length; j++) {
+                next[j] ^= gen[j];
+                next[j + 1] ^= gfMul(gen[j], f);
+              }
+              gen = next;
+            }
+            const rem = new Uint8Array(ecCount);
+            for (let i = 0; i < data.length; i++) {
+              const factor = data[i] ^ rem[0];
+              for (let j = 0; j < ecCount - 1; j++) rem[j] = rem[j + 1] ^ gfMul(gen[j + 1], factor);
+              rem[ecCount - 1] = gfMul(gen[ecCount], factor);
+            }
+            return rem;
+          };
+          const formatBitsM = (maskId) => {
+            const data = maskId & 7;
+            let rem = data << 10;
+            for (let i = 14; i >= 10; i--) {
+              if (rem & (1 << i)) rem ^= 0x537 << (i - 10);
+            }
+            return ((data << 10) | rem) ^ 0x5412;
+          };
+
+          const bytes = Array.from(new TextEncoder().encode(String(text || '')));
+          const size = 33;
+          const bits = [];
+          const pushBits = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+          pushBits(0b0100, 4);
+          pushBits(bytes.length, 8);
+          for (const b of bytes) pushBits(b, 8);
+          for (let i = 0; i < 4 && bits.length < 512; i++) bits.push(0);
+          while (bits.length % 8 !== 0) bits.push(0);
+          const dataBytes = [];
+          for (let i = 0; i < bits.length; i += 8) {
+            let v = 0;
+            for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+            dataBytes.push(v);
+          }
+          let padToggle = 0;
+          while (dataBytes.length < 64) dataBytes.push(padToggle++ % 2 === 0 ? 0xEC : 0x11);
+          const b0 = dataBytes.slice(0, 32);
+          const b1 = dataBytes.slice(32, 64);
+          const ec0 = rsRemainder(b0, 18);
+          const ec1 = rsRemainder(b1, 18);
+          const codewords = [];
+          for (let i = 0; i < 32; i++) codewords.push(b0[i], b1[i]);
+          for (let i = 0; i < 18; i++) codewords.push(ec0[i], ec1[i]);
+
+          const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+          const base = Array.from({ length: size }, () => new Uint8Array(size));
+          const setFunc = (r, c, v) => {
+            if (r >= 0 && r < size && c >= 0 && c < size) {
+              isFunc[r][c] = 1;
+              base[r][c] = v ? 1 : 0;
+            }
+          };
+          const drawFinder = (cr, cc) => {
+            for (let dr = -4; dr <= 4; dr++) {
+              for (let dc = -4; dc <= 4; dc++) {
+                const d = Math.max(Math.abs(dr), Math.abs(dc));
+                setFunc(cr + dr, cc + dc, d !== 2 && d !== 4);
+              }
+            }
+          };
+          drawFinder(3, 3);
+          drawFinder(3, size - 4);
+          drawFinder(size - 4, 3);
+          for (let dr = -2; dr <= 2; dr++) {
+            for (let dc = -2; dc <= 2; dc++) {
+              const d = Math.max(Math.abs(dr), Math.abs(dc));
+              setFunc(26 + dr, 26 + dc, d !== 1);
+            }
+          }
+          for (let i = 8; i < size - 8; i++) {
+            setFunc(6, i, i % 2 === 0);
+            setFunc(i, 6, i % 2 === 0);
+          }
+          setFunc(size - 8, 8, 1);
+          for (let i = 0; i <= 8; i++) {
+            if (i !== 6) { setFunc(8, i, 0); setFunc(i, 8, 0); }
+          }
+          for (let i = 0; i < 8; i++) setFunc(8, size - 1 - i, 0);
+          for (let i = 0; i < 7; i++) setFunc(size - 1 - i, 8, 0);
+
+          const allBits = [];
+          for (const cw of codewords) for (let i = 7; i >= 0; i--) allBits.push((cw >> i) & 1);
+          while (allBits.length < 807) allBits.push(0);
+
+          let bitIdx = 0;
+          let upward = true;
+          for (let col = size - 1; col >= 1; col -= 2) {
+            if (col === 6) col--;
+            for (let i = 0; i < size; i++) {
+              const r = upward ? (size - 1 - i) : i;
+              for (let dc = 0; dc < 2; dc++) {
+                const c = col - dc;
+                if (!isFunc[r][c]) base[r][c] = allBits[bitIdx++];
+              }
+            }
+            upward = !upward;
+          }
+
+          const maskFns = [
+            (r, c) => (r + c) % 2 === 0,
+            (r, c) => r % 2 === 0,
+            (r, c) => c % 3 === 0,
+            (r, c) => (r + c) % 3 === 0,
+            (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+            (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+            (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0,
+            (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0
+          ];
+          const tlCoords = [
+            [8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],
+            [7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]
+          ];
+          const applyMask = (maskId) => {
+            const m = base.map(row => Uint8Array.from(row));
+            const fn = maskFns[maskId];
+            for (let r = 0; r < size; r++) {
+              for (let c = 0; c < size; c++) {
+                if (!isFunc[r][c] && fn(r, c)) m[r][c] ^= 1;
+              }
+            }
+            const fmt = formatBitsM(maskId);
+            const bit = (i) => (fmt >> i) & 1;
+            for (let k = 0; k < 15; k++) m[tlCoords[k][0]][tlCoords[k][1]] = bit(14 - k);
+            for (let k = 0; k < 7; k++) m[size - 1 - k][8] = bit(14 - k);
+            for (let k = 0; k < 8; k++) m[8][size - 8 + k] = bit(7 - k);
+            return m;
+          };
+          const scoreMatrix = (m) => {
+            let sc = 0;
+            for (let r = 0; r < size; r++) {
+              let run = 1;
+              for (let c = 1; c < size; c++) {
+                if (m[r][c] === m[r][c - 1]) { run++; if (run === 5) sc += 3; else if (run > 5) sc += 1; }
+                else run = 1;
+              }
+            }
+            for (let c = 0; c < size; c++) {
+              let run = 1;
+              for (let r = 1; r < size; r++) {
+                if (m[r][c] === m[r - 1][c]) { run++; if (run === 5) sc += 3; else if (run > 5) sc += 1; }
+                else run = 1;
+              }
+            }
+            for (let r = 0; r < size - 1; r++) {
+              for (let c = 0; c < size - 1; c++) {
+                const v = m[r][c];
+                if (v === m[r][c + 1] && v === m[r + 1][c] && v === m[r + 1][c + 1]) sc += 3;
+              }
+            }
+            const p1 = '10111010000', p2 = '00001011101';
+            for (let r = 0; r < size; r++) {
+              const s = Array.from(m[r]).join('');
+              for (let i = 0; i <= size - 11; i++) {
+                const sub = s.slice(i, i + 11);
+                if (sub === p1 || sub === p2) sc += 40;
+              }
+            }
+            for (let c = 0; c < size; c++) {
+              let s = '';
+              for (let r = 0; r < size; r++) s += m[r][c];
+              for (let i = 0; i <= size - 11; i++) {
+                const sub = s.slice(i, i + 11);
+                if (sub === p1 || sub === p2) sc += 40;
+              }
+            }
+            let dark = 0;
+            for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) dark += m[r][c];
+            sc += Math.floor(Math.abs(((dark * 100) / (size * size)) - 50) / 5) * 10;
+            return sc;
+          };
+
+          let bestMat = null, bestSc = Infinity;
+          for (let mask = 0; mask < 8; mask++) {
+            const mat = applyMask(mask);
+            const sc = scoreMatrix(mat);
+            if (sc < bestSc) { bestSc = sc; bestMat = mat; }
+          }
+
+          const quiet = 4;
+          const total = size + quiet * 2;
+          const pathParts = [];
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              if (bestMat[r][c]) {
+                pathParts.push(`M${c + quiet},${r + quiet}h1v1h-1z`);
+              }
+            }
+          }
+          return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" class="w-full h-full block" role="img" aria-label="QR-kód az alkalmazás webcíméhez" shape-rendering="crispEdges"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${pathParts.join('')}" fill="#000000"/></svg>`;
+        }
+
+        function openServiceAppQrModal() {
+          const url = (appLinkEl && appLinkEl.href) || 'https://szpeter80.github.io/penzugyi_tervezo/';
+          if (qrContainer) qrContainer.innerHTML = buildQrSvgMarkup(url);
+          if (qrUrlTextEl) {
+            qrUrlTextEl.href = url;
+            qrUrlTextEl.textContent = url;
+          }
+          if (qrModal) qrModal.classList.remove('hidden');
+        }
+
+        function closeServiceAppQrModal() {
+          if (qrModal) qrModal.classList.add('hidden');
+        }
 
         function resetCopyLinkFeedback() {
           if (copyFeedbackTimer) {
@@ -13127,9 +13412,23 @@
             if (e.target === modal) closeFeatureFlagsModal();
           });
         }
+        if (btnShowAppQr) btnShowAppQr.addEventListener('click', openServiceAppQrModal);
+        if (btnCloseQrModal) btnCloseQrModal.addEventListener('click', closeServiceAppQrModal);
+        if (btnDoneQrModal) btnDoneQrModal.addEventListener('click', closeServiceAppQrModal);
+        if (qrModal) {
+          qrModal.addEventListener('click', (e) => {
+            if (e.target === qrModal) closeServiceAppQrModal();
+          });
+        }
         document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
-            closeFeatureFlagsModal();
+          if (e.key === 'Escape') {
+            if (qrModal && !qrModal.classList.contains('hidden')) {
+              closeServiceAppQrModal();
+              return;
+            }
+            if (modal && !modal.classList.contains('hidden')) {
+              closeFeatureFlagsModal();
+            }
           }
         });
         if (listEl) {
