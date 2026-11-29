@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v81)</title>
+  <title>Pénzügyi Tervező (v82)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -238,15 +238,12 @@
       <!-- BAL ZÓNA: Főcím + Verziójelvény, majd mobil nézetben külön sorban az Ügyfélnév + Törlés ikon -->
       <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 min-w-0 w-full lg:w-auto">
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <h1 class="text-sm sm:text-lg font-bold tracking-tight text-white whitespace-nowrap">
-            <a href="https://szpeter80.github.io/penzugyi_tervezo/" target="_blank" rel="noopener noreferrer"
-              class="text-white hover:text-sky-300 transition-colors focus:outline-none focus-visible:underline">
-              Pénzügyi Tervező
-            </a>
+          <h1 class="text-sm sm:text-lg font-bold tracking-tight text-white whitespace-nowrap select-none">
+            Pénzügyi Tervező
           </h1>
-          <button id="headerAppVersion" type="button" title="Program verzió: v81 | Adat verzió: v5" aria-label="Program verzió és Szerviz menü"
+          <button id="headerAppVersion" type="button" title="Program verzió: v82 | Adat verzió: v5" aria-label="Program verzió és Szerviz menü"
             class="px-2 py-0.5 rounded-md text-[11px] font-bold tracking-wider bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700/80 hover:border-sky-500/60 shrink-0 select-none transition cursor-pointer">
-            v81
+            v82
           </button>
         </div>
 
@@ -2507,7 +2504,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v81</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v82</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v5</strong></span>
     </div>
@@ -2763,6 +2760,24 @@
 
       <div id="featureFlagsList" class="px-5 py-4 overflow-y-auto divide-y divide-slate-100"></div>
 
+      <div class="px-5 py-3.5 border-t border-slate-100 bg-slate-50/50">
+        <div class="text-xs font-semibold text-slate-600 mb-1.5">Alkalmazás webcíme</div>
+        <div class="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2">
+          <a id="serviceMenuAppLink" href="https://szpeter80.github.io/penzugyi_tervezo/" target="_blank" rel="noopener noreferrer"
+            class="min-w-0 flex-1 truncate text-xs font-semibold text-sky-700 hover:text-sky-900 hover:underline focus:outline-none focus-visible:underline"
+            title="Megnyitás új lapon: https://szpeter80.github.io/penzugyi_tervezo/">
+            https://szpeter80.github.io/penzugyi_tervezo/
+          </a>
+          <button id="btnCopyServiceAppLink" type="button" aria-label="Webcím másolása vágólapra"
+            class="inline-flex items-center gap-1.5 shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200/80 transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="btnCopyServiceAppLinkLabel">Másolás</span>
+          </button>
+        </div>
+      </div>
+
       <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
         <span id="featureFlagsVersionNote" class="text-[11px] font-medium text-slate-500"></span>
         <button id="btnDoneFeatureFlagsModal" type="button"
@@ -2805,15 +2820,15 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v81), fájlnévben "vxxxx" formátum (v0081)
-      const APP_VERSION_NUM = 81;
+      // Felületen "vX" formátum (v82), fájlnévben "vxxxx" formátum (v0082)
+      const APP_VERSION_NUM = 82;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 5;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v81';
-      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
+      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v82';
+      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v81', 'szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
       const TARGET_SAVINGS_EFT = 0; // Kezdeti havi megtakarítási cél (0 eFt)
       const MAX_PERIOD_DIGITS = 5;
       const MAX_PERIOD_AMOUNT = 99999; // Terv mező (gyakorisághoz tartozó összeg, max. 5 jegyű eFt)
@@ -12760,8 +12775,54 @@
         const listEl = document.getElementById('featureFlagsList');
         const btnApplyUpdate = document.getElementById('btnApplyAppUpdate');
         const btnDismissUpdate = document.getElementById('btnDismissAppUpdate');
+        const appLinkEl = document.getElementById('serviceMenuAppLink');
+        const btnCopyAppLink = document.getElementById('btnCopyServiceAppLink');
+        const btnCopyAppLinkLabel = document.getElementById('btnCopyServiceAppLinkLabel');
+        let copyFeedbackTimer = null;
 
-        if (verBtn) verBtn.addEventListener('click', openFeatureFlagsModal);
+        function resetCopyLinkFeedback() {
+          if (copyFeedbackTimer) {
+            clearTimeout(copyFeedbackTimer);
+            copyFeedbackTimer = null;
+          }
+          if (btnCopyAppLinkLabel) btnCopyAppLinkLabel.textContent = 'Másolás';
+          if (btnCopyAppLink) {
+            btnCopyAppLink.classList.remove('bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
+            btnCopyAppLink.classList.add('text-slate-700', 'bg-slate-100', 'hover:bg-slate-200', 'border-slate-200/80');
+          }
+        }
+
+        async function copyTextToClipboard(text) {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            try {
+              await navigator.clipboard.writeText(text);
+              return true;
+            } catch (_) {}
+          }
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            ta.style.pointerEvents = 'none';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            return Boolean(ok);
+          } catch (_) {
+            return false;
+          }
+        }
+
+        if (verBtn) {
+          verBtn.addEventListener('click', () => {
+            resetCopyLinkFeedback();
+            openFeatureFlagsModal();
+          });
+        }
         if (btnClose) btnClose.addEventListener('click', closeFeatureFlagsModal);
         if (btnDone) btnDone.addEventListener('click', closeFeatureFlagsModal);
         if (modal) {
@@ -12781,6 +12842,21 @@
             const key = btn.dataset.featureFlagToggle;
             if (!key) return;
             window.FeatureFlags.setFlag(key, !isFeatureEnabled(key));
+          });
+        }
+        if (btnCopyAppLink && appLinkEl) {
+          btnCopyAppLink.addEventListener('click', async () => {
+            const url = appLinkEl.href || 'https://szpeter80.github.io/penzugyi_tervezo/';
+            const copied = await copyTextToClipboard(url);
+            if (!copied) {
+              showInfoToast('A vágólapra másolás nem sikerült.');
+              return;
+            }
+            if (copyFeedbackTimer) clearTimeout(copyFeedbackTimer);
+            if (btnCopyAppLinkLabel) btnCopyAppLinkLabel.textContent = 'Másolva';
+            btnCopyAppLink.classList.remove('text-slate-700', 'bg-slate-100', 'hover:bg-slate-200', 'border-slate-200/80');
+            btnCopyAppLink.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
+            copyFeedbackTimer = setTimeout(resetCopyLinkFeedback, 2000);
           });
         }
         if (btnApplyUpdate) {
