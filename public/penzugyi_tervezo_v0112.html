@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v111)</title>
+  <title>Pénzügyi Tervező (v112)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -355,7 +355,7 @@
 
           <!-- 3. Program és adat verzió (statikus szöveg) -->
           <div class="mt-1.5 pt-2 pb-1 px-3.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v111</strong></span>
+            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v112</strong></span>
             <span class="mx-1.5 text-slate-300">|</span>
             <span>Adat: <strong id="menuDataVersion" class="font-semibold text-slate-600">v5</strong></span>
           </div>
@@ -793,15 +793,15 @@
         </div>
       </div>
 
-      <!-- Oszlopfejlécek (asztali nézetben) -->
-      <div id="incomeTableHeader" class="hidden md:flex items-center gap-2 lg:gap-2.5 px-4 sm:px-5 py-2 bg-slate-50 border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+      <!-- Oszlopfejlécek (nagy asztali / fekvő tablet nézetben) -->
+      <div id="incomeTableHeader" class="hidden lg:flex items-center gap-2.5 px-4 sm:px-5 py-2 bg-slate-50 border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
         <div class="w-12 text-center shrink-0">Aktív</div>
-        <div class="w-[17%] lg:w-[19%] shrink-0 px-2">Bevétel megnevezése</div>
+        <div class="flex-1 min-w-0 xl:flex-none xl:w-[19%] shrink-0 px-2">Bevétel megnevezése</div>
         <div class="w-[106px] shrink-0 px-1.5">Gyakoriság</div>
         <div class="w-[92px] shrink-0 text-right pr-2">Terv</div>
         <div class="w-[92px] shrink-0 text-right pr-2">Tény</div>
         <div class="w-[86px] shrink-0 text-right pr-2">Havi terv</div>
-        <div class="flex-1 min-w-0 px-2">Megjegyzés</div>
+        <div class="hidden xl:block flex-1 min-w-0 px-2">Megjegyzés</div>
         <div class="w-10 text-center shrink-0 no-print">Művelet</div>
       </div>
 
@@ -2583,7 +2583,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v111</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v112</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v5</strong></span>
     </div>
@@ -2856,15 +2856,15 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v111), fájlnévben "vxxxx" formátum (v0111)
-      const APP_VERSION_NUM = 111;
+      // Felületen "vX" formátum (v112), fájlnévben "vxxxx" formátum (v0112)
+      const APP_VERSION_NUM = 112;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 5;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v111';
-      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v110', 'szabo_andras_cashflow_eft_v109', 'szabo_andras_cashflow_eft_v108', 'szabo_andras_cashflow_eft_v107', 'szabo_andras_cashflow_eft_v106', 'szabo_andras_cashflow_eft_v105', 'szabo_andras_cashflow_eft_v104', 'szabo_andras_cashflow_eft_v103', 'szabo_andras_cashflow_eft_v102', 'szabo_andras_cashflow_eft_v101', 'szabo_andras_cashflow_eft_v100', 'szabo_andras_cashflow_eft_v99', 'szabo_andras_cashflow_eft_v98', 'szabo_andras_cashflow_eft_v97', 'szabo_andras_cashflow_eft_v96', 'szabo_andras_cashflow_eft_v95', 'szabo_andras_cashflow_eft_v94', 'szabo_andras_cashflow_eft_v93', 'szabo_andras_cashflow_eft_v92', 'szabo_andras_cashflow_eft_v91', 'szabo_andras_cashflow_eft_v90', 'szabo_andras_cashflow_eft_v89', 'szabo_andras_cashflow_eft_v88', 'szabo_andras_cashflow_eft_v87', 'szabo_andras_cashflow_eft_v86', 'szabo_andras_cashflow_eft_v85', 'szabo_andras_cashflow_eft_v84', 'szabo_andras_cashflow_eft_v83', 'szabo_andras_cashflow_eft_v82', 'szabo_andras_cashflow_eft_v81', 'szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
+      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v112';
+      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v111', 'szabo_andras_cashflow_eft_v110', 'szabo_andras_cashflow_eft_v109', 'szabo_andras_cashflow_eft_v108', 'szabo_andras_cashflow_eft_v107', 'szabo_andras_cashflow_eft_v106', 'szabo_andras_cashflow_eft_v105', 'szabo_andras_cashflow_eft_v104', 'szabo_andras_cashflow_eft_v103', 'szabo_andras_cashflow_eft_v102', 'szabo_andras_cashflow_eft_v101', 'szabo_andras_cashflow_eft_v100', 'szabo_andras_cashflow_eft_v99', 'szabo_andras_cashflow_eft_v98', 'szabo_andras_cashflow_eft_v97', 'szabo_andras_cashflow_eft_v96', 'szabo_andras_cashflow_eft_v95', 'szabo_andras_cashflow_eft_v94', 'szabo_andras_cashflow_eft_v93', 'szabo_andras_cashflow_eft_v92', 'szabo_andras_cashflow_eft_v91', 'szabo_andras_cashflow_eft_v90', 'szabo_andras_cashflow_eft_v89', 'szabo_andras_cashflow_eft_v88', 'szabo_andras_cashflow_eft_v87', 'szabo_andras_cashflow_eft_v86', 'szabo_andras_cashflow_eft_v85', 'szabo_andras_cashflow_eft_v84', 'szabo_andras_cashflow_eft_v83', 'szabo_andras_cashflow_eft_v82', 'szabo_andras_cashflow_eft_v81', 'szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
       const TARGET_SAVINGS_EFT = 0; // Kezdeti havi rendszeres befektetés (0 eFt)
       const DEFAULT_SAVINGS_GOAL_NOTE = 'Havi rendszerességű befizetés a hosszú távú megtakarításba';
       const MAX_PERIOD_DIGITS = 5;
@@ -2992,7 +2992,7 @@
         };
       }
 
-      const CASHFLOW_ROW_BASE_CLASS = 'px-2.5 sm:px-5 py-2.5 transition-colors flex flex-col md:flex-row md:items-center gap-2 md:gap-2 lg:gap-2.5';
+      const CASHFLOW_ROW_BASE_CLASS = 'px-2.5 sm:px-5 py-2.5 transition-colors flex flex-col lg:flex-row lg:flex-wrap xl:flex-nowrap lg:items-center gap-2 lg:gap-x-2.5 lg:gap-y-1.5';
 
       // Terv vs. Tény minősítése (azonos gyakoriságban; színkódolás közvetlenül a Tény mezőn)
       // Kiadásnál: Tény <= Terv zöld, Tény > Terv piros; Bevételnél fordítva
@@ -3068,7 +3068,7 @@
         const planWrapEl = rowEl.querySelector('[data-monthly-plan-wrap]');
         if (planWrapEl) {
           planWrapEl.classList.toggle('hidden', isMonthly);
-          planWrapEl.classList.toggle('md:block', isMonthly);
+          planWrapEl.classList.toggle('lg:block', isMonthly);
         }
         const planLabelEl = rowEl.querySelector('[data-monthly-plan-label]');
         if (planLabelEl) {
@@ -3742,7 +3742,7 @@
         const tableHeader = document.getElementById('incomeTableHeader');
 
         if (appState.incomes.length === 0) {
-          if (tableHeader) tableHeader.classList.add('md:hidden');
+          if (tableHeader) tableHeader.classList.add('lg:hidden');
           container.innerHTML = `
             <div class="p-8 text-center bg-slate-50/40 space-y-3">
               <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200/80 text-sky-600 flex items-center justify-center mx-auto">
@@ -3768,7 +3768,7 @@
           return;
         }
 
-        if (tableHeader) tableHeader.classList.remove('md:hidden');
+        if (tableHeader) tableHeader.classList.remove('lg:hidden');
 
         container.innerHTML = appState.incomes.map(item => {
           item.frequency = normalizeFrequency(item.frequency);
@@ -3788,22 +3788,22 @@
             <div data-income-id="${item.id}"
               class="${rowClass}">
               
-              <!-- Mobil 1. sor: Kapcsoló + Megnevezés + Törlés (asztali nézetben md:contents) -->
-              <div class="flex items-center gap-1.5 sm:gap-2 md:contents">
+              <!-- Mobil/tablet 1. sor: Kapcsoló + Megnevezés + Törlés (lg+ nézetben lg:contents) -->
+              <div class="flex items-center gap-1.5 sm:gap-2 lg:contents">
                 <!-- 1. Engedélyezés / tiltás kapcsoló -->
-                <div class="w-9 md:w-12 flex items-center justify-center shrink-0">
+                <div class="w-9 lg:w-12 flex items-center justify-center shrink-0">
                   ${renderToggleSwitch(item.enabled, 'data-action="toggle-income"', `${item.name || 'Bevételi tétel'} engedélyezése`)}
                 </div>
 
                 <!-- 2. Név -->
-                <div class="flex-1 min-w-0 md:flex-none md:w-[17%] lg:w-[19%] shrink-0">
+                <div class="flex-1 min-w-0 xl:flex-none xl:w-[19%] shrink-0">
                   <input type="text" data-field="name" value="${escapeHtml(item.name)}"
                     placeholder="Bevétel megnevezése..."
                     class="w-full bg-transparent hover:bg-white/75 focus:bg-white text-sm sm:text-base font-semibold text-slate-900 px-1.5 sm:px-2 py-1.5 rounded-lg border border-transparent hover:border-slate-200 focus:border-sky-500 focus:outline-none transition" />
                 </div>
 
-                <!-- Mobil törlés gomb -->
-                <div class="md:hidden shrink-0 no-print">
+                <!-- Mobil/tablet törlés gomb -->
+                <div class="lg:hidden shrink-0 no-print">
                   <button type="button" data-action="delete-income" title="Tétel törlése" aria-label="Bevételi tétel törlése"
                     class="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -3813,11 +3813,11 @@
                 </div>
               </div>
 
-              <!-- Mobil 2. sor: Gyakoriság + Terv + Tény + Havi terv (álló mobilon 1 oszlopban egymás alatt, asztali nézetben md:contents) -->
-              <div class="grid grid-cols-1 sm:grid-cols-4 landscape:grid-cols-4 gap-2 md:contents">
+              <!-- Mobil/tablet 2. sor: Gyakoriság + Terv + Tény + Havi terv (álló mobilon 1 oszlopban egymás alatt, lg+ nézetben lg:contents) -->
+              <div class="grid grid-cols-1 sm:grid-cols-4 landscape:grid-cols-4 gap-2 lg:contents">
                 <!-- 3a. Gyakoriság -->
-                <div class="md:w-[106px] shrink-0">
-                  <span class="md:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Gyakoriság</span>
+                <div class="lg:w-[106px] shrink-0">
+                  <span class="lg:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Gyakoriság</span>
                   <select data-field="frequency" aria-label="Bevétel gyakorisága"
                     class="w-full bg-white hover:bg-slate-50 focus:bg-white text-xs sm:text-[13px] font-semibold text-slate-700 px-2 py-1.5 min-h-[34px] rounded-lg border border-slate-200/90 focus:border-sky-500 focus:outline-none transition cursor-pointer">
                     ${renderFrequencyOptionsHtml(item.frequency)}
@@ -3825,8 +3825,8 @@
                 </div>
 
                 <!-- 3b. Terv (eFt, a választott gyakoriság tervezett összege) -->
-                <div class="md:w-[92px] shrink-0">
-                  <span class="md:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Terv</span>
+                <div class="lg:w-[92px] shrink-0">
+                  <span class="lg:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Terv</span>
                   <div class="relative flex items-center">
                     <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="${MAX_PERIOD_DIGITS}" autocomplete="off" data-field="periodAmount" value="${periodVal}"
                       aria-label="Bevétel tervezett összege a választott gyakoriságra ezer forintban"
@@ -3836,8 +3836,8 @@
                 </div>
 
                 <!-- 3c. Tény (eFt, a Terv-vel azonos gyakoriságú valós mért adat, szín jelzi a jót/rosszat) -->
-                <div class="md:w-[92px] shrink-0">
-                  <span class="md:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Tény</span>
+                <div class="lg:w-[92px] shrink-0">
+                  <span class="lg:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Tény</span>
                   <div class="relative flex items-center">
                     <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="${MAX_ACTUAL_DIGITS}" autocomplete="off" data-field="actual" value="${actualVal}" placeholder="—"
                       title="${escapeHtml(variance.title)}"
@@ -3848,22 +3848,22 @@
                 </div>
 
                 <!-- 3d. Havi terv (csak nem havi gyakoriságnál jelenik meg) -->
-                <div data-monthly-plan-wrap="1" class="${isMonthlyFreq ? 'hidden md:block ' : ''}md:w-[86px] shrink-0">
-                  <span data-monthly-plan-label="1" class="md:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5 ${isMonthlyFreq ? 'hidden' : ''}">Havi terv</span>
+                <div data-monthly-plan-wrap="1" class="${isMonthlyFreq ? 'hidden lg:block ' : ''}lg:w-[86px] shrink-0">
+                  <span data-monthly-plan-label="1" class="lg:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5 ${isMonthlyFreq ? 'hidden' : ''}">Havi terv</span>
                   <div data-monthly-plan="1" title="${isMonthlyFreq ? '' : 'A gyakoriságból automatikusan havira számolt terv'}"
                     class="${monthlyPlanClass}">${isMonthlyFreq ? '' : formatEft(item.amount)}</div>
                 </div>
               </div>
 
-              <!-- 4. Hosszabb szöveges megjegyzés (számítás alapja) -->
-              <div class="flex-1 min-w-0">
+              <!-- 4. Hosszabb szöveges megjegyzés (tablet nézetben a vezérlők alatt külön sorban, xl+ asztali nézetben az oszlopok mellett) -->
+              <div class="w-full lg:order-last lg:basis-full lg:pl-14 lg:pr-12 xl:order-none xl:basis-auto xl:w-auto xl:pl-0 xl:pr-0 xl:flex-1 min-w-0">
                 <textarea rows="1" data-field="note"
                   placeholder="Megjegyzés, számítási mód, stb"
                   class="note-field w-full bg-transparent hover:bg-white/75 focus:bg-white text-sm sm:text-[15px] text-slate-600 focus:text-slate-900 px-2 py-1.5 rounded-lg border border-transparent hover:border-slate-200 focus:border-sky-500 focus:outline-none transition">${escapeHtml(item.note)}</textarea>
               </div>
 
               <!-- 5. Desktop törlés gomb -->
-              <div class="hidden md:flex w-10 items-center justify-center shrink-0 no-print">
+              <div class="hidden lg:flex w-10 items-center justify-center shrink-0 no-print">
                 <button type="button" data-action="delete-income" title="Tétel törlése" aria-label="Bevételi tétel törlése"
                   class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -3890,43 +3890,43 @@
 
         return `
           <div data-savings-goal-card="1" class="rounded-2xl border border-slate-300 bg-slate-50/75 shadow-2xs overflow-hidden">
-            <div class="hidden md:flex items-center gap-2 lg:gap-2.5 px-4 sm:px-5 py-1.5 bg-slate-100/90 border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <div class="hidden lg:flex items-center gap-2.5 px-4 sm:px-5 py-1.5 bg-slate-100/90 border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
               <div class="w-12 text-center shrink-0">Fix</div>
-              <div class="w-[17%] lg:w-[19%] shrink-0 px-2">Megnevezés</div>
+              <div class="flex-1 min-w-0 xl:flex-none xl:w-[19%] shrink-0 px-2">Megnevezés</div>
               <div class="w-[106px] shrink-0 px-1.5">Gyakoriság</div>
               <div class="w-[92px] shrink-0 text-right pr-2">Terv</div>
               <div class="w-[92px] shrink-0 text-right pr-2">Tény</div>
               <div class="w-[86px] shrink-0 text-right pr-2">Havi terv</div>
-              <div class="flex-1 min-w-0 px-2">Megjegyzés</div>
+              <div class="hidden xl:block flex-1 min-w-0 px-2">Megjegyzés</div>
               <div class="w-10 text-center shrink-0 no-print"></div>
             </div>
             <div data-savings-goal-row="1" class="${CASHFLOW_ROW_BASE_CLASS} bg-white/85">
-              <!-- Mobil 1. sor: Fix jelölés + Megnevezés (asztali nézetben md:contents) -->
-              <div class="flex items-center gap-1.5 sm:gap-2 md:contents">
-                <div class="w-9 md:w-12 flex items-center justify-center shrink-0" title="Fix, nem kikapcsolható és nem törölhető tétel">
+              <!-- Mobil/tablet 1. sor: Fix jelölés + Megnevezés (lg+ nézetben lg:contents) -->
+              <div class="flex items-center gap-1.5 sm:gap-2 lg:contents">
+                <div class="w-9 lg:w-12 flex items-center justify-center shrink-0" title="Fix, nem kikapcsolható és nem törölhető tétel">
                   <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
                   </svg>
                 </div>
 
-                <div class="flex-1 min-w-0 md:flex-none md:w-[17%] lg:w-[19%] shrink-0">
+                <div class="flex-1 min-w-0 xl:flex-none xl:w-[19%] shrink-0">
                   <div class="w-full text-sm sm:text-base font-bold text-slate-900 px-1.5 sm:px-2 py-1.5 select-none">
                     Rendszeres befektetés
                   </div>
                 </div>
               </div>
 
-              <!-- Mobil 2. sor: Gyakoriság + Terv + Tény + Havi terv (álló mobilon 1 oszlopban egymás alatt, asztali nézetben md:contents) -->
-              <div class="grid grid-cols-1 sm:grid-cols-4 landscape:grid-cols-4 gap-2 md:contents">
-                <div class="md:w-[106px] shrink-0">
-                  <span class="md:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Gyakoriság</span>
+              <!-- Mobil/tablet 2. sor: Gyakoriság + Terv + Tény + Havi terv (álló mobilon 1 oszlopban egymás alatt, lg+ nézetben lg:contents) -->
+              <div class="grid grid-cols-1 sm:grid-cols-4 landscape:grid-cols-4 gap-2 lg:contents">
+                <div class="lg:w-[106px] shrink-0">
+                  <span class="lg:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Gyakoriság</span>
                   <div class="w-full bg-slate-100/90 text-xs sm:text-[13px] font-semibold text-slate-600 px-2.5 py-1.5 min-h-[34px] rounded-lg border border-slate-200/80 flex items-center select-none">
                     Havi
                   </div>
                 </div>
 
-                <div class="md:w-[92px] shrink-0">
-                  <span class="md:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Terv</span>
+                <div class="lg:w-[92px] shrink-0">
+                  <span class="lg:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Terv</span>
                   <div class="relative flex items-center">
                     <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="${MAX_PERIOD_DIGITS}" autocomplete="off" data-field="periodAmount" data-savings-goal-plan="1" value="${goalVal}"
                       aria-label="Rendszeres befektetés tervezett havi összege ezer forintban"
@@ -3935,8 +3935,8 @@
                   </div>
                 </div>
 
-                <div class="md:w-[92px] shrink-0">
-                  <span class="md:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Tény</span>
+                <div class="lg:w-[92px] shrink-0">
+                  <span class="lg:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Tény</span>
                   <div class="relative flex items-center">
                     <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="${MAX_ACTUAL_DIGITS}" autocomplete="off" data-field="actual" data-savings-goal-actual="1" value="${actualVal}" placeholder="—"
                       title="${escapeHtml(variance.title)}"
@@ -3946,20 +3946,20 @@
                   </div>
                 </div>
 
-                <div class="hidden md:block md:w-[86px] shrink-0">
+                <div class="hidden lg:block lg:w-[86px] shrink-0">
                   <div data-monthly-plan="1" class="${getMonthlyPlanDisplayClass(true, 'monthly')}"></div>
                 </div>
               </div>
 
-              <!-- 4. Megjegyzés -->
-              <div class="flex-1 min-w-0">
+              <!-- 4. Megjegyzés (tablet nézetben a vezérlők alatt külön sorban, xl+ asztali nézetben az oszlopok mellett) -->
+              <div class="w-full lg:order-last lg:basis-full lg:pl-14 lg:pr-12 xl:order-none xl:basis-auto xl:w-auto xl:pl-0 xl:pr-0 xl:flex-1 min-w-0">
                 <textarea rows="1" data-field="note" data-savings-goal-note="1"
                   placeholder="Megjegyzés, számítási mód, stb"
                   class="note-field w-full bg-transparent hover:bg-white/75 focus:bg-white text-sm sm:text-[15px] text-slate-600 focus:text-slate-900 px-2 py-1.5 rounded-lg border border-transparent hover:border-slate-200 focus:border-slate-700 focus:outline-none transition">${escapeHtml(noteVal)}</textarea>
               </div>
 
               <!-- 5. Üres művelet oszlop (nem törölhető) -->
-              <div class="hidden md:flex w-10 items-center justify-center shrink-0 no-print"></div>
+              <div class="hidden lg:flex w-10 items-center justify-center shrink-0 no-print"></div>
             </div>
           </div>
         `;
@@ -4025,22 +4025,22 @@
                   <div data-expense-id="${item.id}" data-group-id="${group.id}"
                     class="${rowClass}">
                     
-                    <!-- Mobil 1. sor: Kapcsoló + Megnevezés + Törlés (asztali nézetben md:contents) -->
-                    <div class="flex items-center gap-1.5 sm:gap-2 md:contents">
+                    <!-- Mobil/tablet 1. sor: Kapcsoló + Megnevezés + Törlés (lg+ nézetben lg:contents) -->
+                    <div class="flex items-center gap-1.5 sm:gap-2 lg:contents">
                       <!-- 1. Engedélyezés / tiltás kapcsoló -->
-                      <div class="w-9 md:w-12 flex items-center justify-center shrink-0">
+                      <div class="w-9 lg:w-12 flex items-center justify-center shrink-0">
                         ${renderToggleSwitch(item.enabled, 'data-action="toggle-expense"', `${item.name || 'Kiadási tétel'} engedélyezése`)}
                       </div>
 
                       <!-- 2. Név -->
-                      <div class="flex-1 min-w-0 md:flex-none md:w-[17%] lg:w-[19%] shrink-0">
+                      <div class="flex-1 min-w-0 xl:flex-none xl:w-[19%] shrink-0">
                         <input type="text" data-field="name" value="${escapeHtml(item.name)}"
                           placeholder="Kiadás megnevezése..."
                           class="w-full bg-transparent hover:bg-white/75 focus:bg-white text-sm sm:text-base font-semibold text-slate-900 px-1.5 sm:px-2 py-1.5 rounded-lg border border-transparent hover:border-slate-200 focus:border-sky-500 focus:outline-none transition" />
                       </div>
 
-                      <!-- Mobil törlés gomb -->
-                      <div class="md:hidden shrink-0 no-print">
+                      <!-- Mobil/tablet törlés gomb -->
+                      <div class="lg:hidden shrink-0 no-print">
                         <button type="button" data-action="delete-expense" title="Tétel törlése" aria-label="Kiadási tétel törlése"
                           class="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
                           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -4050,11 +4050,11 @@
                       </div>
                     </div>
 
-                    <!-- Mobil 2. sor: Gyakoriság + Terv + Tény + Havi terv (álló mobilon 1 oszlopban egymás alatt, asztali nézetben md:contents) -->
-                    <div class="grid grid-cols-1 sm:grid-cols-4 landscape:grid-cols-4 gap-2 md:contents">
+                    <!-- Mobil/tablet 2. sor: Gyakoriság + Terv + Tény + Havi terv (álló mobilon 1 oszlopban egymás alatt, lg+ nézetben lg:contents) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-4 landscape:grid-cols-4 gap-2 lg:contents">
                       <!-- 3a. Gyakoriság -->
-                      <div class="md:w-[106px] shrink-0">
-                        <span class="md:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Gyakoriság</span>
+                      <div class="lg:w-[106px] shrink-0">
+                        <span class="lg:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Gyakoriság</span>
                         <select data-field="frequency" aria-label="Kiadás gyakorisága"
                           class="w-full bg-white hover:bg-slate-50 focus:bg-white text-xs sm:text-[13px] font-semibold text-slate-700 px-2 py-1.5 min-h-[34px] rounded-lg border border-slate-200/90 focus:border-sky-500 focus:outline-none transition cursor-pointer">
                           ${renderFrequencyOptionsHtml(item.frequency)}
@@ -4062,8 +4062,8 @@
                       </div>
 
                       <!-- 3b. Terv (eFt, a választott gyakoriság tervezett összege) -->
-                      <div class="md:w-[92px] shrink-0">
-                        <span class="md:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Terv</span>
+                      <div class="lg:w-[92px] shrink-0">
+                        <span class="lg:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Terv</span>
                         <div class="relative flex items-center">
                           <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="${MAX_PERIOD_DIGITS}" autocomplete="off" data-field="periodAmount" value="${periodVal}"
                             aria-label="Kiadás tervezett összege a választott gyakoriságra ezer forintban"
@@ -4073,8 +4073,8 @@
                       </div>
 
                       <!-- 3c. Tény (eFt, a Terv-vel azonos gyakoriságú valós mért adat, szín jelzi a jót/rosszat) -->
-                      <div class="md:w-[92px] shrink-0">
-                        <span class="md:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Tény</span>
+                      <div class="lg:w-[92px] shrink-0">
+                        <span class="lg:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Tény</span>
                         <div class="relative flex items-center">
                           <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="${MAX_ACTUAL_DIGITS}" autocomplete="off" data-field="actual" value="${actualVal}" placeholder="—"
                             title="${escapeHtml(variance.title)}"
@@ -4085,22 +4085,22 @@
                       </div>
 
                       <!-- 3d. Havi terv (csak nem havi gyakoriságnál jelenik meg) -->
-                      <div data-monthly-plan-wrap="1" class="${isMonthlyFreq ? 'hidden md:block ' : ''}md:w-[86px] shrink-0">
-                        <span data-monthly-plan-label="1" class="md:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5 ${isMonthlyFreq ? 'hidden' : ''}">Havi terv</span>
+                      <div data-monthly-plan-wrap="1" class="${isMonthlyFreq ? 'hidden lg:block ' : ''}lg:w-[86px] shrink-0">
+                        <span data-monthly-plan-label="1" class="lg:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5 ${isMonthlyFreq ? 'hidden' : ''}">Havi terv</span>
                         <div data-monthly-plan="1" title="${isMonthlyFreq ? '' : 'A gyakoriságból automatikusan havira számolt terv'}"
                           class="${monthlyPlanClass}">${isMonthlyFreq ? '' : formatEft(item.amount)}</div>
                       </div>
                     </div>
 
-                    <!-- 4. Hosszabb szöveges megjegyzés / Számítás alapja -->
-                    <div class="flex-1 min-w-0">
+                    <!-- 4. Hosszabb szöveges megjegyzés / Számítás alapja (tablet nézetben a vezérlők alatt külön sorban, xl+ asztali nézetben az oszlopok mellett) -->
+                    <div class="w-full lg:order-last lg:basis-full lg:pl-14 lg:pr-12 xl:order-none xl:basis-auto xl:w-auto xl:pl-0 xl:pr-0 xl:flex-1 min-w-0">
                       <textarea rows="1" data-field="note"
                         placeholder="Megjegyzés, számítási mód, stb"
                         class="note-field w-full bg-transparent hover:bg-white/75 focus:bg-white text-sm sm:text-[15px] text-slate-600 focus:text-slate-900 px-2 py-1.5 rounded-lg border border-transparent hover:border-slate-200 focus:border-sky-500 focus:outline-none transition">${escapeHtml(item.note)}</textarea>
                     </div>
 
                     <!-- 5. Desktop törlés gomb -->
-                    <div class="hidden md:flex w-10 items-center justify-center shrink-0 no-print">
+                    <div class="hidden lg:flex w-10 items-center justify-center shrink-0 no-print">
                       <button type="button" data-action="delete-expense" title="Tétel törlése" aria-label="Kiadási tétel törlése"
                         class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -4168,14 +4168,14 @@
               <!-- Csoport tartalma (Oszlopfejlécek + Sorok) -->
               <div class="${isCollapsed ? 'hidden' : 'block'}">
                 ${group.items.length > 0 ? `
-                  <div class="hidden md:flex items-center gap-2 lg:gap-2.5 px-4 sm:px-5 py-1.5 bg-slate-50/90 border-b border-slate-100 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <div class="hidden lg:flex items-center gap-2.5 px-4 sm:px-5 py-1.5 bg-slate-50/90 border-b border-slate-100 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                     <div class="w-12 text-center shrink-0">Aktív</div>
-                    <div class="w-[17%] lg:w-[19%] shrink-0 px-2">Kiadás megnevezése</div>
+                    <div class="flex-1 min-w-0 xl:flex-none xl:w-[19%] shrink-0 px-2">Kiadás megnevezése</div>
                     <div class="w-[106px] shrink-0 px-1.5">Gyakoriság</div>
                     <div class="w-[92px] shrink-0 text-right pr-2">Terv</div>
                     <div class="w-[92px] shrink-0 text-right pr-2">Tény</div>
                     <div class="w-[86px] shrink-0 text-right pr-2">Havi terv</div>
-                    <div class="flex-1 min-w-0 px-2">Megjegyzés</div>
+                    <div class="hidden xl:block flex-1 min-w-0 px-2">Megjegyzés</div>
                     <div class="w-10 text-center shrink-0 no-print">Művelet</div>
                   </div>
                 ` : ''}
