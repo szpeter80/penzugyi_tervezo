@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v89)</title>
+  <title>Pénzügyi Tervező (v90)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -241,9 +241,9 @@
           <h1 class="text-sm sm:text-lg font-bold tracking-tight text-white whitespace-nowrap select-none">
             Pénzügyi Tervező
           </h1>
-          <button id="headerAppVersion" type="button" title="Program verzió: v89 | Adat verzió: v5" aria-label="Program verzió és Szerviz menü"
+          <button id="headerAppVersion" type="button" title="Program verzió: v90 | Adat verzió: v5" aria-label="Program verzió és Szerviz menü"
             class="px-2 py-0.5 rounded-md text-[11px] font-bold tracking-wider bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700/80 hover:border-sky-500/60 shrink-0 select-none transition cursor-pointer">
-            v89
+            v90
           </button>
         </div>
 
@@ -1152,9 +1152,9 @@
               <div class="flex items-center justify-between gap-2 text-xs">
                 <label id="labelInitialCapital" for="inputInitialCapital" class="font-medium text-slate-700 truncate">Kezdőtőke (2026.11)</label>
                 <div class="flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1 shrink-0 focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-200">
-                  <input id="inputInitialCapital" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" value="0"
+                  <input id="inputInitialCapital" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="6" autocomplete="off" value="0"
                     aria-label="Kezdőtőke ezer forintban (legfeljebb 5 számjegy)"
-                    class="w-[5.5ch] bg-transparent text-right text-xs font-bold text-slate-900 focus:outline-none tabular-nums" />
+                    class="w-[6.5ch] bg-transparent text-right text-xs font-bold text-slate-900 focus:outline-none tabular-nums" />
                   <span class="text-[11px] font-semibold text-slate-400 shrink-0 select-none">eFt</span>
                 </div>
               </div>
@@ -1162,9 +1162,9 @@
               <div class="flex items-center justify-between gap-2 text-xs">
                 <label for="inputMonthlyDeposit" class="font-medium text-slate-700 truncate">Havi megtakarítás</label>
                 <div class="flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1 shrink-0 focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-200">
-                  <input id="inputMonthlyDeposit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" value="0"
+                  <input id="inputMonthlyDeposit" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="6" autocomplete="off" value="0"
                     aria-label="Havi megtakarítás ezer forintban (legfeljebb 5 számjegy)"
-                    class="w-[5.5ch] bg-transparent text-right text-xs font-bold text-emerald-700 focus:outline-none tabular-nums" />
+                    class="w-[6.5ch] bg-transparent text-right text-xs font-bold text-emerald-700 focus:outline-none tabular-nums" />
                   <span class="text-[11px] font-semibold text-slate-400 shrink-0 select-none">eFt</span>
                 </div>
               </div>
@@ -2505,7 +2505,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v89</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v90</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v5</strong></span>
     </div>
@@ -2821,15 +2821,15 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v89), fájlnévben "vxxxx" formátum (v0089)
-      const APP_VERSION_NUM = 89;
+      // Felületen "vX" formátum (v90), fájlnévben "vxxxx" formátum (v0090)
+      const APP_VERSION_NUM = 90;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 5;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v89';
-      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v88', 'szabo_andras_cashflow_eft_v87', 'szabo_andras_cashflow_eft_v86', 'szabo_andras_cashflow_eft_v85', 'szabo_andras_cashflow_eft_v84', 'szabo_andras_cashflow_eft_v83', 'szabo_andras_cashflow_eft_v82', 'szabo_andras_cashflow_eft_v81', 'szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
+      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v90';
+      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v89', 'szabo_andras_cashflow_eft_v88', 'szabo_andras_cashflow_eft_v87', 'szabo_andras_cashflow_eft_v86', 'szabo_andras_cashflow_eft_v85', 'szabo_andras_cashflow_eft_v84', 'szabo_andras_cashflow_eft_v83', 'szabo_andras_cashflow_eft_v82', 'szabo_andras_cashflow_eft_v81', 'szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
       const TARGET_SAVINGS_EFT = 0; // Kezdeti havi megtakarítási cél (0 eFt)
       const MAX_PERIOD_DIGITS = 5;
       const MAX_PERIOD_AMOUNT = 99999; // Terv mező (gyakorisághoz tartozó összeg, max. 5 jegyű eFt)
@@ -8457,11 +8457,45 @@
     const MAX_ONETIME_DIGITS = 5;
     const MAX_ONETIME_AMOUNT = 99999;
 
+    function formatSavingsIntWithSpaces(num) {
+      const n = Math.max(0, Math.round(Number(num) || 0));
+      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
+    function countDigitsBefore(str, index) {
+      let count = 0;
+      const limit = Math.min(index, str.length);
+      for (let i = 0; i < limit; i++) {
+        if (str[i] >= '0' && str[i] <= '9') count++;
+      }
+      return count;
+    }
+
+    function setCaretByDigitOffset(inputEl, digitOffset) {
+      if (!inputEl || document.activeElement !== inputEl) return;
+      const val = inputEl.value;
+      if (digitOffset <= 0) {
+        inputEl.setSelectionRange(0, 0);
+        return;
+      }
+      let seen = 0;
+      for (let i = 0; i < val.length; i++) {
+        if (val[i] >= '0' && val[i] <= '9') {
+          seen++;
+          if (seen === digitOffset) {
+            inputEl.setSelectionRange(i + 1, i + 1);
+            return;
+          }
+        }
+      }
+      inputEl.setSelectionRange(val.length, val.length);
+    }
+
     function sanitizeOneTimeAmount(rawValue) {
       const digitsOnly = String(rawValue ?? '').replace(/\D/g, '').slice(0, MAX_ONETIME_DIGITS);
       if (!digitsOnly) return { display: '', numeric: 0 };
       const numeric = Math.min(MAX_ONETIME_AMOUNT, parseInt(digitsOnly, 10) || 0);
-      return { display: String(numeric), numeric };
+      return { display: formatSavingsIntWithSpaces(numeric), numeric };
     }
 
     function updateOneTimeItem(id, field, rawValue) {
@@ -8558,6 +8592,7 @@
         const signColorClass = isWithdrawal ? 'text-rose-600' : 'text-emerald-600';
         const signSymbol = isWithdrawal ? '−' : '+';
         const safeAmount = sanitizeOneTimeAmount(item.amountEft).numeric;
+        const formattedAmount = formatSavingsIntWithSpaces(safeAmount);
         const rowTitleAttr = isOutOfRange ? ' title="Időszakon kívül esik – nem számít bele a kalkulációba"' : '';
 
         return `
@@ -8578,9 +8613,9 @@
                 ${monthOptions}
               </select>
 
-              <div class="relative w-[104px] shrink-0">
+              <div class="relative w-[108px] shrink-0">
                 <span class="absolute left-2 top-1/2 -translate-y-1/2 text-xs font-bold ${signColorClass} pointer-events-none select-none">${signSymbol}</span>
-                <input type="number" min="0" max="99999" step="10" inputmode="numeric" value="${safeAmount}"
+                <input type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="6" autocomplete="off" value="${formattedAmount}"
                   data-action="amountEft" data-id="${item.id}" aria-label="Összeg ezer forintban (legfeljebb 5 számjegy)"
                   class="w-full bg-white text-slate-900 font-bold text-right pr-7 pl-5 py-1 rounded-lg border ${inputBorderClass} focus:outline-none tabular-nums ${isOutOfRange ? 'line-through text-slate-500' : ''}" />
                 <span class="absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-slate-500 pointer-events-none">eFt</span>
@@ -9472,18 +9507,56 @@
       const digitsOnly = String(rawValue ?? '').replace(/\D/g, '').slice(0, MAX_SAVINGS_EFT_DIGITS);
       if (!digitsOnly) return { display: '', numeric: 0 };
       const numeric = Math.min(MAX_SAVINGS_EFT, parseInt(digitsOnly, 10) || 0);
-      return { display: String(numeric), numeric };
+      return { display: formatSavingsIntWithSpaces(numeric), numeric };
+    }
+
+    function applyFormattedSavingsEft(inputEl, rawValue, digitsBefore, onNumericEftChange) {
+      const sanitized = sanitizeSavingsEftInput(rawValue);
+      if (inputEl.value !== sanitized.display) {
+        inputEl.value = sanitized.display;
+      }
+      if (typeof digitsBefore === 'number') {
+        const clampedDigitsBefore = Math.min(digitsBefore, sanitized.display.replace(/\D/g, '').length);
+        setCaretByDigitOffset(inputEl, clampedDigitsBefore);
+      }
+      onNumericEftChange(sanitized.numeric);
+    }
+
+    function handleGroupedDigitsKeydown(inputEl, e, onNumericEftChange) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const start = inputEl.selectionStart ?? inputEl.value.length;
+      const end = inputEl.selectionEnd ?? inputEl.value.length;
+      if (e.key === 'Backspace' && start === end && start > 0 && inputEl.value[start - 1] === ' ') {
+        e.preventDefault();
+        const nextRaw = inputEl.value.slice(0, Math.max(0, start - 2)) + inputEl.value.slice(start);
+        const digitsBefore = countDigitsBefore(inputEl.value, Math.max(0, start - 2));
+        applyFormattedSavingsEft(inputEl, nextRaw, digitsBefore, onNumericEftChange);
+        return;
+      }
+      if (e.key === 'Delete' && start === end && start < inputEl.value.length && inputEl.value[start] === ' ') {
+        e.preventDefault();
+        const nextRaw = inputEl.value.slice(0, start) + inputEl.value.slice(start + 2);
+        const digitsBefore = countDigitsBefore(inputEl.value, start);
+        applyFormattedSavingsEft(inputEl, nextRaw, digitsBefore, onNumericEftChange);
+        return;
+      }
+      const allowedKeys = ['Backspace', 'Delete', 'Tab', 'Escape', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
+      if (allowedKeys.includes(e.key)) return;
+      if (!/^\d$/.test(e.key)) {
+        e.preventDefault();
+        return;
+      }
+      const totalDigits = inputEl.value.replace(/\D/g, '').length;
+      const selectedDigits = inputEl.value.slice(start, end).replace(/\D/g, '').length;
+      if (totalDigits - selectedDigits >= MAX_SAVINGS_EFT_DIGITS) {
+        e.preventDefault();
+      }
     }
 
     function bindSavingsEftInput(inputEl, onNumericEftChange) {
       if (!inputEl) return;
       inputEl.addEventListener('keydown', (e) => {
-        if (e.ctrlKey || e.metaKey || e.altKey) return;
-        const allowedKeys = ['Backspace', 'Delete', 'Tab', 'Escape', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
-        if (allowedKeys.includes(e.key)) return;
-        if (!/^\d$/.test(e.key)) {
-          e.preventDefault();
-        }
+        handleGroupedDigitsKeydown(inputEl, e, onNumericEftChange);
       });
       inputEl.addEventListener('beforeinput', (e) => {
         if (e.inputType && e.inputType.startsWith('insert') && typeof e.data === 'string' && !/^\d+$/.test(e.data)) {
@@ -9496,24 +9569,21 @@
         const digits = text.replace(/\D/g, '');
         const start = inputEl.selectionStart ?? inputEl.value.length;
         const end = inputEl.selectionEnd ?? inputEl.value.length;
+        const digitsBefore = countDigitsBefore(inputEl.value, start) + digits.length;
         const nextRaw = inputEl.value.slice(0, start) + digits + inputEl.value.slice(end);
-        const sanitized = sanitizeSavingsEftInput(nextRaw);
-        inputEl.value = sanitized.display;
-        onNumericEftChange(sanitized.numeric);
+        applyFormattedSavingsEft(inputEl, nextRaw, digitsBefore, onNumericEftChange);
       });
       inputEl.addEventListener('focus', () => {
         inputEl.select();
       });
       inputEl.addEventListener('input', () => {
-        const sanitized = sanitizeSavingsEftInput(inputEl.value);
-        if (inputEl.value !== sanitized.display) {
-          inputEl.value = sanitized.display;
-        }
-        onNumericEftChange(sanitized.numeric);
+        const start = inputEl.selectionStart ?? inputEl.value.length;
+        const digitsBefore = countDigitsBefore(inputEl.value, start);
+        applyFormattedSavingsEft(inputEl, inputEl.value, digitsBefore, onNumericEftChange);
       });
       const finalize = () => {
         const sanitized = sanitizeSavingsEftInput(inputEl.value);
-        inputEl.value = String(sanitized.numeric);
+        inputEl.value = formatSavingsIntWithSpaces(sanitized.numeric);
         onNumericEftChange(sanitized.numeric);
       };
       inputEl.addEventListener('blur', finalize);
@@ -9550,9 +9620,9 @@
       const goalName = document.getElementById('inputSavingsGoalName');
       if (goalName) goalName.value = state.savingsGoalName;
       const iInit = document.getElementById('inputInitialCapital');
-      if (iInit) iInit.value = String(ftToSavingsEft(state.initialCapital));
+      if (iInit) iInit.value = formatSavingsIntWithSpaces(ftToSavingsEft(state.initialCapital));
       const iMonth = document.getElementById('inputMonthlyDeposit');
-      if (iMonth) iMonth.value = String(ftToSavingsEft(state.monthlyDeposit));
+      if (iMonth) iMonth.value = formatSavingsIntWithSpaces(ftToSavingsEft(state.monthlyDeposit));
       const sRate = document.getElementById('sliderSavingsRate');
       if (sRate) sRate.value = state.annualRate;
       const selInterestPeriod = document.getElementById('selectInterestPeriod');
@@ -9731,6 +9801,38 @@
               if (isNaN(id)) return;
               removeOneTimeItem(id);
             });
+            oneTimeListEl.addEventListener('focusin', event => {
+              const target = event.target.closest('input[data-action="amountEft"]');
+              if (target) target.select();
+            });
+            oneTimeListEl.addEventListener('keydown', event => {
+              const target = event.target.closest('input[data-action="amountEft"]');
+              if (!target) return;
+              const id = parseInt(target.dataset.id, 10);
+              if (isNaN(id)) return;
+              handleGroupedDigitsKeydown(target, event, (num) => updateOneTimeItem(id, 'amountEft', num));
+            });
+            oneTimeListEl.addEventListener('beforeinput', event => {
+              const target = event.target.closest('input[data-action="amountEft"]');
+              if (!target) return;
+              if (event.inputType && event.inputType.startsWith('insert') && typeof event.data === 'string' && !/^\d+$/.test(event.data)) {
+                event.preventDefault();
+              }
+            });
+            oneTimeListEl.addEventListener('paste', event => {
+              const target = event.target.closest('input[data-action="amountEft"]');
+              if (!target) return;
+              const id = parseInt(target.dataset.id, 10);
+              if (isNaN(id)) return;
+              event.preventDefault();
+              const text = (event.clipboardData || window.clipboardData)?.getData('text') || '';
+              const digits = text.replace(/\D/g, '');
+              const start = target.selectionStart ?? target.value.length;
+              const end = target.selectionEnd ?? target.value.length;
+              const digitsBefore = countDigitsBefore(target.value, start) + digits.length;
+              const nextRaw = target.value.slice(0, start) + digits + target.value.slice(end);
+              applyFormattedSavingsEft(target, nextRaw, digitsBefore, (num) => updateOneTimeItem(id, 'amountEft', num));
+            });
             oneTimeListEl.addEventListener('change', event => {
               const target = event.target.closest('[data-action]');
               if (!target) return;
@@ -9743,20 +9845,27 @@
                 updateOneTimeItem(id, action, target.value);
               } else if (action === 'amountEft') {
                 const sanitized = sanitizeOneTimeAmount(target.value);
-                target.value = String(sanitized.numeric);
+                target.value = formatSavingsIntWithSpaces(sanitized.numeric);
                 updateOneTimeItem(id, 'amountEft', sanitized.numeric);
               }
+            });
+            oneTimeListEl.addEventListener('focusout', event => {
+              const target = event.target.closest('input[data-action="amountEft"]');
+              if (!target) return;
+              const id = parseInt(target.dataset.id, 10);
+              if (isNaN(id)) return;
+              const sanitized = sanitizeOneTimeAmount(target.value);
+              target.value = formatSavingsIntWithSpaces(sanitized.numeric);
+              updateOneTimeItem(id, 'amountEft', sanitized.numeric);
             });
             oneTimeListEl.addEventListener('input', event => {
               const target = event.target.closest('input[data-action="amountEft"]');
               if (!target) return;
               const id = parseInt(target.dataset.id, 10);
               if (isNaN(id)) return;
-              const sanitized = sanitizeOneTimeAmount(target.value);
-              if (target.value !== sanitized.display) {
-                target.value = sanitized.display;
-              }
-              updateOneTimeItem(id, 'amountEft', sanitized.numeric);
+              const start = target.selectionStart ?? target.value.length;
+              const digitsBefore = countDigitsBefore(target.value, start);
+              applyFormattedSavingsEft(target, target.value, digitsBefore, (num) => updateOneTimeItem(id, 'amountEft', num));
             });
           }
 
