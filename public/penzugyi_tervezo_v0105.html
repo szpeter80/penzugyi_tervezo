@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v104)</title>
+  <title>Pénzügyi Tervező (v105)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -253,9 +253,9 @@
         <h1 class="text-sm sm:text-lg font-bold tracking-tight text-white whitespace-nowrap select-none">
           Pénzügyi Tervező
         </h1>
-        <button id="headerAppVersion" type="button" title="Program verzió: v104 | Adat verzió: v5" aria-label="Program verzió és Szerviz menü"
+        <button id="headerAppVersion" type="button" title="Program verzió: v105 | Adat verzió: v5" aria-label="Program verzió és Szerviz menü"
           class="px-2 py-0.5 rounded-md text-[11px] font-bold tracking-wider bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700/80 hover:border-sky-500/60 shrink-0 select-none transition cursor-pointer">
-          v104
+          v105
         </button>
       </div>
 
@@ -285,8 +285,9 @@
 
       <!-- 3. Ügyfélnév kijelzés (a fennmaradó teljes szélességet kitölti; keskeny nézetben külön sorba törik) -->
       <div id="clientNameCard"
-        class="w-full md:w-auto md:flex-1 min-w-0 overflow-hidden flex items-center gap-1.5 sm:gap-2 bg-slate-800/60 border border-slate-700/50 rounded-xl px-2.5 sm:px-3 py-1.5">
-        <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400 shrink-0 select-none">ÜGYFÉL:</span>
+        class="w-full md:w-auto md:flex-1 min-w-0 overflow-hidden flex items-center gap-2 sm:gap-2.5 bg-slate-800/60 border border-slate-700/50 rounded-xl px-2.5 sm:px-3 py-1.5">
+        <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400 shrink-0 select-none">ÜGYFÉL</span>
+        <span class="w-px h-4 bg-slate-700 shrink-0" aria-hidden="true"></span>
         <span id="headerClientName" class="text-white font-bold text-sm sm:text-[15px] truncate">—</span>
       </div>
     </div>
@@ -334,6 +335,15 @@
           <span data-tab-label class="hidden lg:inline">Adatok</span>
         </button>
 
+        <button type="button" role="tab" id="tab-gepjarmu" aria-selected="false" aria-controls="panel-gepjarmu" title="Gépjármű költségtervező"
+          class="tab-btn flex flex-col lg:flex-row items-center justify-center lg:justify-start gap-1 lg:gap-2 px-0.5 sm:px-2 lg:px-3.5 py-1.5 lg:py-2 text-[10px] sm:text-xs lg:text-sm leading-[1.15] lg:leading-normal text-center lg:text-left font-semibold text-slate-300 rounded-lg cursor-pointer select-none min-w-0">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14l1-5-2-5H6l-2 5 1 5Zm0 0v2m14-2v2M4 12h16M7 15h.01M17 15h.01M7 7l1-3h8l1 3" />
+          </svg>
+          <span class="lg:hidden tracking-tight">Gépjármű</span>
+          <span data-tab-label class="hidden lg:inline">Gépjármű költségtervező</span>
+        </button>
+
         <button type="button" role="tab" id="tab-cashflow" aria-selected="false" aria-controls="panel-cashflow" title="Bevétel és kiadás tervező"
           class="tab-btn flex flex-col lg:flex-row items-center justify-center lg:justify-start gap-1 lg:gap-2 px-0.5 sm:px-2 lg:px-3.5 py-1.5 lg:py-2 text-[10px] sm:text-xs lg:text-sm leading-[1.15] lg:leading-normal text-center lg:text-left font-semibold text-slate-300 rounded-lg cursor-pointer select-none min-w-0">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -359,15 +369,6 @@
           </svg>
           <span class="lg:hidden tracking-tight">Lakáshitel</span>
           <span data-tab-label class="hidden lg:inline">Lakáshitel kalkulátor</span>
-        </button>
-
-        <button type="button" role="tab" id="tab-gepjarmu" aria-selected="false" aria-controls="panel-gepjarmu" title="Gépjármű költségtervező"
-          class="tab-btn flex flex-col lg:flex-row items-center justify-center lg:justify-start gap-1 lg:gap-2 px-0.5 sm:px-2 lg:px-3.5 py-1.5 lg:py-2 text-[10px] sm:text-xs lg:text-sm leading-[1.15] lg:leading-normal text-center lg:text-left font-semibold text-slate-300 rounded-lg cursor-pointer select-none min-w-0">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14l1-5-2-5H6l-2 5 1 5Zm0 0v2m14-2v2M4 12h16M7 15h.01M17 15h.01M7 7l1-3h8l1 3" />
-          </svg>
-          <span class="lg:hidden tracking-tight">Gépjármű</span>
-          <span data-tab-label class="hidden lg:inline">Gépjármű költségtervező</span>
         </button>
 
       </div>
@@ -2524,7 +2525,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v104</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v105</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v5</strong></span>
     </div>
@@ -2797,15 +2798,15 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v104), fájlnévben "vxxxx" formátum (v0104)
-      const APP_VERSION_NUM = 104;
+      // Felületen "vX" formátum (v105), fájlnévben "vxxxx" formátum (v0105)
+      const APP_VERSION_NUM = 105;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 5;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v104';
-      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v103', 'szabo_andras_cashflow_eft_v102', 'szabo_andras_cashflow_eft_v101', 'szabo_andras_cashflow_eft_v100', 'szabo_andras_cashflow_eft_v99', 'szabo_andras_cashflow_eft_v98', 'szabo_andras_cashflow_eft_v97', 'szabo_andras_cashflow_eft_v96', 'szabo_andras_cashflow_eft_v95', 'szabo_andras_cashflow_eft_v94', 'szabo_andras_cashflow_eft_v93', 'szabo_andras_cashflow_eft_v92', 'szabo_andras_cashflow_eft_v91', 'szabo_andras_cashflow_eft_v90', 'szabo_andras_cashflow_eft_v89', 'szabo_andras_cashflow_eft_v88', 'szabo_andras_cashflow_eft_v87', 'szabo_andras_cashflow_eft_v86', 'szabo_andras_cashflow_eft_v85', 'szabo_andras_cashflow_eft_v84', 'szabo_andras_cashflow_eft_v83', 'szabo_andras_cashflow_eft_v82', 'szabo_andras_cashflow_eft_v81', 'szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
+      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v105';
+      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v104', 'szabo_andras_cashflow_eft_v103', 'szabo_andras_cashflow_eft_v102', 'szabo_andras_cashflow_eft_v101', 'szabo_andras_cashflow_eft_v100', 'szabo_andras_cashflow_eft_v99', 'szabo_andras_cashflow_eft_v98', 'szabo_andras_cashflow_eft_v97', 'szabo_andras_cashflow_eft_v96', 'szabo_andras_cashflow_eft_v95', 'szabo_andras_cashflow_eft_v94', 'szabo_andras_cashflow_eft_v93', 'szabo_andras_cashflow_eft_v92', 'szabo_andras_cashflow_eft_v91', 'szabo_andras_cashflow_eft_v90', 'szabo_andras_cashflow_eft_v89', 'szabo_andras_cashflow_eft_v88', 'szabo_andras_cashflow_eft_v87', 'szabo_andras_cashflow_eft_v86', 'szabo_andras_cashflow_eft_v85', 'szabo_andras_cashflow_eft_v84', 'szabo_andras_cashflow_eft_v83', 'szabo_andras_cashflow_eft_v82', 'szabo_andras_cashflow_eft_v81', 'szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
       const TARGET_SAVINGS_EFT = 0; // Kezdeti havi rendszeres befektetés (0 eFt)
       const DEFAULT_SAVINGS_GOAL_NOTE = 'Havi rendszerességű befizetés a hosszú távú megtakarításba';
       const MAX_PERIOD_DIGITS = 5;
@@ -3254,7 +3255,7 @@
       let clientData = loadClientData();
 
       let appState = loadState();
-      const VALID_TAB_IDS = new Set(['tab-adatok', 'tab-cashflow', 'tab-megtakaritas', 'tab-hitel', 'tab-gepjarmu']);
+      const VALID_TAB_IDS = new Set(['tab-adatok', 'tab-gepjarmu', 'tab-cashflow', 'tab-megtakaritas', 'tab-hitel']);
       let activeTabId = VALID_TAB_IDS.has(appState.activeTabId) ? appState.activeTabId : 'tab-adatok';
       let undoSnapshot = null;
       let undoTimer = null;
