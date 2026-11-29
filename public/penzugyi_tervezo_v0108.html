@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v107)</title>
+  <title>Pénzügyi Tervező (v108)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -257,9 +257,9 @@
         <h1 class="text-sm sm:text-lg font-bold tracking-tight text-white whitespace-nowrap select-none">
           Pénzügyi Tervező
         </h1>
-        <button id="headerAppVersion" type="button" title="Program verzió: v107 | Adat verzió: v5" aria-label="Program verzió és Szerviz menü"
+        <button id="headerAppVersion" type="button" title="Program verzió: v108 | Adat verzió: v5" aria-label="Program verzió és Szerviz menü"
           class="px-2 py-0.5 rounded-md text-[11px] font-bold tracking-wider bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700/80 hover:border-sky-500/60 shrink-0 select-none transition cursor-pointer">
-          v107
+          v108
         </button>
       </div>
 
@@ -2523,7 +2523,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v107</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v108</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v5</strong></span>
     </div>
@@ -2796,15 +2796,15 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v107), fájlnévben "vxxxx" formátum (v0107)
-      const APP_VERSION_NUM = 107;
+      // Felületen "vX" formátum (v108), fájlnévben "vxxxx" formátum (v0108)
+      const APP_VERSION_NUM = 108;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 5;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v107';
-      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v106', 'szabo_andras_cashflow_eft_v105', 'szabo_andras_cashflow_eft_v104', 'szabo_andras_cashflow_eft_v103', 'szabo_andras_cashflow_eft_v102', 'szabo_andras_cashflow_eft_v101', 'szabo_andras_cashflow_eft_v100', 'szabo_andras_cashflow_eft_v99', 'szabo_andras_cashflow_eft_v98', 'szabo_andras_cashflow_eft_v97', 'szabo_andras_cashflow_eft_v96', 'szabo_andras_cashflow_eft_v95', 'szabo_andras_cashflow_eft_v94', 'szabo_andras_cashflow_eft_v93', 'szabo_andras_cashflow_eft_v92', 'szabo_andras_cashflow_eft_v91', 'szabo_andras_cashflow_eft_v90', 'szabo_andras_cashflow_eft_v89', 'szabo_andras_cashflow_eft_v88', 'szabo_andras_cashflow_eft_v87', 'szabo_andras_cashflow_eft_v86', 'szabo_andras_cashflow_eft_v85', 'szabo_andras_cashflow_eft_v84', 'szabo_andras_cashflow_eft_v83', 'szabo_andras_cashflow_eft_v82', 'szabo_andras_cashflow_eft_v81', 'szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
+      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v108';
+      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v107', 'szabo_andras_cashflow_eft_v106', 'szabo_andras_cashflow_eft_v105', 'szabo_andras_cashflow_eft_v104', 'szabo_andras_cashflow_eft_v103', 'szabo_andras_cashflow_eft_v102', 'szabo_andras_cashflow_eft_v101', 'szabo_andras_cashflow_eft_v100', 'szabo_andras_cashflow_eft_v99', 'szabo_andras_cashflow_eft_v98', 'szabo_andras_cashflow_eft_v97', 'szabo_andras_cashflow_eft_v96', 'szabo_andras_cashflow_eft_v95', 'szabo_andras_cashflow_eft_v94', 'szabo_andras_cashflow_eft_v93', 'szabo_andras_cashflow_eft_v92', 'szabo_andras_cashflow_eft_v91', 'szabo_andras_cashflow_eft_v90', 'szabo_andras_cashflow_eft_v89', 'szabo_andras_cashflow_eft_v88', 'szabo_andras_cashflow_eft_v87', 'szabo_andras_cashflow_eft_v86', 'szabo_andras_cashflow_eft_v85', 'szabo_andras_cashflow_eft_v84', 'szabo_andras_cashflow_eft_v83', 'szabo_andras_cashflow_eft_v82', 'szabo_andras_cashflow_eft_v81', 'szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
       const TARGET_SAVINGS_EFT = 0; // Kezdeti havi rendszeres befektetés (0 eFt)
       const DEFAULT_SAVINGS_GOAL_NOTE = 'Havi rendszerességű befizetés a hosszú távú megtakarításba';
       const MAX_PERIOD_DIGITS = 5;
@@ -3004,6 +3004,11 @@
           planEl.textContent = isMonthly ? '' : formatEft(monthlyPlan);
           planEl.className = getMonthlyPlanDisplayClass(isEnabled, frequency);
           planEl.title = isMonthly ? '' : 'A gyakoriságból automatikusan havira számolt terv';
+        }
+        const planWrapEl = rowEl.querySelector('[data-monthly-plan-wrap]');
+        if (planWrapEl) {
+          planWrapEl.classList.toggle('hidden', isMonthly);
+          planWrapEl.classList.toggle('md:block', isMonthly);
         }
         const planLabelEl = rowEl.querySelector('[data-monthly-plan-label]');
         if (planLabelEl) {
@@ -3741,8 +3746,8 @@
                 </div>
               </div>
 
-              <!-- Mobil 2. sor: Gyakoriság + Terv + Tény + Havi terv (asztali nézetben md:contents) -->
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pl-10 md:pl-0 md:contents">
+              <!-- Mobil 2. sor: Gyakoriság + Terv + Tény + Havi terv (álló mobilon 1 oszlopban egymás alatt, asztali nézetben md:contents) -->
+              <div class="grid grid-cols-1 sm:grid-cols-4 landscape:grid-cols-4 gap-2 md:contents">
                 <!-- 3a. Gyakoriság -->
                 <div class="md:w-[106px] shrink-0">
                   <span class="md:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Gyakoriság</span>
@@ -3776,7 +3781,7 @@
                 </div>
 
                 <!-- 3d. Havi terv (csak nem havi gyakoriságnál jelenik meg) -->
-                <div class="md:w-[86px] shrink-0">
+                <div data-monthly-plan-wrap="1" class="${isMonthlyFreq ? 'hidden md:block ' : ''}md:w-[86px] shrink-0">
                   <span data-monthly-plan-label="1" class="md:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5 ${isMonthlyFreq ? 'hidden' : ''}">Havi terv</span>
                   <div data-monthly-plan="1" title="${isMonthlyFreq ? '' : 'A gyakoriságból automatikusan havira számolt terv'}"
                     class="${monthlyPlanClass}">${isMonthlyFreq ? '' : formatEft(item.amount)}</div>
@@ -3844,8 +3849,8 @@
                 </div>
               </div>
 
-              <!-- Mobil 2. sor: Gyakoriság + Terv + Tény + Havi terv (asztali nézetben md:contents) -->
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pl-10 md:pl-0 md:contents">
+              <!-- Mobil 2. sor: Gyakoriság + Terv + Tény + Havi terv (álló mobilon 1 oszlopban egymás alatt, asztali nézetben md:contents) -->
+              <div class="grid grid-cols-1 sm:grid-cols-4 landscape:grid-cols-4 gap-2 md:contents">
                 <div class="md:w-[106px] shrink-0">
                   <span class="md:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Gyakoriság</span>
                   <div class="w-full bg-slate-100/90 text-xs sm:text-[13px] font-semibold text-slate-600 px-2.5 py-1.5 min-h-[34px] rounded-lg border border-slate-200/80 flex items-center select-none">
@@ -3874,7 +3879,7 @@
                   </div>
                 </div>
 
-                <div class="md:w-[86px] shrink-0">
+                <div class="hidden md:block md:w-[86px] shrink-0">
                   <div data-monthly-plan="1" class="${getMonthlyPlanDisplayClass(true, 'monthly')}"></div>
                 </div>
               </div>
@@ -3978,8 +3983,8 @@
                       </div>
                     </div>
 
-                    <!-- Mobil 2. sor: Gyakoriság + Terv + Tény + Havi terv (asztali nézetben md:contents) -->
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pl-10 md:pl-0 md:contents">
+                    <!-- Mobil 2. sor: Gyakoriság + Terv + Tény + Havi terv (álló mobilon 1 oszlopban egymás alatt, asztali nézetben md:contents) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-4 landscape:grid-cols-4 gap-2 md:contents">
                       <!-- 3a. Gyakoriság -->
                       <div class="md:w-[106px] shrink-0">
                         <span class="md:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Gyakoriság</span>
@@ -4013,7 +4018,7 @@
                       </div>
 
                       <!-- 3d. Havi terv (csak nem havi gyakoriságnál jelenik meg) -->
-                      <div class="md:w-[86px] shrink-0">
+                      <div data-monthly-plan-wrap="1" class="${isMonthlyFreq ? 'hidden md:block ' : ''}md:w-[86px] shrink-0">
                         <span data-monthly-plan-label="1" class="md:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5 ${isMonthlyFreq ? 'hidden' : ''}">Havi terv</span>
                         <div data-monthly-plan="1" title="${isMonthlyFreq ? '' : 'A gyakoriságból automatikusan havira számolt terv'}"
                           class="${monthlyPlanClass}">${isMonthlyFreq ? '' : formatEft(item.amount)}</div>
