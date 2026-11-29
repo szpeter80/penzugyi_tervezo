@@ -30,6 +30,9 @@ jobs:
           echo "Deploying $LATEST_HTML as index.html"
           cp "$LATEST_HTML" _site/index.html
           cp "$LATEST_HTML" "_site/$(basename "$LATEST_HTML")"
+          VERSION_NUM=$(basename "$LATEST_HTML" | sed -E 's/^penzugyi_tervezo_v0*([0-9]+)\.html$/\1/')
+          printf '{"version":%s,"label":"v%s"}\n' "$VERSION_NUM" "$VERSION_NUM" > _site/version.json
+          echo "Generated _site/version.json: $(cat _site/version.json)"
           touch _site/.nojekyll
 
       - name: Upload Pages artifact

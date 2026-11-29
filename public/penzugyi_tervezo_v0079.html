@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v78)</title>
+  <title>Pénzügyi Tervező (v79)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -257,9 +257,9 @@
               Pénzügyi Tervező
             </a>
           </h1>
-          <button id="headerAppVersion" type="button" title="Program verzió: v78 | Adat verzió: v5" aria-label="Program verzió és Feature flags"
+          <button id="headerAppVersion" type="button" title="Program verzió: v79 | Adat verzió: v5" aria-label="Program verzió és Feature flags"
             class="px-2 py-0.5 rounded-md text-[11px] font-bold tracking-wider bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700/80 hover:border-sky-500/60 shrink-0 select-none transition cursor-pointer">
-            v78
+            v79
           </button>
         </div>
 
@@ -317,6 +317,33 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25" />
           </svg>
         </button>
+      </div>
+    </div>
+
+    <!-- FRISSÍTÉS ÉRTESÍTŐ SÁV -->
+    <div id="updateAvailableBanner" role="status" aria-live="polite"
+      class="no-print hidden bg-sky-600/95 border-t border-sky-400/50 text-white">
+      <div class="max-w-[1640px] mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="flex items-center gap-2 min-w-0">
+          <svg class="w-4 h-4 shrink-0 text-sky-100" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+          </svg>
+          <span id="updateAvailableMessage" class="font-medium leading-snug">
+            Újabb verzió érhető el. Az adataid megmaradnak a frissítés után.
+          </span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0 ml-auto">
+          <button id="btnApplyAppUpdate" type="button"
+            class="px-3 py-1 rounded-lg bg-white hover:bg-sky-50 text-sky-900 font-bold text-xs shadow-2xs transition cursor-pointer">
+            Frissítés
+          </button>
+          <button id="btnDismissAppUpdate" type="button" aria-label="Értesítés bezárása"
+            class="p-1 rounded-lg text-sky-100 hover:text-white hover:bg-sky-500/50 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -2493,7 +2520,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v78</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v79</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v5</strong></span>
     </div>
@@ -2791,15 +2818,15 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v78), fájlnévben "vxxxx" formátum (v0078)
-      const APP_VERSION_NUM = 78;
+      // Felületen "vX" formátum (v79), fájlnévben "vxxxx" formátum (v0079)
+      const APP_VERSION_NUM = 79;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 5;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v78';
-      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
+      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v79';
+      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
       const TARGET_SAVINGS_EFT = 0; // Kezdeti havi megtakarítási cél (0 eFt)
       const MAX_PERIOD_DIGITS = 5;
       const MAX_PERIOD_AMOUNT = 99999; // Terv mező (gyakorisághoz tartozó összeg, max. 5 jegyű eFt)
@@ -12538,6 +12565,11 @@
           key: 'gepjarmuPlanner',
           label: 'Gépjármű költségtervező',
           defaultValue: false
+        },
+        {
+          key: 'fastUpdateCheck',
+          label: 'Frissítés figyelése (1 mp)',
+          defaultValue: false
         }
       ];
 
@@ -12582,6 +12614,95 @@
         footerEl.classList.toggle('hidden', hideFooter);
       }
 
+      // ═══════════════════════════════════════════════════════════════
+      // AUTOMATIKUS FRISSÍTÉSFIGYELÉS (version.json, 60 mp / flaggel 1 mp)
+      // ═══════════════════════════════════════════════════════════════
+      const UPDATE_POLL_NORMAL_MS = 60000;
+      const UPDATE_POLL_FAST_MS = 1000;
+      let updatePollTimer = null;
+      let currentUpdatePollMs = null;
+      let isCheckingForUpdate = false;
+      let detectedRemoteVersion = null;
+      let dismissedRemoteVersion = null;
+
+      function showUpdateAvailableBanner(remoteVersion, remoteLabel) {
+        const banner = document.getElementById('updateAvailableBanner');
+        const msgEl = document.getElementById('updateAvailableMessage');
+        if (!banner) return;
+        const verLabel = (typeof remoteLabel === 'string' && remoteLabel.trim())
+          ? remoteLabel.trim()
+          : `v${remoteVersion}`;
+        if (msgEl) {
+          msgEl.textContent = `Újabb verzió érhető el (${verLabel}). Az adataid megmaradnak a frissítés után.`;
+        }
+        banner.classList.remove('hidden');
+        updateStickyOffsets();
+      }
+
+      function hideUpdateAvailableBanner() {
+        const banner = document.getElementById('updateAvailableBanner');
+        if (!banner) return;
+        banner.classList.add('hidden');
+        updateStickyOffsets();
+      }
+
+      async function checkForAppUpdate() {
+        if (window.location.protocol === 'file:' || isCheckingForUpdate) return;
+        isCheckingForUpdate = true;
+        try {
+          const response = await fetch(`./version.json?_t=${Date.now()}`, { cache: 'no-store' });
+          if (!response.ok) return;
+          const payload = await response.json();
+          const remoteVersion = Number(payload && payload.version);
+          if (Number.isFinite(remoteVersion) && remoteVersion > APP_VERSION_NUM) {
+            detectedRemoteVersion = remoteVersion;
+            if (dismissedRemoteVersion !== remoteVersion) {
+              showUpdateAvailableBanner(remoteVersion, payload.label);
+            }
+          }
+        } catch (_) {
+          // Offline vagy hálózati hiba esetén csendben újrapróbálja a következő ciklusban
+        } finally {
+          isCheckingForUpdate = false;
+        }
+      }
+
+      function syncUpdatePollingSchedule(runImmediateOnChange = false) {
+        if (window.location.protocol === 'file:') return;
+        const desiredMs = isFeatureEnabled('fastUpdateCheck') ? UPDATE_POLL_FAST_MS : UPDATE_POLL_NORMAL_MS;
+        const intervalChanged = currentUpdatePollMs !== desiredMs;
+        if (intervalChanged || !updatePollTimer) {
+          if (updatePollTimer) clearInterval(updatePollTimer);
+          currentUpdatePollMs = desiredMs;
+          updatePollTimer = setInterval(checkForAppUpdate, desiredMs);
+          if (runImmediateOnChange) {
+            checkForAppUpdate();
+          }
+        }
+      }
+
+      async function applyPendingAppUpdate() {
+        const btn = document.getElementById('btnApplyAppUpdate');
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Frissítés...';
+        }
+        try {
+          saveClientData();
+          saveState();
+        } catch (_) {}
+        try {
+          await fetch(window.location.href, { cache: 'reload' });
+        } catch (_) {}
+        try {
+          if (window.top && window.top !== window.self) {
+            window.top.location.reload();
+            return;
+          }
+        } catch (_) {}
+        window.location.reload();
+      }
+
       function applyFeatureFlags() {
         const carEnabled = isFeatureEnabled('gepjarmuPlanner');
         const placeholderEl = document.getElementById('gepjarmuPlaceholderWrap');
@@ -12589,6 +12710,7 @@
         if (placeholderEl) placeholderEl.classList.toggle('hidden', carEnabled);
         if (activeEl) activeEl.classList.toggle('hidden', !carEnabled);
         updateAppFooterVisibility();
+        syncUpdatePollingSchedule(true);
       }
 
       function renderFeatureFlagsModalList() {
@@ -12649,6 +12771,8 @@
         const btnClose = document.getElementById('btnCloseFeatureFlagsModal');
         const btnDone = document.getElementById('btnDoneFeatureFlagsModal');
         const listEl = document.getElementById('featureFlagsList');
+        const btnApplyUpdate = document.getElementById('btnApplyAppUpdate');
+        const btnDismissUpdate = document.getElementById('btnDismissAppUpdate');
 
         if (verBtn) verBtn.addEventListener('click', openFeatureFlagsModal);
         if (btnClose) btnClose.addEventListener('click', closeFeatureFlagsModal);
@@ -12672,6 +12796,20 @@
             window.FeatureFlags.setFlag(key, !isFeatureEnabled(key));
           });
         }
+        if (btnApplyUpdate) {
+          btnApplyUpdate.addEventListener('click', applyPendingAppUpdate);
+        }
+        if (btnDismissUpdate) {
+          btnDismissUpdate.addEventListener('click', () => {
+            dismissedRemoteVersion = detectedRemoteVersion;
+            hideUpdateAvailableBanner();
+          });
+        }
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            checkForAppUpdate();
+          }
+        });
       })();
 
       // Alkalmazás indítása
