@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v95)</title>
+  <title>Pénzügyi Tervező (v97)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -95,6 +95,14 @@
     :-webkit-full-screen {
       background-color: #f8fafc;
       overflow-y: auto;
+    }
+
+    /* Összecsukott Terv paraméterei oldalsáv függőleges felirata asztali nézetben */
+    @media (min-width: 1024px) {
+      .params-rail-label {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+      }
     }
 
     /* Nyomtatás / PDF előnézeti modál optimalizálása (f/f lézernyomtató-barát) */
@@ -241,26 +249,19 @@
           <h1 class="text-sm sm:text-lg font-bold tracking-tight text-white whitespace-nowrap select-none">
             Pénzügyi Tervező
           </h1>
-          <button id="headerAppVersion" type="button" title="Program verzió: v95 | Adat verzió: v5" aria-label="Program verzió és Szerviz menü"
+          <button id="headerAppVersion" type="button" title="Program verzió: v97 | Adat verzió: v5" aria-label="Program verzió és Szerviz menü"
             class="px-2 py-0.5 rounded-md text-[11px] font-bold tracking-wider bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700/80 hover:border-sky-500/60 shrink-0 select-none transition cursor-pointer">
-            v95
+            v97
           </button>
         </div>
 
-        <!-- Mobil nézetben külön sorba törő blokk: Ügyfélnév kijelzés + Törlés ikon egy sorban -->
+        <!-- Mobil nézetben külön sorba törő blokk: Ügyfélnév kijelzés -->
         <div class="flex items-center gap-2 w-full sm:w-auto min-w-0">
           <div id="clientNameCard"
             class="min-w-0 flex-1 sm:flex-initial sm:max-w-[300px] overflow-hidden flex items-center gap-1.5 sm:gap-2 bg-slate-800/60 border border-slate-700/50 rounded-xl px-2.5 sm:px-3 py-1.5">
             <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400 shrink-0 select-none">ÜGYFÉL:</span>
             <span id="headerClientName" class="text-white font-bold text-sm sm:text-[15px] truncate">—</span>
           </div>
-
-          <button id="btnClearAllData" type="button" aria-label="Minden adat törlése" title="Minden beírt adat törlése és alaphelyzetbe állítása"
-            class="shrink-0 inline-flex items-center justify-center p-2 rounded-xl bg-rose-950/50 hover:bg-rose-900/70 text-rose-200 hover:text-white border border-rose-800/70 transition cursor-pointer">
-            <svg class="w-4 h-4 text-rose-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-            </svg>
-          </button>
         </div>
       </div>
 
@@ -818,7 +819,7 @@
           </div>
           <div class="mt-auto pt-1.5 flex items-center min-w-0">
             <div id="kpiSavingsGoalNameWrap"
-              class="inline-flex items-center gap-2 max-w-full px-3 py-1 rounded-xl border border-slate-200 bg-slate-50 text-slate-400 text-sm font-semibold">
+              class="flex items-center gap-2 w-full min-w-0 px-3 py-1 rounded-xl border border-slate-200 bg-slate-50 text-slate-400 text-sm font-semibold">
               <svg id="kpiSavingsGoalIcon" class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z" />
               </svg>
@@ -896,13 +897,13 @@
         </div>
       </section>
 
-      <!-- Középső Fő Rész: Grafikon (bal) + Vezérlőpanel (jobb) -->
-      <section class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3 min-h-[380px]">
+      <!-- Középső Fő Rész: Grafikon (bal) + Összecsukható Vezérlőpanel (jobb) -->
+      <section id="savingsMainGrid" class="flex-1 flex flex-col lg:flex-row gap-3 min-h-[380px] lg:min-h-[600px]">
 
-        <!-- Bal oldali Grafikon Kártya (8 oszlop) -->
-        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-3.5 sm:p-4 flex flex-col justify-between min-h-[380px]">
-          <!-- Grafikon fejléc és interaktív jelmagyarázat -->
-          <div class="space-y-2 pb-2.5 border-b border-slate-100">
+        <!-- Bal oldali Grafikon Kártya -->
+        <div id="savingsChartCard" class="flex-1 min-w-0 bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-3.5 sm:p-4 flex flex-col justify-between min-h-[380px] lg:min-h-[600px]">
+          <!-- Grafikon fejléc -->
+          <div class="pb-2.5 border-b border-slate-100">
             <div>
               <h2 id="chartMainTitle" class="text-sm sm:text-base font-bold text-slate-900">
                 Megtakarítási egyenleg és befizetett tőke alakulása (2026.11 – 2034.11)
@@ -910,24 +911,6 @@
               <p id="chartSubtitle" class="text-xs text-slate-500 mt-0.5">
                 Éves 4,0% hozam, havonta időarányosan gyűlő kamattal és minden év 11. hónapjában (2027.11–2034.11) történő jóváírással
               </p>
-            </div>
-
-            <!-- Időtengely felbontás váltó -->
-            <div class="flex flex-wrap items-center justify-between gap-2 no-print">
-              <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80">
-                <button type="button" data-axis-mode="auto"
-                  class="axis-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-900 shadow-2xs transition cursor-pointer">
-                  Év + Hónap (Auto)
-                </button>
-                <button type="button" data-axis-mode="all"
-                  class="axis-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
-                  Minden hónap
-                </button>
-                <button type="button" data-axis-mode="yearly"
-                  class="axis-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
-                  Csak évfordulók
-                </button>
-              </div>
             </div>
           </div>
 
@@ -1011,12 +994,30 @@
           </div>
 
           <!-- Reszponzív Canvas Konténer -->
-          <div id="chartContainer" class="relative flex-1 w-full min-h-[250px] sm:min-h-[290px]">
+          <div id="chartContainer" class="relative flex-1 w-full min-w-0 overflow-hidden min-h-[250px] sm:min-h-[290px]">
             <canvas id="savingsChart" class="cursor-crosshair"></canvas>
           </div>
 
+          <!-- Időtengely felbontás váltó (grafikon alatt) -->
+          <div class="pt-2 flex flex-wrap items-center justify-center gap-2 no-print">
+            <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80">
+              <button type="button" data-axis-mode="auto"
+                class="axis-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-900 shadow-2xs transition cursor-pointer">
+                Év + Hónap (Auto)
+              </button>
+              <button type="button" data-axis-mode="all"
+                class="axis-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                Minden hónap
+              </button>
+              <button type="button" data-axis-mode="yearly"
+                class="axis-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                Csak évfordulók
+              </button>
+            </div>
+          </div>
+
           <!-- Alsó megjegyzés a kamatjóváírásról -->
-          <div class="pt-2 mt-1 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+          <div class="pt-2 mt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
             <span id="chartFooterNote">
               * A lépcsős emelkedések a kamatjóváírásokat jelzik. Eseti kifizetés esetén a rendszer a tőkéből vonja le az összeget, és a fennmaradó egyenlegre számolja tovább a kamatot.
             </span>
@@ -1026,11 +1027,21 @@
           </div>
         </div>
 
-        <!-- Jobb oldali Paraméterező & Eseti Ki- és Befizetés Panel (4 oszlop) -->
-        <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-3.5 sm:p-4 flex flex-col justify-between gap-3">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <!-- Jobb oldali Összecsukható Paraméterező & Eseti Ki- és Befizetés Panel -->
+        <div id="savingsParamsCard" class="w-full lg:w-[33.333%] lg:shrink-0 bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-3.5 sm:p-4 flex flex-col justify-between gap-3">
+          <div id="savingsParamsExpanded" class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
               <h3 class="text-sm font-bold text-slate-900">Terv paraméterei</h3>
+              <button id="btnCollapseParamsPanel" type="button"
+                title="Terv paraméterei összecsukása jobbra"
+                aria-label="Terv paraméterei összecsukása jobbra"
+                aria-expanded="true"
+                aria-controls="savingsParamsExpanded"
+                class="no-print inline-flex items-center justify-center w-7 h-7 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 4.5l7.5 7.5-7.5 7.5m-6-15l7.5 7.5-7.5 7.5" />
+                </svg>
+              </button>
             </div>
 
             <!-- Megtakarítási cél -->
@@ -1102,6 +1113,55 @@
               </div>
             </div>
 
+            <!-- Hozam és kamatperiódus – lenyitható -->
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <button id="btnToggleYield" type="button" aria-expanded="false" aria-controls="yieldPanelBody"
+                class="w-full flex items-center gap-1.5 text-left cursor-pointer group focus:outline-none">
+                <span class="text-xs font-semibold text-slate-700 shrink-0">Hozam és kamatperiódus</span>
+                <span id="yieldCollapsedSummary" class="inline-flex items-center text-xs font-semibold text-slate-700 tabular-nums whitespace-nowrap min-w-0">
+                  <span>(</span><span id="valYieldSummaryRate" class="font-bold text-blue-700">0,0%</span><span class="px-1">/</span><span id="valYieldSummaryPeriod" class="font-bold text-slate-700">12 hó</span><span>)</span>
+                </span>
+                <svg id="iconToggleYield" class="ml-auto w-3.5 h-3.5 text-slate-400 group-hover:text-slate-700 shrink-0 transition-transform duration-150"
+                  fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </button>
+              <div id="yieldPanelBody" class="hidden mt-2 space-y-2">
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between text-xs">
+                    <label for="sliderSavingsRate" class="font-medium text-slate-700">Éves hozam</label>
+                    <span id="valRate" class="font-bold text-blue-700">0,0%</span>
+                  </div>
+                  <input id="sliderSavingsRate" type="range" min="0" max="40" step="0.25" value="0" class="w-full accent-emerald-600" />
+                </div>
+
+                <div class="pt-1.5 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div class="space-y-1">
+                    <label for="selectInterestPeriod" class="block text-[11px] font-semibold text-slate-500">Kamat periódusa</label>
+                    <select id="selectInterestPeriod" aria-label="Kamat jóváírási periódusa"
+                      class="w-full bg-white text-slate-800 text-xs font-semibold px-2 py-1 rounded-lg border border-slate-200 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 cursor-pointer tabular-nums">
+                      <option value="1">1 hó (havi)</option>
+                      <option value="3">3 hó (negyedéves)</option>
+                      <option value="6">6 hó (féléves)</option>
+                      <option value="12" selected>12 hó (éves)</option>
+                    </select>
+                  </div>
+                  <div class="space-y-1">
+                    <div class="flex items-center justify-between gap-1">
+                      <span class="block text-[11px] font-semibold text-slate-500">Első forduló</span>
+                      <span id="valFirstCreditHint" class="text-[10px] font-semibold text-emerald-700 tabular-nums">12 hó</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <select id="selectFirstCreditYear" aria-label="Első kamatforduló éve"
+                        class="flex-1 min-w-0 bg-white text-slate-800 text-xs font-semibold px-1.5 py-1 rounded-lg border border-slate-200 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 cursor-pointer tabular-nums"></select>
+                      <select id="selectFirstCreditMonth" aria-label="Első kamatforduló hónapja"
+                        class="w-14 shrink-0 bg-white text-slate-800 text-xs font-semibold px-1.5 py-1 rounded-lg border border-slate-200 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 cursor-pointer tabular-nums"></select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <!-- Megtakarítás időtartama -->
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
               <div class="flex items-center justify-between gap-2">
@@ -1153,10 +1213,10 @@
 
               <div class="flex items-center justify-between gap-2 text-xs">
                 <div class="flex items-center gap-1 min-w-0">
-                  <label for="inputMonthlyDeposit" class="font-medium text-slate-700 truncate">Havi megtakarítás</label>
+                  <label for="inputMonthlyDeposit" class="font-medium text-slate-700 truncate">Havi befizetés</label>
                   <button id="btnToggleMonthlyDepositLink" type="button" aria-pressed="true"
                     title="Összekapcsolja a mezőt a Bevétel / Kiadás tervező adatával"
-                    aria-label="Havi megtakarítás kapcsolatának váltása a Bevétel és kiadás tervezővel"
+                    aria-label="Havi befizetés kapcsolatának váltása a Bevétel és kiadás tervezővel"
                     class="no-print inline-flex items-center justify-center w-5 h-5 rounded-md text-emerald-600 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/80 shrink-0 transition cursor-pointer">
                     <svg id="iconMonthlyDepositLinked" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
@@ -1170,7 +1230,7 @@
                 <div id="monthlyDepositInputWrap"
                   class="flex items-center gap-1 bg-slate-100/90 border border-slate-200 rounded-lg px-2 py-1 shrink-0 transition-colors">
                   <input id="inputMonthlyDeposit" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="6" autocomplete="off" value="0" readonly
-                    aria-label="Havi megtakarítás ezer forintban (legfeljebb 5 számjegy)"
+                    aria-label="Havi befizetés ezer forintban (legfeljebb 5 számjegy)"
                     class="w-[6.5ch] bg-transparent text-right text-xs font-bold text-emerald-700 focus:outline-none tabular-nums cursor-default" />
                   <span id="monthlyDepositUnit" class="text-[11px] font-semibold text-slate-400 shrink-0 select-none">eFt</span>
                 </div>
@@ -1207,46 +1267,22 @@
                 <!-- Dinamikusan generált sorok -->
               </div>
             </div>
-
-            <!-- Hozam és kamatperiódus -->
-            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
-              <div class="text-xs font-semibold text-slate-700">Hozam és kamatperiódus</div>
-
-              <div class="space-y-1">
-                <div class="flex items-center justify-between text-xs">
-                  <label for="sliderSavingsRate" class="font-medium text-slate-700">Éves hozam</label>
-                  <span id="valRate" class="font-bold text-blue-700">0,0%</span>
-                </div>
-                <input id="sliderSavingsRate" type="range" min="0" max="40" step="0.25" value="0" class="w-full accent-emerald-600" />
-              </div>
-
-              <div class="pt-1.5 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <div class="space-y-1">
-                  <label for="selectInterestPeriod" class="block text-[11px] font-semibold text-slate-500">Kamat periódusa</label>
-                  <select id="selectInterestPeriod" aria-label="Kamat jóváírási periódusa"
-                    class="w-full bg-white text-slate-800 text-xs font-semibold px-2 py-1 rounded-lg border border-slate-200 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 cursor-pointer tabular-nums">
-                    <option value="1">1 hó (havi)</option>
-                    <option value="3">3 hó (negyedéves)</option>
-                    <option value="6">6 hó (féléves)</option>
-                    <option value="12" selected>12 hó (éves)</option>
-                  </select>
-                </div>
-                <div class="space-y-1">
-                  <div class="flex items-center justify-between gap-1">
-                    <span class="block text-[11px] font-semibold text-slate-500">Első forduló</span>
-                    <span id="valFirstCreditHint" class="text-[10px] font-semibold text-emerald-700 tabular-nums">12 hó</span>
-                  </div>
-                  <div class="flex items-center gap-1">
-                    <select id="selectFirstCreditYear" aria-label="Első kamatforduló éve"
-                      class="flex-1 min-w-0 bg-white text-slate-800 text-xs font-semibold px-1.5 py-1 rounded-lg border border-slate-200 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 cursor-pointer tabular-nums"></select>
-                    <select id="selectFirstCreditMonth" aria-label="Első kamatforduló hónapja"
-                      class="w-14 shrink-0 bg-white text-slate-800 text-xs font-semibold px-1.5 py-1 rounded-lg border border-slate-200 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 cursor-pointer tabular-nums"></select>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
 
+          <!-- Összecsukott állapot: keskeny jobb oldali visszanyitó sáv (mobilon egysoros) -->
+          <button id="btnExpandParamsPanel" type="button"
+            title="Terv paraméterei kinyitása"
+            aria-label="Terv paraméterei kinyitása"
+            aria-expanded="false"
+            aria-controls="savingsParamsExpanded"
+            class="hidden no-print w-full h-full flex-row-reverse lg:flex-col items-center justify-between lg:justify-start gap-3 text-slate-500 hover:text-slate-900 transition cursor-pointer focus:outline-none">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg text-slate-500 bg-slate-100/90 shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18.75 19.5l-7.5-7.5 7.5-7.5m-6 15L5.25 12l7.5-7.5" />
+              </svg>
+            </span>
+            <span class="params-rail-label text-xs font-bold tracking-wide text-slate-700 select-none whitespace-nowrap">Terv paraméterei</span>
+          </button>
         </div>
       </section>
     
@@ -2505,14 +2541,11 @@
 
 
   <!-- Lábléc (Program verzió és tárolt adat verzió külön megjelenítve) -->
-  <footer id="appFooter" class="max-w-[1640px] w-full mx-auto px-4 sm:px-6 py-4 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2">
-    <div>
-      Minden pénzügyi adat és összesítés ezer forintban (<strong class="font-semibold text-slate-700">eFt</strong>) szerepel. A módosítások automatikusan mentésre kerülnek a böngészőben.
-    </div>
+  <footer id="appFooter" class="max-w-[1640px] w-full mx-auto px-4 sm:px-6 py-4 text-xs text-slate-500 flex flex-wrap items-center justify-end gap-2">
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v95</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v97</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v5</strong></span>
     </div>
@@ -2676,9 +2709,8 @@
         </button>
       </div>
 
-      <div id="featureFlagsList" class="px-5 py-4 overflow-y-auto divide-y divide-slate-100"></div>
-
-      <div class="px-5 py-3.5 border-t border-slate-100 bg-slate-50/50">
+      <!-- 1. elem: Alkalmazás webcíme -->
+      <div class="px-5 py-3.5 border-b border-slate-100 bg-slate-50/50">
         <div class="text-xs font-semibold text-slate-600 mb-1.5">Alkalmazás webcíme</div>
         <div class="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2">
           <a id="serviceMenuAppLink" href="https://szpeter80.github.io/penzugyi_tervezo/" target="_blank" rel="noopener noreferrer"
@@ -2694,6 +2726,20 @@
             <span id="btnCopyServiceAppLinkLabel">Másolás</span>
           </button>
         </div>
+      </div>
+
+      <div id="featureFlagsList" class="px-5 py-4 overflow-y-auto divide-y divide-slate-100"></div>
+
+      <!-- Utolsó elem: Adatok törlése -->
+      <div class="px-5 py-3.5 border-t border-slate-100 flex items-center justify-between gap-3">
+        <span class="text-sm font-semibold text-slate-800">Adatok törlése</span>
+        <button id="btnClearAllData" type="button" aria-label="Minden adat törlése" title="Minden beírt adat törlése és alaphelyzetbe állítása"
+          class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 hover:text-rose-800 border border-rose-200 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-rose-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+          <span>Adatok törlése</span>
+        </button>
       </div>
 
       <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
@@ -2738,15 +2784,15 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v95), fájlnévben "vxxxx" formátum (v0095)
-      const APP_VERSION_NUM = 95;
+      // Felületen "vX" formátum (v97), fájlnévben "vxxxx" formátum (v0097)
+      const APP_VERSION_NUM = 97;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 5;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v95';
-      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v94', 'szabo_andras_cashflow_eft_v93', 'szabo_andras_cashflow_eft_v92', 'szabo_andras_cashflow_eft_v91', 'szabo_andras_cashflow_eft_v90', 'szabo_andras_cashflow_eft_v89', 'szabo_andras_cashflow_eft_v88', 'szabo_andras_cashflow_eft_v87', 'szabo_andras_cashflow_eft_v86', 'szabo_andras_cashflow_eft_v85', 'szabo_andras_cashflow_eft_v84', 'szabo_andras_cashflow_eft_v83', 'szabo_andras_cashflow_eft_v82', 'szabo_andras_cashflow_eft_v81', 'szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
+      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v97';
+      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v96', 'szabo_andras_cashflow_eft_v95', 'szabo_andras_cashflow_eft_v94', 'szabo_andras_cashflow_eft_v93', 'szabo_andras_cashflow_eft_v92', 'szabo_andras_cashflow_eft_v91', 'szabo_andras_cashflow_eft_v90', 'szabo_andras_cashflow_eft_v89', 'szabo_andras_cashflow_eft_v88', 'szabo_andras_cashflow_eft_v87', 'szabo_andras_cashflow_eft_v86', 'szabo_andras_cashflow_eft_v85', 'szabo_andras_cashflow_eft_v84', 'szabo_andras_cashflow_eft_v83', 'szabo_andras_cashflow_eft_v82', 'szabo_andras_cashflow_eft_v81', 'szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
       const TARGET_SAVINGS_EFT = 0; // Kezdeti havi megtakarítási cél (0 eFt)
       const MAX_PERIOD_DIGITS = 5;
       const MAX_PERIOD_AMOUNT = 99999; // Terv mező (gyakorisághoz tartozó összeg, max. 5 jegyű eFt)
@@ -4451,6 +4497,8 @@
       const btnConfirmClearAllData = document.getElementById('btnConfirmClearAllData');
 
       function openConfirmClearAllModal() {
+        const serviceModalEl = document.getElementById('featureFlagsModal');
+        if (serviceModalEl) serviceModalEl.classList.add('hidden');
         const currentClientName = getEffectiveClientName();
         if (currentClientName) {
           confirmClearClientLine.textContent = `Ügyfél: ${currentClientName}`;
@@ -5556,7 +5604,7 @@
                   <div style="font-weight:700;color:#000000;border-bottom:1px solid #cccccc;padding-bottom:3px;margin-bottom:5px;">Befizetések</div>
                   <div style="line-height:1.55;color:#333333;">
                     <div>Kezdőtőke (${escapeHtml(savReport.startLabel)}): <strong style="color:#000000;">${fmtFt(ms.initialCapital)}</strong></div>
-                    <div>Havi megtakarítás: <strong style="color:#000000;">${fmtFt(ms.monthlyDeposit)}</strong></div>
+                    <div>Havi befizetés: <strong style="color:#000000;">${fmtFt(ms.monthlyDeposit)}</strong></div>
                   </div>
                 </div>
                 <div style="flex:1 1 0;min-width:0;box-sizing:border-box;margin-right:7px;border:1px solid #999999;border-radius:6px;padding:7px 9px;background:#ffffff;">
@@ -6729,7 +6777,7 @@
             ]),
             paramCardCell('Befizetések', [
               [`Kezdőtőke (${savReport.startLabel})`, fmtFt(ms.initialCapital)],
-              ['Havi megtakarítás', fmtFt(ms.monthlyDeposit)]
+              ['Havi befizetés', fmtFt(ms.monthlyDeposit)]
             ]),
             paramCardCell('Hozam és kamatperiódus', [
               ['Éves hozam', fmtPct1(ms.annualRate)],
@@ -8735,7 +8783,7 @@
         if (trimmedGoalName) {
           goalNameTextEl.textContent = trimmedGoalName;
           goalNameWrapEl.title = trimmedGoalName;
-          goalNameWrapEl.className = 'inline-flex items-center gap-2 max-w-full px-3 py-1 rounded-xl border border-emerald-300/90 bg-gradient-to-r from-amber-50 via-emerald-50 to-teal-50 text-emerald-950 text-sm sm:text-base font-extrabold tracking-tight shadow-2xs';
+          goalNameWrapEl.className = 'flex items-center gap-2 w-full min-w-0 px-3 py-1 rounded-xl border border-emerald-300/90 bg-gradient-to-r from-amber-50 via-emerald-50 to-teal-50 text-emerald-950 text-sm sm:text-base font-extrabold tracking-tight shadow-2xs';
           if (goalIconEl) {
             goalIconEl.className = 'w-4 h-4 text-amber-500 shrink-0';
             goalIconEl.setAttribute('fill', 'currentColor');
@@ -8743,7 +8791,7 @@
         } else {
           goalNameTextEl.textContent = '—';
           goalNameWrapEl.removeAttribute('title');
-          goalNameWrapEl.className = 'inline-flex items-center gap-2 max-w-full px-3 py-1 rounded-xl border border-slate-200 bg-slate-50 text-slate-400 text-sm font-semibold';
+          goalNameWrapEl.className = 'flex items-center gap-2 w-full min-w-0 px-3 py-1 rounded-xl border border-slate-200 bg-slate-50 text-slate-400 text-sm font-semibold';
           if (goalIconEl) {
             goalIconEl.className = 'w-4 h-4 text-slate-400 shrink-0';
             goalIconEl.setAttribute('fill', 'none');
@@ -8790,6 +8838,7 @@
       const labelInitEl = document.getElementById('labelInitialCapital');
       if (labelInitEl) labelInitEl.textContent = `Kezdőtőke (${startLabel})`;
       document.getElementById('valRate').textContent = rateStr + '%';
+      updateYieldSummary();
       const durEl = document.getElementById('valDurationSummary');
       if (durEl) durEl.textContent = formatDurationText(sim.totalMonths);
 
@@ -9596,7 +9645,7 @@
             : 'flex items-center gap-1 bg-rose-50/70 border border-rose-400 rounded-lg px-2 py-1 shrink-0 transition-colors focus-within:border-rose-500 focus-within:ring-2 focus-within:ring-rose-200';
           const availRounded = Math.round(snap.freeBalance);
           const availFormatted = `${availRounded < 0 ? '−' : ''}${formatSavingsIntWithSpaces(Math.abs(availRounded))} eFt`;
-          wrapEl.title = `Nincs fedezet: a havi megtakarítás (${formatSavingsIntWithSpaces(depositEft)} eFt) meghaladja a Bevétel és kiadás tervező által biztosított fedezetet (${availFormatted}).`;
+          wrapEl.title = `Nincs fedezet: a havi befizetés (${formatSavingsIntWithSpaces(depositEft)} eFt) meghaladja a Bevétel és kiadás tervező által biztosított fedezetet (${availFormatted}).`;
         } else {
           wrapEl.className = isLinked
             ? 'flex items-center gap-1 bg-slate-100/90 border border-slate-200 rounded-lg px-2 py-1 shrink-0 transition-colors'
@@ -9634,6 +9683,60 @@
       if (icon) icon.classList.toggle('rotate-180', isExpanded);
     }
 
+    function updateYieldSummary() {
+      const rateEl = document.getElementById('valYieldSummaryRate');
+      const periodEl = document.getElementById('valYieldSummaryPeriod');
+      const rateVal = Number(state.annualRate) || 0;
+      const periodMonths = getValidInterestPeriod(state.interestPeriodMonths);
+      if (rateEl) rateEl.textContent = rateVal.toFixed(1).replace('.', ',') + '%';
+      if (periodEl) periodEl.textContent = `${periodMonths} hó`;
+    }
+
+    function setYieldExpanded(expanded) {
+      const btn = document.getElementById('btnToggleYield');
+      const body = document.getElementById('yieldPanelBody');
+      const summary = document.getElementById('yieldCollapsedSummary');
+      const icon = document.getElementById('iconToggleYield');
+      const isExpanded = Boolean(expanded);
+      if (btn) btn.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+      if (body) body.classList.toggle('hidden', !isExpanded);
+      if (summary) summary.classList.toggle('hidden', isExpanded);
+      if (icon) icon.classList.toggle('rotate-180', isExpanded);
+    }
+
+    function setParamsPanelCollapsed(collapsed) {
+      const card = document.getElementById('savingsParamsCard');
+      const expandedBody = document.getElementById('savingsParamsExpanded');
+      const btnCollapse = document.getElementById('btnCollapseParamsPanel');
+      const btnExpand = document.getElementById('btnExpandParamsPanel');
+      const isCollapsed = Boolean(collapsed);
+
+      if (expandedBody) expandedBody.classList.toggle('hidden', isCollapsed);
+      if (btnExpand) {
+        btnExpand.classList.toggle('hidden', !isCollapsed);
+        btnExpand.classList.toggle('flex', isCollapsed);
+        btnExpand.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+      }
+      if (btnCollapse) btnCollapse.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+
+      if (card) {
+        card.classList.toggle('lg:w-[33.333%]', !isCollapsed);
+        card.classList.toggle('lg:w-11', isCollapsed);
+        card.classList.toggle('p-3.5', !isCollapsed);
+        card.classList.toggle('sm:p-4', !isCollapsed);
+        card.classList.toggle('p-2', isCollapsed);
+        card.classList.toggle('hover:bg-slate-50', isCollapsed);
+        card.classList.toggle('hover:border-slate-300', isCollapsed);
+      }
+
+      requestAnimationFrame(() => {
+        if (savingsChart) {
+          savingsChart.resize();
+          savingsChart.update('none');
+        }
+      });
+    }
+
     function syncInputsFromState() {
       const goalName = document.getElementById('inputSavingsGoalName');
       if (goalName) goalName.value = state.savingsGoalName;
@@ -9657,6 +9760,7 @@
         if (input) input.value = state.inflationRates[key];
       });
       updateInflationSummary();
+      updateYieldSummary();
       updateMonthlyDepositLinkUI();
     }
 
@@ -9750,6 +9854,29 @@
             });
           }
           setInflationExpanded(false);
+
+          const btnToggleYield = document.getElementById('btnToggleYield');
+          if (btnToggleYield) {
+            btnToggleYield.addEventListener('click', () => {
+              const isExpanded = btnToggleYield.getAttribute('aria-expanded') === 'true';
+              setYieldExpanded(!isExpanded);
+            });
+          }
+          setYieldExpanded(false);
+
+          const btnCollapseParamsPanel = document.getElementById('btnCollapseParamsPanel');
+          if (btnCollapseParamsPanel) {
+            btnCollapseParamsPanel.addEventListener('click', () => {
+              setParamsPanelCollapsed(true);
+            });
+          }
+          const btnExpandParamsPanel = document.getElementById('btnExpandParamsPanel');
+          if (btnExpandParamsPanel) {
+            btnExpandParamsPanel.addEventListener('click', () => {
+              setParamsPanelCollapsed(false);
+            });
+          }
+          setParamsPanelCollapsed(false);
 
           const inflationInputs = {
             optimistic: 'inputInflationOptimistic',
