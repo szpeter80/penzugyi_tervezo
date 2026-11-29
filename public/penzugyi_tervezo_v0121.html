@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v120)</title>
+  <title>Pénzügyi Tervező (v121)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -355,7 +355,7 @@
 
           <!-- 3. Program és adat verzió (statikus szöveg) -->
           <div class="mt-1.5 pt-2 pb-1 px-3.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v120</strong></span>
+            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v121</strong></span>
             <span class="mx-1.5 text-slate-300">|</span>
             <span>Adat: <strong id="menuDataVersion" class="font-semibold text-slate-600">v5</strong></span>
           </div>
@@ -1597,7 +1597,6 @@
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Jövedelem, megélhetés</span>
-              <span class="text-xs text-slate-500 font-mono">Havi eFt</span>
             </div>
 
             <!-- Hivatalos nettó jövedelem -->
@@ -1607,8 +1606,8 @@
                 <span title="JTM: a törlesztők és az igazolt nettó jövedelem aránya. A bank ezt használja a terhelhetőség vizsgálatához." class="block text-xs font-normal text-emerald-700">Bankilag igazolt (JTM alap)</span>
               </label>
               <div class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 shrink-0">
-                <input id="inputOfficialIncome" type="text" inputmode="numeric" maxlength="5" value="0"
-                  class="w-20 text-right font-bold text-emerald-700 focus:outline-none tabular-nums" />
+                <input id="inputOfficialIncome" type="text" inputmode="numeric" maxlength="4" value="0"
+                  class="w-12 text-right font-bold text-emerald-700 focus:outline-none tabular-nums" />
                 <span class="text-xs text-slate-400 shrink-0">eFt</span>
               </div>
             </div>
@@ -1620,8 +1619,8 @@
                 <span title="JTM: a törlesztők és az igazolt nettó jövedelem aránya. Nem igazolt jövedelmet a bank jellemzően nem számít bele." class="block text-xs font-normal text-amber-700">Nem hivatalos (JTM: 0 eFt)</span>
               </label>
               <div class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 shrink-0">
-                <input id="inputCashIncome" type="text" inputmode="numeric" maxlength="5" value="0"
-                  class="w-20 text-right font-bold text-amber-700 focus:outline-none tabular-nums" />
+                <input id="inputCashIncome" type="text" inputmode="numeric" maxlength="4" value="0"
+                  class="w-12 text-right font-bold text-amber-700 focus:outline-none tabular-nums" />
                 <span class="text-xs text-slate-400 shrink-0">eFt</span>
               </div>
             </div>
@@ -1633,8 +1632,8 @@
                 <span class="block text-xs font-normal text-slate-500">Hitel és lakásbizt. nélkül</span>
               </label>
               <div class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 shrink-0">
-                <input id="inputLivingExpenses" type="text" inputmode="numeric" maxlength="5" value="0"
-                  class="w-20 text-right font-bold text-slate-900 focus:outline-none tabular-nums" />
+                <input id="inputLivingExpenses" type="text" inputmode="numeric" maxlength="4" value="0"
+                  class="w-12 text-right font-bold text-slate-900 focus:outline-none tabular-nums" />
                 <span class="text-xs text-slate-400 shrink-0">eFt</span>
               </div>
             </div>
@@ -2632,7 +2631,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v120</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v121</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v5</strong></span>
     </div>
@@ -2905,15 +2904,15 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v120), fájlnévben "vxxxx" formátum (v0120)
-      const APP_VERSION_NUM = 120;
+      // Felületen "vX" formátum (v121), fájlnévben "vxxxx" formátum (v0121)
+      const APP_VERSION_NUM = 121;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 5;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v120';
-      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v119', 'szabo_andras_cashflow_eft_v118', 'szabo_andras_cashflow_eft_v117', 'szabo_andras_cashflow_eft_v116', 'szabo_andras_cashflow_eft_v115', 'szabo_andras_cashflow_eft_v114', 'szabo_andras_cashflow_eft_v113', 'szabo_andras_cashflow_eft_v112', 'szabo_andras_cashflow_eft_v111', 'szabo_andras_cashflow_eft_v110', 'szabo_andras_cashflow_eft_v109', 'szabo_andras_cashflow_eft_v108', 'szabo_andras_cashflow_eft_v107', 'szabo_andras_cashflow_eft_v106', 'szabo_andras_cashflow_eft_v105', 'szabo_andras_cashflow_eft_v104', 'szabo_andras_cashflow_eft_v103', 'szabo_andras_cashflow_eft_v102', 'szabo_andras_cashflow_eft_v101', 'szabo_andras_cashflow_eft_v100', 'szabo_andras_cashflow_eft_v99', 'szabo_andras_cashflow_eft_v98', 'szabo_andras_cashflow_eft_v97', 'szabo_andras_cashflow_eft_v96', 'szabo_andras_cashflow_eft_v95', 'szabo_andras_cashflow_eft_v94', 'szabo_andras_cashflow_eft_v93', 'szabo_andras_cashflow_eft_v92', 'szabo_andras_cashflow_eft_v91', 'szabo_andras_cashflow_eft_v90', 'szabo_andras_cashflow_eft_v89', 'szabo_andras_cashflow_eft_v88', 'szabo_andras_cashflow_eft_v87', 'szabo_andras_cashflow_eft_v86', 'szabo_andras_cashflow_eft_v85', 'szabo_andras_cashflow_eft_v84', 'szabo_andras_cashflow_eft_v83', 'szabo_andras_cashflow_eft_v82', 'szabo_andras_cashflow_eft_v81', 'szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
+      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v121';
+      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v120', 'szabo_andras_cashflow_eft_v119', 'szabo_andras_cashflow_eft_v118', 'szabo_andras_cashflow_eft_v117', 'szabo_andras_cashflow_eft_v116', 'szabo_andras_cashflow_eft_v115', 'szabo_andras_cashflow_eft_v114', 'szabo_andras_cashflow_eft_v113', 'szabo_andras_cashflow_eft_v112', 'szabo_andras_cashflow_eft_v111', 'szabo_andras_cashflow_eft_v110', 'szabo_andras_cashflow_eft_v109', 'szabo_andras_cashflow_eft_v108', 'szabo_andras_cashflow_eft_v107', 'szabo_andras_cashflow_eft_v106', 'szabo_andras_cashflow_eft_v105', 'szabo_andras_cashflow_eft_v104', 'szabo_andras_cashflow_eft_v103', 'szabo_andras_cashflow_eft_v102', 'szabo_andras_cashflow_eft_v101', 'szabo_andras_cashflow_eft_v100', 'szabo_andras_cashflow_eft_v99', 'szabo_andras_cashflow_eft_v98', 'szabo_andras_cashflow_eft_v97', 'szabo_andras_cashflow_eft_v96', 'szabo_andras_cashflow_eft_v95', 'szabo_andras_cashflow_eft_v94', 'szabo_andras_cashflow_eft_v93', 'szabo_andras_cashflow_eft_v92', 'szabo_andras_cashflow_eft_v91', 'szabo_andras_cashflow_eft_v90', 'szabo_andras_cashflow_eft_v89', 'szabo_andras_cashflow_eft_v88', 'szabo_andras_cashflow_eft_v87', 'szabo_andras_cashflow_eft_v86', 'szabo_andras_cashflow_eft_v85', 'szabo_andras_cashflow_eft_v84', 'szabo_andras_cashflow_eft_v83', 'szabo_andras_cashflow_eft_v82', 'szabo_andras_cashflow_eft_v81', 'szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
       const TARGET_SAVINGS_EFT = 0; // Kezdeti havi rendszeres befektetés (0 eFt)
       const DEFAULT_SAVINGS_GOAL_NOTE = 'Havi rendszerességű befizetés a hosszú távú megtakarításba';
       const MAX_PERIOD_DIGITS = 5;
@@ -10767,6 +10766,8 @@
 
       const MAX_ONE_OFF_EFT_DIGITS = 5;
       const MAX_ONE_OFF_EFT = 99999;
+      const MAX_INCOME_EFT_DIGITS = 4;
+      const MAX_INCOME_EFT = 9999;
       const FACTORY_ONE_OFF_DEFS = [
         {
           id: 'duty',
@@ -10811,13 +10812,14 @@
         return Boolean(item && FACTORY_ONE_OFF_IDS.has(item.id));
       }
 
-      function ftToEftClamped(ftVal) {
-        return Math.min(MAX_ONE_OFF_EFT, Math.max(0, Math.round((Number(ftVal) || 0) / 1000)));
+      function ftToEftClamped(ftVal, maxVal = MAX_ONE_OFF_EFT) {
+        return Math.min(maxVal, Math.max(0, Math.round((Number(ftVal) || 0) / 1000)));
       }
 
-      function parseEftInput(str) {
-        const digits = String(str || '').replace(/[^\d]/g, '').slice(0, MAX_ONE_OFF_EFT_DIGITS);
-        const num = digits ? Math.min(MAX_ONE_OFF_EFT, parseInt(digits, 10)) : 0;
+      function parseEftInput(str, maxDigits = MAX_ONE_OFF_EFT_DIGITS) {
+        const maxVal = Math.pow(10, maxDigits) - 1;
+        const digits = String(str || '').replace(/[^\d]/g, '').slice(0, maxDigits);
+        const num = digits ? Math.min(maxVal, parseInt(digits, 10)) : 0;
         return { digits, num };
       }
 
@@ -11035,10 +11037,11 @@
                 </div>
 
                 <div class="flex items-center gap-1.5 shrink-0 ml-auto sm:ml-0">
-                  ${isPercent ? `
-                    <button type="button" data-cost-idx="${idx}" data-action="toggle-mode" title="Számítási mód váltása (% vagy fix eFt)"
-                      class="px-1.5 py-0.5 rounded text-[10px] font-bold border bg-amber-50 text-amber-800 border-amber-200 cursor-pointer">
-                      %
+                  ${(isPercent || isDuty || isLawyer) ? `
+                    <button type="button" data-cost-idx="${idx}" data-action="toggle-mode"
+                      title="${isPercent ? 'Váltás fix összegre (eFt)' : 'Váltás %-os számításra'}"
+                      class="px-1.5 py-0.5 rounded text-[10px] font-bold border transition cursor-pointer ${isPercent ? 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100' : 'bg-white text-sky-700 border-sky-200 hover:bg-sky-100'}">
+                      ${isPercent ? '%' : 'eFt'}
                     </button>
                   ` : ''}
 
@@ -11052,8 +11055,12 @@
                       <input type="text" inputmode="numeric" maxlength="${MAX_ONE_OFF_EFT_DIGITS}" data-cost-idx="${idx}" data-action="edit-value"
                         value="${ftToEftClamped(item.value)}"
                         class="w-16 text-right font-bold text-slate-900 focus:outline-none tabular-nums" />
-                      <button type="button" data-cost-idx="${idx}" data-action="toggle-mode" title="Váltás %-os számításra"
-                        class="text-xs text-slate-400 hover:text-sky-600 ml-1 shrink-0 cursor-pointer">eFt</button>
+                      ${(isDuty || isLawyer) ? `
+                        <span class="text-xs text-slate-400 ml-1 shrink-0">eFt</span>
+                      ` : `
+                        <button type="button" data-cost-idx="${idx}" data-action="toggle-mode" title="Váltás %-os számításra"
+                          class="text-xs text-slate-400 hover:text-sky-600 ml-1 shrink-0 cursor-pointer">eFt</button>
+                      `}
                     `}
                   </div>
 
@@ -11509,9 +11516,9 @@
         updateAgeLinkUI();
         document.getElementById('inputAppraisalDiscount').value = state.appraisalDiscountPct;
 
-        document.getElementById('inputOfficialIncome').value = String(ftToEftClamped(state.officialIncome));
-        document.getElementById('inputCashIncome').value = String(ftToEftClamped(state.cashIncome));
-        document.getElementById('inputLivingExpenses').value = String(ftToEftClamped(state.livingExpenses));
+        document.getElementById('inputOfficialIncome').value = String(ftToEftClamped(state.officialIncome, MAX_INCOME_EFT));
+        document.getElementById('inputCashIncome').value = String(ftToEftClamped(state.cashIncome, MAX_INCOME_EFT));
+        document.getElementById('inputLivingExpenses').value = String(ftToEftClamped(state.livingExpenses, MAX_INCOME_EFT));
         document.getElementById('inputBankJtmBuffer').value = state.bankJtmBufferPct;
 
         const toggleExtra = document.getElementById('toggleMonthlyExtra');
@@ -11660,13 +11667,13 @@
         moneyFields.forEach(([elId, key]) => {
           const el = document.getElementById(elId);
           el.addEventListener('input', () => {
-            const { digits, num } = parseEftInput(el.value);
+            const { digits, num } = parseEftInput(el.value, MAX_INCOME_EFT_DIGITS);
             if (el.value !== digits) el.value = digits;
             state[key] = num * 1000;
             recalculate();
           });
           el.addEventListener('change', () => {
-            const { num } = parseEftInput(el.value);
+            const { num } = parseEftInput(el.value, MAX_INCOME_EFT_DIGITS);
             state[key] = num * 1000;
             el.value = String(num);
             recalculate();
@@ -11713,13 +11720,19 @@
             recalculate();
           } else if (action === 'toggle-mode') {
             if (item.mode === 'percent') {
-              const eftVal = ftToEftClamped(getOneOffItemAmount(item, state.propertyPrice));
+              item._lastPercentValue = Number(item.value) || 0;
+              const rawAmt = Math.round(state.propertyPrice * ((Number(item.value) || 0) / 100));
+              const eftVal = ftToEftClamped(rawAmt);
               item.value = eftVal * 1000;
               item.mode = 'fixed';
             } else {
-              item.value = state.propertyPrice > 0
-                ? Number(((item.value / state.propertyPrice) * 100).toFixed(2))
-                : 0;
+              if (state.propertyPrice > 0) {
+                item.value = Number(((item.value / state.propertyPrice) * 100).toFixed(2));
+              } else if (typeof item._lastPercentValue === 'number') {
+                item.value = item._lastPercentValue;
+              } else {
+                item.value = 0;
+              }
               item.mode = 'percent';
             }
             renderOneOffCosts();
@@ -12005,6 +12018,9 @@
           state.buyerAge = linkedAge;
         }
         state.oneOffCosts = normalizeOneOffCosts(state.oneOffCosts);
+        state.officialIncome = ftToEftClamped(state.officialIncome, MAX_INCOME_EFT) * 1000;
+        state.cashIncome = ftToEftClamped(state.cashIncome, MAX_INCOME_EFT) * 1000;
+        state.livingExpenses = ftToEftClamped(state.livingExpenses, MAX_INCOME_EFT) * 1000;
         state.monthlyExtraAmount = ftToEftClamped(state.monthlyExtraAmount) * 1000;
         syncInputsFromState();
         renderOneOffCosts();
