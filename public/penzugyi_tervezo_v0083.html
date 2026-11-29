@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v82)</title>
+  <title>Pénzügyi Tervező (v83)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -241,9 +241,9 @@
           <h1 class="text-sm sm:text-lg font-bold tracking-tight text-white whitespace-nowrap select-none">
             Pénzügyi Tervező
           </h1>
-          <button id="headerAppVersion" type="button" title="Program verzió: v82 | Adat verzió: v5" aria-label="Program verzió és Szerviz menü"
+          <button id="headerAppVersion" type="button" title="Program verzió: v83 | Adat verzió: v5" aria-label="Program verzió és Szerviz menü"
             class="px-2 py-0.5 rounded-md text-[11px] font-bold tracking-wider bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700/80 hover:border-sky-500/60 shrink-0 select-none transition cursor-pointer">
-            v82
+            v83
           </button>
         </div>
 
@@ -1109,20 +1109,24 @@
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
               <div class="text-xs font-semibold text-slate-700">Megtakarítás adatai</div>
 
-              <div class="space-y-1">
-                <div class="flex items-center justify-between text-xs">
-                  <label id="labelInitialCapital" for="sliderInitial" class="font-medium text-slate-700">Kezdőtőke (2026.11)</label>
-                  <span id="valInitial" class="font-bold text-slate-900">300 000 Ft</span>
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <label id="labelInitialCapital" for="inputInitialCapital" class="font-medium text-slate-700 truncate">Kezdőtőke (2026.11)</label>
+                <div class="flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1 shrink-0 focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-200">
+                  <input id="inputInitialCapital" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" value="0"
+                    aria-label="Kezdőtőke ezer forintban (legfeljebb 5 számjegy)"
+                    class="w-[5.5ch] bg-transparent text-right text-xs font-bold text-slate-900 focus:outline-none tabular-nums" />
+                  <span class="text-[11px] font-semibold text-slate-400 shrink-0 select-none">eFt</span>
                 </div>
-                <input id="sliderInitial" type="range" min="0" max="5000000" step="50000" value="300000" class="w-full accent-emerald-600" />
               </div>
 
-              <div class="space-y-1">
-                <div class="flex items-center justify-between text-xs">
-                  <label for="sliderMonthly" class="font-medium text-slate-700">Havi megtakarítás</label>
-                  <span id="valMonthly" class="font-bold text-emerald-700">250 000 Ft</span>
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <label for="inputMonthlyDeposit" class="font-medium text-slate-700 truncate">Havi megtakarítás</label>
+                <div class="flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1 shrink-0 focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-200">
+                  <input id="inputMonthlyDeposit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" value="0"
+                    aria-label="Havi megtakarítás ezer forintban (legfeljebb 5 számjegy)"
+                    class="w-[5.5ch] bg-transparent text-right text-xs font-bold text-emerald-700 focus:outline-none tabular-nums" />
+                  <span class="text-[11px] font-semibold text-slate-400 shrink-0 select-none">eFt</span>
                 </div>
-                <input id="sliderMonthly" type="range" min="0" max="450000" step="5000" value="250000" class="w-full accent-emerald-600" />
               </div>
             </div>
 
@@ -2504,7 +2508,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v82</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v83</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v5</strong></span>
     </div>
@@ -2820,15 +2824,15 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v82), fájlnévben "vxxxx" formátum (v0082)
-      const APP_VERSION_NUM = 82;
+      // Felületen "vX" formátum (v83), fájlnévben "vxxxx" formátum (v0083)
+      const APP_VERSION_NUM = 83;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 5;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v82';
-      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v81', 'szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
+      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v83';
+      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v82', 'szabo_andras_cashflow_eft_v81', 'szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
       const TARGET_SAVINGS_EFT = 0; // Kezdeti havi megtakarítási cél (0 eFt)
       const MAX_PERIOD_DIGITS = 5;
       const MAX_PERIOD_AMOUNT = 99999; // Terv mező (gyakorisághoz tartozó összeg, max. 5 jegyű eFt)
@@ -8800,9 +8804,8 @@
         }
       }
 
-      document.getElementById('labelInitialCapital').textContent = `Kezdőtőke (${startLabel})`;
-      document.getElementById('valInitial').textContent = formatFt(state.initialCapital);
-      document.getElementById('valMonthly').textContent = formatFt(state.monthlyDeposit);
+      const labelInitEl = document.getElementById('labelInitialCapital');
+      if (labelInitEl) labelInitEl.textContent = `Kezdőtőke (${startLabel})`;
       document.getElementById('valRate').textContent = rateStr + '%';
       const durEl = document.getElementById('valDurationSummary');
       if (durEl) durEl.textContent = formatDurationText(sim.totalMonths);
@@ -9442,13 +9445,73 @@
       renderChart(latestSimData);
     }
 
+    const MAX_SAVINGS_EFT_DIGITS = 5;
+    const MAX_SAVINGS_EFT = 99999;
+
+    function ftToSavingsEft(ft) {
+      const numeric = Math.round((Number(ft) || 0) / 1000);
+      return Math.min(MAX_SAVINGS_EFT, Math.max(0, numeric));
+    }
+
+    function sanitizeSavingsEftInput(rawValue) {
+      const digitsOnly = String(rawValue ?? '').replace(/\D/g, '').slice(0, MAX_SAVINGS_EFT_DIGITS);
+      if (!digitsOnly) return { display: '', numeric: 0 };
+      const numeric = Math.min(MAX_SAVINGS_EFT, parseInt(digitsOnly, 10) || 0);
+      return { display: String(numeric), numeric };
+    }
+
+    function bindSavingsEftInput(inputEl, onNumericEftChange) {
+      if (!inputEl) return;
+      inputEl.addEventListener('keydown', (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const allowedKeys = ['Backspace', 'Delete', 'Tab', 'Escape', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
+        if (allowedKeys.includes(e.key)) return;
+        if (!/^\d$/.test(e.key)) {
+          e.preventDefault();
+        }
+      });
+      inputEl.addEventListener('beforeinput', (e) => {
+        if (e.inputType && e.inputType.startsWith('insert') && typeof e.data === 'string' && !/^\d+$/.test(e.data)) {
+          e.preventDefault();
+        }
+      });
+      inputEl.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const text = (e.clipboardData || window.clipboardData)?.getData('text') || '';
+        const digits = text.replace(/\D/g, '');
+        const start = inputEl.selectionStart ?? inputEl.value.length;
+        const end = inputEl.selectionEnd ?? inputEl.value.length;
+        const nextRaw = inputEl.value.slice(0, start) + digits + inputEl.value.slice(end);
+        const sanitized = sanitizeSavingsEftInput(nextRaw);
+        inputEl.value = sanitized.display;
+        onNumericEftChange(sanitized.numeric);
+      });
+      inputEl.addEventListener('focus', () => {
+        inputEl.select();
+      });
+      inputEl.addEventListener('input', () => {
+        const sanitized = sanitizeSavingsEftInput(inputEl.value);
+        if (inputEl.value !== sanitized.display) {
+          inputEl.value = sanitized.display;
+        }
+        onNumericEftChange(sanitized.numeric);
+      });
+      const finalize = () => {
+        const sanitized = sanitizeSavingsEftInput(inputEl.value);
+        inputEl.value = String(sanitized.numeric);
+        onNumericEftChange(sanitized.numeric);
+      };
+      inputEl.addEventListener('blur', finalize);
+      inputEl.addEventListener('change', finalize);
+    }
+
     function syncInputsFromState() {
       const goalName = document.getElementById('inputSavingsGoalName');
       if (goalName) goalName.value = state.savingsGoalName;
-      const sInit = document.getElementById('sliderInitial');
-      if (sInit) sInit.value = state.initialCapital;
-      const sMonth = document.getElementById('sliderMonthly');
-      if (sMonth) sMonth.value = Math.min(450000, Math.max(0, state.monthlyDeposit));
+      const iInit = document.getElementById('inputInitialCapital');
+      if (iInit) iInit.value = String(ftToSavingsEft(state.initialCapital));
+      const iMonth = document.getElementById('inputMonthlyDeposit');
+      if (iMonth) iMonth.value = String(ftToSavingsEft(state.monthlyDeposit));
       const sRate = document.getElementById('sliderSavingsRate');
       if (sRate) sRate.value = state.annualRate;
       const selInterestPeriod = document.getElementById('selectInterestPeriod');
@@ -9469,8 +9532,8 @@
     return {
       init: function() {
         try {
-          const initialSlider = document.getElementById('sliderInitial');
-          const monthlySlider = document.getElementById('sliderMonthly');
+          const initialInput = document.getElementById('inputInitialCapital');
+          const monthlyInput = document.getElementById('inputMonthlyDeposit');
           const rateSlider = document.getElementById('sliderSavingsRate');
           const goalNameInput = document.getElementById('inputSavingsGoalName');
           const basePriceInput = document.getElementById('inputBasePropertyPrice');
@@ -9623,20 +9686,16 @@
               saveState();
             });
           });
-          if (initialSlider) {
-            initialSlider.addEventListener('input', event => {
-              state.initialCapital = Math.max(0, Number(event.target.value) || 0);
-              recalculateAll();
-              saveState();
-            });
-          }
-          if (monthlySlider) {
-            monthlySlider.addEventListener('input', event => {
-              state.monthlyDeposit = Math.max(0, Number(event.target.value) || 0);
-              recalculateAll();
-              saveState();
-            });
-          }
+          bindSavingsEftInput(initialInput, (eftVal) => {
+            state.initialCapital = eftVal * 1000;
+            recalculateAll();
+            saveState();
+          });
+          bindSavingsEftInput(monthlyInput, (eftVal) => {
+            state.monthlyDeposit = eftVal * 1000;
+            recalculateAll();
+            saveState();
+          });
           if (rateSlider) {
             rateSlider.addEventListener('input', event => {
               state.annualRate = Math.max(0, Number(event.target.value) || 0);

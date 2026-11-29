@@ -7,8 +7,8 @@ export default function App() {
   return (
     <div className="w-full h-dvh overflow-hidden bg-slate-100">
       <iframe
-        src="./penzugyi_tervezo_v0082.html"
-        title="Pénzügyi Tervező (v82)"
+        src="./penzugyi_tervezo_v0083.html"
+        title="Pénzügyi Tervező (v83)"
         className="w-full h-full border-0 block"
         allow="fullscreen; clipboard-write"
         allowFullScreen
