@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v93)</title>
+  <title>Pénzügyi Tervező (v95)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -241,9 +241,9 @@
           <h1 class="text-sm sm:text-lg font-bold tracking-tight text-white whitespace-nowrap select-none">
             Pénzügyi Tervező
           </h1>
-          <button id="headerAppVersion" type="button" title="Program verzió: v93 | Adat verzió: v5" aria-label="Program verzió és Szerviz menü"
+          <button id="headerAppVersion" type="button" title="Program verzió: v95 | Adat verzió: v5" aria-label="Program verzió és Szerviz menü"
             class="px-2 py-0.5 rounded-md text-[11px] font-bold tracking-wider bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700/80 hover:border-sky-500/60 shrink-0 select-none transition cursor-pointer">
-            v93
+            v95
           </button>
         </div>
 
@@ -1152,12 +1152,27 @@
               </div>
 
               <div class="flex items-center justify-between gap-2 text-xs">
-                <label for="inputMonthlyDeposit" class="font-medium text-slate-700 truncate">Havi megtakarítás</label>
-                <div class="flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1 shrink-0 focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-200">
-                  <input id="inputMonthlyDeposit" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="6" autocomplete="off" value="0"
+                <div class="flex items-center gap-1 min-w-0">
+                  <label for="inputMonthlyDeposit" class="font-medium text-slate-700 truncate">Havi megtakarítás</label>
+                  <button id="btnToggleMonthlyDepositLink" type="button" aria-pressed="true"
+                    title="Összekapcsolja a mezőt a Bevétel / Kiadás tervező adatával"
+                    aria-label="Havi megtakarítás kapcsolatának váltása a Bevétel és kiadás tervezővel"
+                    class="no-print inline-flex items-center justify-center w-5 h-5 rounded-md text-emerald-600 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/80 shrink-0 transition cursor-pointer">
+                    <svg id="iconMonthlyDepositLinked" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+                    </svg>
+                    <svg id="iconMonthlyDepositUnlinked" class="w-3 h-3 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 4l16 16" />
+                    </svg>
+                  </button>
+                </div>
+                <div id="monthlyDepositInputWrap"
+                  class="flex items-center gap-1 bg-slate-100/90 border border-slate-200 rounded-lg px-2 py-1 shrink-0 transition-colors">
+                  <input id="inputMonthlyDeposit" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="6" autocomplete="off" value="0" readonly
                     aria-label="Havi megtakarítás ezer forintban (legfeljebb 5 számjegy)"
-                    class="w-[6.5ch] bg-transparent text-right text-xs font-bold text-emerald-700 focus:outline-none tabular-nums" />
-                  <span class="text-[11px] font-semibold text-slate-400 shrink-0 select-none">eFt</span>
+                    class="w-[6.5ch] bg-transparent text-right text-xs font-bold text-emerald-700 focus:outline-none tabular-nums cursor-default" />
+                  <span id="monthlyDepositUnit" class="text-[11px] font-semibold text-slate-400 shrink-0 select-none">eFt</span>
                 </div>
               </div>
             </div>
@@ -2497,7 +2512,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v93</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v95</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v5</strong></span>
     </div>
@@ -2723,15 +2738,15 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v93), fájlnévben "vxxxx" formátum (v0093)
-      const APP_VERSION_NUM = 93;
+      // Felületen "vX" formátum (v95), fájlnévben "vxxxx" formátum (v0095)
+      const APP_VERSION_NUM = 95;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 5;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v93';
-      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v92', 'szabo_andras_cashflow_eft_v91', 'szabo_andras_cashflow_eft_v90', 'szabo_andras_cashflow_eft_v89', 'szabo_andras_cashflow_eft_v88', 'szabo_andras_cashflow_eft_v87', 'szabo_andras_cashflow_eft_v86', 'szabo_andras_cashflow_eft_v85', 'szabo_andras_cashflow_eft_v84', 'szabo_andras_cashflow_eft_v83', 'szabo_andras_cashflow_eft_v82', 'szabo_andras_cashflow_eft_v81', 'szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
+      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v95';
+      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v94', 'szabo_andras_cashflow_eft_v93', 'szabo_andras_cashflow_eft_v92', 'szabo_andras_cashflow_eft_v91', 'szabo_andras_cashflow_eft_v90', 'szabo_andras_cashflow_eft_v89', 'szabo_andras_cashflow_eft_v88', 'szabo_andras_cashflow_eft_v87', 'szabo_andras_cashflow_eft_v86', 'szabo_andras_cashflow_eft_v85', 'szabo_andras_cashflow_eft_v84', 'szabo_andras_cashflow_eft_v83', 'szabo_andras_cashflow_eft_v82', 'szabo_andras_cashflow_eft_v81', 'szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
       const TARGET_SAVINGS_EFT = 0; // Kezdeti havi megtakarítási cél (0 eFt)
       const MAX_PERIOD_DIGITS = 5;
       const MAX_PERIOD_AMOUNT = 99999; // Terv mező (gyakorisághoz tartozó összeg, max. 5 jegyű eFt)
@@ -3541,6 +3556,11 @@
           const titleEl = document.querySelector(`[data-group-title="${gs.id}"]`);
           if (titleEl) titleEl.innerHTML = formatExpenseGroupHeaderHtml(gs);
         });
+
+        // Kapcsolt havi megtakarítás és fedezeti státusz élő szinkronizálása
+        if (window.MegtakaritasModule && typeof window.MegtakaritasModule.syncFromCashflow === 'function') {
+          window.MegtakaritasModule.syncFromCashflow(totals);
+        }
       }
 
       // Toggle Switch HTML sablon
@@ -4462,11 +4482,11 @@
         };
         clientData = getDefaultClientData();
         saveClientData();
-        saveState();
 
         if (window.MegtakaritasModule) window.MegtakaritasModule.resetState();
         if (window.HitelModule) window.HitelModule.resetState();
         if (window.GepjarmuModule) window.GepjarmuModule.resetState();
+        saveState();
 
         renderAll();
         renderClientDataForm();
@@ -7963,6 +7983,7 @@
         savingsGoalName: '',
         initialCapital: 0,
         monthlyDeposit: 0,
+        monthlyDepositLinked: true,
         annualRate: 0,
         interestPeriodMonths: 12,
         startYear: nowYear,
@@ -7978,6 +7999,7 @@
       };
     }
     const INITIAL_STATE = createCleanSavingsState();
+    let isInitialized = false;
 
     // --- Alkalmazás állapot ---
     const state = {
@@ -7985,6 +8007,7 @@
       savingsGoalName: INITIAL_STATE.savingsGoalName,
       initialCapital: INITIAL_STATE.initialCapital,
       monthlyDeposit: INITIAL_STATE.monthlyDeposit,
+      monthlyDepositLinked: INITIAL_STATE.monthlyDepositLinked,
       annualRate: INITIAL_STATE.annualRate,
       interestPeriodMonths: INITIAL_STATE.interestPeriodMonths,
       startYear: INITIAL_STATE.startYear,
@@ -9458,15 +9481,21 @@
     function bindSavingsEftInput(inputEl, onNumericEftChange) {
       if (!inputEl) return;
       inputEl.addEventListener('keydown', (e) => {
+        if (inputEl.readOnly) return;
         handleGroupedDigitsKeydown(inputEl, e, onNumericEftChange);
       });
       inputEl.addEventListener('beforeinput', (e) => {
+        if (inputEl.readOnly) {
+          e.preventDefault();
+          return;
+        }
         if (e.inputType && e.inputType.startsWith('insert') && typeof e.data === 'string' && !/^\d+$/.test(e.data)) {
           e.preventDefault();
         }
       });
       inputEl.addEventListener('paste', (e) => {
         e.preventDefault();
+        if (inputEl.readOnly) return;
         const text = (e.clipboardData || window.clipboardData)?.getData('text') || '';
         const digits = text.replace(/\D/g, '');
         const start = inputEl.selectionStart ?? inputEl.value.length;
@@ -9476,20 +9505,107 @@
         applyFormattedSavingsEft(inputEl, nextRaw, digitsBefore, onNumericEftChange);
       });
       inputEl.addEventListener('focus', () => {
+        if (inputEl.readOnly) return;
         inputEl.select();
       });
       inputEl.addEventListener('input', () => {
+        if (inputEl.readOnly) return;
         const start = inputEl.selectionStart ?? inputEl.value.length;
         const digitsBefore = countDigitsBefore(inputEl.value, start);
         applyFormattedSavingsEft(inputEl, inputEl.value, digitsBefore, onNumericEftChange);
       });
       const finalize = () => {
+        if (inputEl.readOnly) return;
         const sanitized = sanitizeSavingsEftInput(inputEl.value);
         inputEl.value = formatSavingsIntWithSpaces(sanitized.numeric);
         onNumericEftChange(sanitized.numeric);
       };
       inputEl.addEventListener('blur', finalize);
       inputEl.addEventListener('change', finalize);
+    }
+
+    function getCashflowCoverageSnapshot(precomputedTotals) {
+      const totals = precomputedTotals || (typeof calculateTotals === 'function' ? calculateTotals() : null);
+      if (!totals) {
+        return {
+          goalEft: 0,
+          totalIncome: 0,
+          totalExpense: 0,
+          freeBalance: 0,
+          hasBudgetActivity: false
+        };
+      }
+      const goalEft = sanitizeSavingsEftInput(totals.monthlySavingsGoalEft).numeric;
+      const totalIncome = Number(totals.totalIncome) || 0;
+      const totalExpense = Number(totals.totalExpense) || 0;
+      const freeBalance = Number(totals.freeBalance) || 0;
+      return {
+        goalEft,
+        totalIncome,
+        totalExpense,
+        freeBalance,
+        hasBudgetActivity: totalIncome > 0 || totalExpense > 0
+      };
+    }
+
+    function isMonthlyDepositShortfall(depositEft, cashflowSnap) {
+      const snap = cashflowSnap || getCashflowCoverageSnapshot();
+      if (!snap.hasBudgetActivity) return false;
+      return depositEft > 0 && depositEft > snap.freeBalance;
+    }
+
+    function updateMonthlyDepositLinkUI(precomputedTotals) {
+      const btn = document.getElementById('btnToggleMonthlyDepositLink');
+      const iconLinked = document.getElementById('iconMonthlyDepositLinked');
+      const iconUnlinked = document.getElementById('iconMonthlyDepositUnlinked');
+      const wrapEl = document.getElementById('monthlyDepositInputWrap');
+      const inputEl = document.getElementById('inputMonthlyDeposit');
+      const unitEl = document.getElementById('monthlyDepositUnit');
+
+      const snap = getCashflowCoverageSnapshot(precomputedTotals);
+      const depositEft = ftToSavingsEft(state.monthlyDeposit);
+      const isLinked = Boolean(state.monthlyDepositLinked);
+      const isShortfall = isMonthlyDepositShortfall(depositEft, snap);
+
+      if (btn) {
+        btn.setAttribute('aria-pressed', isLinked ? 'true' : 'false');
+        btn.title = 'Összekapcsolja a mezőt a Bevétel / Kiadás tervező adatával';
+        btn.className = isLinked
+          ? 'no-print inline-flex items-center justify-center w-5 h-5 rounded-md text-emerald-600 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/80 shrink-0 transition cursor-pointer'
+          : 'no-print inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-400 bg-white hover:bg-slate-100 hover:text-emerald-600 border border-slate-200 hover:border-emerald-300 shrink-0 transition cursor-pointer';
+      }
+      if (iconLinked) iconLinked.classList.toggle('hidden', !isLinked);
+      if (iconUnlinked) iconUnlinked.classList.toggle('hidden', isLinked);
+
+      if (inputEl) {
+        inputEl.readOnly = isLinked;
+        inputEl.setAttribute('aria-readonly', isLinked ? 'true' : 'false');
+        inputEl.className = isShortfall
+          ? `w-[6.5ch] bg-transparent text-right text-xs font-bold text-rose-600 focus:outline-none tabular-nums${isLinked ? ' cursor-default' : ''}`
+          : `w-[6.5ch] bg-transparent text-right text-xs font-bold text-emerald-700 focus:outline-none tabular-nums${isLinked ? ' cursor-default' : ''}`;
+      }
+      if (unitEl) {
+        unitEl.className = isShortfall
+          ? 'text-[11px] font-semibold text-rose-400 shrink-0 select-none'
+          : 'text-[11px] font-semibold text-slate-400 shrink-0 select-none';
+      }
+      if (wrapEl) {
+        if (isShortfall) {
+          wrapEl.className = isLinked
+            ? 'flex items-center gap-1 bg-rose-50/90 border border-rose-400 rounded-lg px-2 py-1 shrink-0 transition-colors'
+            : 'flex items-center gap-1 bg-rose-50/70 border border-rose-400 rounded-lg px-2 py-1 shrink-0 transition-colors focus-within:border-rose-500 focus-within:ring-2 focus-within:ring-rose-200';
+          const availRounded = Math.round(snap.freeBalance);
+          const availFormatted = `${availRounded < 0 ? '−' : ''}${formatSavingsIntWithSpaces(Math.abs(availRounded))} eFt`;
+          wrapEl.title = `Nincs fedezet: a havi megtakarítás (${formatSavingsIntWithSpaces(depositEft)} eFt) meghaladja a Bevétel és kiadás tervező által biztosított fedezetet (${availFormatted}).`;
+        } else {
+          wrapEl.className = isLinked
+            ? 'flex items-center gap-1 bg-slate-100/90 border border-slate-200 rounded-lg px-2 py-1 shrink-0 transition-colors'
+            : 'flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1 shrink-0 transition-colors focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-200';
+          wrapEl.title = isLinked
+            ? 'A Bevétel és kiadás tervező „Megtakarítási cél” mezőjéhez kapcsolva'
+            : '';
+        }
+      }
     }
 
     function formatInflationSummaryValue(val) {
@@ -9541,6 +9657,7 @@
         if (input) input.value = state.inflationRates[key];
       });
       updateInflationSummary();
+      updateMonthlyDepositLinkUI();
     }
 
     return {
@@ -9673,10 +9790,32 @@
             saveState();
           });
           bindSavingsEftInput(monthlyInput, (eftVal) => {
+            if (state.monthlyDepositLinked) return;
             state.monthlyDeposit = eftVal * 1000;
+            updateMonthlyDepositLinkUI();
             recalculateAll();
             saveState();
           });
+          const btnToggleMonthlyLink = document.getElementById('btnToggleMonthlyDepositLink');
+          if (btnToggleMonthlyLink) {
+            btnToggleMonthlyLink.addEventListener('click', () => {
+              state.monthlyDepositLinked = !state.monthlyDepositLinked;
+              if (state.monthlyDepositLinked) {
+                const snap = getCashflowCoverageSnapshot();
+                state.monthlyDeposit = snap.goalEft * 1000;
+                syncInputsFromState();
+                recalculateAll();
+                saveState();
+              } else {
+                updateMonthlyDepositLinkUI();
+                saveState();
+                if (monthlyInput) {
+                  monthlyInput.focus();
+                  monthlyInput.select();
+                }
+              }
+            });
+          }
           if (rateSlider) {
             rateSlider.addEventListener('input', event => {
               state.annualRate = Math.min(40, Math.max(0, Number(event.target.value) || 0));
@@ -9804,6 +9943,10 @@
             });
           });
 
+          isInitialized = true;
+          if (state.monthlyDepositLinked) {
+            state.monthlyDeposit = getCashflowCoverageSnapshot().goalEft * 1000;
+          }
           clampPeriodToBirthYear();
           populatePeriodSelectors();
           syncPeriodSelectors();
@@ -9845,6 +9988,26 @@
           recalculateAll();
         }
       },
+      syncFromCashflow: function(precomputedTotals) {
+        if (!isInitialized) return;
+        const snap = getCashflowCoverageSnapshot(precomputedTotals);
+        let depositChanged = false;
+        if (state.monthlyDepositLinked) {
+          const targetFt = snap.goalEft * 1000;
+          if (state.monthlyDeposit !== targetFt) {
+            state.monthlyDeposit = targetFt;
+            depositChanged = true;
+          }
+        }
+        const iMonth = document.getElementById('inputMonthlyDeposit');
+        if (depositChanged && iMonth) {
+          iMonth.value = formatSavingsIntWithSpaces(ftToSavingsEft(state.monthlyDeposit));
+        }
+        updateMonthlyDepositLinkUI(precomputedTotals);
+        if (depositChanged) {
+          recalculateAll();
+        }
+      },
       getExpectedSavingsFt: function() {
         const sim = latestSimData || runFinancialSimulation();
         return Math.max(0, Number(sim && sim.finalBalance) || 0);
@@ -9855,6 +10018,7 @@
           savingsGoalName: state.savingsGoalName,
           initialCapital: state.initialCapital,
           monthlyDeposit: state.monthlyDeposit,
+          monthlyDepositLinked: Boolean(state.monthlyDepositLinked),
           annualRate: state.annualRate,
           interestPeriodMonths: getValidInterestPeriod(state.interestPeriodMonths),
           startYear: state.startYear,
@@ -9905,6 +10069,16 @@
         if (typeof saved.savingsGoalName === 'string') state.savingsGoalName = saved.savingsGoalName;
         if (typeof saved.initialCapital === 'number') state.initialCapital = saved.initialCapital;
         if (typeof saved.monthlyDeposit === 'number') state.monthlyDeposit = saved.monthlyDeposit;
+        const cashflowSnap = getCashflowCoverageSnapshot();
+        if (typeof saved.monthlyDepositLinked === 'boolean') {
+          state.monthlyDepositLinked = saved.monthlyDepositLinked;
+        } else {
+          // Régi mentés (v93 vagy régebbi): csak akkor marad kapcsolt, ha a két érték egyezik
+          state.monthlyDepositLinked = ftToSavingsEft(state.monthlyDeposit) === cashflowSnap.goalEft;
+        }
+        if (state.monthlyDepositLinked) {
+          state.monthlyDeposit = cashflowSnap.goalEft * 1000;
+        }
         if (typeof saved.annualRate === 'number') state.annualRate = saved.annualRate;
         if (typeof saved.startYear === 'number') state.startYear = saved.startYear;
         if (typeof saved.startMonth === 'number') state.startMonth = saved.startMonth;
@@ -9949,7 +10123,10 @@
         state.clientName = clean.clientName;
         state.savingsGoalName = clean.savingsGoalName;
         state.initialCapital = clean.initialCapital;
-        state.monthlyDeposit = clean.monthlyDeposit;
+        state.monthlyDepositLinked = clean.monthlyDepositLinked;
+        state.monthlyDeposit = state.monthlyDepositLinked
+          ? getCashflowCoverageSnapshot().goalEft * 1000
+          : clean.monthlyDeposit;
         state.annualRate = clean.annualRate;
         state.interestPeriodMonths = clean.interestPeriodMonths;
         state.startYear = clean.startYear;
