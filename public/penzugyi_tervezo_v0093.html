@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v90)</title>
+  <title>Pénzügyi Tervező (v93)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -241,9 +241,9 @@
           <h1 class="text-sm sm:text-lg font-bold tracking-tight text-white whitespace-nowrap select-none">
             Pénzügyi Tervező
           </h1>
-          <button id="headerAppVersion" type="button" title="Program verzió: v90 | Adat verzió: v5" aria-label="Program verzió és Szerviz menü"
+          <button id="headerAppVersion" type="button" title="Program verzió: v93 | Adat verzió: v5" aria-label="Program verzió és Szerviz menü"
             class="px-2 py-0.5 rounded-md text-[11px] font-bold tracking-wider bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700/80 hover:border-sky-500/60 shrink-0 select-none transition cursor-pointer">
-            v90
+            v93
           </button>
         </div>
 
@@ -912,7 +912,7 @@
               </p>
             </div>
 
-            <!-- Időtengely felbontás váltó + jobbra igazított átvitel gomb -->
+            <!-- Időtengely felbontás váltó -->
             <div class="flex flex-wrap items-center justify-between gap-2 no-print">
               <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80">
                 <button type="button" data-axis-mode="auto"
@@ -928,14 +928,6 @@
                   Csak évfordulók
                 </button>
               </div>
-
-              <button id="btnOpenTransferToLoanModal" type="button"
-                class="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xs transition cursor-pointer whitespace-nowrap">
-                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                </svg>
-                <span>Adatok átvitele a hitelkalkulátorba</span>
-              </button>
             </div>
           </div>
 
@@ -1145,9 +1137,9 @@
               </div>
             </div>
 
-            <!-- Megtakarítás adatai -->
+            <!-- Befizetések -->
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
-              <div class="text-xs font-semibold text-slate-700">Megtakarítás adatai</div>
+              <div class="text-xs font-semibold text-slate-700">Befizetések</div>
 
               <div class="flex items-center justify-between gap-2 text-xs">
                 <label id="labelInitialCapital" for="inputInitialCapital" class="font-medium text-slate-700 truncate">Kezdőtőke (2026.11)</label>
@@ -2505,7 +2497,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v90</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v93</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v5</strong></span>
     </div>
@@ -2596,96 +2588,6 @@
         <button id="btnCloseImportErrorModal" type="button"
           class="px-5 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-xs transition cursor-pointer">
           Rendben
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ADATOK ÁTVITELE A HITELKALKULÁTORBA MODÁL -->
-  <div id="transferToLoanModal" role="dialog" aria-modal="true" aria-labelledby="transferToLoanTitle"
-    class="no-print fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="px-5 py-4 bg-emerald-50/70 border-b border-emerald-100 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
-          </span>
-          <div class="min-w-0">
-            <h3 id="transferToLoanTitle" class="text-base font-bold text-slate-900 leading-tight">Adatok átvitele a hitelkalkulátorba</h3>
-            <p id="transferModalSubtitle" class="text-xs text-slate-600 mt-0.5 truncate">Válaszd ki, mely számított értékeket másoljuk át.</p>
-          </div>
-        </div>
-        <button id="btnCloseTransferModalX" type="button" aria-label="Ablak bezárása"
-          class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-white/80 transition cursor-pointer shrink-0">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="px-5 py-4 space-y-2.5">
-        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-emerald-300 bg-slate-50/60 hover:bg-emerald-50/30 transition cursor-pointer">
-          <input id="chkTransferGoalPrice" type="checkbox" checked
-            class="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer shrink-0" />
-          <div class="flex-1 min-w-0">
-            <div class="flex items-baseline justify-between gap-2">
-              <span class="text-sm font-bold text-slate-900">Megtakarítási cél (reális inflációval)</span>
-              <span id="valTransferGoalPrice" class="text-sm font-bold text-emerald-700 tabular-nums whitespace-nowrap">—</span>
-            </div>
-            <p id="descTransferGoalPrice" class="text-xs text-slate-500 mt-0.5 leading-snug">→ Ingatlan vételára</p>
-          </div>
-        </label>
-
-        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-emerald-300 bg-slate-50/60 hover:bg-emerald-50/30 transition cursor-pointer">
-          <input id="chkTransferSavingsEquity" type="checkbox" checked
-            class="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer shrink-0" />
-          <div class="flex-1 min-w-0">
-            <div class="flex items-baseline justify-between gap-2">
-              <span class="text-sm font-bold text-slate-900">Megtakarítás végén várható összeg</span>
-              <span id="valTransferSavingsEquity" class="text-sm font-bold text-emerald-700 tabular-nums whitespace-nowrap">—</span>
-            </div>
-            <p id="descTransferSavingsEquity" class="text-xs text-slate-500 mt-0.5 leading-snug">→ Hitelfelvétel adatai / Megtakarítás</p>
-          </div>
-        </label>
-
-        <label id="lblTransferBuyerAge" class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-emerald-300 bg-slate-50/60 hover:bg-emerald-50/30 transition cursor-pointer">
-          <input id="chkTransferBuyerAge" type="checkbox" checked
-            class="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer shrink-0" />
-          <div class="flex-1 min-w-0">
-            <div class="flex items-baseline justify-between gap-2">
-              <span class="text-sm font-bold text-slate-900">Életkor hitelfelvételkor</span>
-              <span id="valTransferBuyerAge" class="text-sm font-bold text-emerald-700 tabular-nums whitespace-nowrap">—</span>
-            </div>
-            <p id="descTransferBuyerAge" class="text-xs text-slate-500 mt-0.5 leading-snug">Születési dátumból és a megtakarítás végéből számolva</p>
-          </div>
-        </label>
-
-        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-emerald-300 bg-slate-50/60 hover:bg-emerald-50/30 transition cursor-pointer">
-          <input id="chkTransferLivingExpenses" type="checkbox" checked
-            class="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer shrink-0" />
-          <div class="flex-1 min-w-0">
-            <div class="flex items-baseline justify-between gap-2">
-              <span class="text-sm font-bold text-slate-900">Havi kiadások (reális inflációval)</span>
-              <span id="valTransferLivingExpenses" class="text-sm font-bold text-emerald-700 tabular-nums whitespace-nowrap">—</span>
-            </div>
-            <p id="descTransferLivingExpenses" class="text-xs text-slate-500 mt-0.5 leading-snug">A költségtervezőből → Meglévő havi kiadások</p>
-          </div>
-        </label>
-      </div>
-
-      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200/80 flex items-center justify-end gap-2.5">
-        <button id="btnCancelTransferToLoan" type="button"
-          class="px-4 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition cursor-pointer">
-          Mégse
-        </button>
-        <button id="btnConfirmTransferToLoan" type="button"
-          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 disabled:opacity-45 disabled:cursor-not-allowed text-white shadow-xs transition cursor-pointer">
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
-          <span>Átvitel</span>
         </button>
       </div>
     </div>
@@ -2821,15 +2723,15 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v90), fájlnévben "vxxxx" formátum (v0090)
-      const APP_VERSION_NUM = 90;
+      // Felületen "vX" formátum (v93), fájlnévben "vxxxx" formátum (v0093)
+      const APP_VERSION_NUM = 93;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 5;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v90';
-      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v89', 'szabo_andras_cashflow_eft_v88', 'szabo_andras_cashflow_eft_v87', 'szabo_andras_cashflow_eft_v86', 'szabo_andras_cashflow_eft_v85', 'szabo_andras_cashflow_eft_v84', 'szabo_andras_cashflow_eft_v83', 'szabo_andras_cashflow_eft_v82', 'szabo_andras_cashflow_eft_v81', 'szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
+      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v93';
+      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v92', 'szabo_andras_cashflow_eft_v91', 'szabo_andras_cashflow_eft_v90', 'szabo_andras_cashflow_eft_v89', 'szabo_andras_cashflow_eft_v88', 'szabo_andras_cashflow_eft_v87', 'szabo_andras_cashflow_eft_v86', 'szabo_andras_cashflow_eft_v85', 'szabo_andras_cashflow_eft_v84', 'szabo_andras_cashflow_eft_v83', 'szabo_andras_cashflow_eft_v82', 'szabo_andras_cashflow_eft_v81', 'szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
       const TARGET_SAVINGS_EFT = 0; // Kezdeti havi megtakarítási cél (0 eFt)
       const MAX_PERIOD_DIGITS = 5;
       const MAX_PERIOD_AMOUNT = 99999; // Terv mező (gyakorisághoz tartozó összeg, max. 5 jegyű eFt)
@@ -5503,7 +5405,7 @@
           const savEndAbs = ms.endYear * 12 + (ms.endMonth - 1);
 
           const oneTimeRowsHtml = (!ms.oneTimeItems || ms.oneTimeItems.length === 0)
-            ? `<tr><td colspan="3" style="padding:8px;text-align:center;color:#555555;font-style:italic;font-size:10px;">Nincs rögzített eseti be- vagy kifizetés.</td></tr>`
+            ? `<tr><td colspan="3" style="padding:8px;text-align:center;color:#555555;font-style:italic;font-size:10px;">Nincs eseti be- vagy kifizetés rögzítve</td></tr>`
             : ms.oneTimeItems.map(item => {
                 const isAct = item.enabled !== false;
                 const isWit = item.type === 'withdrawal';
@@ -5631,7 +5533,7 @@
                   </div>
                 </div>
                 <div style="flex:1 1 0;min-width:0;box-sizing:border-box;margin-right:7px;border:1px solid #999999;border-radius:6px;padding:7px 9px;background:#ffffff;">
-                  <div style="font-weight:700;color:#000000;border-bottom:1px solid #cccccc;padding-bottom:3px;margin-bottom:5px;">Megtakarítás adatai</div>
+                  <div style="font-weight:700;color:#000000;border-bottom:1px solid #cccccc;padding-bottom:3px;margin-bottom:5px;">Befizetések</div>
                   <div style="line-height:1.55;color:#333333;">
                     <div>Kezdőtőke (${escapeHtml(savReport.startLabel)}): <strong style="color:#000000;">${fmtFt(ms.initialCapital)}</strong></div>
                     <div>Havi megtakarítás: <strong style="color:#000000;">${fmtFt(ms.monthlyDeposit)}</strong></div>
@@ -6805,7 +6707,7 @@
               ['Vége', savReport.endLabel],
               ['Futamidő', durationStr]
             ]),
-            paramCardCell('Megtakarítás adatai', [
+            paramCardCell('Befizetések', [
               [`Kezdőtőke (${savReport.startLabel})`, fmtFt(ms.initialCapital)],
               ['Havi megtakarítás', fmtFt(ms.monthlyDeposit)]
             ]),
@@ -6834,7 +6736,7 @@
           ];
           if (!ms.oneTimeItems || ms.oneTimeItems.length === 0) {
             oneTimeTableBody.push([
-              { text: 'Nincs rögzített eseti be- vagy kifizetés.', colSpan: 3, alignment: 'center', italics: true, color: '#555555', fontSize: 8 }, {}, {}
+              { text: 'Nincs eseti be- vagy kifizetés rögzítve', colSpan: 3, alignment: 'center', italics: true, color: '#555555', fontSize: 8 }, {}, {}
             ]);
           } else {
             ms.oneTimeItems.forEach(item => {
@@ -8549,7 +8451,7 @@
       if (state.oneTimeItems.length === 0) {
         container.innerHTML = `
           <div class="text-[11px] text-slate-400 bg-white border border-dashed border-slate-200 rounded-xl p-2.5 text-center">
-            Nincs eseti be- vagy kifizetés rögzítve. Kattints a <strong class="text-emerald-600">+ Befizetés</strong> vagy <strong class="text-rose-600">− Kifizetés</strong> gombra.
+            Nincs eseti be- vagy kifizetés rögzítve
           </div>
         `;
         return;
@@ -12521,236 +12423,6 @@
         };
       })();
       window.GepjarmuModule = GepjarmuModule;
-
-      // ═══════════════════════════════════════════════════════════════
-      // ADATOK ÁTVITELE A MEGTAKARÍTÁS TERVEZŐBŐL A HITELKALKULÁTORBA
-      // ═══════════════════════════════════════════════════════════════
-      const transferToLoanModal = document.getElementById('transferToLoanModal');
-      const btnOpenTransferToLoanModal = document.getElementById('btnOpenTransferToLoanModal');
-      const btnCloseTransferModalX = document.getElementById('btnCloseTransferModalX');
-      const btnCancelTransferToLoan = document.getElementById('btnCancelTransferToLoan');
-      const btnConfirmTransferToLoan = document.getElementById('btnConfirmTransferToLoan');
-      const chkTransferGoalPrice = document.getElementById('chkTransferGoalPrice');
-      const chkTransferSavingsEquity = document.getElementById('chkTransferSavingsEquity');
-      const chkTransferBuyerAge = document.getElementById('chkTransferBuyerAge');
-      const chkTransferLivingExpenses = document.getElementById('chkTransferLivingExpenses');
-      let pendingLoanTransferData = null;
-
-      function formatMft1Label(ftVal) {
-        const tenths = Math.round((Math.max(0, Number(ftVal) || 0) / 1000000) * 10);
-        return `${(tenths / 10).toFixed(1).replace('.', ',')} MFt`;
-      }
-
-      function roundToMftTenthsFt(ftVal) {
-        return Math.round((Math.max(0, Number(ftVal) || 0) / 1000000) * 10) * 100000;
-      }
-
-      function formatFtSpaced(val) {
-        return `${Math.round(Math.max(0, Number(val) || 0)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} Ft`;
-      }
-
-      function formatRatePctShort(r) {
-        const num = Number(r) || 0;
-        return `${Number.isInteger(num) ? String(num) : num.toFixed(1).replace('.', ',')}%`;
-      }
-
-      function computeLoanTransferPreview() {
-        const savReport = window.MegtakaritasModule && typeof window.MegtakaritasModule.getReportData === 'function'
-          ? window.MegtakaritasModule.getReportData()
-          : null;
-        if (!savReport || !savReport.sim) return null;
-
-        const ms = savReport.state;
-        const sim = savReport.sim;
-        const lastIdx = Math.max(0, (sim.realisticTargetSeries || []).length - 1);
-        const realRatePct = Number(ms.inflationRates && ms.inflationRates.realistic) || 0;
-        const yearsElapsed = (Number(sim.totalMonths) || 0) / 12;
-        const realInflationFactor = Math.pow(1 + realRatePct / 100, yearsElapsed);
-
-        const rawGoalRealFt = (sim.realisticTargetSeries && sim.realisticTargetSeries[lastIdx]) || 0;
-        const propertyPriceFt = roundToMftTenthsFt(rawGoalRealFt);
-
-        const rawFinalSavingsFt = Number(sim.finalBalance) || 0;
-        const equityAmountFt = roundToMftTenthsFt(rawFinalSavingsFt);
-
-        const buyerAge = calculateAgeAtYearMonth(clientData.birthDate, ms.endYear, ms.endMonth);
-
-        const cashflowTotals = calculateTotals();
-        const currentExpenseEft = Math.max(0, Number(cashflowTotals.totalExpense) || 0);
-        const inflatedLivingExpensesFt = Math.round(currentExpenseEft * realInflationFactor) * 1000;
-
-        return {
-          endLabel: savReport.endLabel,
-          realRatePct,
-          baseGoalMft: Number(ms.basePropertyPriceM) || 0,
-          propertyPriceFt,
-          equityAmountFt,
-          birthDate: clientData.birthDate || '',
-          buyerAge,
-          currentExpenseEft,
-          inflatedLivingExpensesFt
-        };
-      }
-
-      function syncTransferConfirmBtnState() {
-        if (!btnConfirmTransferToLoan) return;
-        const anyChecked =
-          (chkTransferGoalPrice && chkTransferGoalPrice.checked && !chkTransferGoalPrice.disabled) ||
-          (chkTransferSavingsEquity && chkTransferSavingsEquity.checked && !chkTransferSavingsEquity.disabled) ||
-          (chkTransferBuyerAge && chkTransferBuyerAge.checked && !chkTransferBuyerAge.disabled) ||
-          (chkTransferLivingExpenses && chkTransferLivingExpenses.checked && !chkTransferLivingExpenses.disabled);
-        btnConfirmTransferToLoan.disabled = !anyChecked;
-      }
-
-      function openTransferToLoanModal() {
-        if (!transferToLoanModal) return;
-        const data = computeLoanTransferPreview();
-        if (!data) return;
-        pendingLoanTransferData = data;
-
-        const rateStr = formatRatePctShort(data.realRatePct);
-        const subEl = document.getElementById('transferModalSubtitle');
-        if (subEl) {
-          subEl.textContent = `Céldátum: ${data.endLabel} · Reális infláció: ${rateStr}/év`;
-        }
-
-        // 1. Megtakarítási cél (reális inflációval) -> Ingatlan vételára
-        const valGoalEl = document.getElementById('valTransferGoalPrice');
-        const descGoalEl = document.getElementById('descTransferGoalPrice');
-        if (valGoalEl) valGoalEl.textContent = formatMft1Label(data.propertyPriceFt);
-        if (descGoalEl) {
-          descGoalEl.textContent = `Alapcél: ${data.baseGoalMft.toFixed(1).replace('.', ',')} MFt (+${rateStr}/év ${data.endLabel}-ig) → Ingatlan vételára`;
-        }
-        if (chkTransferGoalPrice) {
-          chkTransferGoalPrice.disabled = false;
-          chkTransferGoalPrice.checked = true;
-        }
-
-        // 2. Megtakarítás végén lévő összeg -> Megtakarítás
-        const valEqEl = document.getElementById('valTransferSavingsEquity');
-        const descEqEl = document.getElementById('descTransferSavingsEquity');
-        if (valEqEl) valEqEl.textContent = formatMft1Label(data.equityAmountFt);
-        if (descEqEl) {
-          descEqEl.textContent = `Várható záró egyenleg (${data.endLabel}) → Hitelfelvétel adatai / Megtakarítás`;
-        }
-        if (chkTransferSavingsEquity) {
-          chkTransferSavingsEquity.disabled = false;
-          chkTransferSavingsEquity.checked = true;
-        }
-
-        // 3. Életkor hitelfelvételkor (születési dátum + megtakarítás vége)
-        const valAgeEl = document.getElementById('valTransferBuyerAge');
-        const descAgeEl = document.getElementById('descTransferBuyerAge');
-        const lblAgeEl = document.getElementById('lblTransferBuyerAge');
-        if (data.buyerAge !== null) {
-          if (valAgeEl) {
-            valAgeEl.textContent = `${data.buyerAge} év`;
-            valAgeEl.className = 'text-sm font-bold text-emerald-700 tabular-nums whitespace-nowrap';
-          }
-          if (descAgeEl) {
-            const birthDisp = String(data.birthDate).replace(/-/g, '.');
-            descAgeEl.textContent = `Születés: ${birthDisp} → ${data.endLabel} → Életkor hitelfelvételkor`;
-          }
-          if (chkTransferBuyerAge) {
-            chkTransferBuyerAge.disabled = false;
-            chkTransferBuyerAge.checked = true;
-          }
-          if (lblAgeEl) {
-            lblAgeEl.classList.remove('opacity-60', 'cursor-not-allowed');
-            lblAgeEl.classList.add('cursor-pointer');
-          }
-        } else {
-          if (valAgeEl) {
-            valAgeEl.textContent = 'Nincs adat';
-            valAgeEl.className = 'text-xs font-semibold text-amber-700 whitespace-nowrap';
-          }
-          if (descAgeEl) {
-            descAgeEl.textContent = 'Adj meg születési dátumot az Adatok fülön az életkor kiszámításához.';
-          }
-          if (chkTransferBuyerAge) {
-            chkTransferBuyerAge.checked = false;
-            chkTransferBuyerAge.disabled = true;
-          }
-          if (lblAgeEl) {
-            lblAgeEl.classList.add('opacity-60', 'cursor-not-allowed');
-            lblAgeEl.classList.remove('cursor-pointer');
-          }
-        }
-
-        // 4. Havi kiadások (költségtervezőből reális inflációval növelve)
-        const valExpEl = document.getElementById('valTransferLivingExpenses');
-        const descExpEl = document.getElementById('descTransferLivingExpenses');
-        if (valExpEl) valExpEl.textContent = formatFtSpaced(data.inflatedLivingExpensesFt);
-        if (descExpEl) {
-          descExpEl.textContent = `Költségtervező havi kiadás: ${formatEft(data.currentExpenseEft)} (+${rateStr}/év ${data.endLabel}-ig) → Meglévő havi kiadások`;
-        }
-        if (chkTransferLivingExpenses) {
-          chkTransferLivingExpenses.disabled = false;
-          chkTransferLivingExpenses.checked = true;
-        }
-
-        syncTransferConfirmBtnState();
-        transferToLoanModal.classList.remove('hidden');
-      }
-
-      function closeTransferToLoanModal() {
-        if (transferToLoanModal) transferToLoanModal.classList.add('hidden');
-      }
-
-      if (btnOpenTransferToLoanModal) {
-        btnOpenTransferToLoanModal.addEventListener('click', openTransferToLoanModal);
-      }
-      if (btnCloseTransferModalX) {
-        btnCloseTransferModalX.addEventListener('click', closeTransferToLoanModal);
-      }
-      if (btnCancelTransferToLoan) {
-        btnCancelTransferToLoan.addEventListener('click', closeTransferToLoanModal);
-      }
-      if (transferToLoanModal) {
-        transferToLoanModal.addEventListener('click', (e) => {
-          if (e.target === transferToLoanModal) closeTransferToLoanModal();
-        });
-      }
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && transferToLoanModal && !transferToLoanModal.classList.contains('hidden')) {
-          closeTransferToLoanModal();
-        }
-      });
-      [chkTransferGoalPrice, chkTransferSavingsEquity, chkTransferBuyerAge, chkTransferLivingExpenses].forEach(chk => {
-        if (chk) chk.addEventListener('change', syncTransferConfirmBtnState);
-      });
-      if (btnConfirmTransferToLoan) {
-        btnConfirmTransferToLoan.addEventListener('click', () => {
-          if (!pendingLoanTransferData || !window.HitelModule || typeof window.HitelModule.applyTransferFromSavings !== 'function') {
-            closeTransferToLoanModal();
-            return;
-          }
-          const payload = {};
-          let count = 0;
-          if (chkTransferGoalPrice && chkTransferGoalPrice.checked && !chkTransferGoalPrice.disabled) {
-            payload.propertyPrice = pendingLoanTransferData.propertyPriceFt;
-            count++;
-          }
-          if (chkTransferSavingsEquity && chkTransferSavingsEquity.checked && !chkTransferSavingsEquity.disabled) {
-            payload.equityAmount = pendingLoanTransferData.equityAmountFt;
-            count++;
-          }
-          if (chkTransferBuyerAge && chkTransferBuyerAge.checked && !chkTransferBuyerAge.disabled && pendingLoanTransferData.buyerAge !== null) {
-            payload.buyerAge = pendingLoanTransferData.buyerAge;
-            count++;
-          }
-          if (chkTransferLivingExpenses && chkTransferLivingExpenses.checked && !chkTransferLivingExpenses.disabled) {
-            payload.livingExpenses = pendingLoanTransferData.inflatedLivingExpensesFt;
-            count++;
-          }
-          if (count === 0) return;
-
-          window.HitelModule.applyTransferFromSavings(payload);
-          closeTransferToLoanModal();
-          switchTab('tab-hitel');
-          showInfoToast(`Átvive a Lakáshitel kalkulátorba (${count} adat).`, 'top-center');
-        });
-      }
 
       // ═══════════════════════════════════════════════════════════════
       // FEATURE FLAGS – FEJLÉC VERZIÓSZÁMRÓL NYITHATÓ
