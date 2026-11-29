@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v105)</title>
+  <title>Pénzügyi Tervező (v107)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -96,9 +96,13 @@
       background-color: #f8fafc;
       overflow-y: auto;
     }
-    :fullscreen header,
-    :-webkit-full-screen header,
-    body.is-fullscreen header {
+    body.is-fullscreen #appHeader {
+      display: none !important;
+    }
+    :fullscreen #appHeader {
+      display: none !important;
+    }
+    :-webkit-full-screen #appHeader {
       display: none !important;
     }
 
@@ -245,7 +249,7 @@
 <body class="bg-slate-100/80 text-slate-800 antialiased selection:bg-sky-100 selection:text-sky-900 min-h-screen flex flex-col">
 
   <!-- ÜZLETI JELLEGŰ FEJLÉC -->
-  <header class="bg-slate-900 bg-gradient-to-r from-[#0f172a] via-slate-900 to-[#1e293b] text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+  <header id="appHeader" class="bg-slate-900 bg-gradient-to-r from-[#0f172a] via-slate-900 to-[#1e293b] text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
     <div class="max-w-[1640px] mx-auto px-3 sm:px-6 py-2.5 sm:py-3.5 flex flex-wrap md:flex-nowrap items-center gap-2 sm:gap-3">
 
       <!-- 1. Főcím + Verziójelvény -->
@@ -253,9 +257,9 @@
         <h1 class="text-sm sm:text-lg font-bold tracking-tight text-white whitespace-nowrap select-none">
           Pénzügyi Tervező
         </h1>
-        <button id="headerAppVersion" type="button" title="Program verzió: v105 | Adat verzió: v5" aria-label="Program verzió és Szerviz menü"
+        <button id="headerAppVersion" type="button" title="Program verzió: v107 | Adat verzió: v5" aria-label="Program verzió és Szerviz menü"
           class="px-2 py-0.5 rounded-md text-[11px] font-bold tracking-wider bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700/80 hover:border-sky-500/60 shrink-0 select-none transition cursor-pointer">
-          v105
+          v107
         </button>
       </div>
 
@@ -283,9 +287,9 @@
         <input id="inputImportJson" type="file" accept=".pdf,application/pdf,.json,application/json" class="hidden" />
       </div>
 
-      <!-- 3. Ügyfélnév kijelzés (a fennmaradó teljes szélességet kitölti; keskeny nézetben külön sorba törik) -->
+      <!-- 3. Ügyfélnév kijelzés (tartalomhoz igazodó szélesség; álló mobil nézetben teljes szélességű külön sor) -->
       <div id="clientNameCard"
-        class="w-full md:w-auto md:flex-1 min-w-0 overflow-hidden flex items-center gap-2 sm:gap-2.5 bg-slate-800/60 border border-slate-700/50 rounded-xl px-2.5 sm:px-3 py-1.5">
+        class="w-full sm:w-auto sm:flex-initial landscape:w-auto landscape:flex-initial max-w-full min-w-0 overflow-hidden flex items-center gap-2 sm:gap-2.5 bg-slate-800/60 border border-slate-700/50 rounded-xl px-2.5 sm:px-3 py-1.5">
         <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400 shrink-0 select-none">ÜGYFÉL</span>
         <span class="w-px h-4 bg-slate-700 shrink-0" aria-hidden="true"></span>
         <span id="headerClientName" class="text-white font-bold text-sm sm:text-[15px] truncate">—</span>
@@ -1769,20 +1773,14 @@
   <div id="panel-gepjarmu" role="tabpanel" aria-labelledby="tab-gepjarmu" class="tab-panel">
     <!-- Helyőrző nézet (ha a gépjármű feature flag ki van kapcsolva) -->
     <main id="gepjarmuPlaceholderWrap" class="max-w-[1640px] w-full mx-auto px-3 sm:px-6 py-10 sm:py-16 flex-1 flex items-center justify-center">
-      <div class="w-full max-w-lg bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-6 sm:p-8 text-center space-y-4">
-        <div class="w-12 h-12 rounded-2xl bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center mx-auto">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+      <div class="w-full max-w-sm bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-7 sm:p-9 text-center flex flex-col items-center gap-5">
+        <div class="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14M6 17a2 2 0 1 1-4 0m4 0H4a1 1 0 0 1-1-1v-4.2a2 2 0 0 1 .7-1.52l2.1-1.78L7.4 5.9A2 2 0 0 1 9.15 5h5.7a2 2 0 0 1 1.75.9l1.6 2.6 2.1 1.78a2 2 0 0 1 .7 1.52V16a1 1 0 0 1-1 1h-2m0 0a2 2 0 1 1-4 0m4 0h-4m-6 0a2 2 0 1 0 4 0" />
           </svg>
         </div>
-        <div class="space-y-1.5">
-          <div class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-[11px] font-bold uppercase tracking-wider text-amber-800">
-            Fejlesztés alatt
-          </div>
-          <h2 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Gépjármű költségtervező</h2>
-          <p class="text-sm text-slate-500 leading-relaxed">
-            A gépjármű beszerzési és fenntartási költségtervező modul jelenleg fejlesztés alatt áll, hamarosan elérhető lesz.
-          </p>
+        <div class="inline-flex items-center px-5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-base sm:text-lg font-bold uppercase tracking-wider text-amber-800">
+          Fejlesztés alatt
         </div>
       </div>
     </main>
@@ -2525,7 +2523,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v105</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v107</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v5</strong></span>
     </div>
@@ -2798,15 +2796,15 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v105), fájlnévben "vxxxx" formátum (v0105)
-      const APP_VERSION_NUM = 105;
+      // Felületen "vX" formátum (v107), fájlnévben "vxxxx" formátum (v0107)
+      const APP_VERSION_NUM = 107;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 5;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v105';
-      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v104', 'szabo_andras_cashflow_eft_v103', 'szabo_andras_cashflow_eft_v102', 'szabo_andras_cashflow_eft_v101', 'szabo_andras_cashflow_eft_v100', 'szabo_andras_cashflow_eft_v99', 'szabo_andras_cashflow_eft_v98', 'szabo_andras_cashflow_eft_v97', 'szabo_andras_cashflow_eft_v96', 'szabo_andras_cashflow_eft_v95', 'szabo_andras_cashflow_eft_v94', 'szabo_andras_cashflow_eft_v93', 'szabo_andras_cashflow_eft_v92', 'szabo_andras_cashflow_eft_v91', 'szabo_andras_cashflow_eft_v90', 'szabo_andras_cashflow_eft_v89', 'szabo_andras_cashflow_eft_v88', 'szabo_andras_cashflow_eft_v87', 'szabo_andras_cashflow_eft_v86', 'szabo_andras_cashflow_eft_v85', 'szabo_andras_cashflow_eft_v84', 'szabo_andras_cashflow_eft_v83', 'szabo_andras_cashflow_eft_v82', 'szabo_andras_cashflow_eft_v81', 'szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
+      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v107';
+      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v106', 'szabo_andras_cashflow_eft_v105', 'szabo_andras_cashflow_eft_v104', 'szabo_andras_cashflow_eft_v103', 'szabo_andras_cashflow_eft_v102', 'szabo_andras_cashflow_eft_v101', 'szabo_andras_cashflow_eft_v100', 'szabo_andras_cashflow_eft_v99', 'szabo_andras_cashflow_eft_v98', 'szabo_andras_cashflow_eft_v97', 'szabo_andras_cashflow_eft_v96', 'szabo_andras_cashflow_eft_v95', 'szabo_andras_cashflow_eft_v94', 'szabo_andras_cashflow_eft_v93', 'szabo_andras_cashflow_eft_v92', 'szabo_andras_cashflow_eft_v91', 'szabo_andras_cashflow_eft_v90', 'szabo_andras_cashflow_eft_v89', 'szabo_andras_cashflow_eft_v88', 'szabo_andras_cashflow_eft_v87', 'szabo_andras_cashflow_eft_v86', 'szabo_andras_cashflow_eft_v85', 'szabo_andras_cashflow_eft_v84', 'szabo_andras_cashflow_eft_v83', 'szabo_andras_cashflow_eft_v82', 'szabo_andras_cashflow_eft_v81', 'szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
       const TARGET_SAVINGS_EFT = 0; // Kezdeti havi rendszeres befektetés (0 eFt)
       const DEFAULT_SAVINGS_GOAL_NOTE = 'Havi rendszerességű befizetés a hosszú távú megtakarításba';
       const MAX_PERIOD_DIGITS = 5;
@@ -7510,9 +7508,21 @@
       // --- TELJES KÉPERNYŐ KAPCSOLÓ (CSAK IKON) ---
       const btnFullscreen = document.getElementById('btnFullscreen');
 
+      function isDocumentFullscreen() {
+        return Boolean(
+          document.fullscreenElement ||
+          document.webkitFullscreenElement ||
+          document.mozFullScreenElement
+        );
+      }
+
       function updateFullscreenUI() {
-        const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        const isFs = isDocumentFullscreen();
         document.body.classList.toggle('is-fullscreen', isFs);
+        const appHeaderEl = document.getElementById('appHeader');
+        if (appHeaderEl) {
+          appHeaderEl.classList.toggle('hidden', isFs);
+        }
         document.getElementById('iconFsExpand').classList.toggle('hidden', isFs);
         document.getElementById('iconFsCompress').classList.toggle('hidden', !isFs);
         const label = isFs ? 'Kilépés a teljes képernyőből' : 'Teljes képernyő';
@@ -7524,30 +7534,36 @@
 
       btnFullscreen.addEventListener('click', async () => {
         try {
-          if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+          if (!isDocumentFullscreen()) {
             const docEl = document.documentElement;
             if (docEl.requestFullscreen) {
               await docEl.requestFullscreen();
             } else if (docEl.webkitRequestFullscreen) {
               await docEl.webkitRequestFullscreen();
+            } else if (docEl.mozRequestFullScreen) {
+              await docEl.mozRequestFullScreen();
             }
           } else {
             if (document.exitFullscreen) {
               await document.exitFullscreen();
             } else if (document.webkitExitFullscreen) {
               await document.webkitExitFullscreen();
+            } else if (document.mozCancelFullScreen) {
+              await document.mozCancelFullScreen();
             }
           }
+          updateFullscreenUI();
         } catch (err) {
           showInfoToast('A beágyazott előnézet tiltja a teljes képernyőt – használd az ablak teljes méretű nézetét.');
         }
       });
 
       function updateStickyOffsets() {
-        const headerEl = document.querySelector('header');
+        const headerEl = document.getElementById('appHeader') || document.querySelector('header');
         const tabBarEl = document.getElementById('tabBar');
+        const isFs = isDocumentFullscreen() || document.body.classList.contains('is-fullscreen');
         if (headerEl) {
-          document.documentElement.style.setProperty('--header-h', `${headerEl.offsetHeight}px`);
+          document.documentElement.style.setProperty('--header-h', isFs ? '0px' : `${headerEl.offsetHeight}px`);
         }
         if (tabBarEl) {
           document.documentElement.style.setProperty('--tabbar-h', `${tabBarEl.offsetHeight}px`);
@@ -7556,7 +7572,7 @@
 
       if (typeof ResizeObserver !== 'undefined') {
         const stickyObserver = new ResizeObserver(updateStickyOffsets);
-        const headerEl = document.querySelector('header');
+        const headerEl = document.getElementById('appHeader') || document.querySelector('header');
         const tabBarEl = document.getElementById('tabBar');
         if (headerEl) stickyObserver.observe(headerEl);
         if (tabBarEl) stickyObserver.observe(tabBarEl);
@@ -7564,6 +7580,7 @@
 
       document.addEventListener('fullscreenchange', updateFullscreenUI);
       document.addEventListener('webkitfullscreenchange', updateFullscreenUI);
+      document.addEventListener('mozfullscreenchange', updateFullscreenUI);
       window.addEventListener('resize', () => {
         updateStickyOffsets();
         autoResizeAllTextareas();
