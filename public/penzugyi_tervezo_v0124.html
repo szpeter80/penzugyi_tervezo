@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v123)</title>
+  <title>Pénzügyi Tervező (v124)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -309,9 +309,16 @@
 
         <div id="mainMenuDropdown" role="menu" aria-labelledby="btnMainMenu"
           class="hidden absolute left-0 top-full mt-2 w-64 rounded-xl bg-white text-slate-800 border border-slate-200 shadow-xl ring-1 ring-slate-900/5 py-1.5 z-50">
-          <!-- 1. Alkalmazás megnevezés -->
-          <div class="px-3.5 pt-1.5 pb-2 mb-1 border-b border-slate-100 select-none">
-            <div class="text-sm font-bold tracking-tight text-slate-900">Pénzügyi Tervező</div>
+          <!-- 1. Alkalmazás megnevezés + QR-kód gomb -->
+          <div class="px-3.5 pt-2 pb-2.5 mb-1 border-b border-slate-100 flex items-center justify-between gap-2 select-none">
+            <div class="text-base font-extrabold tracking-tight text-slate-900 leading-tight">Pénzügyi Tervező</div>
+            <button id="btnShowServiceAppQr" type="button" aria-label="QR-kód megjelenítése" title="QR-kód megjelenítése"
+              class="inline-flex items-center justify-center shrink-0 p-1.5 rounded-lg text-slate-800 bg-slate-100 hover:bg-slate-200 hover:text-slate-950 border border-slate-200/90 shadow-2xs transition cursor-pointer">
+              <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5ZM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5ZM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 13.5 9.375v-4.5Z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 6.75h.75v.75h-.75v-.75ZM6.75 16.5h.75v.75h-.75v-.75ZM16.5 6.75h.75v.75h-.75v-.75ZM13.5 13.5h.75v.75h-.75v-.75ZM13.5 19.5h.75v.75h-.75v-.75ZM19.5 13.5h.75v.75h-.75v-.75ZM19.5 19.5h.75v.75h-.75v-.75ZM16.5 16.5h.75v.75h-.75v-.75Z" />
+              </svg>
+            </button>
           </div>
 
           <!-- 2. Fő műveletek -->
@@ -355,7 +362,7 @@
 
           <!-- 3. Program és adat verzió (statikus szöveg) -->
           <div class="mt-1.5 pt-2 pb-1 px-3.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v123</strong></span>
+            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v124</strong></span>
             <span class="mx-1.5 text-slate-300">|</span>
             <span>Adat: <strong id="menuDataVersion" class="font-semibold text-slate-600">v5</strong></span>
           </div>
@@ -1437,7 +1444,6 @@
       <section class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/90 shadow-xs flex flex-col min-h-0 overflow-hidden">
         <div class="px-4 py-2.5 border-b border-slate-100 bg-slate-50/80 flex items-center justify-between shrink-0">
           <div class="flex items-center gap-2">
-            <span class="w-5 h-5 rounded-lg bg-slate-900 text-white text-[11px] font-bold flex items-center justify-center shrink-0">1</span>
             <h2 class="text-xs sm:text-sm font-bold text-slate-800">Hitelfelvétel adatai</h2>
           </div>
         </div>
@@ -1448,13 +1454,52 @@
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2.5">
             <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Hitel paraméterek</div>
 
+            <!-- Vásárlás időpontja (Év + Hónap) -->
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1 min-w-0">
+                <label for="selectPurchaseYear" class="font-semibold text-slate-700 truncate">Vásárlás időpontja</label>
+                <button id="btnTogglePurchaseDateLink" type="button" aria-pressed="true"
+                  title="Összekapcsolja a vásárlás időpontját a Megtakarítás tervező lejárata utáni első hónappal"
+                  aria-label="Vásárlás időpontja kapcsolatának váltása a Megtakarítás tervezővel"
+                  class="no-print inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-700 bg-slate-200/80 hover:bg-slate-200 border border-slate-300/90 shrink-0 transition cursor-pointer">
+                  <svg id="iconPurchaseDateLinked" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+                  </svg>
+                  <svg id="iconPurchaseDateUnlinked" class="w-3 h-3 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4l16 16" />
+                  </svg>
+                </button>
+              </div>
+              <div id="purchaseDateWrap" class="flex items-center gap-1 shrink-0">
+                <select id="selectPurchaseYear" aria-label="Vásárlás éve" disabled
+                  class="bg-slate-100/90 text-slate-800 text-xs font-bold px-2 py-1 rounded-lg border border-slate-200 focus:outline-none tabular-nums cursor-default"></select>
+                <select id="selectPurchaseMonth" aria-label="Vásárlás hónapja" disabled
+                  class="w-14 bg-slate-100/90 text-slate-800 text-xs font-bold px-1.5 py-1 rounded-lg border border-slate-200 focus:outline-none tabular-nums cursor-default"></select>
+              </div>
+            </div>
+
             <!-- Ingatlan vételára (MFt, 1 tizedesjegy) -->
             <div class="flex items-center justify-between gap-2">
-              <label for="inputPrice" class="font-semibold text-slate-700">Ingatlan vételára</label>
-              <div class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2 sm:px-2.5 py-1 focus-within:border-emerald-500 shrink-0">
-                <input id="inputPrice" type="text" inputmode="decimal" value="60,0"
-                  class="w-20 sm:w-24 text-right font-bold text-slate-900 focus:outline-none tabular-nums" />
-                <span class="text-xs text-slate-400 font-semibold shrink-0">MFt</span>
+              <div class="flex items-center gap-1 min-w-0">
+                <label for="inputPrice" class="font-semibold text-slate-700 truncate">Ingatlan vételára</label>
+                <button id="btnTogglePropertyPriceLink" type="button" aria-pressed="true"
+                  title="Összekapcsolja a vételárat a Megtakarítás tervező reális inflációval növelt megtakarítási céljával"
+                  aria-label="Ingatlan vételára kapcsolatának váltása a Megtakarítás tervezővel"
+                  class="no-print inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-700 bg-slate-200/80 hover:bg-slate-200 border border-slate-300/90 shrink-0 transition cursor-pointer">
+                  <svg id="iconPropertyPriceLinked" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+                  </svg>
+                  <svg id="iconPropertyPriceUnlinked" class="w-3 h-3 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4l16 16" />
+                  </svg>
+                </button>
+              </div>
+              <div id="inputPriceWrap" class="flex items-center gap-1.5 bg-slate-100/90 border border-slate-200 rounded-lg px-2 sm:px-2.5 py-1 shrink-0 transition-colors">
+                <input id="inputPrice" type="text" inputmode="decimal" value="0,0" readonly
+                  class="w-20 sm:w-24 bg-transparent text-right font-bold text-slate-900 focus:outline-none tabular-nums cursor-default" />
+                <span class="text-xs text-slate-400 font-semibold shrink-0 select-none">MFt</span>
               </div>
             </div>
 
@@ -1542,8 +1587,8 @@
                 <div class="flex items-center gap-1.5 mb-1">
                   <label for="inputAge" class="text-xs font-semibold text-slate-700 truncate">Életkor vásárláskor</label>
                   <button id="btnToggleAgeLink" type="button" aria-pressed="true"
-                    title="Összekapcsolja a mezőt az Adatok modulban megadott születési dátumból számított életkorral"
-                    aria-label="Vásárláskori életkor kapcsolatának váltása az Adatok modullal"
+                    title="Összekapcsolja a mezőt az Adatok modul születési dátuma és a Vásárlás időpontja alapján számított életkorral"
+                    aria-label="Vásárláskori életkor kapcsolatának váltása az Adatok modullal és a vásárlás időpontjával"
                     class="no-print inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-700 bg-slate-200/80 hover:bg-slate-200 border border-slate-300/90 shrink-0 transition cursor-pointer">
                     <svg id="iconAgeLinked" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
@@ -1644,8 +1689,8 @@
                 Banki belső JTM scoring limit
               </label>
               <div class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 shrink-0">
-                <input id="inputBankJtmBuffer" type="number" min="0" max="60" step="1" value="0"
-                  class="w-16 text-right font-bold text-slate-800 focus:outline-none tabular-nums" />
+                <input id="inputBankJtmBuffer" type="text" inputmode="numeric" maxlength="2" value="0"
+                  class="w-8 text-right font-bold text-slate-800 focus:outline-none tabular-nums" />
                 <span class="text-xs text-slate-400 shrink-0">%</span>
               </div>
             </div>
@@ -1658,7 +1703,6 @@
       <section class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/90 shadow-xs flex flex-col min-h-0 overflow-hidden">
         <div class="px-4 py-2.5 border-b border-slate-100 bg-slate-50/80 flex items-center justify-between gap-2 shrink-0">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="w-5 h-5 rounded-lg bg-slate-900 text-white text-[11px] font-bold flex items-center justify-center shrink-0">2</span>
             <h2 class="text-xs sm:text-sm font-bold text-slate-800 truncate">Járulékos költségek</h2>
           </div>
           <span id="col2HeaderSum" class="font-mono text-xs font-extrabold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-lg border border-sky-200 tabular-nums shrink-0">
@@ -1726,7 +1770,6 @@
       <section class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/90 shadow-xs flex flex-col min-h-0 overflow-hidden">
         <div class="px-4 py-2.5 border-b border-slate-100 bg-slate-50/80 flex items-center justify-between shrink-0">
           <div class="flex items-center gap-2">
-            <span class="w-5 h-5 rounded-lg bg-slate-900 text-white text-[11px] font-bold flex items-center justify-center shrink-0">3</span>
             <h2 title="A jogszabályi korlátok és a bank saját hitelbírálati szempontjai alapján készülő ellenőrzés." class="text-xs sm:text-sm font-bold text-slate-800">Törvényi és banki megfelelőség</h2>
           </div>
           <span id="overallStatusPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-200">
@@ -1736,10 +1779,10 @@
 
         <div class="p-3.5 overflow-y-auto space-y-2.5 text-xs">
 
-          <!-- 1. MNB HFM / LTV szabály (max. 80% fedezeti arány) -->
+          <!-- MNB HFM / LTV szabály (max. 80% fedezeti arány) -->
           <div id="cardHfm" class="p-3 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <div title="HFM/LTV: a hitelösszeg aránya az ingatlan bank által elfogadott fedezeti értékéhez. MNB: Magyar Nemzeti Bank." class="font-bold text-slate-900">1. MNB HFM / LTV szabály (max. 80%)</div>
+              <div title="HFM/LTV: a hitelösszeg aránya az ingatlan bank által elfogadott fedezeti értékéhez. MNB: Magyar Nemzeti Bank." class="font-bold text-slate-900">MNB HFM / LTV szabály (max. 80%)</div>
               <span id="badgeHfm" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-600 text-white">MEGFELEL</span>
             </div>
 
@@ -1762,10 +1805,10 @@
             </p>
           </div>
 
-          <!-- 2. MNB JTM & Banki Scoring -->
+          <!-- MNB JTM & Banki Scoring -->
           <div id="cardJtm" class="p-3 rounded-xl border border-rose-200 bg-rose-50/40 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <div title="JTM: törlesztők aránya az igazolt jövedelemhez. Scoring: a bank saját kockázati értékelése. MNB: Magyar Nemzeti Bank." class="font-bold text-slate-900">2. MNB JTM & Banki Scoring</div>
+              <div title="JTM: törlesztők aránya az igazolt jövedelemhez. Scoring: a bank saját kockázati értékelése. MNB: Magyar Nemzeti Bank." class="font-bold text-slate-900">MNB JTM & Banki Scoring</div>
               <span id="badgeJtm" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white">NEM FELEL MEG</span>
             </div>
 
@@ -1795,10 +1838,10 @@
             </div>
           </div>
 
-          <!-- 3. Életkori korlát a futamidő végén -->
+          <!-- Életkori korlát a futamidő végén -->
           <div id="cardAge" class="p-3 rounded-xl border border-amber-200 bg-amber-50/40 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <div class="font-bold text-slate-900">3. Életkori korlát a futamidő végén</div>
+              <div class="font-bold text-slate-900">Életkori korlát a futamidő végén</div>
               <span id="badgeAge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500 text-white">FIGYELEM</span>
             </div>
             <div class="flex items-center justify-between text-[11px] bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
@@ -1810,10 +1853,10 @@
             </p>
           </div>
 
-          <!-- 4. Valós háztartási Cash-Flow elemzés (készpénzes bevétellel együtt) -->
+          <!-- Valós háztartási Cash-Flow elemzés (készpénzes bevétellel együtt) -->
           <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/80 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <div class="font-bold text-slate-900">4. Valós háztartási Cash-Flow</div>
+              <div class="font-bold text-slate-900">Valós háztartási Cash-Flow</div>
               <span id="badgeCashflow" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800 border border-rose-200">
                 0 eFt/hó
               </span>
@@ -2631,7 +2674,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v123</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v124</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v5</strong></span>
     </div>
@@ -2795,50 +2838,16 @@
         </button>
       </div>
 
-      <!-- 1. elem: Alkalmazás webcíme -->
-      <div class="px-5 py-3.5 border-b border-slate-100 bg-slate-50/50">
-        <div class="text-xs font-semibold text-slate-600 mb-1.5">Alkalmazás webcíme</div>
-        <div class="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2">
-          <a id="serviceMenuAppLink" href="https://szpeter80.github.io/penzugyi_tervezo/" target="_blank" rel="noopener noreferrer"
-            class="min-w-0 flex-1 truncate text-xs font-semibold text-sky-700 hover:text-sky-900 hover:underline focus:outline-none focus-visible:underline"
-            title="Megnyitás új lapon: https://szpeter80.github.io/penzugyi_tervezo/">
-            https://szpeter80.github.io/penzugyi_tervezo/
-          </a>
-          <button id="btnCopyServiceAppLink" type="button" aria-label="Webcím másolása vágólapra"
-            class="inline-flex items-center gap-1.5 shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200/80 transition cursor-pointer">
-            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-            </svg>
-            <span id="btnCopyServiceAppLinkLabel">Másolás</span>
-          </button>
-          <button id="btnShowServiceAppQr" type="button" aria-label="QR-kód megjelenítése" title="QR-kód megjelenítése"
-            class="inline-flex items-center justify-center shrink-0 p-1.5 rounded-lg text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200/80 transition cursor-pointer">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5ZM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5ZM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 13.5 9.375v-4.5Z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 6.75h.75v.75h-.75v-.75ZM6.75 16.5h.75v.75h-.75v-.75ZM16.5 6.75h.75v.75h-.75v-.75ZM13.5 13.5h.75v.75h-.75v-.75ZM13.5 19.5h.75v.75h-.75v-.75ZM19.5 13.5h.75v.75h-.75v-.75ZM19.5 19.5h.75v.75h-.75v-.75ZM16.5 16.5h.75v.75h-.75v-.75Z" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
       <div id="featureFlagsList" class="px-5 py-4 overflow-y-auto divide-y divide-slate-100"></div>
 
       <!-- Utolsó elem: Ügyfél adatok törlése -->
-      <div class="px-5 py-3.5 border-t border-slate-100 flex items-center justify-start">
+      <div class="px-5 py-3.5 border-t border-slate-100 bg-slate-50/50 flex items-center justify-start">
         <button id="btnClearAllData" type="button" aria-label="Ügyfél adatok törlése"
           class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 hover:text-rose-800 border border-rose-200 transition cursor-pointer">
           <svg class="w-3.5 h-3.5 text-rose-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
           </svg>
           <span>Ügyfél adatok törlése</span>
-        </button>
-      </div>
-
-      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
-        <span id="featureFlagsVersionNote" class="text-[11px] font-medium text-slate-500"></span>
-        <button id="btnDoneFeatureFlagsModal" type="button"
-          class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 shadow-xs transition cursor-pointer">
-          Bezárás
         </button>
       </div>
     </div>
@@ -2904,15 +2913,15 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v123), fájlnévben "vxxxx" formátum (v0123)
-      const APP_VERSION_NUM = 123;
+      // Felületen "vX" formátum (v124), fájlnévben "vxxxx" formátum (v0124)
+      const APP_VERSION_NUM = 124;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 5;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'penzugyi_tervezo_state_v123';
-      const LEGACY_STORAGE_KEYS = ['penzugyi_tervezo_state_v122'];
+      const STORAGE_KEY = 'penzugyi_tervezo_state_v124';
+      const LEGACY_STORAGE_KEYS = ['penzugyi_tervezo_state_v123', 'penzugyi_tervezo_state_v122'];
       const TARGET_SAVINGS_EFT = 0; // Kezdeti havi rendszeres befektetés (0 eFt)
       const DEFAULT_SAVINGS_GOAL_NOTE = 'Havi rendszerességű befizetés a hosszú távú megtakarításba';
       const MAX_PERIOD_DIGITS = 5;
@@ -5981,13 +5990,14 @@
               </div>
             </div>
 
-            <!-- Lakáshitel 1. blokk: Hitelfelvétel adatai (felületi sorrendben) -->
+            <!-- Lakáshitel blokk: Hitelfelvétel adatai (felületi sorrendben) -->
             <div data-pdf-block="1" class="pdf-keep-together" style="margin-bottom:10px;box-sizing:border-box;break-inside:avoid;page-break-inside:avoid;">
-              <div style="font-size:11px;font-weight:700;color:#000000;margin-bottom:5px;">1. Hitelfelvétel adatai</div>
+              <div style="font-size:11px;font-weight:700;color:#000000;margin-bottom:5px;">Hitelfelvétel adatai</div>
               <div style="display:flex;width:100%;box-sizing:border-box;font-size:10px;">
                 <div style="flex:58 1 0;min-width:0;box-sizing:border-box;margin-right:7px;border:1px solid #999999;border-radius:6px;padding:7px 9px;background:#ffffff;">
                   <div style="font-weight:700;color:#000000;border-bottom:1px solid #cccccc;padding-bottom:3px;margin-bottom:5px;">Hitel paraméterek</div>
                   <div style="line-height:1.55;color:#333333;">
+                    <div>Vásárlás időpontja: <strong style="color:#000000;">${(ls.purchaseYear && ls.purchaseMonth) ? `${ls.purchaseYear}.${String(ls.purchaseMonth).padStart(2, '0')}` : '—'}</strong></div>
                     <div>Ingatlan vételára: <strong style="color:#000000;">${(Math.round(((Number(ls.propertyPrice) || 0) / 1000000) * 10) / 10).toFixed(1).replace('.', ',')} MFt</strong> | Megtakarítás: <strong style="color:#000000;">${(Math.round(((Number(ls.equityAmount) || 0) / 1000000) * 10) / 10).toFixed(1).replace('.', ',')} MFt</strong></div>
                     <div>A megtakarítással hogy számoljunk?: <strong style="color:#000000;">${escapeHtml(equityModeText)}</strong></div>
                     <div>Maximális hitelösszeg: <strong style="color:#000000;">${fmtFt(m.maxLoanOverall)}</strong> | Szükséges hitelösszeg: <strong style="color:#000000;">${fmtFt(m.loanAmount)}</strong></div>
@@ -6008,11 +6018,11 @@
               </div>
             </div>
 
-            <!-- Lakáshitel 2. blokk: Járulékos költségek -->
+            <!-- Lakáshitel blokk: Járulékos költségek -->
             <div data-pdf-block="1" data-pdf-splittable-table="1" class="pdf-keep-together" style="margin-bottom:10px;border:1px solid #999999;border-radius:6px;overflow:hidden;background:#ffffff;break-inside:avoid;page-break-inside:avoid;">
               <table data-pdf-thead-block="1" style="width:100%;border-collapse:collapse;background:#f3f4f6;border-bottom:1px solid #999999;">
                 <tr>
-                  <td style="padding:6px 9px;font-size:11px;font-weight:700;color:#000000;">2. Járulékos költségek</td>
+                  <td style="padding:6px 9px;font-size:11px;font-weight:700;color:#000000;">Járulékos költségek</td>
                   <td style="padding:6px 9px;font-size:10.5px;font-weight:700;color:#000000;text-align:right;">Összesen: ${formatEft(Math.round(m.totalOneOffAll / 1000))}</td>
                 </tr>
               </table>
@@ -6036,15 +6046,15 @@
               </table>
             </div>
 
-            <!-- Lakáshitel 3. blokk: Törvényi és banki megfelelőség -->
+            <!-- Lakáshitel blokk: Törvényi és banki megfelelőség -->
             <div data-pdf-block="1" class="pdf-keep-together" style="margin-bottom:12px;box-sizing:border-box;break-inside:avoid;page-break-inside:avoid;">
               <div style="font-size:11px;font-weight:700;color:#000000;margin-bottom:5px;">
-                3. Törvényi és banki megfelelőség – <span style="border:1px solid #000000;border-radius:4px;padding:1px 6px;font-size:9.5px;">${escapeHtml(m.overallStatusText)}</span>
+                Törvényi és banki megfelelőség – <span style="border:1px solid #000000;border-radius:4px;padding:1px 6px;font-size:9.5px;">${escapeHtml(m.overallStatusText)}</span>
               </div>
               <div style="display:flex;width:100%;box-sizing:border-box;font-size:10px;margin-bottom:7px;">
                 <div style="flex:1 1 0;min-width:0;box-sizing:border-box;margin-right:7px;border:1px solid #999999;border-radius:6px;padding:7px 9px;background:#ffffff;">
                   <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cccccc;padding-bottom:3px;margin-bottom:5px;">
-                    <strong style="color:#000000;">1. MNB HFM / LTV szabály (max. 80%)</strong>
+                    <strong style="color:#000000;">MNB HFM / LTV szabály (max. 80%)</strong>
                     <span style="border:1px solid #111111;border-radius:3px;padding:0.5px 5px;font-size:8.5px;font-weight:700;color:#000000;">${escapeHtml(m.hfmBadgeText)}</span>
                   </div>
                   <div style="line-height:1.5;color:#333333;">
@@ -6055,7 +6065,7 @@
                 </div>
                 <div style="flex:1 1 0;min-width:0;box-sizing:border-box;margin-right:0;border:1px solid #999999;border-radius:6px;padding:7px 9px;background:#ffffff;">
                   <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cccccc;padding-bottom:3px;margin-bottom:5px;">
-                    <strong style="color:#000000;">2. MNB JTM &amp; Banki Scoring</strong>
+                    <strong style="color:#000000;">MNB JTM &amp; Banki Scoring</strong>
                     <span style="border:1px solid #111111;border-radius:3px;padding:0.5px 5px;font-size:8.5px;font-weight:700;color:#000000;">${escapeHtml(m.jtmBadgeText)}</span>
                   </div>
                   <div style="line-height:1.5;color:#333333;">
@@ -6068,7 +6078,7 @@
               <div style="display:flex;width:100%;box-sizing:border-box;font-size:10px;margin-bottom:0;">
                 <div style="flex:1 1 0;min-width:0;box-sizing:border-box;margin-right:7px;border:1px solid #999999;border-radius:6px;padding:7px 9px;background:#ffffff;">
                   <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cccccc;padding-bottom:3px;margin-bottom:5px;">
-                    <strong style="color:#000000;">3. Életkori korlát a futamidő végén</strong>
+                    <strong style="color:#000000;">Életkori korlát a futamidő végén</strong>
                     <span style="border:1px solid #111111;border-radius:3px;padding:0.5px 5px;font-size:8.5px;font-weight:700;color:#000000;">${escapeHtml(m.ageBadgeText)}</span>
                   </div>
                   <div style="line-height:1.5;color:#333333;">
@@ -6078,7 +6088,7 @@
                 </div>
                 <div style="flex:1 1 0;min-width:0;box-sizing:border-box;margin-right:0;border:1px solid #999999;border-radius:6px;padding:7px 9px;background:#ffffff;">
                   <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cccccc;padding-bottom:3px;margin-bottom:5px;">
-                    <strong style="color:#000000;">4. Valós háztartási Cash-Flow</strong>
+                    <strong style="color:#000000;">Valós háztartási Cash-Flow</strong>
                     <span style="border:1px solid #000000;border-radius:3px;padding:0.5px 5px;font-size:9px;font-weight:700;color:#000000;">${fmtSignedFt(Math.round(m.netRealCashflow / 1000), ' eFt/hó')}</span>
                   </div>
                   <div style="line-height:1.5;color:#333333;">
@@ -7187,19 +7197,23 @@
             ]
           });
 
-          // 1. Hitelfelvétel adatai
+          // Hitelfelvétel adatai
           const propMft = (Math.round(((Number(ls.propertyPrice) || 0) / 1000000) * 10) / 10).toFixed(1).replace('.', ',');
           const eqMft = (Math.round(((Number(ls.equityAmount) || 0) / 1000000) * 10) / 10).toFixed(1).replace('.', ',');
+          const purchaseDatePdf = (ls.purchaseYear && ls.purchaseMonth)
+            ? `${ls.purchaseYear}.${String(ls.purchaseMonth).padStart(2, '0')}`
+            : '—';
           content.push({
             unbreakable: true,
             margin: [0, 0, 0, 8],
             stack: [
-              { text: '1. Hitelfelvétel adatai', fontSize: 8.8, bold: true, color: '#000000', margin: [0, 0, 0, 4] },
+              { text: 'Hitelfelvétel adatai', fontSize: 8.8, bold: true, color: '#000000', margin: [0, 0, 0, 4] },
               buildEqualHeightCardRow([
                 {
                   fontSize: 7.6,
                   stack: [
                     { text: 'Hitel paraméterek', fontSize: 8, bold: true, color: '#000000', margin: [0, 0, 0, 4] },
+                    { text: [{ text: 'Vásárlás időpontja: ', color: '#333333' }, { text: purchaseDatePdf, bold: true }], margin: [0, 0, 0, 2] },
                     { text: [{ text: 'Ingatlan vételára: ', color: '#333333' }, { text: `${propMft} MFt`, bold: true }, { text: '  |  Megtakarítás: ', color: '#333333' }, { text: `${eqMft} MFt`, bold: true }], margin: [0, 0, 0, 2] },
                     { text: [{ text: 'A megtakarítással hogy számoljunk?: ', color: '#333333' }, { text: equityModeText, bold: true }], margin: [0, 0, 0, 2] },
                     { text: [{ text: 'Maximális hitelösszeg: ', color: '#333333' }, { text: fmtFt(m.maxLoanOverall), bold: true }, { text: '  |  Szükséges hitelösszeg: ', color: '#333333' }, { text: fmtFt(m.loanAmount), bold: true }], margin: [0, 0, 0, 2] },
@@ -7218,14 +7232,14 @@
                     { text: [{ text: 'Banki belső JTM limit: ', color: '#333333' }, { text: `${m.bankJtmLimitPct}%`, bold: true }] }
                   ]
                 }
-              ], ['58%', '*'], { minHeight: 76, margin: [0, 0, 0, 0] })
+              ], ['58%', '*'], { minHeight: 82, margin: [0, 0, 0, 0] })
             ]
           });
 
-          // 2. Járulékos költségek tábla
+          // Járulékos költségek tábla
           const oneOffTableBody = [
             [
-              { text: '2. Járulékos költségek', colSpan: 2, bold: true, fontSize: 8.8, color: '#000000', fillColor: '#f3f4f6' }, {},
+              { text: 'Járulékos költségek', colSpan: 2, bold: true, fontSize: 8.8, color: '#000000', fillColor: '#f3f4f6' }, {},
               { text: `Összesen: ${formatEft(Math.round(m.totalOneOffAll / 1000))}`, colSpan: 2, bold: true, fontSize: 8.3, color: '#000000', alignment: 'right', fillColor: '#f3f4f6' }, {}
             ],
             [
@@ -7278,7 +7292,7 @@
             layout: dataTableLayout
           });
 
-          // 3. Törvényi és banki megfelelőség (soronként azonos dinamikus magasságú kártyák)
+          // Törvényi és banki megfelelőség (soronként azonos dinamikus magasságú kártyák)
           const ruleBoxCell = (title, badgeText, bodyLines) => ({
             stack: [
               {
@@ -7296,25 +7310,25 @@
             unbreakable: true,
             margin: [0, 0, 0, 6],
             stack: [
-              { text: `3. Törvényi és banki megfelelőség – ${m.overallStatusText}`, fontSize: 8.8, bold: true, color: '#000000', margin: [0, 0, 0, 4] },
+              { text: `Törvényi és banki megfelelőség – ${m.overallStatusText}`, fontSize: 8.8, bold: true, color: '#000000', margin: [0, 0, 0, 4] },
               buildEqualHeightCardRow([
-                ruleBoxCell('1. MNB HFM / LTV szabály (max. 80%)', m.hfmBadgeText, [
+                ruleBoxCell('MNB HFM / LTV szabály (max. 80%)', m.hfmBadgeText, [
                   { text: [{ text: 'Vételár LTV: ', color: '#333333' }, { text: fmtPct1(m.ltvPricePct), bold: true }, { text: `  |  HBÉ LTV (${100 - m.hbeDiscount}%): `, color: '#333333' }, { text: fmtPct1(m.ltvAppraisedPct), bold: true }], fontSize: 7.4, margin: [0, 0, 0, 1.5] },
                   { text: [{ text: 'Max. hitel (80%): ', color: '#333333' }, { text: formatEft(Math.round(m.maxLoanHfm / 1000)), bold: true }], fontSize: 7.4, margin: [0, 0, 0, 2] },
                   { text: m.hfmDescText || '', fontSize: 7.2, color: '#333333' }
                 ]),
-                ruleBoxCell('2. MNB JTM & Banki Scoring', m.jtmBadgeText, [
+                ruleBoxCell('MNB JTM & Banki Scoring', m.jtmBadgeText, [
                   { text: [{ text: 'Igazolt JTM: ', color: '#333333' }, { text: dispJtm, bold: true }, { text: '  |  MNB limit: ', color: '#333333' }, { text: `${fmtPct1(m.mnbJtmLimitPct)} (Banki: ${m.bankJtmLimitPct}%)`, bold: true }], fontSize: 7.4, margin: [0, 0, 0, 1.5] },
                   { text: [{ text: 'Igazolt bérrel max. hitel: ', color: '#333333' }, { text: formatEft(Math.round(m.maxLoanCurrentIncome / 1000)), bold: true }], fontSize: 7.4, margin: [0, 0, 0, 1.5] },
                   { text: [{ text: `Szükséges nettó bér (MNB ${m.mnbJtmLimitPct}% / Banki ${m.bankJtmLimitPct}%): `, color: '#333333' }, { text: `${formatEft(Math.round(m.reqIncomeMnb / 1000))} / ${formatEft(Math.round(m.reqIncomeBank / 1000))}`, bold: true }], fontSize: 7.4 }
                 ])
               ], ['*', '*'], { minHeight: 60, margin: [0, 0, 0, 6] }),
               buildEqualHeightCardRow([
-                ruleBoxCell('3. Életkori korlát a futamidő végén', m.ageBadgeText, [
+                ruleBoxCell('Életkori korlát a futamidő végén', m.ageBadgeText, [
                   { text: [{ text: 'Vásárláskor: ', color: '#333333' }, { text: m.hasAge ? `${m.age} év` : '—', bold: true }, { text: ' + ', color: '#333333' }, { text: `${ls.termYears} év`, bold: true }, { text: ' → Lejáratkor: ', color: '#333333' }, { text: m.hasAge ? `${m.maturityAge} év` : '—', bold: true }], fontSize: 7.4, margin: [0, 0, 0, 2] },
                   { text: m.ageDescText || '', fontSize: 7.2, color: '#333333' }
                 ]),
-                ruleBoxCell('4. Valós háztartási Cash-Flow', fmtSignedFt(Math.round(m.netRealCashflow / 1000), ' eFt/hó'), [
+                ruleBoxCell('Valós háztartási Cash-Flow', fmtSignedFt(Math.round(m.netRealCashflow / 1000), ' eFt/hó'), [
                   { text: [{ text: 'Összes bevétel (hivatalos + készpénz): ', color: '#333333' }, { text: `+${formatEft(Math.round(m.totalRealIncome / 1000))}`, bold: true }], fontSize: 7.3, margin: [0, 0, 0, 1] },
                   { text: [{ text: 'Meglévő kiadások: ', color: '#333333' }, { text: `−${formatEft(Math.round(m.livingExp / 1000))}`, bold: true }, { text: '  |  Új hiteltörlesztő: ', color: '#333333' }, { text: `−${formatEft(Math.round(m.monthlyInstallment / 1000))}`, bold: true }], fontSize: 7.3, margin: [0, 0, 0, 1] },
                   { text: [{ text: 'Ingatlan biztosítás: ', color: '#333333' }, { text: `−${formatEft(Math.round(m.monthlyExtra / 1000))}`, bold: true }, ...(m.dutyMonthly12 > 0 ? [{ text: '  |  1. évi NAV illeték: ', color: '#333333' }, { text: `−${formatEft(Math.round(m.dutyMonthly12 / 1000))}`, bold: true }] : [])], fontSize: 7.3, margin: [0, 0, 0, 2] },
@@ -9795,7 +9809,10 @@
       if (window.HitelModule && typeof window.HitelModule.syncFromSavings === 'function') {
         const realSeries = latestSimData && Array.isArray(latestSimData.realisticTargetSeries) ? latestSimData.realisticTargetSeries : [];
         const finalRealTargetFt = realSeries.length > 0 ? realSeries[realSeries.length - 1] : 0;
-        window.HitelModule.syncFromSavings(finalRealTargetFt);
+        window.HitelModule.syncFromSavings(finalRealTargetFt, {
+          endYear: state.endYear,
+          endMonth: state.endMonth
+        });
       }
     }
 
@@ -10470,6 +10487,12 @@
         const lastVal = series.length > 0 ? series[series.length - 1] : 0;
         return Math.max(0, Number(lastVal) || 0);
       },
+      getEndYearMonth: function() {
+        return {
+          year: Number(state.endYear) || new Date().getFullYear(),
+          month: Number(state.endMonth) || (new Date().getMonth() + 1)
+        };
+      },
       getState: function() {
         return {
           clientName: state.clientName,
@@ -10614,9 +10637,15 @@
   const HitelModule = (function () {
       // --- Üres kiindulási állapot ---
       function createBlankState() {
+        const now = new Date();
+        const nextAbs = (now.getFullYear() * 12 + now.getMonth()) + 1;
         return {
           clientName: '',
+          purchaseYear: Math.floor(nextAbs / 12),
+          purchaseMonth: (nextAbs % 12) + 1,
+          purchaseDateLinked: true,
           propertyPrice: 0,
+          propertyPriceLinked: true,
           equityAmount: 0,
           equityLinked: true,
           equityMode: 'pure',
@@ -11325,6 +11354,152 @@
         return Math.round(roundedMft * 1000000);
       }
 
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function addOneMonth(year, month) {
+        const y = Number(year);
+        const m = Number(month);
+        if (!Number.isFinite(y) || !Number.isFinite(m) || y < 1900 || m < 1 || m > 12) {
+          const now = new Date();
+          const abs = (now.getFullYear() * 12 + now.getMonth()) + 1;
+          return { year: Math.floor(abs / 12), month: (abs % 12) + 1 };
+        }
+        return m === 12 ? { year: y + 1, month: 1 } : { year: y, month: m + 1 };
+      }
+
+      function getLinkedPurchaseYearMonth(overrideEnd) {
+        if (overrideEnd && Number.isFinite(Number(overrideEnd.endYear)) && Number.isFinite(Number(overrideEnd.endMonth))) {
+          return addOneMonth(overrideEnd.endYear, overrideEnd.endMonth);
+        }
+        if (window.MegtakaritasModule && typeof window.MegtakaritasModule.getEndYearMonth === 'function') {
+          const end = window.MegtakaritasModule.getEndYearMonth();
+          if (end) return addOneMonth(end.year, end.month);
+        }
+        const now = new Date();
+        return addOneMonth(now.getFullYear(), now.getMonth() + 1);
+      }
+
+      function populatePurchaseDateSelectors() {
+        const yearSel = document.getElementById('selectPurchaseYear');
+        const monthSel = document.getElementById('selectPurchaseMonth');
+        if (!yearSel || !monthSel) return;
+        const curYear = new Date().getFullYear();
+        const stateY = Number(state.purchaseYear) || curYear;
+        const minYear = Math.min(2025, curYear, stateY);
+        const maxYear = Math.max(curYear + 55, stateY + 5);
+        let yearOptions = '';
+        for (let y = minYear; y <= maxYear; y++) {
+          yearOptions += `<option value="${y}">${y}</option>`;
+        }
+        yearSel.innerHTML = yearOptions;
+
+        if (monthSel.options.length !== 12) {
+          let monthOptions = '';
+          for (let m = 1; m <= 12; m++) {
+            monthOptions += `<option value="${m}">${pad2(m)}</option>`;
+          }
+          monthSel.innerHTML = monthOptions;
+        }
+      }
+
+      function syncPurchaseDateSelectors() {
+        const yearSel = document.getElementById('selectPurchaseYear');
+        const monthSel = document.getElementById('selectPurchaseMonth');
+        if (!yearSel || !monthSel) return;
+        const y = Number(state.purchaseYear);
+        const m = Number(state.purchaseMonth);
+        if (Number.isFinite(y) && !yearSel.querySelector(`option[value="${y}"]`)) {
+          populatePurchaseDateSelectors();
+        }
+        if (Number.isFinite(y)) yearSel.value = String(y);
+        if (Number.isFinite(m) && m >= 1 && m <= 12) monthSel.value = String(m);
+      }
+
+      function updatePurchaseDateLinkUI() {
+        const btn = document.getElementById('btnTogglePurchaseDateLink');
+        const iconLinked = document.getElementById('iconPurchaseDateLinked');
+        const iconUnlinked = document.getElementById('iconPurchaseDateUnlinked');
+        const wrapEl = document.getElementById('purchaseDateWrap');
+        const yearSel = document.getElementById('selectPurchaseYear');
+        const monthSel = document.getElementById('selectPurchaseMonth');
+        const isLinked = Boolean(state.purchaseDateLinked);
+
+        if (btn) {
+          btn.setAttribute('aria-pressed', isLinked ? 'true' : 'false');
+          btn.title = 'Összekapcsolja a vásárlás időpontját a Megtakarítás tervező lejárata utáni első hónappal';
+          btn.className = isLinked
+            ? 'no-print inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-700 bg-slate-200/80 hover:bg-slate-200 border border-slate-300/90 shrink-0 transition cursor-pointer'
+            : 'no-print inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-400 bg-white hover:bg-slate-100 hover:text-slate-700 border border-slate-200 hover:border-slate-300 shrink-0 transition cursor-pointer';
+        }
+        if (iconLinked) iconLinked.classList.toggle('hidden', !isLinked);
+        if (iconUnlinked) iconUnlinked.classList.toggle('hidden', isLinked);
+
+        const yearCls = isLinked
+          ? 'bg-slate-100/90 text-slate-800 text-xs font-bold px-2 py-1 rounded-lg border border-slate-200 focus:outline-none tabular-nums cursor-default'
+          : 'bg-white text-slate-900 text-xs font-bold px-2 py-1 rounded-lg border border-slate-300 focus:outline-none focus:border-emerald-500 tabular-nums cursor-pointer';
+        const monthCls = isLinked
+          ? 'w-14 bg-slate-100/90 text-slate-800 text-xs font-bold px-1.5 py-1 rounded-lg border border-slate-200 focus:outline-none tabular-nums cursor-default'
+          : 'w-14 bg-white text-slate-900 text-xs font-bold px-1.5 py-1 rounded-lg border border-slate-300 focus:outline-none focus:border-emerald-500 tabular-nums cursor-pointer';
+
+        if (yearSel) {
+          yearSel.disabled = isLinked;
+          yearSel.className = yearCls;
+        }
+        if (monthSel) {
+          monthSel.disabled = isLinked;
+          monthSel.className = monthCls;
+        }
+        if (wrapEl) {
+          wrapEl.title = isLinked
+            ? 'A Megtakarítás tervező lejárata utáni első hónaphoz kapcsolva'
+            : '';
+        }
+      }
+
+      function getLinkedPropertyPriceFt(overrideGoalFt) {
+        const rawFt = Number.isFinite(overrideGoalFt)
+          ? Math.max(0, overrideGoalFt)
+          : (window.MegtakaritasModule && typeof window.MegtakaritasModule.getRealisticInflatedGoalFt === 'function'
+              ? window.MegtakaritasModule.getRealisticInflatedGoalFt()
+              : 0);
+        return parseMftToFt(formatMft1(rawFt));
+      }
+
+      function updatePropertyPriceLinkUI() {
+        const btn = document.getElementById('btnTogglePropertyPriceLink');
+        const iconLinked = document.getElementById('iconPropertyPriceLinked');
+        const iconUnlinked = document.getElementById('iconPropertyPriceUnlinked');
+        const wrapEl = document.getElementById('inputPriceWrap');
+        const inputEl = document.getElementById('inputPrice');
+        const isLinked = Boolean(state.propertyPriceLinked);
+
+        if (btn) {
+          btn.setAttribute('aria-pressed', isLinked ? 'true' : 'false');
+          btn.title = 'Összekapcsolja a vételárat a Megtakarítás tervező reális inflációval növelt megtakarítási céljával';
+          btn.className = isLinked
+            ? 'no-print inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-700 bg-slate-200/80 hover:bg-slate-200 border border-slate-300/90 shrink-0 transition cursor-pointer'
+            : 'no-print inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-400 bg-white hover:bg-slate-100 hover:text-slate-700 border border-slate-200 hover:border-slate-300 shrink-0 transition cursor-pointer';
+        }
+        if (iconLinked) iconLinked.classList.toggle('hidden', !isLinked);
+        if (iconUnlinked) iconUnlinked.classList.toggle('hidden', isLinked);
+
+        if (inputEl) {
+          inputEl.readOnly = isLinked;
+          inputEl.setAttribute('aria-readonly', isLinked ? 'true' : 'false');
+          inputEl.className = `w-20 sm:w-24 bg-transparent text-right font-bold text-slate-900 focus:outline-none tabular-nums${isLinked ? ' cursor-default' : ''}`;
+        }
+        if (wrapEl) {
+          wrapEl.className = isLinked
+            ? 'flex items-center gap-1.5 bg-slate-100/90 border border-slate-200 rounded-lg px-2 sm:px-2.5 py-1 shrink-0 transition-colors'
+            : 'flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2 sm:px-2.5 py-1 focus-within:border-emerald-500 shrink-0 transition-colors';
+          wrapEl.title = isLinked
+            ? 'A Megtakarítás tervező reális inflációval növelt megtakarítási céljához kapcsolva'
+            : '';
+        }
+      }
+
       function getLinkedSavingsEquityFt(overrideSavingsFt) {
         const rawFt = Number.isFinite(overrideSavingsFt)
           ? Math.max(0, overrideSavingsFt)
@@ -11368,7 +11543,13 @@
       }
 
       function getLinkedClientAge() {
-        const age = calculateAge(clientData && clientData.birthDate);
+        const birthDate = clientData && clientData.birthDate;
+        if (!birthDate) return 0;
+        const pYear = Number(state.purchaseYear) || 0;
+        const pMonth = Number(state.purchaseMonth) || 0;
+        const age = (pYear > 0 && pMonth >= 1 && pMonth <= 12)
+          ? calculateAgeAtYearMonth(birthDate, pYear, pMonth)
+          : calculateAge(birthDate);
         return age !== null ? Math.min(85, Math.max(0, age)) : 0;
       }
 
@@ -11382,7 +11563,7 @@
 
         if (btn) {
           btn.setAttribute('aria-pressed', isLinked ? 'true' : 'false');
-          btn.title = 'Összekapcsolja a mezőt az Adatok modulban megadott születési dátumból számított életkorral';
+          btn.title = 'Összekapcsolja a mezőt az Adatok modul születési dátuma és a Vásárlás időpontja alapján számított életkorral';
           btn.className = isLinked
             ? 'no-print inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-700 bg-slate-200/80 hover:bg-slate-200 border border-slate-300/90 shrink-0 transition cursor-pointer'
             : 'no-print inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-400 bg-white hover:bg-slate-100 hover:text-slate-700 border border-slate-200 hover:border-slate-300 shrink-0 transition cursor-pointer';
@@ -11400,14 +11581,17 @@
             ? 'flex items-center bg-slate-100/90 border border-slate-200 rounded-lg px-2.5 py-0.5 shrink-0 transition-colors'
             : 'flex items-center bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 focus-within:border-emerald-500 shrink-0 transition-colors';
           wrapEl.title = isLinked
-            ? 'Az Adatok modul születési dátumához kapcsolva'
+            ? 'Az Adatok modul születési dátumához és a Vásárlás időpontjához kapcsolva'
             : '';
         }
       }
 
       // --- Bemeneti mezők és csúszkák szinkronizálása az állapotból ---
       function syncInputsFromState() {
+        syncPurchaseDateSelectors();
+        updatePurchaseDateLinkUI();
         document.getElementById('inputPrice').value = formatMft1(state.propertyPrice);
+        updatePropertyPriceLinkUI();
         document.getElementById('inputEquity').value = formatMft1(state.equityAmount);
         updateEquityLinkUI();
 
@@ -11439,7 +11623,7 @@
         document.getElementById('inputOfficialIncome').value = String(ftToEftClamped(state.officialIncome, MAX_INCOME_EFT));
         document.getElementById('inputCashIncome').value = String(ftToEftClamped(state.cashIncome, MAX_INCOME_EFT));
         document.getElementById('inputLivingExpenses').value = String(ftToEftClamped(state.livingExpenses, MAX_INCOME_EFT));
-        document.getElementById('inputBankJtmBuffer').value = state.bankJtmBufferPct;
+        document.getElementById('inputBankJtmBuffer').value = String(Math.min(70, Math.max(0, Math.round(Number(state.bankJtmBufferPct) || 0))));
 
         const toggleExtra = document.getElementById('toggleMonthlyExtra');
         const dotExtra = toggleExtra.querySelector('span');
@@ -11453,18 +11637,78 @@
 
       // --- Eseménykezelők bekötése ---
       function bindEvents() {
+        const selectPurchaseYear = document.getElementById('selectPurchaseYear');
+        const selectPurchaseMonth = document.getElementById('selectPurchaseMonth');
+        const handlePurchaseDateManualChange = () => {
+          if (state.purchaseDateLinked) return;
+          const y = parseInt(selectPurchaseYear.value, 10);
+          const m = parseInt(selectPurchaseMonth.value, 10);
+          if (Number.isFinite(y)) state.purchaseYear = y;
+          if (Number.isFinite(m) && m >= 1 && m <= 12) state.purchaseMonth = m;
+          if (state.buyerAgeLinked) {
+            state.buyerAge = getLinkedClientAge();
+            const ageInput = document.getElementById('inputAge');
+            if (ageInput) ageInput.value = state.buyerAge !== '' && state.buyerAge !== null ? state.buyerAge : '';
+          }
+          recalculate();
+        };
+        if (selectPurchaseYear) selectPurchaseYear.addEventListener('change', handlePurchaseDateManualChange);
+        if (selectPurchaseMonth) selectPurchaseMonth.addEventListener('change', handlePurchaseDateManualChange);
+
+        const btnTogglePurchaseDateLink = document.getElementById('btnTogglePurchaseDateLink');
+        if (btnTogglePurchaseDateLink) {
+          btnTogglePurchaseDateLink.addEventListener('click', () => {
+            state.purchaseDateLinked = !state.purchaseDateLinked;
+            if (state.purchaseDateLinked) {
+              const linkedDate = getLinkedPurchaseYearMonth();
+              state.purchaseYear = linkedDate.year;
+              state.purchaseMonth = linkedDate.month;
+              if (state.buyerAgeLinked) {
+                state.buyerAge = getLinkedClientAge();
+              }
+              syncInputsFromState();
+              recalculate();
+            } else {
+              updatePurchaseDateLinkUI();
+              saveState();
+              if (selectPurchaseYear) selectPurchaseYear.focus();
+            }
+          });
+        }
+
         const inputPrice = document.getElementById('inputPrice');
         inputPrice.addEventListener('input', () => {
+          if (state.propertyPriceLinked) return;
           state.propertyPrice = parseMftToFt(inputPrice.value);
           renderOneOffCosts();
           recalculate();
         });
         inputPrice.addEventListener('change', () => {
+          if (state.propertyPriceLinked) return;
           state.propertyPrice = parseMftToFt(inputPrice.value);
           inputPrice.value = formatMft1(state.propertyPrice);
           renderOneOffCosts();
           recalculate();
         });
+
+        const btnTogglePropertyPriceLink = document.getElementById('btnTogglePropertyPriceLink');
+        if (btnTogglePropertyPriceLink) {
+          btnTogglePropertyPriceLink.addEventListener('click', () => {
+            state.propertyPriceLinked = !state.propertyPriceLinked;
+            if (state.propertyPriceLinked) {
+              state.propertyPrice = getLinkedPropertyPriceFt();
+              syncInputsFromState();
+              recalculate();
+            } else {
+              updatePropertyPriceLinkUI();
+              saveState();
+              if (inputPrice) {
+                inputPrice.focus();
+                inputPrice.select();
+              }
+            }
+          });
+        }
 
         const inputEquity = document.getElementById('inputEquity');
         inputEquity.addEventListener('input', () => {
@@ -11614,8 +11858,20 @@
           recalculate();
         });
 
-        document.getElementById('inputBankJtmBuffer').addEventListener('input', (e) => {
-          state.bankJtmBufferPct = Math.min(70, Math.max(0, Number(e.target.value) || 0));
+        const inputBankJtmBuffer = document.getElementById('inputBankJtmBuffer');
+        inputBankJtmBuffer.addEventListener('input', () => {
+          const digits = String(inputBankJtmBuffer.value || '').replace(/\D/g, '').slice(0, 2);
+          const num = Math.min(70, Math.max(0, parseInt(digits, 10) || 0));
+          const nextDisplay = digits === '' ? '' : String(num);
+          if (inputBankJtmBuffer.value !== nextDisplay) inputBankJtmBuffer.value = nextDisplay;
+          state.bankJtmBufferPct = num;
+          recalculate();
+        });
+        inputBankJtmBuffer.addEventListener('change', () => {
+          const digits = String(inputBankJtmBuffer.value || '').replace(/\D/g, '').slice(0, 2);
+          const num = Math.min(70, Math.max(0, parseInt(digits, 10) || 0));
+          state.bankJtmBufferPct = num;
+          inputBankJtmBuffer.value = String(num);
           recalculate();
         });
 
@@ -11733,7 +11989,16 @@
     return {
       init: function() {
         try {
+          populatePurchaseDateSelectors();
           bindEvents();
+          if (state.purchaseDateLinked) {
+            const linkedDate = getLinkedPurchaseYearMonth();
+            state.purchaseYear = linkedDate.year;
+            state.purchaseMonth = linkedDate.month;
+          }
+          if (state.propertyPriceLinked) {
+            state.propertyPrice = getLinkedPropertyPriceFt();
+          }
           if (state.equityLinked) {
             state.equityAmount = getLinkedSavingsEquityFt();
           }
@@ -11764,26 +12029,69 @@
           recalculate();
         }
       },
-      syncFromSavings: function(overrideSavingsFt) {
+      syncFromSavings: function(overrideSavingsFt, overrideSavingsEnd) {
         if (!isInitialized) return;
-        const targetFt = getLinkedSavingsEquityFt(overrideSavingsFt);
-        let changed = false;
-        if (state.equityLinked && state.equityAmount !== targetFt) {
-          state.equityAmount = targetFt;
-          changed = true;
+        const targetPriceFt = getLinkedPropertyPriceFt(overrideSavingsFt);
+        const targetEquityFt = getLinkedSavingsEquityFt(overrideSavingsFt);
+        const targetPurchaseDate = getLinkedPurchaseYearMonth(overrideSavingsEnd);
+        let priceChanged = false;
+        let equityChanged = false;
+        let dateChanged = false;
+        let ageChanged = false;
+
+        if (state.propertyPriceLinked && state.propertyPrice !== targetPriceFt) {
+          state.propertyPrice = targetPriceFt;
+          priceChanged = true;
+        }
+        if (state.equityLinked && state.equityAmount !== targetEquityFt) {
+          state.equityAmount = targetEquityFt;
+          equityChanged = true;
+        }
+        if (state.purchaseDateLinked && (Number(state.purchaseYear) !== targetPurchaseDate.year || Number(state.purchaseMonth) !== targetPurchaseDate.month)) {
+          state.purchaseYear = targetPurchaseDate.year;
+          state.purchaseMonth = targetPurchaseDate.month;
+          dateChanged = true;
+        }
+        if (dateChanged && state.buyerAgeLinked) {
+          const nextAge = getLinkedClientAge();
+          if (Number(state.buyerAge || 0) !== nextAge) {
+            state.buyerAge = nextAge;
+            ageChanged = true;
+          }
+        }
+
+        const inputPrice = document.getElementById('inputPrice');
+        if (priceChanged && inputPrice) {
+          inputPrice.value = formatMft1(state.propertyPrice);
         }
         const inputEquity = document.getElementById('inputEquity');
-        if (changed && inputEquity) {
+        if (equityChanged && inputEquity) {
           inputEquity.value = formatMft1(state.equityAmount);
         }
+        if (dateChanged) {
+          syncPurchaseDateSelectors();
+        }
+        const ageInput = document.getElementById('inputAge');
+        if (ageChanged && ageInput) {
+          ageInput.value = state.buyerAge !== '' && state.buyerAge !== null ? state.buyerAge : '';
+        }
+
+        updatePropertyPriceLinkUI();
         updateEquityLinkUI();
-        if (changed) {
+        updatePurchaseDateLinkUI();
+        updateAgeLinkUI();
+
+        if (priceChanged) {
+          renderOneOffCosts();
+        }
+        if (priceChanged || equityChanged || dateChanged || ageChanged) {
           recalculate();
         }
       },
       applyTransferFromSavings: function(payload) {
         if (!payload || typeof payload !== 'object') return;
         if (Number.isFinite(payload.propertyPrice)) {
+          state.propertyPriceLinked = false;
           state.propertyPrice = Math.max(0, Math.round(payload.propertyPrice));
         }
         if (Number.isFinite(payload.equityAmount)) {
@@ -11916,21 +12224,48 @@
         if (!saved) return;
         const blank = createBlankState();
         Object.assign(state, blank, saved);
+
+        const linkedDate = getLinkedPurchaseYearMonth();
+        const hasSavedDate = Number.isFinite(Number(saved.purchaseYear)) && Number.isFinite(Number(saved.purchaseMonth));
+        if (typeof saved.purchaseDateLinked === 'boolean') {
+          state.purchaseDateLinked = saved.purchaseDateLinked;
+        } else if (hasSavedDate) {
+          state.purchaseDateLinked = (Number(saved.purchaseYear) === linkedDate.year && Number(saved.purchaseMonth) === linkedDate.month);
+        } else {
+          state.purchaseDateLinked = true;
+        }
+        if (state.purchaseDateLinked) {
+          state.purchaseYear = linkedDate.year;
+          state.purchaseMonth = linkedDate.month;
+        } else {
+          state.purchaseYear = Number(saved.purchaseYear) || linkedDate.year;
+          state.purchaseMonth = Math.min(12, Math.max(1, Number(saved.purchaseMonth) || linkedDate.month));
+        }
+
+        const linkedPriceFt = getLinkedPropertyPriceFt();
+        if (typeof saved.propertyPriceLinked === 'boolean') {
+          state.propertyPriceLinked = saved.propertyPriceLinked;
+        } else {
+          state.propertyPriceLinked = formatMft1(state.propertyPrice) === formatMft1(linkedPriceFt);
+        }
+        if (state.propertyPriceLinked) {
+          state.propertyPrice = linkedPriceFt;
+        }
+
         const linkedFt = getLinkedSavingsEquityFt();
         if (typeof saved.equityLinked === 'boolean') {
           state.equityLinked = saved.equityLinked;
         } else {
-          // Régi mentés (v114 vagy régebbi): csak akkor marad kapcsolt, ha a két érték egyezik
           state.equityLinked = formatMft1(state.equityAmount) === formatMft1(linkedFt);
         }
         if (state.equityLinked) {
           state.equityAmount = linkedFt;
         }
+
         const linkedAge = getLinkedClientAge();
         if (typeof saved.buyerAgeLinked === 'boolean') {
           state.buyerAgeLinked = saved.buyerAgeLinked;
         } else {
-          // Régi mentés (v119 vagy régebbi): csak akkor marad kapcsolt, ha a két érték egyezik
           const savedAgeNum = state.buyerAge !== '' && state.buyerAge !== null ? Number(state.buyerAge) || 0 : 0;
           state.buyerAgeLinked = savedAgeNum === linkedAge;
         }
@@ -11942,6 +12277,8 @@
         state.cashIncome = ftToEftClamped(state.cashIncome, MAX_INCOME_EFT) * 1000;
         state.livingExpenses = ftToEftClamped(state.livingExpenses, MAX_INCOME_EFT) * 1000;
         state.monthlyExtraAmount = ftToEftClamped(state.monthlyExtraAmount) * 1000;
+        state.bankJtmBufferPct = Math.min(70, Math.max(0, Math.round(Number(state.bankJtmBufferPct) || 0)));
+        populatePurchaseDateSelectors();
         syncInputsFromState();
         renderOneOffCosts();
         recalculate();
@@ -11949,12 +12286,21 @@
       resetState: function() {
         const blank = createBlankState();
         Object.assign(state, blank);
+        if (state.purchaseDateLinked) {
+          const linkedDate = getLinkedPurchaseYearMonth();
+          state.purchaseYear = linkedDate.year;
+          state.purchaseMonth = linkedDate.month;
+        }
+        if (state.propertyPriceLinked) {
+          state.propertyPrice = getLinkedPropertyPriceFt();
+        }
         if (state.equityLinked) {
           state.equityAmount = getLinkedSavingsEquityFt();
         }
         if (state.buyerAgeLinked) {
           state.buyerAge = getLinkedClientAge();
         }
+        populatePurchaseDateSelectors();
         syncInputsFromState();
         renderOneOffCosts();
         recalculate();
@@ -13407,8 +13753,6 @@
 
       function renderFeatureFlagsModalList() {
         const listEl = document.getElementById('featureFlagsList');
-        const verNoteEl = document.getElementById('featureFlagsVersionNote');
-        if (verNoteEl) verNoteEl.textContent = `Program: ${APP_VERSION} | Adat: ${DATA_VERSION}`;
         if (!listEl) return;
         listEl.innerHTML = FEATURE_FLAG_DEFINITIONS.map(def => {
           const checked = isFeatureEnabled(def.key);
@@ -13458,22 +13802,18 @@
       };
 
       (function initFeatureFlagsUI() {
+        const APP_PUBLIC_URL = 'https://szpeter80.github.io/penzugyi_tervezo/';
         const modal = document.getElementById('featureFlagsModal');
         const btnClose = document.getElementById('btnCloseFeatureFlagsModal');
-        const btnDone = document.getElementById('btnDoneFeatureFlagsModal');
         const listEl = document.getElementById('featureFlagsList');
         const btnApplyUpdate = document.getElementById('btnApplyAppUpdate');
         const btnDismissUpdate = document.getElementById('btnDismissAppUpdate');
-        const appLinkEl = document.getElementById('serviceMenuAppLink');
-        const btnCopyAppLink = document.getElementById('btnCopyServiceAppLink');
-        const btnCopyAppLinkLabel = document.getElementById('btnCopyServiceAppLinkLabel');
         const btnShowAppQr = document.getElementById('btnShowServiceAppQr');
         const qrModal = document.getElementById('serviceAppQrModal');
         const btnCloseQrModal = document.getElementById('btnCloseServiceAppQrModal');
         const btnDoneQrModal = document.getElementById('btnDoneServiceAppQrModal');
         const qrContainer = document.getElementById('serviceAppQrContainer');
         const qrUrlTextEl = document.getElementById('serviceAppQrUrlText');
-        let copyFeedbackTimer = null;
 
         // Offline ISO/IEC 18004 (Version 4-M, 33×33) vektoros QR-kód SVG generátor
         function buildQrSvgMarkup(text) {
@@ -13689,7 +14029,7 @@
         }
 
         function openServiceAppQrModal() {
-          const url = (appLinkEl && appLinkEl.href) || 'https://szpeter80.github.io/penzugyi_tervezo/';
+          const url = APP_PUBLIC_URL;
           if (qrContainer) qrContainer.innerHTML = buildQrSvgMarkup(url);
           if (qrUrlTextEl) {
             qrUrlTextEl.href = url;
@@ -13700,43 +14040,6 @@
 
         function closeServiceAppQrModal() {
           if (qrModal) qrModal.classList.add('hidden');
-        }
-
-        function resetCopyLinkFeedback() {
-          if (copyFeedbackTimer) {
-            clearTimeout(copyFeedbackTimer);
-            copyFeedbackTimer = null;
-          }
-          if (btnCopyAppLinkLabel) btnCopyAppLinkLabel.textContent = 'Másolás';
-          if (btnCopyAppLink) {
-            btnCopyAppLink.classList.remove('bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
-            btnCopyAppLink.classList.add('text-slate-700', 'bg-slate-100', 'hover:bg-slate-200', 'border-slate-200/80');
-          }
-        }
-
-        async function copyTextToClipboard(text) {
-          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-            try {
-              await navigator.clipboard.writeText(text);
-              return true;
-            } catch (_) {}
-          }
-          try {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.setAttribute('readonly', '');
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            ta.style.pointerEvents = 'none';
-            document.body.appendChild(ta);
-            ta.focus();
-            ta.select();
-            const ok = document.execCommand('copy');
-            document.body.removeChild(ta);
-            return Boolean(ok);
-          } catch (_) {
-            return false;
-          }
         }
 
         const mainMenuWrap = document.getElementById('mainMenuWrap');
@@ -13785,18 +14088,21 @@
         if (menuActionService) {
           menuActionService.addEventListener('click', () => {
             closeMainMenu();
-            resetCopyLinkFeedback();
             openFeatureFlagsModal();
           });
         }
         if (btnClose) btnClose.addEventListener('click', closeFeatureFlagsModal);
-        if (btnDone) btnDone.addEventListener('click', closeFeatureFlagsModal);
         if (modal) {
           modal.addEventListener('click', (e) => {
             if (e.target === modal) closeFeatureFlagsModal();
           });
         }
-        if (btnShowAppQr) btnShowAppQr.addEventListener('click', openServiceAppQrModal);
+        if (btnShowAppQr) {
+          btnShowAppQr.addEventListener('click', () => {
+            closeMainMenu();
+            openServiceAppQrModal();
+          });
+        }
         if (btnCloseQrModal) btnCloseQrModal.addEventListener('click', closeServiceAppQrModal);
         if (btnDoneQrModal) btnDoneQrModal.addEventListener('click', closeServiceAppQrModal);
         if (qrModal) {
@@ -13826,21 +14132,6 @@
             const key = btn.dataset.featureFlagToggle;
             if (!key) return;
             window.FeatureFlags.setFlag(key, !isFeatureEnabled(key));
-          });
-        }
-        if (btnCopyAppLink && appLinkEl) {
-          btnCopyAppLink.addEventListener('click', async () => {
-            const url = appLinkEl.href || 'https://szpeter80.github.io/penzugyi_tervezo/';
-            const copied = await copyTextToClipboard(url);
-            if (!copied) {
-              showInfoToast('A vágólapra másolás nem sikerült.');
-              return;
-            }
-            if (copyFeedbackTimer) clearTimeout(copyFeedbackTimer);
-            if (btnCopyAppLinkLabel) btnCopyAppLinkLabel.textContent = 'Másolva';
-            btnCopyAppLink.classList.remove('text-slate-700', 'bg-slate-100', 'hover:bg-slate-200', 'border-slate-200/80');
-            btnCopyAppLink.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
-            copyFeedbackTimer = setTimeout(resetCopyLinkFeedback, 2000);
           });
         }
         if (btnApplyUpdate) {
