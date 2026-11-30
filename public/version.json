@@ -1,1 +1,26 @@
-{"version":124,"label":"v124"}
+{
+  "version": 126,
+  "label": "v126",
+  "changelog": [
+    {
+      "version": "v126",
+      "summary": "Ügyfél adatok törlése áthelyezése a hamburger menübe"
+    },
+    {
+      "version": "v125",
+      "summary": "Drag & drop sorrendezés a költségtervezőben"
+    },
+    {
+      "version": "v124",
+      "summary": "Lakáshitel linkelt vételár és vásárlás időpontja, QR a menüben"
+    },
+    {
+      "version": "v123",
+      "summary": "Fix publikált webcím visszaállítása a QR-kódhoz"
+    },
+    {
+      "version": "v122",
+      "summary": "Személyes adatok és helykitöltők adatvédelmi tisztítása"
+    }
+  ]
+}
