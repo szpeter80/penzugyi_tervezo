@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v130)</title>
+  <title>Pénzügyi Tervező (v131)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -450,7 +450,7 @@
 
           <!-- 3. Program és adat verzió (statikus szöveg) -->
           <div class="mt-1.5 pt-2 pb-1 px-3.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v130</strong></span>
+            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v131</strong></span>
             <span class="mx-1.5 text-slate-300">|</span>
             <span>Adat: <strong id="menuDataVersion" class="font-semibold text-slate-600">v5</strong></span>
           </div>
@@ -2065,23 +2065,38 @@
 
       </section>
 
-      <!-- ELSŐ TELJES SZÉLESSÉGŰ BLOKK: JÁRMŰ ADATAI + JSZP BEOLVASÁS -->
+      <!-- JSZP PDF BEOLVASÁSA GOMB (a Jármű törzsadatai blokk felett, mobilon teljes szélességben) -->
+      <div class="no-print flex items-center">
+        <input id="jszpPdfFileInput" type="file" accept=".pdf,application/pdf" class="hidden" />
+        <button id="btnImportJszpPdf" type="button"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-sky-600 hover:bg-sky-700 text-white shadow-2xs transition cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0-4 4m4-4 4 4M4 17v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1" />
+          </svg>
+          <span>JSZP PDF beolvasása</span>
+        </button>
+      </div>
+
+      <!-- ELSŐ TELJES SZÉLESSÉGŰ BLOKK: JÁRMŰ TÖRZSADATAI (ÖSSZECSUKHATÓ) -->
       <section aria-labelledby="headingCarData" class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
         <!-- Blokk fejléc -->
-        <div class="px-4 sm:px-5 py-3.5 bg-slate-900/[0.03] border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3 flex-wrap">
-            <h2 id="headingCarData" class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
-              Jármű adatai
-            </h2>
-            <span id="carBadgePlate" class="hidden px-2.5 py-0.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-800 tracking-wider tabular-nums shadow-2xs"></span>
-            <input id="jszpPdfFileInput" type="file" accept=".pdf,application/pdf" class="hidden" />
-            <button id="btnImportJszpPdf" type="button"
-              class="no-print inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-700 text-white shadow-2xs transition cursor-pointer">
-              <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0-4 4m4-4 4 4M4 17v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1" />
-              </svg>
-              <span>JSZP PDF beolvasása</span>
+        <div id="carMasterDataHeader" class="px-4 sm:px-5 py-3.5 bg-slate-900/[0.03] border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 flex-wrap min-w-0">
+            <button id="btnToggleCarMasterData" type="button" aria-expanded="true" aria-controls="carMasterDataBody"
+              title="Jármű törzsadatai összecsukása"
+              class="inline-flex items-center gap-2 text-left group cursor-pointer focus:outline-none">
+              <span class="no-print p-1 -ml-1 rounded-lg text-slate-500 group-hover:text-slate-900 group-hover:bg-slate-200/70 transition">
+                <svg id="iconToggleCarMasterData" class="w-4 h-4 transform transition-transform duration-200 rotate-0"
+                  fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
+              <h2 id="headingCarData" class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
+                Jármű törzsadatai
+              </h2>
             </button>
+            <span id="carBadgePlate" class="hidden px-2.5 py-0.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-800 tracking-wider tabular-nums shadow-2xs"></span>
+            <span id="carMasterCollapsedSummary" class="hidden text-xs font-medium text-slate-500 truncate"></span>
           </div>
 
           <div class="flex items-center gap-2.5">
@@ -2100,7 +2115,7 @@
         </div>
 
         <!-- Blokk tartalom -->
-        <div class="p-4 sm:p-5 space-y-4">
+        <div id="carMasterDataBody" class="p-4 sm:p-5 space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
             <div>
               <label for="carMake" class="block text-[11px] font-semibold text-slate-600 mb-1">Gyártmány <span class="text-slate-400 font-normal">(D.1)</span></label>
@@ -2721,7 +2736,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v130</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v131</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v5</strong></span>
     </div>
@@ -2888,7 +2903,7 @@
       <div id="featureFlagsList" class="px-5 py-4 overflow-y-auto divide-y divide-slate-100"></div>
 
       <div class="px-5 py-2.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v130</strong></span>
+        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v131</strong></span>
         <span class="mx-1.5 text-slate-300">|</span>
         <span>Adat: <strong id="serviceMenuDataVersion" class="font-semibold text-slate-600">v5</strong></span>
       </div>
@@ -2970,15 +2985,15 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v130), fájlnévben "vxxxx" formátum (v0130)
-      const APP_VERSION_NUM = 130;
+      // Felületen "vX" formátum (v131), fájlnévben "vxxxx" formátum (v0131)
+      const APP_VERSION_NUM = 131;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 5;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'penzugyi_tervezo_state_v130';
-      const LEGACY_STORAGE_KEYS = ['penzugyi_tervezo_state_v129', 'penzugyi_tervezo_state_v128'];
+      const STORAGE_KEY = 'penzugyi_tervezo_state_v131';
+      const LEGACY_STORAGE_KEYS = ['penzugyi_tervezo_state_v130', 'penzugyi_tervezo_state_v129'];
       const TARGET_SAVINGS_EFT = 0; // Kezdeti havi rendszeres befektetés (0 eFt)
       const DEFAULT_SAVINGS_GOAL_NOTE = 'Havi rendszerességű befizetés a hosszú távú megtakarításba';
       const MAX_PERIOD_DIGITS = 5;
@@ -6787,7 +6802,7 @@
                   </div>
                 </div>
                 <div data-pdf-block="1" class="pdf-keep-together" style="margin-bottom:10px;break-inside:avoid;page-break-inside:avoid;">
-                  <div style="font-size:11px;font-weight:700;color:#000000;margin-bottom:4px;">Jármű alapadatai – ${escapeHtml(vehTitle)}${escapeHtml(plateTag)}</div>
+                  <div style="font-size:11px;font-weight:700;color:#000000;margin-bottom:4px;">Jármű törzsadatai – ${escapeHtml(vehTitle)}${escapeHtml(plateTag)}</div>
                   <table style="width:100%;border-collapse:collapse;font-size:10px;border:1px solid #888888;">
                     <tr>
                       <td style="padding:5px 7px;background:#f5f5f5;border:1px solid #cccccc;width:19%;color:#333333;">Gyártási év</td>
@@ -7944,7 +7959,7 @@
             unbreakable: true,
             margin: [0, 0, 0, 8],
             stack: [
-              { text: `Jármű alapadatai – ${vehTitle}${plateTag}`, fontSize: 8.6, bold: true, color: '#000000', margin: [0, 0, 0, 3] },
+              { text: `Jármű törzsadatai – ${vehTitle}${plateTag}`, fontSize: 8.6, bold: true, color: '#000000', margin: [0, 0, 0, 3] },
               {
                 fontSize: 7.6,
                 table: {
@@ -12936,6 +12951,7 @@
 
         const INITIAL_STATE = {
           userTouched: false,
+          masterDataCollapsed: false,
           mode: 'owned', // 'owned' | 'purchase'
           make: '',
           model: '',
@@ -13693,7 +13709,39 @@
           if (el) el.checked = Boolean(checked);
         }
 
+        function syncMasterDataCollapseUI() {
+          const isCollapsed = Boolean(state.masterDataCollapsed);
+          const bodyEl = document.getElementById('carMasterDataBody');
+          const headerEl = document.getElementById('carMasterDataHeader');
+          const btnEl = document.getElementById('btnToggleCarMasterData');
+          const iconEl = document.getElementById('iconToggleCarMasterData');
+          const summaryEl = document.getElementById('carMasterCollapsedSummary');
+          if (bodyEl) bodyEl.classList.toggle('hidden', isCollapsed);
+          if (headerEl) {
+            headerEl.classList.toggle('border-b', !isCollapsed);
+            headerEl.classList.toggle('border-slate-200', !isCollapsed);
+          }
+          if (btnEl) {
+            btnEl.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+            btnEl.title = isCollapsed ? 'Jármű törzsadatai kinyitása' : 'Jármű törzsadatai összecsukása';
+          }
+          if (iconEl) {
+            iconEl.classList.toggle('-rotate-90', isCollapsed);
+            iconEl.classList.toggle('rotate-0', !isCollapsed);
+          }
+          if (summaryEl) {
+            const titleParts = [state.make, state.model].map(v => String(v || '').trim()).filter(Boolean);
+            const yr = parseInt(state.year, 10) || 0;
+            const summaryText = titleParts.length > 0
+              ? (yr > 0 ? `${titleParts.join(' ')} (${yr})` : titleParts.join(' '))
+              : (yr > 0 ? `${yr}` : '');
+            summaryEl.textContent = summaryText;
+            summaryEl.classList.toggle('hidden', !isCollapsed || !summaryText);
+          }
+        }
+
         function syncInputsFromState() {
+          syncMasterDataCollapseUI();
           // Üzemmód gombok
           const isPurch = state.mode === 'purchase';
           document.querySelectorAll('#panel-gepjarmu .car-mode-btn').forEach(btn => {
@@ -13810,6 +13858,7 @@
             plateBadge.textContent = p;
             plateBadge.classList.toggle('hidden', !p);
           }
+          syncMasterDataCollapseUI();
           const kw = Math.max(0, parseInt(state.powerKw, 10) || 0);
           setText('carPowerHpHint', kw > 0 ? `≈ ${Math.round(kw * 1.3596)} LE` : '— LE');
           setText('carDerivedVignetteCat', m.vignetteCategory);
@@ -13926,6 +13975,16 @@
           init: function () {
             if (initialized) return;
             initialized = true;
+
+            // Jármű törzsadatai blokk összecsukása / kinyitása
+            const btnToggleMaster = document.getElementById('btnToggleCarMasterData');
+            if (btnToggleMaster) {
+              btnToggleMaster.addEventListener('click', () => {
+                state.masterDataCollapsed = !state.masterDataCollapsed;
+                syncMasterDataCollapseUI();
+                saveState();
+              });
+            }
 
             // Üzemmód váltó
             document.querySelectorAll('#panel-gepjarmu .car-mode-btn').forEach(btn => {
@@ -14274,6 +14333,12 @@
       }
 
       const EMBEDDED_CHANGELOG = [
+        {
+          version: 'v131',
+          releasedAt: '2026-11-30T18:54:18+01:00',
+          timezone: 'Europe/Budapest',
+          summary: 'Összecsukható Jármű törzsadatai blokk és külön JSZP beolvasás gomb felette'
+        },
         {
           version: 'v130',
           releasedAt: '2026-11-30T13:53:00+01:00',

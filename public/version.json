@@ -1,7 +1,13 @@
 {
-  "version": 130,
-  "label": "v130",
+  "version": 131,
+  "label": "v131",
   "changelog": [
+    {
+      "version": "v131",
+      "releasedAt": "2026-11-30T18:54:18+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Összecsukható Jármű törzsadatai blokk és külön JSZP beolvasás gomb felette"
+    },
     {
       "version": "v130",
       "releasedAt": "2026-11-30T13:53:00+01:00",
