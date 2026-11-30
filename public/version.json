@@ -1,7 +1,11 @@
 {
-  "version": 126,
-  "label": "v126",
+  "version": 127,
+  "label": "v127",
   "changelog": [
+    {
+      "version": "v127",
+      "summary": "Görgethető mobil modulsor, azonos méretű menügomb, fejléchiba és gépjármű KPI javítás"
+    },
     {
       "version": "v126",
       "summary": "Ügyfél adatok törlése áthelyezése a hamburger menübe"
