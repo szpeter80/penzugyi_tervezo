@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v127)</title>
+  <title>Pénzügyi Tervező (v129)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -129,13 +129,13 @@
       .client-name-in-tabbar {
         display: flex !important;
       }
-      #tabBarList {
+      #tabBarScrollWrap {
         flex: 0 1 auto;
         min-width: 0;
       }
     }
     @media (min-width: 1024px) {
-      #tabBarList {
+      #tabBarScrollWrap {
         flex: 0 0 auto;
       }
     }
@@ -374,12 +374,12 @@
 
   <!-- MODULVÁLASZTÓ SÁV – sötét téma, bal oldalon fix hamburger menü, jobbra mobilon vízszintesen görgethető modulok -->
   <nav id="tabBar" class="tab-bar border-b border-slate-800" aria-label="Modulok">
-    <div class="max-w-[1640px] mx-auto px-2 sm:px-3 lg:px-6 py-1.5 flex items-stretch gap-1.5">
+    <div class="max-w-[1640px] mx-auto px-2 sm:px-3 lg:px-6 py-1.5 flex items-stretch gap-3">
 
-      <!-- Bal oldali fix hamburger menü (a modulválasztó többi elemével megegyező magasságú és arányú) -->
+      <!-- Bal oldali fix hamburger menü (teljes modulmagasság, keskenyebb ~60%-os szélesség, 2× modultérközzel elválasztva) -->
       <div id="mainMenuWrap" class="relative shrink-0 flex items-stretch no-print">
         <button id="btnMainMenu" type="button" aria-label="Menü" title="Menü" aria-haspopup="menu" aria-expanded="false" aria-controls="mainMenuDropdown"
-          class="inline-flex flex-col lg:flex-row items-center justify-center self-stretch min-w-[68px] sm:min-w-[76px] lg:min-w-0 px-2.5 lg:px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700/80 shadow-xs transition cursor-pointer">
+          class="inline-flex flex-col lg:flex-row items-center justify-center self-stretch min-w-[42px] sm:min-w-[46px] lg:min-w-0 px-2 lg:px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700/80 shadow-xs transition cursor-pointer">
           <svg class="w-5 h-5 lg:w-4 lg:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -450,13 +450,14 @@
 
           <!-- 3. Program és adat verzió (statikus szöveg) -->
           <div class="mt-1.5 pt-2 pb-1 px-3.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v127</strong></span>
+            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v129</strong></span>
             <span class="mx-1.5 text-slate-300">|</span>
             <span>Adat: <strong id="menuDataVersion" class="font-semibold text-slate-600">v5</strong></span>
           </div>
         </div>
       </div>
 
+      <div id="tabBarScrollWrap" class="relative flex-1 min-w-0 flex items-stretch">
       <div id="tabBarList" class="flex-1 min-w-0 flex items-stretch gap-1.5 overflow-x-auto tab-scroll lg:overflow-visible lg:items-center lg:gap-1.5" role="tablist" aria-label="Modulok">
 
         <button type="button" role="tab" id="tab-adatok" aria-selected="true" aria-controls="panel-adatok" title="Adatok"
@@ -504,6 +505,15 @@
           <span data-tab-label class="hidden lg:inline whitespace-nowrap">Lakáshitel kalkulátor</span>
         </button>
 
+      </div>
+      <!-- Vizuális jelző: keskeny, teljes menümagasságú jobbra mutató fast-forward nyilak, ha vannak nem látszó modulok -->
+      <div id="tabBarScrollHintRight" aria-hidden="true"
+        class="hidden lg:hidden pointer-events-none select-none absolute inset-y-0 right-0 z-10 w-6 flex items-center justify-end pr-0.5 bg-gradient-to-l from-[#1e293b] via-[#1e293b]/85 to-transparent">
+        <svg class="w-3.5 h-full py-1 text-slate-200/90" viewBox="0 0 14 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 4L7.5 18L2 32" />
+          <path d="M7.5 4L13 18L7.5 32" />
+        </svg>
+      </div>
       </div>
 
       <!-- Ügyfélnév kijelzés (fekvő és nagyobb nézetekben a modulok sorában, jobbra zárva) -->
@@ -2711,7 +2721,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v127</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v129</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v5</strong></span>
     </div>
@@ -2879,6 +2889,21 @@
     </div>
   </div>
 
+  <!-- VÁLTOZÁSJEGYZÉK MODÁL -->
+  <div id="changelogModal" class="no-print fixed inset-0 z-[60] hidden bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4"
+    role="dialog" aria-modal="true" aria-labelledby="changelogModalTitle">
+    <div class="w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[85vh]">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
+        <h3 id="changelogModalTitle" class="text-base font-bold text-slate-900">Változásjegyzék</h3>
+        <button id="btnCloseChangelogModal" type="button" aria-label="Bezárás"
+          class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition cursor-pointer">
+          ✕
+        </button>
+      </div>
+      <div id="changelogList" class="px-5 py-4 overflow-y-auto divide-y divide-slate-100"></div>
+    </div>
+  </div>
+
   <!-- ALKALMAZÁS QR-KÓD MODÁL (távolról / TV-ről is könnyen beolvasható vektoros SVG) -->
   <div id="serviceAppQrModal" class="no-print fixed inset-0 z-[60] hidden bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4"
     role="dialog" aria-modal="true" aria-labelledby="serviceAppQrModalTitle">
@@ -2939,15 +2964,15 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v127), fájlnévben "vxxxx" formátum (v0127)
-      const APP_VERSION_NUM = 127;
+      // Felületen "vX" formátum (v129), fájlnévben "vxxxx" formátum (v0129)
+      const APP_VERSION_NUM = 129;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 5;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'penzugyi_tervezo_state_v127';
-      const LEGACY_STORAGE_KEYS = ['penzugyi_tervezo_state_v126', 'penzugyi_tervezo_state_v125'];
+      const STORAGE_KEY = 'penzugyi_tervezo_state_v129';
+      const LEGACY_STORAGE_KEYS = ['penzugyi_tervezo_state_v128', 'penzugyi_tervezo_state_v127'];
       const TARGET_SAVINGS_EFT = 0; // Kezdeti havi rendszeres befektetés (0 eFt)
       const DEFAULT_SAVINGS_GOAL_NOTE = 'Havi rendszerességű befizetés a hosszú távú megtakarításba';
       const MAX_PERIOD_DIGITS = 5;
@@ -8228,6 +8253,7 @@
           const totalH = Math.floor(chromeEl.getBoundingClientRect().height);
           document.documentElement.style.setProperty('--header-h', '0px');
           document.documentElement.style.setProperty('--tabbar-h', `${totalH}px`);
+          updateTabBarScrollHint();
           return;
         }
         if (headerEl) {
@@ -8236,16 +8262,37 @@
         if (tabBarEl) {
           document.documentElement.style.setProperty('--tabbar-h', `${Math.floor(tabBarEl.getBoundingClientRect().height)}px`);
         }
+        updateTabBarScrollHint();
+      }
+
+      function updateTabBarScrollHint() {
+        const listEl = document.getElementById('tabBarList');
+        const hintRightEl = document.getElementById('tabBarScrollHintRight');
+        if (!listEl || !hintRightEl) return;
+        const hasOverflowRight = (listEl.scrollWidth - listEl.clientWidth - listEl.scrollLeft) > 3;
+        hintRightEl.classList.toggle('hidden', !hasOverflowRight);
+      }
+
+      const tabBarListForHint = document.getElementById('tabBarList');
+      if (tabBarListForHint) {
+        tabBarListForHint.addEventListener('scroll', updateTabBarScrollHint, { passive: true });
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(updateTabBarScrollHint).catch(() => {});
       }
 
       if (typeof ResizeObserver !== 'undefined') {
-        const stickyObserver = new ResizeObserver(updateStickyOffsets);
+        const stickyObserver = new ResizeObserver(() => {
+          updateStickyOffsets();
+          updateTabBarScrollHint();
+        });
         const chromeEl = document.getElementById('topStickyChrome');
         const headerEl = document.getElementById('appHeader') || document.querySelector('header');
         const tabBarEl = document.getElementById('tabBar');
         if (chromeEl) stickyObserver.observe(chromeEl);
         if (headerEl) stickyObserver.observe(headerEl);
         if (tabBarEl) stickyObserver.observe(tabBarEl);
+        if (tabBarListForHint) stickyObserver.observe(tabBarListForHint);
       }
 
       document.addEventListener('fullscreenchange', updateFullscreenUI);
@@ -8253,6 +8300,7 @@
       document.addEventListener('mozfullscreenchange', updateFullscreenUI);
       window.addEventListener('resize', () => {
         updateStickyOffsets();
+        updateTabBarScrollHint();
         autoResizeAllTextareas();
       });
 
@@ -14212,6 +14260,131 @@
         updateStickyOffsets();
       }
 
+      const EMBEDDED_CHANGELOG = [
+        {
+          version: 'v129',
+          releasedAt: '2026-11-30T13:45:40+01:00',
+          timezone: 'Europe/Budapest',
+          summary: 'Változásjegyzék ablak letisztítása'
+        },
+        {
+          version: 'v128',
+          releasedAt: '2026-11-30T13:39:30+01:00',
+          timezone: 'Europe/Budapest',
+          summary: 'Changelog nézet pontos időbélyeggel, keskenyebb menügomb, dupla térköz és görgetésjelző nyilak'
+        },
+        {
+          version: 'v127',
+          releasedAt: '2026-11-30T13:18:30+01:00',
+          timezone: 'Europe/Budapest',
+          summary: 'Görgethető mobil modulsor, azonos méretű menügomb, fejléchiba és gépjármű KPI javítás'
+        },
+        {
+          version: 'v126',
+          summary: 'Ügyfél adatok törlése áthelyezése a hamburger menübe'
+        },
+        {
+          version: 'v125',
+          summary: 'Drag & drop sorrendezés a költségtervezőben'
+        },
+        {
+          version: 'v124',
+          summary: 'Lakáshitel linkelt vételár és vásárlás időpontja, QR a menüben'
+        },
+        {
+          version: 'v123',
+          summary: 'Fix publikált webcím visszaállítása a QR-kódhoz'
+        },
+        {
+          version: 'v122',
+          summary: 'Személyes adatok és helykitöltők adatvédelmi tisztítása'
+        }
+      ];
+      let cachedChangelogItems = EMBEDDED_CHANGELOG.slice();
+
+      function formatChangelogTimestamp(releasedAt, timezone) {
+        if (!releasedAt) return '';
+        const tz = (typeof timezone === 'string' && timezone.trim()) ? timezone.trim() : 'Europe/Budapest';
+        const d = new Date(releasedAt);
+        if (Number.isNaN(d.getTime())) {
+          return `${String(releasedAt)} (${tz})`;
+        }
+        try {
+          const parts = new Intl.DateTimeFormat('hu-HU', {
+            timeZone: tz,
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false,
+            timeZoneName: 'shortOffset'
+          }).formatToParts(d);
+          const getPart = (type) => (parts.find(p => p.type === type) || {}).value || '';
+          const y = getPart('year');
+          const mo = getPart('month');
+          const da = getPart('day');
+          const h = getPart('hour');
+          const mi = getPart('minute');
+          const s = getPart('second');
+          const tzName = getPart('timeZoneName').replace('GMT', 'UTC');
+          const offsetLabel = tzName ? `${tzName} · ${tz}` : tz;
+          return `${y}.${mo}.${da}. ${h}:${mi}:${s} (${offsetLabel})`;
+        } catch (_) {
+          return `${String(releasedAt)} (${tz})`;
+        }
+      }
+
+      function renderChangelogModalList(items) {
+        const listEl = document.getElementById('changelogList');
+        if (!listEl) return;
+        const rows = Array.isArray(items) && items.length > 0 ? items : EMBEDDED_CHANGELOG;
+        listEl.innerHTML = rows.map(item => {
+          const ver = String(item && item.version || '').trim();
+          const summary = String(item && item.summary || '').trim();
+          const tsFormatted = formatChangelogTimestamp(item && item.releasedAt, item && item.timezone);
+          const isCurrent = ver === APP_VERSION;
+          return `
+            <div class="py-3 first:pt-0 last:pb-0 space-y-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold tabular-nums ${isCurrent ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-800'}">
+                    ${escapeHtml(ver)}
+                  </span>
+                  ${isCurrent ? '<span class="text-[11px] font-semibold text-sky-700">Aktuális</span>' : ''}
+                </div>
+                ${tsFormatted ? `<span class="text-[11px] font-medium text-slate-500 tabular-nums">${escapeHtml(tsFormatted)}</span>` : ''}
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(summary)}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      async function openChangelogModal() {
+        renderChangelogModalList(cachedChangelogItems);
+        const changelogModalEl = document.getElementById('changelogModal');
+        if (changelogModalEl) changelogModalEl.classList.remove('hidden');
+        if (window.location.protocol !== 'file:') {
+          try {
+            const response = await fetch(`./version.json?_t=${Date.now()}`, { cache: 'no-store' });
+            if (response.ok) {
+              const payload = await response.json();
+              if (payload && Array.isArray(payload.changelog) && payload.changelog.length > 0) {
+                cachedChangelogItems = payload.changelog;
+                renderChangelogModalList(cachedChangelogItems);
+              }
+            }
+          } catch (_) {}
+        }
+      }
+
+      function closeChangelogModal() {
+        const changelogModalEl = document.getElementById('changelogModal');
+        if (changelogModalEl) changelogModalEl.classList.add('hidden');
+      }
+
       async function checkForAppUpdate() {
         if (window.location.protocol === 'file:' || isCheckingForUpdate) return;
         isCheckingForUpdate = true;
@@ -14219,6 +14392,9 @@
           const response = await fetch(`./version.json?_t=${Date.now()}`, { cache: 'no-store' });
           if (!response.ok) return;
           const payload = await response.json();
+          if (payload && Array.isArray(payload.changelog) && payload.changelog.length > 0) {
+            cachedChangelogItems = payload.changelog;
+          }
           const remoteVersion = Number(payload && payload.version);
           if (Number.isFinite(remoteVersion) && remoteVersion > APP_VERSION_NUM) {
             detectedRemoteVersion = remoteVersion;
@@ -14282,13 +14458,32 @@
       function renderFeatureFlagsModalList() {
         const listEl = document.getElementById('featureFlagsList');
         if (!listEl) return;
-        listEl.innerHTML = FEATURE_FLAG_DEFINITIONS.map(def => {
+        const changelogRowHtml = `
+          <div class="pb-3">
+            <button id="btnOpenChangelog" type="button" data-open-changelog="1"
+              class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 text-slate-900 hover:text-sky-900 border border-slate-200 hover:border-sky-300 transition cursor-pointer text-left">
+              <span class="flex items-center gap-2.5 min-w-0">
+                <svg class="w-4 h-4 text-sky-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+                </svg>
+                <span class="text-sm font-bold truncate">Changelog</span>
+              </span>
+              <span class="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 shrink-0">
+                <span>Megtekintés</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        `;
+        const flagsHtml = FEATURE_FLAG_DEFINITIONS.map(def => {
           const checked = isFeatureEnabled(def.key);
           const descHtml = def.description
             ? `<p class="mt-0.5 text-xs text-slate-500 leading-relaxed">${escapeHtml(def.description)}</p>`
             : '';
           return `
-            <div class="py-3 first:pt-0 last:pb-0 flex ${def.description ? 'items-start' : 'items-center'} justify-between gap-4">
+            <div class="py-3 last:pb-0 flex ${def.description ? 'items-start' : 'items-center'} justify-between gap-4">
               <div class="min-w-0">
                 <div class="text-sm font-bold text-slate-900">${escapeHtml(def.label)}</div>
                 ${descHtml}
@@ -14302,6 +14497,7 @@
             </div>
           `;
         }).join('');
+        listEl.innerHTML = changelogRowHtml + flagsHtml;
       }
 
       function openFeatureFlagsModal() {
@@ -14638,10 +14834,22 @@
             if (e.target === qrModal) closeServiceAppQrModal();
           });
         }
+        const changelogModal = document.getElementById('changelogModal');
+        const btnCloseChangelogModal = document.getElementById('btnCloseChangelogModal');
+        if (btnCloseChangelogModal) btnCloseChangelogModal.addEventListener('click', closeChangelogModal);
+        if (changelogModal) {
+          changelogModal.addEventListener('click', (e) => {
+            if (e.target === changelogModal) closeChangelogModal();
+          });
+        }
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
             if (mainMenuDropdown && !mainMenuDropdown.classList.contains('hidden')) {
               closeMainMenu();
+              return;
+            }
+            if (changelogModal && !changelogModal.classList.contains('hidden')) {
+              closeChangelogModal();
               return;
             }
             if (qrModal && !qrModal.classList.contains('hidden')) {
@@ -14655,6 +14863,11 @@
         });
         if (listEl) {
           listEl.addEventListener('click', (e) => {
+            const changelogBtn = e.target.closest('[data-open-changelog]');
+            if (changelogBtn) {
+              openChangelogModal();
+              return;
+            }
             const btn = e.target.closest('[data-feature-flag-toggle]');
             if (!btn) return;
             const key = btn.dataset.featureFlagToggle;

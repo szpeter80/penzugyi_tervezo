@@ -1,9 +1,23 @@
 {
-  "version": 127,
-  "label": "v127",
+  "version": 129,
+  "label": "v129",
   "changelog": [
     {
+      "version": "v129",
+      "releasedAt": "2026-11-30T13:45:40+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Változásjegyzék ablak letisztítása"
+    },
+    {
+      "version": "v128",
+      "releasedAt": "2026-11-30T13:39:30+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Changelog nézet pontos időbélyeggel, keskenyebb menügomb, dupla térköz és görgetésjelző nyilak"
+    },
+    {
       "version": "v127",
+      "releasedAt": "2026-11-30T13:18:30+01:00",
+      "timezone": "Europe/Budapest",
       "summary": "Görgethető mobil modulsor, azonos méretű menügomb, fejléchiba és gépjármű KPI javítás"
     },
     {
