@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v129)</title>
+  <title>Pénzügyi Tervező (v130)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -450,7 +450,7 @@
 
           <!-- 3. Program és adat verzió (statikus szöveg) -->
           <div class="mt-1.5 pt-2 pb-1 px-3.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v129</strong></span>
+            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v130</strong></span>
             <span class="mx-1.5 text-slate-300">|</span>
             <span>Adat: <strong id="menuDataVersion" class="font-semibold text-slate-600">v5</strong></span>
           </div>
@@ -2721,7 +2721,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v129</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v130</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v5</strong></span>
     </div>
@@ -2886,6 +2886,12 @@
       </div>
 
       <div id="featureFlagsList" class="px-5 py-4 overflow-y-auto divide-y divide-slate-100"></div>
+
+      <div class="px-5 py-2.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
+        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v130</strong></span>
+        <span class="mx-1.5 text-slate-300">|</span>
+        <span>Adat: <strong id="serviceMenuDataVersion" class="font-semibold text-slate-600">v5</strong></span>
+      </div>
     </div>
   </div>
 
@@ -2964,15 +2970,15 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v129), fájlnévben "vxxxx" formátum (v0129)
-      const APP_VERSION_NUM = 129;
+      // Felületen "vX" formátum (v130), fájlnévben "vxxxx" formátum (v0130)
+      const APP_VERSION_NUM = 130;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 5;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'penzugyi_tervezo_state_v129';
-      const LEGACY_STORAGE_KEYS = ['penzugyi_tervezo_state_v128', 'penzugyi_tervezo_state_v127'];
+      const STORAGE_KEY = 'penzugyi_tervezo_state_v130';
+      const LEGACY_STORAGE_KEYS = ['penzugyi_tervezo_state_v129', 'penzugyi_tervezo_state_v128'];
       const TARGET_SAVINGS_EFT = 0; // Kezdeti havi rendszeres befektetés (0 eFt)
       const DEFAULT_SAVINGS_GOAL_NOTE = 'Havi rendszerességű befizetés a hosszú távú megtakarításba';
       const MAX_PERIOD_DIGITS = 5;
@@ -3506,6 +3512,13 @@
 
         const menuDataVerEl = document.getElementById('menuDataVersion');
         if (menuDataVerEl) menuDataVerEl.textContent = DATA_VERSION;
+
+        // Szerviz menü lábléce
+        const serviceMenuAppVerEl = document.getElementById('serviceMenuAppVersion');
+        if (serviceMenuAppVerEl) serviceMenuAppVerEl.textContent = APP_VERSION;
+
+        const serviceMenuDataVerEl = document.getElementById('serviceMenuDataVersion');
+        if (serviceMenuDataVerEl) serviceMenuDataVerEl.textContent = DATA_VERSION;
 
         // Láblécben a program verzió és a tárolt adat verzió is megjelenik
         const footerAppVerEl = document.getElementById('footerAppVersion');
@@ -14262,6 +14275,12 @@
 
       const EMBEDDED_CHANGELOG = [
         {
+          version: 'v130',
+          releasedAt: '2026-11-30T13:53:00+01:00',
+          timezone: 'Europe/Budapest',
+          summary: 'Szerviz menü verzió lábléc és letisztított Változásjegyzék megtekintése gomb'
+        },
+        {
           version: 'v129',
           releasedAt: '2026-11-30T13:45:40+01:00',
           timezone: 'Europe/Budapest',
@@ -14461,19 +14480,8 @@
         const changelogRowHtml = `
           <div class="pb-3">
             <button id="btnOpenChangelog" type="button" data-open-changelog="1"
-              class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 text-slate-900 hover:text-sky-900 border border-slate-200 hover:border-sky-300 transition cursor-pointer text-left">
-              <span class="flex items-center gap-2.5 min-w-0">
-                <svg class="w-4 h-4 text-sky-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
-                </svg>
-                <span class="text-sm font-bold truncate">Changelog</span>
-              </span>
-              <span class="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 shrink-0">
-                <span>Megtekintés</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </span>
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 text-sm font-bold text-slate-900 hover:text-sky-900 border border-slate-200 hover:border-sky-300 transition cursor-pointer text-left">
+              Változásjegyzék megtekintése
             </button>
           </div>
         `;
