@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v121)</title>
+  <title>Pénzügyi Tervező (v122)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -355,7 +355,7 @@
 
           <!-- 3. Program és adat verzió (statikus szöveg) -->
           <div class="mt-1.5 pt-2 pb-1 px-3.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v121</strong></span>
+            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v122</strong></span>
             <span class="mx-1.5 text-slate-300">|</span>
             <span>Adat: <strong id="menuDataVersion" class="font-semibold text-slate-600">v5</strong></span>
           </div>
@@ -1802,11 +1802,11 @@
               <span id="badgeAge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500 text-white">FIGYELEM</span>
             </div>
             <div class="flex items-center justify-between text-[11px] bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
-              <span>Vásárláskor: <strong id="ageStartDisp" class="font-mono">51 év</strong> + <strong id="ageTermDisp" class="font-mono">19 év</strong></span>
-              <span class="font-mono font-extrabold text-slate-900">Lejáratkor: <span id="ageEndDisp">70 év</span></span>
+              <span>Vásárláskor: <strong id="ageStartDisp" class="font-mono">0 év</strong> + <strong id="ageTermDisp" class="font-mono">0 év</strong></span>
+              <span class="font-mono font-extrabold text-slate-900">Lejáratkor: <span id="ageEndDisp">0 év</span></span>
             </div>
             <p id="descAge" class="text-[10.5px] text-slate-600 leading-snug">
-              A 65 éves limitű bankoknál max. <strong>14 év</strong> futamidő érhető el, míg a 70–75 éves limitű bankoknál működik a <strong>19 év</strong>.
+              —
             </p>
           </div>
 
@@ -1826,9 +1826,9 @@
                 <span id="cfTotalIncomeTop" class="font-mono font-bold text-slate-800">0 eFt (100%)</span>
               </div>
               <div id="cfStackedBar" class="w-full h-4 bg-slate-200 rounded-full overflow-hidden flex text-[9px] font-bold text-white">
-                <div id="barCfLiving" class="bg-sky-600 h-full flex items-center justify-center transition-all duration-300" style="width: 52.5%"></div>
-                <div id="barCfMortgage" class="bg-indigo-600 h-full flex items-center justify-center transition-all duration-300" style="width: 46.5%"></div>
-                <div id="barCfExtra" class="bg-amber-500 h-full flex items-center justify-center transition-all duration-300" style="width: 1%"></div>
+                <div id="barCfLiving" class="bg-sky-600 h-full flex items-center justify-center transition-all duration-300" style="width: 0%"></div>
+                <div id="barCfMortgage" class="bg-indigo-600 h-full flex items-center justify-center transition-all duration-300" style="width: 0%"></div>
+                <div id="barCfExtra" class="bg-amber-500 h-full flex items-center justify-center transition-all duration-300" style="width: 0%"></div>
                 <div id="barCfFree" class="bg-emerald-500 h-full flex items-center justify-center transition-all duration-300" style="width: 0%"></div>
               </div>
               <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-[10px] text-slate-600">
@@ -2631,7 +2631,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v121</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v122</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v5</strong></span>
     </div>
@@ -2799,10 +2799,10 @@
       <div class="px-5 py-3.5 border-b border-slate-100 bg-slate-50/50">
         <div class="text-xs font-semibold text-slate-600 mb-1.5">Alkalmazás webcíme</div>
         <div class="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2">
-          <a id="serviceMenuAppLink" href="https://szpeter80.github.io/penzugyi_tervezo/" target="_blank" rel="noopener noreferrer"
+          <a id="serviceMenuAppLink" href="#" target="_blank" rel="noopener noreferrer"
             class="min-w-0 flex-1 truncate text-xs font-semibold text-sky-700 hover:text-sky-900 hover:underline focus:outline-none focus-visible:underline"
-            title="Megnyitás új lapon: https://szpeter80.github.io/penzugyi_tervezo/">
-            https://szpeter80.github.io/penzugyi_tervezo/
+            title="">
+            —
           </a>
           <button id="btnCopyServiceAppLink" type="button" aria-label="Webcím másolása vágólapra"
             class="inline-flex items-center gap-1.5 shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200/80 transition cursor-pointer">
@@ -2858,9 +2858,9 @@
       <div class="px-6 py-6 flex flex-col items-center justify-center gap-4 bg-white">
         <div id="serviceAppQrContainer" class="w-64 h-64 sm:w-80 sm:h-80 max-w-full aspect-square rounded-xl border border-slate-200 bg-white p-2 flex items-center justify-center">
         </div>
-        <a id="serviceAppQrUrlText" href="https://szpeter80.github.io/penzugyi_tervezo/" target="_blank" rel="noopener noreferrer"
+        <a id="serviceAppQrUrlText" href="#" target="_blank" rel="noopener noreferrer"
           class="text-sm font-semibold text-slate-800 hover:text-sky-700 hover:underline text-center break-all">
-          https://szpeter80.github.io/penzugyi_tervezo/
+          —
         </a>
       </div>
       <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-end">
@@ -2904,15 +2904,15 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v121), fájlnévben "vxxxx" formátum (v0121)
-      const APP_VERSION_NUM = 121;
+      // Felületen "vX" formátum (v122), fájlnévben "vxxxx" formátum (v0122)
+      const APP_VERSION_NUM = 122;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 5;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'szabo_andras_cashflow_eft_v121';
-      const LEGACY_STORAGE_KEYS = ['szabo_andras_cashflow_eft_v120', 'szabo_andras_cashflow_eft_v119', 'szabo_andras_cashflow_eft_v118', 'szabo_andras_cashflow_eft_v117', 'szabo_andras_cashflow_eft_v116', 'szabo_andras_cashflow_eft_v115', 'szabo_andras_cashflow_eft_v114', 'szabo_andras_cashflow_eft_v113', 'szabo_andras_cashflow_eft_v112', 'szabo_andras_cashflow_eft_v111', 'szabo_andras_cashflow_eft_v110', 'szabo_andras_cashflow_eft_v109', 'szabo_andras_cashflow_eft_v108', 'szabo_andras_cashflow_eft_v107', 'szabo_andras_cashflow_eft_v106', 'szabo_andras_cashflow_eft_v105', 'szabo_andras_cashflow_eft_v104', 'szabo_andras_cashflow_eft_v103', 'szabo_andras_cashflow_eft_v102', 'szabo_andras_cashflow_eft_v101', 'szabo_andras_cashflow_eft_v100', 'szabo_andras_cashflow_eft_v99', 'szabo_andras_cashflow_eft_v98', 'szabo_andras_cashflow_eft_v97', 'szabo_andras_cashflow_eft_v96', 'szabo_andras_cashflow_eft_v95', 'szabo_andras_cashflow_eft_v94', 'szabo_andras_cashflow_eft_v93', 'szabo_andras_cashflow_eft_v92', 'szabo_andras_cashflow_eft_v91', 'szabo_andras_cashflow_eft_v90', 'szabo_andras_cashflow_eft_v89', 'szabo_andras_cashflow_eft_v88', 'szabo_andras_cashflow_eft_v87', 'szabo_andras_cashflow_eft_v86', 'szabo_andras_cashflow_eft_v85', 'szabo_andras_cashflow_eft_v84', 'szabo_andras_cashflow_eft_v83', 'szabo_andras_cashflow_eft_v82', 'szabo_andras_cashflow_eft_v81', 'szabo_andras_cashflow_eft_v80', 'szabo_andras_cashflow_eft_v79', 'szabo_andras_cashflow_eft_v78', 'szabo_andras_cashflow_eft_v77', 'szabo_andras_cashflow_eft_v76', 'szabo_andras_cashflow_eft_v75', 'szabo_andras_cashflow_eft_v74', 'szabo_andras_cashflow_eft_v73', 'szabo_andras_cashflow_eft_v72', 'szabo_andras_cashflow_eft_v71', 'szabo_andras_cashflow_eft_v70', 'szabo_andras_cashflow_eft_v69', 'szabo_andras_cashflow_eft_v68', 'szabo_andras_cashflow_eft_v67', 'szabo_andras_cashflow_eft_v66', 'szabo_andras_cashflow_eft_v65', 'szabo_andras_cashflow_eft_v64', 'szabo_andras_cashflow_eft_v63', 'szabo_andras_cashflow_eft_v62', 'szabo_andras_cashflow_eft_v61', 'szabo_andras_cashflow_eft_v60', 'szabo_andras_cashflow_eft_v59', 'szabo_andras_cashflow_eft_v58', 'szabo_andras_cashflow_eft_v57', 'szabo_andras_cashflow_eft_v56', 'szabo_andras_cashflow_eft_v55', 'szabo_andras_cashflow_eft_v54', 'szabo_andras_cashflow_eft_v53', 'szabo_andras_cashflow_eft_v52', 'szabo_andras_cashflow_eft_v51', 'szabo_andras_cashflow_eft_v50', 'szabo_andras_cashflow_eft_v49', 'szabo_andras_cashflow_eft_v48', 'szabo_andras_cashflow_eft_v47', 'szabo_andras_cashflow_eft_v46', 'szabo_andras_cashflow_eft_v45', 'szabo_andras_cashflow_eft_v44', 'szabo_andras_cashflow_eft_v43', 'szabo_andras_cashflow_eft_v42', 'szabo_andras_cashflow_eft_v41', 'szabo_andras_cashflow_eft_v40', 'szabo_andras_cashflow_eft_v39', 'szabo_andras_cashflow_eft_v38', 'szabo_andras_cashflow_eft_v37', 'szabo_andras_cashflow_eft_v36', 'szabo_andras_cashflow_eft_v35', 'szabo_andras_cashflow_eft_v34', 'szabo_andras_cashflow_eft_v33', 'szabo_andras_cashflow_eft_v32', 'szabo_andras_cashflow_eft_v31', 'szabo_andras_cashflow_eft_v30', 'szabo_andras_cashflow_eft_v29', 'szabo_andras_cashflow_eft_v28', 'szabo_andras_cashflow_eft_v27', 'szabo_andras_cashflow_eft_v26', 'szabo_andras_cashflow_eft_v25', 'szabo_andras_cashflow_eft_v24', 'szabo_andras_cashflow_eft_v23', 'szabo_andras_cashflow_eft_v22', 'szabo_andras_cashflow_eft_v21', 'szabo_andras_cashflow_eft_v20', 'szabo_andras_cashflow_eft_v19', 'szabo_andras_cashflow_eft_v18', 'szabo_andras_cashflow_eft_v17', 'szabo_andras_cashflow_eft_v16', 'szabo_andras_cashflow_eft_v15', 'szabo_andras_cashflow_eft_v14', 'szabo_andras_cashflow_eft_v13', 'szabo_andras_cashflow_eft_v12', 'szabo_andras_cashflow_eft_v11', 'szabo_andras_cashflow_eft_v10', 'szabo_andras_cashflow_eft_v9', 'szabo_andras_cashflow_eft_v8', 'szabo_andras_cashflow_eft_v7', 'szabo_andras_cashflow_eft_v6', 'szabo_andras_cashflow_eft_v5', 'szabo_andras_cashflow_eft_v4'];
+      const STORAGE_KEY = 'penzugyi_tervezo_state_v122';
+      const LEGACY_STORAGE_KEYS = [];
       const TARGET_SAVINGS_EFT = 0; // Kezdeti havi rendszeres befektetés (0 eFt)
       const DEFAULT_SAVINGS_GOAL_NOTE = 'Havi rendszerességű befizetés a hosszú távú megtakarításba';
       const MAX_PERIOD_DIGITS = 5;
@@ -3322,7 +3322,7 @@
         }
       }
 
-      const CLIENT_DATA_KEY = 'szabo_andras_client_data_v1';
+      const CLIENT_DATA_KEY = 'penzugyi_tervezo_client_data_v1';
 
       function getDefaultClientData() {
         return {
@@ -10612,87 +10612,7 @@
   // LAKÁSHITEL KALKULÁTOR MODUL
   // ═══════════════════════════════════════════════════════════════════════
   const HitelModule = (function () {
-      // --- Kiindulási alapértelmezett modell ---
-      function createSampleState() {
-        return {
-          clientName: '',
-          propertyPrice: 60000000,
-          equityAmount: 25000000,
-          equityLinked: false,
-          equityMode: 'pure', // 'pure' | 'inclusive'
-          interestRate: 6.5,
-          termYears: 19,
-          ratePeriod: 'fixed_10', // 'fixed_all' | 'fixed_10' | 'fixed_5'
-          maxBankAge: 70,
-          buyerAge: 40,
-          buyerAgeLinked: false,
-          appraisalDiscountPct: 10,
-          officialIncome: 275000,
-          cashIncome: 300000,
-          livingExpenses: 262000,
-          bankJtmBufferPct: 45,
-          monthlyExtraActive: true,
-          monthlyExtraAmount: 10000,
-          oneOffCosts: [
-            {
-              id: 'duty',
-              name: 'Vagyonszerzési illeték',
-              builtIn: true,
-              active: true,
-              mode: 'percent',
-              value: 4.0,
-              note: '',
-              payIn12Installments: false
-            },
-            {
-              id: 'lawyer',
-              name: 'Ügyvédi munkadíj',
-              builtIn: true,
-              active: true,
-              mode: 'percent',
-              value: 0.7,
-              note: ''
-            },
-            {
-              id: 'appraisal',
-              name: 'Értékbecslés',
-              builtIn: true,
-              active: true,
-              mode: 'fixed',
-              value: 50000,
-              note: ''
-            },
-            {
-              id: 'disbursement',
-              name: 'Hitel folyósítási díj',
-              builtIn: true,
-              active: true,
-              mode: 'fixed',
-              value: 100000,
-              note: ''
-            },
-            {
-              id: 'notary',
-              name: 'Közjegyzői okirat díja',
-              builtIn: true,
-              active: true,
-              mode: 'fixed',
-              value: 130000,
-              note: ''
-            },
-            {
-              id: 'moving',
-              name: 'Költözés, tisztasági festés, kisebb felújítás',
-              builtIn: false,
-              active: true,
-              mode: 'fixed',
-              value: 150000,
-              note: ''
-            }
-          ]
-        };
-      }
-
+      // --- Üres kiindulási állapot ---
       function createBlankState() {
         return {
           clientName: '',
@@ -12038,13 +11958,6 @@
         syncInputsFromState();
         renderOneOffCosts();
         recalculate();
-      },
-      loadSample: function() {
-        const sample = createSampleState();
-        Object.assign(state, sample);
-        syncInputsFromState();
-        renderOneOffCosts();
-        recalculate();
       }
     };
   })();
@@ -12490,7 +12403,7 @@
               const full = String(row.text || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
               if (!full) return;
 
-              // Cím rendszám fallback (pl. "NKN239 FORGALMI RENDSZÁMÚ JÁRMŰ ADATAI")
+              // Cím rendszám fallback (pl. "AAA000 FORGALMI RENDSZÁMÚ JÁRMŰ ADATAI")
               if (pageIdx === 0) {
                 const titlePlate = full.match(/^([A-Z0-9-]{4,10})\s+FORGALMI\s+RENDSZÁMÚ/i);
                 if (titlePlate) setIfMissing('plate', titlePlate[1].toUpperCase());
@@ -12516,7 +12429,7 @@
                 }
               }
 
-              // Fallback óraállás vizsgálati feljegyzésből ("Km számláló állása: 207019 (2025.04.22. 14:41)")
+              // Fallback óraállás vizsgálati feljegyzésből ("Km számláló állása: 123456 (ÉÉÉÉ.HH.NN. ÓÓ:PP)")
               const noteOdo = full.match(/km\s+számláló\s+(?:állása|értéke)\s*:\s*([\d\s]+)\s*\((\d{4}\.\d{2}\.\d{2}\.?)/i);
               if (noteOdo) {
                 const km = parseIntFromText(noteOdo[1]);
@@ -13775,12 +13688,49 @@
           return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" class="w-full h-full block" role="img" aria-label="QR-kód az alkalmazás webcíméhez" shape-rendering="crispEdges"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${pathParts.join('')}" fill="#000000"/></svg>`;
         }
 
+        function getCurrentAppUrl() {
+          try {
+            const loc = window.location;
+            if (loc && (loc.protocol === 'http:' || loc.protocol === 'https:')) {
+              return new URL('./', loc.href).href;
+            }
+            return (loc && loc.href) || '';
+          } catch (_) {
+            return '';
+          }
+        }
+
+        function syncServiceAppLink() {
+          const url = getCurrentAppUrl();
+          if (!appLinkEl) return;
+          if (url) {
+            appLinkEl.href = url;
+            appLinkEl.textContent = url;
+            appLinkEl.title = `Megnyitás új lapon: ${url}`;
+          } else {
+            appLinkEl.removeAttribute('href');
+            appLinkEl.textContent = '—';
+            appLinkEl.title = '';
+          }
+        }
+
+        syncServiceAppLink();
+
         function openServiceAppQrModal() {
-          const url = (appLinkEl && appLinkEl.href) || 'https://szpeter80.github.io/penzugyi_tervezo/';
-          if (qrContainer) qrContainer.innerHTML = buildQrSvgMarkup(url);
+          const url = getCurrentAppUrl();
+          if (qrContainer) {
+            const byteLen = new TextEncoder().encode(String(url || '')).length;
+            if (!url) {
+              qrContainer.innerHTML = '<div class="text-xs text-slate-500 text-center px-4">Nem érhető el webcím a QR-kódhoz.</div>';
+            } else if (byteLen > 62) {
+              qrContainer.innerHTML = '<div class="text-xs text-slate-500 text-center px-4">Az aktuális webcím túl hosszú a QR-kód generálásához.</div>';
+            } else {
+              qrContainer.innerHTML = buildQrSvgMarkup(url);
+            }
+          }
           if (qrUrlTextEl) {
-            qrUrlTextEl.href = url;
-            qrUrlTextEl.textContent = url;
+            qrUrlTextEl.href = url || '#';
+            qrUrlTextEl.textContent = url || '—';
           }
           if (qrModal) qrModal.classList.remove('hidden');
         }
@@ -13872,6 +13822,7 @@
         if (menuActionService) {
           menuActionService.addEventListener('click', () => {
             closeMainMenu();
+            syncServiceAppLink();
             resetCopyLinkFeedback();
             openFeatureFlagsModal();
           });
@@ -13917,7 +13868,11 @@
         }
         if (btnCopyAppLink && appLinkEl) {
           btnCopyAppLink.addEventListener('click', async () => {
-            const url = appLinkEl.href || 'https://szpeter80.github.io/penzugyi_tervezo/';
+            const url = getCurrentAppUrl();
+            if (!url) {
+              showInfoToast('Nem érhető el másolható webcím.');
+              return;
+            }
             const copied = await copyTextToClipboard(url);
             if (!copied) {
               showInfoToast('A vágólapra másolás nem sikerült.');
