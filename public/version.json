@@ -1,7 +1,13 @@
 {
-  "version": 144,
-  "label": "v144",
+  "version": 145,
+  "label": "v145",
   "changelog": [
+    {
+      "version": "v145",
+      "releasedAt": "2026-12-01T20:00:23+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Gépjármű: kézzel felvehető tételek minden költségblokkban, külön nyári / 4 évszakos és téli gumi, külön Mosás, autókozmetika sor (adatverzió v9)"
+    },
     {
       "version": "v144",
       "releasedAt": "2026-12-01T17:52:10+01:00",

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v144)</title>
+  <title>Pénzügyi Tervező (v145)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -494,9 +494,9 @@
 
           <!-- 3. Program és adat verzió (statikus szöveg) -->
           <div class="mt-1.5 pt-2 pb-1 px-3.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v144</strong></span>
+            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v145</strong></span>
             <span class="mx-1.5 text-slate-300">|</span>
-            <span>Adat: <strong id="menuDataVersion" class="font-semibold text-slate-600">v8</strong></span>
+            <span>Adat: <strong id="menuDataVersion" class="font-semibold text-slate-600">v9</strong></span>
           </div>
         </div>
       </div>
@@ -2136,6 +2136,13 @@
               </h2>
             </button>
             <span id="carPurchaseCollapsedSummary" class="hidden text-xs font-medium text-slate-500 truncate tabular-nums"></span>
+            <button id="btnAddCarPurchaseItem" type="button"
+              class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 hover:border-slate-300 shadow-2xs transition cursor-pointer shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Új tétel</span>
+            </button>
             <button id="btnCarResetTransferAuto" type="button"
               class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-sky-50 text-sky-700 border border-slate-200 hover:border-sky-200 shadow-2xs transition cursor-pointer">
               Auto újraszámolás
@@ -2235,6 +2242,7 @@
           <div class="w-[34%] shrink-0">Tevékenység / költség</div>
           <div class="flex-1 min-w-0">Megjegyzés / számítási alap</div>
           <div class="w-40 text-right pr-2 shrink-0">Összeg</div>
+          <div class="w-8 shrink-0 no-print" aria-hidden="true"></div>
         </div>
 
         <!-- Tulajdonszerzéssel kapcsolatos költségek sorai -->
@@ -2254,6 +2262,7 @@
                 class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
               <span class="text-xs font-semibold text-slate-400 w-7">Ft</span>
             </div>
+            <div class="hidden md:block w-8 shrink-0 no-print" aria-hidden="true"></div>
           </div>
 
           <div class="flex flex-wrap md:flex-nowrap items-center gap-2.5 md:gap-3 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
@@ -2271,6 +2280,7 @@
                 class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
               <span class="text-xs font-semibold text-slate-400 w-7">Ft</span>
             </div>
+            <div class="hidden md:block w-8 shrink-0 no-print" aria-hidden="true"></div>
           </div>
 
           <div class="flex flex-wrap md:flex-nowrap items-center gap-2.5 md:gap-3 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
@@ -2288,6 +2298,7 @@
                 class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
               <span class="text-xs font-semibold text-slate-400 w-7">Ft</span>
             </div>
+            <div class="hidden md:block w-8 shrink-0 no-print" aria-hidden="true"></div>
           </div>
 
           <div class="flex flex-wrap md:flex-nowrap items-center gap-2.5 md:gap-3 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
@@ -2305,7 +2316,11 @@
                 class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
               <span class="text-xs font-semibold text-slate-400 w-7">Ft</span>
             </div>
+            <div class="hidden md:block w-8 shrink-0 no-print" aria-hidden="true"></div>
           </div>
+
+          <!-- Egyedi tulajdonszerzési tételek -->
+          <div id="carCustomPurchaseItems" class="divide-y divide-slate-100"></div>
         </div>
         </div>
       </section>
@@ -2595,7 +2610,7 @@
       <section id="carServiceBlock" aria-labelledby="headingCarService" class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
         <!-- Blokk fejléc -->
         <div id="carServiceHeader" class="px-4 sm:px-5 py-3 bg-slate-900/[0.03] border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
-          <div class="flex items-center gap-2 min-w-0 flex-1 flex-wrap">
+          <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1 flex-wrap">
             <button id="btnToggleCarServiceData" type="button" aria-expanded="true" aria-controls="carServiceDataBody"
               title="Szerviz költségek összecsukása"
               class="inline-flex items-center gap-1.5 sm:gap-2 text-left group cursor-pointer focus:outline-none shrink-0">
@@ -2608,6 +2623,13 @@
               <h2 id="headingCarService" class="text-sm sm:text-lg font-bold text-slate-900 tracking-tight whitespace-nowrap">
                 Szerviz költségek
               </h2>
+            </button>
+            <button id="btnAddCarServiceItem" type="button"
+              class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 hover:border-slate-300 shadow-2xs transition cursor-pointer shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Új tétel</span>
             </button>
           </div>
           <strong id="carServiceTotalMonthly" class="text-xs sm:text-sm font-bold text-slate-900 tabular-nums shrink-0">0 eFt/hó</strong>
@@ -2622,6 +2644,7 @@
             <div class="w-[154px] shrink-0">Periódus</div>
             <div class="w-[146px] shrink-0">Összeg</div>
             <div class="ml-auto text-right">Havi bontás</div>
+            <div class="w-8 shrink-0 no-print" aria-hidden="true"></div>
           </div>
 
           <!-- Szerviz költségek sorai -->
@@ -2651,18 +2674,19 @@
               <div id="carCostServiceSub" class="text-xs text-slate-500 tabular-nums md:ml-auto">
                 0 eFt/hó
               </div>
+              <div class="hidden md:block w-8 shrink-0 no-print" aria-hidden="true"></div>
             </div>
 
-            <!-- Gumiabroncs, csere -->
+            <!-- Gumiabroncs, nyári / 4 évszakos -->
             <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
               <input id="carCostTiresActive" type="checkbox" class="h-4 w-4 accent-sky-600 cursor-pointer shrink-0" checked />
               <label for="carCostTiresActive" class="flex-1 min-w-[165px] sm:flex-none sm:w-52 shrink-0 font-semibold text-slate-800 cursor-pointer leading-tight">
-                Gumiabroncs, csere
+                Gumiabroncs, nyári / 4 évszakos
               </label>
               <div class="flex items-center gap-1.5 shrink-0">
-                <input id="carCostTiresPeriodVal" type="number" min="1" max="30" step="1" aria-label="Gumiabroncs periódus értéke"
+                <input id="carCostTiresPeriodVal" type="number" min="1" max="30" step="1" aria-label="Nyári vagy 4 évszakos gumiabroncs periódus értéke"
                   class="w-20 text-right px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
-                <select id="carCostTiresPeriodMode" aria-label="Gumiabroncs periódus mértékegység"
+                <select id="carCostTiresPeriodMode" aria-label="Nyári vagy 4 évszakos gumiabroncs periódus mértékegység"
                   class="w-[68px] px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 cursor-pointer shrink-0">
                   <option value="months">hó</option>
                   <option value="years" selected>év</option>
@@ -2670,13 +2694,41 @@
                 </select>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <input id="carCostTiresAnnual" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" value="0" aria-label="Gumiabroncs összege (eFt)"
+                <input id="carCostTiresAnnual" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" value="0" aria-label="Nyári vagy 4 évszakos gumiabroncs összege (eFt)"
                   class="w-24 sm:w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
                 <span class="text-xs font-semibold text-slate-400 w-7">eFt</span>
               </div>
               <div id="carCostTiresSub" class="text-xs text-slate-500 tabular-nums md:ml-auto">
                 0 eFt/hó
               </div>
+              <div class="hidden md:block w-8 shrink-0 no-print" aria-hidden="true"></div>
+            </div>
+
+            <!-- Gumiabroncs, téli -->
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
+              <input id="carCostWinterTiresActive" type="checkbox" class="h-4 w-4 accent-sky-600 cursor-pointer shrink-0" checked />
+              <label for="carCostWinterTiresActive" class="flex-1 min-w-[165px] sm:flex-none sm:w-52 shrink-0 font-semibold text-slate-800 cursor-pointer leading-tight">
+                Gumiabroncs, téli
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input id="carCostWinterTiresPeriodVal" type="number" min="1" max="30" step="1" aria-label="Téli gumiabroncs periódus értéke"
+                  class="w-20 text-right px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                <select id="carCostWinterTiresPeriodMode" aria-label="Téli gumiabroncs periódus mértékegység"
+                  class="w-[68px] px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 cursor-pointer shrink-0">
+                  <option value="months">hó</option>
+                  <option value="years" selected>év</option>
+                  <option value="km">km</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input id="carCostWinterTiresAnnual" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" value="0" aria-label="Téli gumiabroncs összege (eFt)"
+                  class="w-24 sm:w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                <span class="text-xs font-semibold text-slate-400 w-7">eFt</span>
+              </div>
+              <div id="carCostWinterTiresSub" class="text-xs text-slate-500 tabular-nums md:ml-auto">
+                0 eFt/hó
+              </div>
+              <div class="hidden md:block w-8 shrink-0 no-print" aria-hidden="true"></div>
             </div>
 
             <!-- Váratlan javítási tartalék -->
@@ -2703,7 +2755,11 @@
               <div id="carCostRepairSub" class="text-xs text-slate-500 tabular-nums md:ml-auto">
                 0 eFt/hó
               </div>
+              <div class="hidden md:block w-8 shrink-0 no-print" aria-hidden="true"></div>
             </div>
+
+            <!-- Egyedi szerviz tételek -->
+            <div id="carCustomServiceItems" class="divide-y divide-slate-100"></div>
 
           </div>
         </div>
@@ -2713,7 +2769,7 @@
       <section id="carFixedCostsBlock" aria-labelledby="headingCarFixedCosts" class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
         <!-- Blokk fejléc -->
         <div id="carFixedHeader" class="px-4 sm:px-5 py-3 bg-slate-900/[0.03] border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
-          <div class="flex items-center gap-2 min-w-0 flex-1 flex-wrap">
+          <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1 flex-wrap">
             <button id="btnToggleCarFixedData" type="button" aria-expanded="true" aria-controls="carFixedDataBody"
               title="Fix fenntartási költségek összecsukása"
               class="inline-flex items-center gap-1.5 sm:gap-2 text-left group cursor-pointer focus:outline-none min-w-0">
@@ -2726,6 +2782,13 @@
               <h2 id="headingCarFixedCosts" class="text-sm sm:text-lg font-bold text-slate-900 tracking-tight">
                 Fix fenntartási költségek
               </h2>
+            </button>
+            <button id="btnAddCarFixedItem" type="button"
+              class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 hover:border-slate-300 shadow-2xs transition cursor-pointer shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Új tétel</span>
             </button>
           </div>
           <strong id="carFixedTotalMonthly" class="text-xs sm:text-sm font-bold text-slate-900 tabular-nums shrink-0">0 eFt/hó</strong>
@@ -2752,6 +2815,7 @@
               <div id="carCostTaxSub" class="text-xs text-slate-500 tabular-nums sm:ml-auto">
                 Éves díj • 0 Ft/hó
               </div>
+              <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
             </div>
 
             <!-- KGFB -->
@@ -2768,6 +2832,7 @@
               <div id="carCostKgfbSub" class="text-xs text-slate-500 tabular-nums sm:ml-auto">
                 Éves díj • 0 Ft/hó
               </div>
+              <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
             </div>
 
             <!-- CASCO -->
@@ -2784,6 +2849,7 @@
               <div id="carCostCascoSub" class="text-xs text-slate-500 tabular-nums sm:ml-auto">
                 Éves díj • 0 Ft/hó
               </div>
+              <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
             </div>
 
             <!-- Műszaki vizsga -->
@@ -2800,6 +2866,7 @@
               <div id="carCostMotSub" class="text-xs text-slate-500 tabular-nums sm:ml-auto">
                 2 éves ciklus • 0 Ft/hó
               </div>
+              <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
             </div>
 
             <!-- Autópálya e-matrica -->
@@ -2814,13 +2881,14 @@
                 <span class="text-xs font-semibold text-slate-400 w-12">Ft/év</span>
               </div>
               <div id="carCostVignetteSub" class="text-xs text-slate-500 tabular-nums sm:ml-auto">D1 • 0 Ft/hó</div>
+              <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
             </div>
 
-            <!-- Parkolás, garázs, autómosás -->
+            <!-- Parkolás, garázs -->
             <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
               <input id="carCostParkingActive" type="checkbox" class="h-4 w-4 accent-sky-600 cursor-pointer shrink-0" checked />
               <label for="carCostParkingActive" class="w-[165px] sm:w-52 shrink-0 font-semibold text-slate-800 cursor-pointer leading-tight">
-                Parkolás, garázs, mosás
+                Parkolás, garázs
               </label>
               <div class="flex items-center gap-1.5 shrink-0">
                 <input id="carCostParkingMonthly" type="number" min="0" max="500000" step="1000"
@@ -2830,7 +2898,28 @@
               <div id="carCostParkingSub" class="text-xs text-slate-500 tabular-nums sm:ml-auto">
                 Havi díj • 0 Ft/év
               </div>
+              <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
             </div>
+
+            <!-- Mosás, autókozmetika -->
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
+              <input id="carCostWashActive" type="checkbox" class="h-4 w-4 accent-sky-600 cursor-pointer shrink-0" checked />
+              <label for="carCostWashActive" class="w-[165px] sm:w-52 shrink-0 font-semibold text-slate-800 cursor-pointer leading-tight">
+                Mosás, autókozmetika
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input id="carCostWashMonthly" type="number" min="0" max="500000" step="1000"
+                  class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                <span class="text-xs font-semibold text-slate-400 w-12">Ft/hó</span>
+              </div>
+              <div id="carCostWashSub" class="text-xs text-slate-500 tabular-nums sm:ml-auto">
+                Havi díj • 0 Ft/év
+              </div>
+              <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
+            </div>
+
+            <!-- Egyedi fix fenntartási tételek -->
+            <div id="carCustomFixedItems" class="divide-y divide-slate-100"></div>
 
           </div>
         </div>
@@ -2840,7 +2929,7 @@
       <section id="carUsageCostsBlock" aria-labelledby="headingCarUsageCosts" class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
         <!-- Blokk fejléc -->
         <div id="carUsageHeader" class="px-4 sm:px-5 py-3 bg-slate-900/[0.03] border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
-          <div class="flex items-center gap-2 min-w-0 flex-1 flex-wrap">
+          <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1 flex-wrap">
             <button id="btnToggleCarUsageData" type="button" aria-expanded="true" aria-controls="carUsageDataBody"
               title="Futásteljesítménnyel arányos költségek összecsukása"
               class="inline-flex items-center gap-1.5 sm:gap-2 text-left group cursor-pointer focus:outline-none min-w-0">
@@ -2853,6 +2942,13 @@
               <h2 id="headingCarUsageCosts" class="text-sm sm:text-lg font-bold text-slate-900 tracking-tight">
                 Futásteljesítménnyel arányos költségek
               </h2>
+            </button>
+            <button id="btnAddCarUsageItem" type="button"
+              class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 hover:border-slate-300 shadow-2xs transition cursor-pointer shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Új tétel</span>
             </button>
           </div>
           <strong id="carUsageTotalMonthly" class="text-xs sm:text-sm font-bold text-slate-900 tabular-nums shrink-0">0 eFt/hó</strong>
@@ -2870,6 +2966,7 @@
                   class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
                 <span class="text-xs font-semibold text-slate-400 w-12">km</span>
               </div>
+              <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
             </div>
 
             <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
@@ -2881,6 +2978,7 @@
                   class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
                 <span id="carConsumptionUnit" class="text-xs font-semibold text-slate-400 w-12">l/100</span>
               </div>
+              <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
             </div>
 
             <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
@@ -2895,7 +2993,11 @@
               <div class="text-xs text-slate-500 tabular-nums sm:ml-auto">
                 Havi átlag: <strong id="carFuelMonthlyDisplay" class="font-semibold text-slate-700">0 Ft/hó</strong> • Éves: <strong id="carFuelAnnualDisplay" class="font-semibold text-slate-700">0 Ft/év</strong>
               </div>
+              <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
             </div>
+
+            <!-- Egyedi futásteljesítménnyel arányos tételek -->
+            <div id="carCustomUsageItems" class="divide-y divide-slate-100"></div>
           </div>
         </div>
       </section>
@@ -2909,9 +3011,9 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v144</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v145</strong></span>
       <span class="text-slate-300">|</span>
-      <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v8</strong></span>
+      <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v9</strong></span>
     </div>
   </footer>
 
@@ -3076,9 +3178,9 @@
       <div id="featureFlagsList" class="px-5 py-4 overflow-y-auto divide-y divide-slate-100"></div>
 
       <div class="px-5 py-2.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v144</strong></span>
+        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v145</strong></span>
         <span class="mx-1.5 text-slate-300">|</span>
-        <span>Adat: <strong id="serviceMenuDataVersion" class="font-semibold text-slate-600">v8</strong></span>
+        <span>Adat: <strong id="serviceMenuDataVersion" class="font-semibold text-slate-600">v9</strong></span>
       </div>
     </div>
   </div>
@@ -3158,15 +3260,15 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v144), fájlnévben "vxxxx" formátum (v0144)
-      const APP_VERSION_NUM = 144;
+      // Felületen "vX" formátum (v145), fájlnévben "vxxxx" formátum (v0145)
+      const APP_VERSION_NUM = 145;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
-      const DATA_VERSION_NUM = 8;
+      const DATA_VERSION_NUM = 9;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'penzugyi_tervezo_state_v144';
-      const LEGACY_STORAGE_KEYS = ['penzugyi_tervezo_state_v143', 'penzugyi_tervezo_state_v142'];
+      const STORAGE_KEY = 'penzugyi_tervezo_state_v145';
+      const LEGACY_STORAGE_KEYS = ['penzugyi_tervezo_state_v144', 'penzugyi_tervezo_state_v143', 'penzugyi_tervezo_state_v142'];
       const TARGET_SAVINGS_EFT = 0; // Kezdeti havi rendszeres befektetés (0 eFt)
       const DEFAULT_SAVINGS_GOAL_NOTE = 'Havi rendszerességű befizetés a hosszú távú megtakarításba';
       const MAX_PERIOD_DIGITS = 5;
@@ -13394,6 +13496,12 @@
           tiresPeriodMonths: 48,
           tiresPeriodYears: 4,
           tiresPeriodKm: 50000,
+          winterTiresActive: true,
+          winterTiresAnnualFt: 0,
+          winterTiresPeriodMode: 'years', // 'months' | 'years' | 'km'
+          winterTiresPeriodMonths: 48,
+          winterTiresPeriodYears: 4,
+          winterTiresPeriodKm: 50000,
           repairActive: true,
           repairAnnualFt: 0,
           repairPeriodMode: 'years', // 'months' | 'years' | 'km'
@@ -13401,7 +13509,14 @@
           repairPeriodYears: 1,
           repairPeriodKm: 20000,
           parkingActive: true,
-          parkingMonthlyFt: 0
+          parkingMonthlyFt: 0,
+          washActive: true,
+          washMonthlyFt: 0,
+          // Kézzel felvett egyedi költségtételek blokkonként
+          customPurchaseItems: [],
+          customServiceItems: [],
+          customFixedItems: [],
+          customUsageItems: []
         };
 
         let state = JSON.parse(JSON.stringify(INITIAL_STATE));
@@ -13606,11 +13721,22 @@
           const annualDepreciationFt = depreciationExemptByAge ? 0 : Math.round(vehicleBaseValueFt * (depreciationPctUsed / 100));
           const monthlyDepreciationFt = depreciationExemptByAge ? 0 : Math.round(annualDepreciationFt / 12);
 
+          const customPurchaseList = Array.isArray(st.customPurchaseItems) ? st.customPurchaseItems : [];
           const oneOffItems = [
             { id: 'duty', label: `Vagyonszerzési illeték (${transferInfo.ruleText})`, active: Boolean(st.transferDutyActive), amountFt: transferDutyUsedFt },
             { id: 'origin', label: `Eredetiségvizsgálat (${originInfo.ruleText})`, active: Boolean(st.originActive), amountFt: originUsedFt },
             { id: 'docs', label: 'Új forgalmi engedély, törzskönyv', active: Boolean(st.docsActive), amountFt: docsUsedFt },
-            { id: 'initService', label: 'Átvizsgálás, kezdő szerviz', active: Boolean(st.initialServiceActive), amountFt: initialServiceUsedFt }
+            { id: 'initService', label: 'Átvizsgálás, kezdő szerviz', active: Boolean(st.initialServiceActive), amountFt: initialServiceUsedFt },
+            ...customPurchaseList.map((it) => {
+              const nameStr = String(it.name || '').trim() || 'Egyedi beszerzési költség';
+              const noteStr = String(it.note || '').trim();
+              return {
+                id: String(it.id || ''),
+                label: noteStr ? `${nameStr} (${noteStr})` : nameStr,
+                active: Boolean(it.active),
+                amountFt: Math.max(0, Number(it.amountFt) || 0)
+              };
+            })
           ];
           const oneOffTotalFt = isPurchase
             ? oneOffItems.reduce((sum, it) => sum + (it.active ? it.amountFt : 0), 0)
@@ -13675,9 +13801,12 @@
 
           const serviceCalc = computeServiceItemCost(st.serviceAnnualFt, st.servicePeriodMode, st.servicePeriodMonths, st.servicePeriodYears, st.servicePeriodKm);
           const tiresCalc = computeServiceItemCost(st.tiresAnnualFt, st.tiresPeriodMode, st.tiresPeriodMonths, st.tiresPeriodYears, st.tiresPeriodKm);
+          const winterTiresCalc = computeServiceItemCost(st.winterTiresAnnualFt, st.winterTiresPeriodMode, st.winterTiresPeriodMonths, st.winterTiresPeriodYears, st.winterTiresPeriodKm);
           const repairCalc = computeServiceItemCost(st.repairAnnualFt, st.repairPeriodMode, st.repairPeriodMonths, st.repairPeriodYears, st.repairPeriodKm);
           const parkingMonthlyFt = Math.max(0, Number(st.parkingMonthlyFt) || 0);
           const parkingAnnualFt = parkingMonthlyFt * 12;
+          const washMonthlyFt = Math.max(0, Number(st.washMonthlyFt) || 0);
+          const washAnnualFt = washMonthlyFt * 12;
 
           const recurringItems = [
             { key: 'tax', group: 'tax', label: 'Gépjárműadó (NAV)', freqLabel: taxInfo.ruleText, active: Boolean(st.taxActive), annualFt: taxAnnualUsedFt, monthlyFt: Math.round(taxAnnualUsedFt / 12) },
@@ -13686,10 +13815,86 @@
             { key: 'mot', group: 'tax', label: 'Műszaki vizsga', freqLabel: '2 évente', active: Boolean(st.motActive), annualFt: motAnnualFt, monthlyFt: Math.round(motAnnualFt / 12) },
             { key: 'vignette', group: 'tax', label: `Autópálya e-matrica (${vignetteCategory})`, freqLabel: 'Éves díj', active: Boolean(st.vignetteActive), annualFt: vignetteAnnualUsedFt, monthlyFt: Math.round(vignetteAnnualUsedFt / 12) },
             { key: 'service', group: 'maint', label: 'Időszakos szerviz, olajcsere', freqLabel: serviceCalc.freqLabel, active: Boolean(st.serviceActive), annualFt: serviceCalc.annualFt, monthlyFt: serviceCalc.monthlyFt },
-            { key: 'tires', group: 'maint', label: 'Gumiabroncs, csere', freqLabel: tiresCalc.freqLabel, active: Boolean(st.tiresActive), annualFt: tiresCalc.annualFt, monthlyFt: tiresCalc.monthlyFt },
+            { key: 'tires', group: 'maint', label: 'Gumiabroncs, nyári / 4 évszakos', freqLabel: tiresCalc.freqLabel, active: Boolean(st.tiresActive), annualFt: tiresCalc.annualFt, monthlyFt: tiresCalc.monthlyFt },
+            { key: 'winterTires', group: 'maint', label: 'Gumiabroncs, téli', freqLabel: winterTiresCalc.freqLabel, active: Boolean(st.winterTiresActive), annualFt: winterTiresCalc.annualFt, monthlyFt: winterTiresCalc.monthlyFt },
             { key: 'repair', group: 'maint', label: 'Váratlan javítási tartalék', freqLabel: repairCalc.freqLabel, active: Boolean(st.repairActive), annualFt: repairCalc.annualFt, monthlyFt: repairCalc.monthlyFt },
-            { key: 'parking', group: 'other', label: 'Parkolás, garázs, mosás', freqLabel: 'Havi díj', active: Boolean(st.parkingActive), annualFt: parkingAnnualFt, monthlyFt: parkingMonthlyFt }
+            { key: 'parking', group: 'other', label: 'Parkolás, garázs', freqLabel: 'Havi díj', active: Boolean(st.parkingActive), annualFt: parkingAnnualFt, monthlyFt: parkingMonthlyFt },
+            { key: 'wash', group: 'other', label: 'Mosás, autókozmetika', freqLabel: 'Havi díj', active: Boolean(st.washActive), annualFt: washAnnualFt, monthlyFt: washMonthlyFt }
           ];
+
+          // Egyedi szerviz költségek
+          const customServiceDetails = {};
+          (Array.isArray(st.customServiceItems) ? st.customServiceItems : []).forEach((it) => {
+            const calc = computeServiceItemCost(it.amountFt, it.periodMode, it.periodMonths, it.periodYears, it.periodKm);
+            customServiceDetails[it.id] = calc;
+            recurringItems.push({
+              key: `custom_service_${it.id}`,
+              group: 'maint',
+              label: String(it.name || '').trim() || 'Egyedi szerviz tétel',
+              freqLabel: calc.freqLabel,
+              active: Boolean(it.active),
+              annualFt: calc.annualFt,
+              monthlyFt: calc.monthlyFt
+            });
+          });
+
+          // Egyedi fix fenntartási költségek
+          const customFixedDetails = {};
+          (Array.isArray(st.customFixedItems) ? st.customFixedItems : []).forEach((it) => {
+            const amt = Math.max(0, Number(it.amountFt) || 0);
+            const period = (it.period === 'monthly' || it.period === '2years') ? it.period : 'yearly';
+            let annualFt = amt;
+            let monthlyFt = Math.round(amt / 12);
+            let freqLabel = 'Éves díj';
+            let subText = `Éves díj • ${fmtFt(monthlyFt, ' Ft/hó')}`;
+            if (period === 'monthly') {
+              monthlyFt = amt;
+              annualFt = amt * 12;
+              freqLabel = 'Havi díj';
+              subText = `Havi díj • ${fmtFt(annualFt, ' Ft/év')}`;
+            } else if (period === '2years') {
+              annualFt = Math.round(amt / 2);
+              monthlyFt = Math.round(amt / 24);
+              freqLabel = '2 évente';
+              subText = `2 éves ciklus • ${fmtFt(monthlyFt, ' Ft/hó')}`;
+            }
+            customFixedDetails[it.id] = { annualFt, monthlyFt, freqLabel, subText };
+            recurringItems.push({
+              key: `custom_fixed_${it.id}`,
+              group: 'other',
+              label: String(it.name || '').trim() || 'Egyedi fix költség',
+              freqLabel,
+              active: Boolean(it.active),
+              annualFt,
+              monthlyFt
+            });
+          });
+
+          // Egyedi futásteljesítménnyel arányos költségek
+          const customUsageDetails = {};
+          (Array.isArray(st.customUsageItems) ? st.customUsageItems : []).forEach((it) => {
+            const amt = Math.max(0, Number(it.amountFt) || 0);
+            const unit = ['per1km', 'per100km', 'per1000km', 'per10000km'].includes(it.unit) ? it.unit : 'per100km';
+            const divisor = unit === 'per1km' ? 1 : (unit === 'per100km' ? 100 : (unit === 'per1000km' ? 1000 : 10000));
+            const unitLabel = unit === 'per1km' ? 'Ft/km' : (unit === 'per100km' ? 'Ft/100 km' : (unit === 'per1000km' ? 'Ft/1 000 km' : 'Ft/10 000 km'));
+            const annualFt = annualKm > 0 ? Math.round((annualKm / divisor) * amt) : 0;
+            const monthlyFt = Math.round(annualFt / 12);
+            const missingAnnualKm = amt > 0 && annualKm <= 0;
+            const freqLabel = `${fmtNum(amt)} ${unitLabel} (${fmtNum(annualKm)} km/év)`;
+            const subText = annualKm > 0
+              ? `Havi átlag: ${fmtFt(monthlyFt, ' Ft/hó')} • Éves: ${fmtFt(annualFt, ' Ft/év')}`
+              : 'Add meg az éves futást • 0 Ft/hó';
+            customUsageDetails[it.id] = { annualFt, monthlyFt, freqLabel, subText, missingAnnualKm };
+            recurringItems.push({
+              key: `custom_usage_${it.id}`,
+              group: 'usage',
+              label: String(it.name || '').trim() || 'Egyedi futásarányos költség',
+              freqLabel,
+              active: Boolean(it.active),
+              annualFt,
+              monthlyFt
+            });
+          });
 
           const annualRecurringFt = recurringItems.reduce((sum, it) => sum + (it.active ? it.annualFt : 0), 0);
           const annualCashFt = annualFuelFt + annualRecurringFt + (monthlyLoanFt * 12);
@@ -13706,14 +13911,14 @@
           // Kategória-megoszlás (havi)
           const sumGroupMonthly = (g) => recurringItems.reduce((s, it) => s + (it.active && it.group === g ? it.monthlyFt : 0), 0);
           const monthlyFixedFt = sumGroupMonthly('tax') + sumGroupMonthly('ins') + sumGroupMonthly('other');
-          const monthlyUsageFt = monthlyFuelFt;
+          const monthlyUsageFt = monthlyFuelFt + sumGroupMonthly('usage');
           const monthlyServiceFt = sumGroupMonthly('maint');
           const breakdown = [
-            { label: isEv ? 'Töltés / áram' : 'Üzemanyag', monthlyFt: monthlyFuelFt, color: 'bg-sky-500' },
+            { label: isEv ? 'Töltés / áram' : 'Üzemanyag', monthlyFt: monthlyUsageFt, color: 'bg-sky-500' },
             { label: 'Biztosítások (KGFB, CASCO)', monthlyFt: sumGroupMonthly('ins'), color: 'bg-emerald-500' },
             { label: 'Szerviz, gumi, tartalék', monthlyFt: monthlyServiceFt, color: 'bg-amber-500' },
             { label: 'Adó, műszaki, matrica', monthlyFt: sumGroupMonthly('tax'), color: 'bg-indigo-500' },
-            { label: 'Parkolás, garázs, mosás', monthlyFt: sumGroupMonthly('other'), color: 'bg-slate-500' }
+            { label: 'Parkolás, garázs, mosás, egyéb', monthlyFt: sumGroupMonthly('other'), color: 'bg-slate-500' }
           ];
           if (monthlyLoanFt > 0) {
             breakdown.unshift({ label: 'Autóhitel / lízing törlesztő', monthlyFt: monthlyLoanFt, color: 'bg-rose-500' });
@@ -13735,7 +13940,10 @@
             monthlyFixedFt,
             monthlyUsageFt,
             monthlyServiceFt,
-            serviceDetails: { service: serviceCalc, tires: tiresCalc, repair: repairCalc },
+            serviceDetails: { service: serviceCalc, tires: tiresCalc, winterTires: winterTiresCalc, repair: repairCalc },
+            customServiceDetails,
+            customFixedDetails,
+            customUsageDetails,
             vehicleBaseValueFt,
             vehicleAgeYears,
             depreciationExemptByAge,
@@ -14427,11 +14635,195 @@
           setVal('carCostServiceAnnual', fmtNum(ftToServiceEft(state.serviceAnnualFt)));
           setChecked('carCostTiresActive', state.tiresActive);
           setVal('carCostTiresAnnual', fmtNum(ftToServiceEft(state.tiresAnnualFt)));
+          setChecked('carCostWinterTiresActive', state.winterTiresActive);
+          setVal('carCostWinterTiresAnnual', fmtNum(ftToServiceEft(state.winterTiresAnnualFt)));
           setChecked('carCostRepairActive', state.repairActive);
           setVal('carCostRepairAnnual', fmtNum(ftToServiceEft(state.repairAnnualFt)));
           syncAllServicePeriodControls();
           setChecked('carCostParkingActive', state.parkingActive);
           setVal('carCostParkingMonthly', state.parkingMonthlyFt);
+          setChecked('carCostWashActive', state.washActive);
+          setVal('carCostWashMonthly', state.washMonthlyFt);
+          renderAllCustomLists();
+        }
+
+        const genCarCustomId = (prefix) => `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+
+        const renderCarDeleteBtnHtml = (ariaLabel) => `
+          <button type="button" data-car-action="delete" title="Tétel törlése" aria-label="${escapeHtml(ariaLabel)}"
+            class="no-print p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          </button>
+        `;
+
+        function getCustomRowClass(active) {
+          return active
+            ? 'hover:bg-slate-50/70 transition'
+            : 'bg-slate-50/60 opacity-65 transition';
+        }
+
+        function renderCustomPurchaseItems() {
+          const wrap = document.getElementById('carCustomPurchaseItems');
+          if (!wrap) return;
+          const items = Array.isArray(state.customPurchaseItems) ? state.customPurchaseItems : [];
+          wrap.innerHTML = items.map((it) => {
+            const active = Boolean(it.active);
+            const amtClass = active ? 'text-slate-900' : 'line-through text-slate-400';
+            return `
+              <div data-car-custom-id="${escapeHtml(it.id)}" class="flex flex-wrap md:flex-nowrap items-center gap-2.5 md:gap-3 px-4 sm:px-5 py-2.5 ${getCustomRowClass(active)}">
+                <div class="w-12 flex justify-center shrink-0">
+                  <input type="checkbox" data-car-field="active" class="h-4 w-4 accent-sky-600 cursor-pointer" ${active ? 'checked' : ''} aria-label="Egyedi beszerzési tétel engedélyezése" />
+                </div>
+                <div class="flex-1 md:flex-none md:w-[34%] min-w-0 shrink-0">
+                  <input type="text" data-car-field="name" value="${escapeHtml(it.name || '')}" placeholder="Költség megnevezése..."
+                    class="w-full bg-transparent hover:bg-white/75 focus:bg-white text-xs sm:text-sm font-semibold text-slate-900 px-1.5 sm:px-2 py-1.5 rounded-lg border border-transparent hover:border-slate-200 focus:border-sky-500 focus:outline-none transition" />
+                </div>
+                <div class="w-full md:w-auto md:flex-1 min-w-0 pl-14 md:pl-0">
+                  <input type="text" data-car-field="note" value="${escapeHtml(it.note || '')}" placeholder="Megjegyzés, számítási alap..."
+                    class="w-full bg-transparent hover:bg-white/75 focus:bg-white text-xs text-slate-600 focus:text-slate-900 px-1.5 sm:px-2 py-1.5 rounded-lg border border-transparent hover:border-slate-200 focus:border-sky-500 focus:outline-none transition" />
+                </div>
+                <div class="ml-auto md:ml-0 w-40 flex items-center justify-end gap-1.5 shrink-0">
+                  <input type="number" min="0" max="50000000" step="1000" data-car-field="amountFt" value="${Math.max(0, Number(it.amountFt) || 0)}"
+                    aria-label="Egyedi beszerzési költség összege (Ft)"
+                    class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 ${amtClass}" />
+                  <span class="text-xs font-semibold text-slate-400 w-7">Ft</span>
+                </div>
+                <div class="w-8 flex items-center justify-end shrink-0 no-print">
+                  ${renderCarDeleteBtnHtml('Egyedi beszerzési tétel törlése')}
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        function renderCustomServiceItems() {
+          const wrap = document.getElementById('carCustomServiceItems');
+          if (!wrap) return;
+          const items = Array.isArray(state.customServiceItems) ? state.customServiceItems : [];
+          wrap.innerHTML = items.map((it) => {
+            const active = Boolean(it.active);
+            const mode = (it.periodMode === 'km' || it.periodMode === 'years') ? it.periodMode : 'months';
+            const pMin = mode === 'km' ? 100 : 1;
+            const pMax = mode === 'km' ? 999999 : (mode === 'years' ? 30 : 240);
+            const pStep = mode === 'km' ? 1000 : 1;
+            const pVal = mode === 'km' ? (it.periodKm ?? 15000) : (mode === 'years' ? (it.periodYears ?? 1) : (it.periodMonths ?? 12));
+            const amtEftStr = fmtNum(ftToServiceEft(it.amountFt));
+            const amtClass = active ? 'text-slate-900' : 'line-through text-slate-400';
+            return `
+              <div data-car-custom-id="${escapeHtml(it.id)}" class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 ${getCustomRowClass(active)}">
+                <input type="checkbox" data-car-field="active" class="h-4 w-4 accent-sky-600 cursor-pointer shrink-0" ${active ? 'checked' : ''} aria-label="Egyedi szerviz tétel engedélyezése" />
+                <div class="flex-1 min-w-[165px] sm:flex-none sm:w-52 shrink-0">
+                  <input type="text" data-car-field="name" value="${escapeHtml(it.name || '')}" placeholder="Költség megnevezése..."
+                    class="w-full bg-transparent hover:bg-white/75 focus:bg-white text-xs sm:text-sm font-semibold text-slate-900 px-1.5 sm:px-2 py-1.5 rounded-lg border border-transparent hover:border-slate-200 focus:border-sky-500 focus:outline-none transition" />
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <input type="number" data-car-field="periodVal" min="${pMin}" max="${pMax}" step="${pStep}" value="${pVal}" aria-label="Egyedi szerviz tétel periódus értéke"
+                    class="w-20 text-right px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                  <select data-car-field="periodMode" aria-label="Egyedi szerviz tétel periódus mértékegység"
+                    class="w-[68px] px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 cursor-pointer shrink-0">
+                    <option value="months" ${mode === 'months' ? 'selected' : ''}>hó</option>
+                    <option value="years" ${mode === 'years' ? 'selected' : ''}>év</option>
+                    <option value="km" ${mode === 'km' ? 'selected' : ''}>km</option>
+                  </select>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <input type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" data-car-field="amountEft" value="${amtEftStr}" aria-label="Egyedi szerviz tétel összege (eFt)"
+                    class="w-24 sm:w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 ${amtClass}" />
+                  <span class="text-xs font-semibold text-slate-400 w-7">eFt</span>
+                </div>
+                <div data-car-sub="1" class="text-xs text-slate-500 tabular-nums md:ml-auto">
+                  0 eFt/hó
+                </div>
+                <div class="ml-auto md:ml-0 w-8 flex items-center justify-end shrink-0 no-print">
+                  ${renderCarDeleteBtnHtml('Egyedi szerviz tétel törlése')}
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        function renderCustomFixedItems() {
+          const wrap = document.getElementById('carCustomFixedItems');
+          if (!wrap) return;
+          const items = Array.isArray(state.customFixedItems) ? state.customFixedItems : [];
+          wrap.innerHTML = items.map((it) => {
+            const active = Boolean(it.active);
+            const period = (it.period === 'monthly' || it.period === '2years') ? it.period : 'yearly';
+            const amtClass = active ? 'text-slate-900' : 'line-through text-slate-400';
+            return `
+              <div data-car-custom-id="${escapeHtml(it.id)}" class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 ${getCustomRowClass(active)}">
+                <input type="checkbox" data-car-field="active" class="h-4 w-4 accent-sky-600 cursor-pointer shrink-0" ${active ? 'checked' : ''} aria-label="Egyedi fix fenntartási tétel engedélyezése" />
+                <div class="w-[165px] sm:w-52 shrink-0">
+                  <input type="text" data-car-field="name" value="${escapeHtml(it.name || '')}" placeholder="Költség megnevezése..."
+                    class="w-full bg-transparent hover:bg-white/75 focus:bg-white text-xs sm:text-sm font-semibold text-slate-900 px-1.5 sm:px-2 py-1.5 rounded-lg border border-transparent hover:border-slate-200 focus:border-sky-500 focus:outline-none transition" />
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <input type="number" min="0" max="5000000" step="1000" data-car-field="amountFt" value="${Math.max(0, Number(it.amountFt) || 0)}"
+                    aria-label="Egyedi fix költség összege (Ft)"
+                    class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 ${amtClass}" />
+                  <select data-car-field="period" aria-label="Egyedi fix költség gyakorisága"
+                    class="px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 cursor-pointer shrink-0">
+                    <option value="yearly" ${period === 'yearly' ? 'selected' : ''}>Ft/év</option>
+                    <option value="monthly" ${period === 'monthly' ? 'selected' : ''}>Ft/hó</option>
+                    <option value="2years" ${period === '2years' ? 'selected' : ''}>Ft/2év</option>
+                  </select>
+                </div>
+                <div data-car-sub="1" class="text-xs text-slate-500 tabular-nums sm:ml-auto">
+                  Éves díj • 0 Ft/hó
+                </div>
+                <div class="ml-auto sm:ml-0 w-8 flex items-center justify-end shrink-0 no-print">
+                  ${renderCarDeleteBtnHtml('Egyedi fix fenntartási tétel törlése')}
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        function renderCustomUsageItems() {
+          const wrap = document.getElementById('carCustomUsageItems');
+          if (!wrap) return;
+          const items = Array.isArray(state.customUsageItems) ? state.customUsageItems : [];
+          wrap.innerHTML = items.map((it) => {
+            const active = Boolean(it.active);
+            const unit = ['per1km', 'per100km', 'per1000km', 'per10000km'].includes(it.unit) ? it.unit : 'per100km';
+            const amtClass = active ? 'text-slate-900' : 'line-through text-slate-400';
+            return `
+              <div data-car-custom-id="${escapeHtml(it.id)}" class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 ${getCustomRowClass(active)}">
+                <input type="checkbox" data-car-field="active" class="h-4 w-4 accent-sky-600 cursor-pointer shrink-0" ${active ? 'checked' : ''} aria-label="Egyedi futásarányos tétel engedélyezése" />
+                <div class="w-[165px] sm:w-[216px] shrink-0">
+                  <input type="text" data-car-field="name" value="${escapeHtml(it.name || '')}" placeholder="Költség megnevezése..."
+                    class="w-full bg-transparent hover:bg-white/75 focus:bg-white text-xs sm:text-sm font-semibold text-slate-900 px-1.5 sm:px-2 py-1.5 rounded-lg border border-transparent hover:border-slate-200 focus:border-sky-500 focus:outline-none transition" />
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <input type="number" min="0" max="5000000" step="100" data-car-field="amountFt" value="${Math.max(0, Number(it.amountFt) || 0)}"
+                    aria-label="Egyedi futásarányos költség összege (Ft)"
+                    class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 ${amtClass}" />
+                  <select data-car-field="unit" aria-label="Egyedi futásarányos költség egysége"
+                    class="px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 cursor-pointer shrink-0">
+                    <option value="per1km" ${unit === 'per1km' ? 'selected' : ''}>Ft/km</option>
+                    <option value="per100km" ${unit === 'per100km' ? 'selected' : ''}>Ft/100 km</option>
+                    <option value="per1000km" ${unit === 'per1000km' ? 'selected' : ''}>Ft/1 000 km</option>
+                    <option value="per10000km" ${unit === 'per10000km' ? 'selected' : ''}>Ft/10 000 km</option>
+                  </select>
+                </div>
+                <div data-car-sub="1" class="text-xs text-slate-500 tabular-nums sm:ml-auto">
+                  Havi átlag: 0 Ft/hó • Éves: 0 Ft/év
+                </div>
+                <div class="ml-auto sm:ml-0 w-8 flex items-center justify-end shrink-0 no-print">
+                  ${renderCarDeleteBtnHtml('Egyedi futásarányos tétel törlése')}
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        function renderAllCustomLists() {
+          renderCustomPurchaseItems();
+          renderCustomServiceItems();
+          renderCustomFixedItems();
+          renderCustomUsageItems();
         }
 
         const SERVICE_PERIOD_ITEMS = [
@@ -14452,6 +14844,15 @@
             monthsKey: 'tiresPeriodMonths',
             yearsKey: 'tiresPeriodYears',
             kmKey: 'tiresPeriodKm'
+          },
+          {
+            key: 'winterTires',
+            inputId: 'carCostWinterTiresPeriodVal',
+            selectId: 'carCostWinterTiresPeriodMode',
+            modeKey: 'winterTiresPeriodMode',
+            monthsKey: 'winterTiresPeriodMonths',
+            yearsKey: 'winterTiresPeriodYears',
+            kmKey: 'winterTiresPeriodKm'
           },
           {
             key: 'repair',
@@ -14623,8 +15024,35 @@
           };
           updateServiceSub('carCostServiceSub', m.serviceDetails.service);
           updateServiceSub('carCostTiresSub', m.serviceDetails.tires);
+          updateServiceSub('carCostWinterTiresSub', m.serviceDetails.winterTires);
           updateServiceSub('carCostRepairSub', m.serviceDetails.repair);
           setText('carCostParkingSub', `Havi díj • ${fmtFt((Number(state.parkingMonthlyFt) || 0) * 12, ' Ft/év')}`);
+          setText('carCostWashSub', `Havi díj • ${fmtFt((Number(state.washMonthlyFt) || 0) * 12, ' Ft/év')}`);
+
+          // Egyedi tételek havi/éves bontásának frissítése helyben (fókuszvesztés nélkül)
+          document.querySelectorAll('#carCustomServiceItems [data-car-custom-id]').forEach((row) => {
+            const detail = m.customServiceDetails[row.dataset.carCustomId];
+            const subEl = row.querySelector('[data-car-sub="1"]');
+            if (subEl && detail) {
+              subEl.textContent = fmtFt(Math.round((Number(detail.monthlyFt) || 0) / 1000), ' eFt/hó');
+              subEl.title = detail.missingAnnualKm ? 'Add meg az éves futásteljesítményt a km-alapú számításhoz' : '';
+            }
+          });
+          document.querySelectorAll('#carCustomFixedItems [data-car-custom-id]').forEach((row) => {
+            const detail = m.customFixedDetails[row.dataset.carCustomId];
+            const subEl = row.querySelector('[data-car-sub="1"]');
+            if (subEl && detail) {
+              subEl.textContent = detail.subText;
+            }
+          });
+          document.querySelectorAll('#carCustomUsageItems [data-car-custom-id]').forEach((row) => {
+            const detail = m.customUsageDetails[row.dataset.carCustomId];
+            const subEl = row.querySelector('[data-car-sub="1"]');
+            if (subEl && detail) {
+              subEl.textContent = detail.subText;
+              subEl.title = detail.missingAnnualKm ? 'Add meg az éves futásteljesítményt a számításhoz' : '';
+            }
+          });
 
           // Blokk összesítők (eFt/hó)
           setText('carFixedTotalMonthly', fmtFt(Math.round(m.monthlyFixedFt / 1000), ' eFt/hó'));
@@ -15114,6 +15542,8 @@
             bindServiceEftInput('carCostServiceAnnual', 'serviceAnnualFt');
             bindCheckbox('carCostTiresActive', 'tiresActive');
             bindServiceEftInput('carCostTiresAnnual', 'tiresAnnualFt');
+            bindCheckbox('carCostWinterTiresActive', 'winterTiresActive');
+            bindServiceEftInput('carCostWinterTiresAnnual', 'winterTiresAnnualFt');
             bindCheckbox('carCostRepairActive', 'repairActive');
             bindServiceEftInput('carCostRepairAnnual', 'repairAnnualFt');
 
@@ -15147,6 +15577,392 @@
 
             bindCheckbox('carCostParkingActive', 'parkingActive');
             bindNumeric('carCostParkingMonthly', 'parkingMonthlyFt');
+            bindCheckbox('carCostWashActive', 'washActive');
+            bindNumeric('carCostWashMonthly', 'washMonthlyFt');
+
+            // Egyedi tételek felvétele minden gépjármű költségblokkba
+            const focusNewCustomItem = (containerId, newId) => {
+              const input = document.querySelector(`#${containerId} [data-car-custom-id="${newId}"] input[data-car-field="name"]`);
+              if (input) input.focus();
+            };
+
+            const applyRowActiveVisual = (row, active) => {
+              if (!row) return;
+              row.classList.toggle('bg-slate-50/60', !active);
+              row.classList.toggle('opacity-65', !active);
+              row.classList.toggle('hover:bg-slate-50/70', active);
+              const amtInput = row.querySelector('input[data-car-field="amountFt"], input[data-car-field="amountEft"]');
+              if (amtInput) {
+                amtInput.classList.toggle('line-through', !active);
+                amtInput.classList.toggle('text-slate-400', !active);
+                amtInput.classList.toggle('text-slate-900', active);
+              }
+            };
+
+            document.getElementById('btnAddCarPurchaseItem')?.addEventListener('click', () => {
+              if (!Array.isArray(state.customPurchaseItems)) state.customPurchaseItems = [];
+              const id = genCarCustomId('car_purch');
+              state.customPurchaseItems.push({ id, active: true, name: '', note: '', amountFt: 0 });
+              state.purchaseDataCollapsed = false;
+              state.userTouched = true;
+              syncPurchaseDataCollapseUI();
+              renderCustomPurchaseItems();
+              recalculateAndRender();
+              saveState();
+              focusNewCustomItem('carCustomPurchaseItems', id);
+            });
+
+            document.getElementById('btnAddCarServiceItem')?.addEventListener('click', () => {
+              if (!Array.isArray(state.customServiceItems)) state.customServiceItems = [];
+              const id = genCarCustomId('car_serv');
+              state.customServiceItems.push({
+                id,
+                active: true,
+                name: '',
+                periodMode: 'years',
+                periodMonths: 12,
+                periodYears: 1,
+                periodKm: 15000,
+                amountFt: 0
+              });
+              state.serviceDataCollapsed = false;
+              state.userTouched = true;
+              syncServiceDataCollapseUI();
+              renderCustomServiceItems();
+              recalculateAndRender();
+              saveState();
+              focusNewCustomItem('carCustomServiceItems', id);
+            });
+
+            document.getElementById('btnAddCarFixedItem')?.addEventListener('click', () => {
+              if (!Array.isArray(state.customFixedItems)) state.customFixedItems = [];
+              const id = genCarCustomId('car_fix');
+              state.customFixedItems.push({ id, active: true, name: '', period: 'yearly', amountFt: 0 });
+              state.fixedDataCollapsed = false;
+              state.userTouched = true;
+              syncFixedDataCollapseUI();
+              renderCustomFixedItems();
+              recalculateAndRender();
+              saveState();
+              focusNewCustomItem('carCustomFixedItems', id);
+            });
+
+            document.getElementById('btnAddCarUsageItem')?.addEventListener('click', () => {
+              if (!Array.isArray(state.customUsageItems)) state.customUsageItems = [];
+              const id = genCarCustomId('car_use');
+              state.customUsageItems.push({ id, active: true, name: '', unit: 'per100km', amountFt: 0 });
+              state.usageDataCollapsed = false;
+              state.userTouched = true;
+              syncUsageDataCollapseUI();
+              renderCustomUsageItems();
+              recalculateAndRender();
+              saveState();
+              focusNewCustomItem('carCustomUsageItems', id);
+            });
+
+            // Delegált eseménykezelés: Autóvásárlás egyedi tételek
+            const purchListEl = document.getElementById('carCustomPurchaseItems');
+            if (purchListEl) {
+              purchListEl.addEventListener('click', (e) => {
+                const delBtn = e.target.closest('[data-car-action="delete"]');
+                if (!delBtn) return;
+                const row = delBtn.closest('[data-car-custom-id]');
+                if (!row) return;
+                const id = row.dataset.carCustomId;
+                state.customPurchaseItems = (state.customPurchaseItems || []).filter(it => it.id !== id);
+                state.userTouched = true;
+                renderCustomPurchaseItems();
+                recalculateAndRender();
+                saveState();
+              });
+              purchListEl.addEventListener('input', (e) => {
+                const row = e.target.closest('[data-car-custom-id]');
+                if (!row) return;
+                const item = (state.customPurchaseItems || []).find(it => it.id === row.dataset.carCustomId);
+                if (!item) return;
+                const field = e.target.dataset.carField;
+                if (field === 'name') item.name = e.target.value;
+                else if (field === 'note') item.note = e.target.value;
+                else if (field === 'amountFt') item.amountFt = Math.max(0, parseFloat(e.target.value) || 0);
+                else return;
+                state.userTouched = true;
+                recalculateAndRender();
+                saveState();
+              });
+              purchListEl.addEventListener('change', (e) => {
+                const row = e.target.closest('[data-car-custom-id]');
+                if (!row) return;
+                const item = (state.customPurchaseItems || []).find(it => it.id === row.dataset.carCustomId);
+                if (!item || e.target.dataset.carField !== 'active') return;
+                item.active = e.target.checked;
+                applyRowActiveVisual(row, item.active);
+                state.userTouched = true;
+                recalculateAndRender();
+                saveState();
+              });
+            }
+
+            // Delegált eseménykezelés: Szerviz egyedi tételek (6 jegyű pénzügyi tagolt eFt összeggel)
+            const servListEl = document.getElementById('carCustomServiceItems');
+            if (servListEl) {
+              const applyCustomServiceEft = (inputEl, rawValue, digitsBefore) => {
+                const row = inputEl.closest('[data-car-custom-id]');
+                if (!row) return;
+                const item = (state.customServiceItems || []).find(it => it.id === row.dataset.carCustomId);
+                if (!item) return;
+                const sanitized = sanitizeServiceEftInput(rawValue);
+                if (inputEl.value !== sanitized.display) {
+                  inputEl.value = sanitized.display;
+                }
+                if (typeof digitsBefore === 'number') {
+                  const clamped = Math.min(digitsBefore, sanitized.display.replace(/\D/g, '').length);
+                  setCaretByDigitOffset(inputEl, clamped);
+                }
+                item.amountFt = sanitized.numeric * 1000;
+                state.userTouched = true;
+                recalculateAndRender();
+                saveState();
+              };
+
+              servListEl.addEventListener('click', (e) => {
+                const delBtn = e.target.closest('[data-car-action="delete"]');
+                if (!delBtn) return;
+                const row = delBtn.closest('[data-car-custom-id]');
+                if (!row) return;
+                const id = row.dataset.carCustomId;
+                state.customServiceItems = (state.customServiceItems || []).filter(it => it.id !== id);
+                state.userTouched = true;
+                renderCustomServiceItems();
+                recalculateAndRender();
+                saveState();
+              });
+
+              servListEl.addEventListener('keydown', (e) => {
+                if (e.target.dataset.carField !== 'amountEft') return;
+                if (e.ctrlKey || e.metaKey || e.altKey) return;
+                const inputEl = e.target;
+                const start = inputEl.selectionStart ?? inputEl.value.length;
+                const end = inputEl.selectionEnd ?? inputEl.value.length;
+                if (e.key === 'Backspace' && start === end && start > 0 && inputEl.value[start - 1] === ' ') {
+                  e.preventDefault();
+                  const nextRaw = inputEl.value.slice(0, Math.max(0, start - 2)) + inputEl.value.slice(start);
+                  applyCustomServiceEft(inputEl, nextRaw, countDigitsBefore(inputEl.value, Math.max(0, start - 2)));
+                  return;
+                }
+                if (e.key === 'Delete' && start === end && start < inputEl.value.length && inputEl.value[start] === ' ') {
+                  e.preventDefault();
+                  const nextRaw = inputEl.value.slice(0, start) + inputEl.value.slice(start + 2);
+                  applyCustomServiceEft(inputEl, nextRaw, countDigitsBefore(inputEl.value, start));
+                  return;
+                }
+                const allowedKeys = ['Backspace', 'Delete', 'Tab', 'Escape', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
+                if (allowedKeys.includes(e.key)) return;
+                if (!/^\d$/.test(e.key)) {
+                  e.preventDefault();
+                  return;
+                }
+                const totalDigits = inputEl.value.replace(/\D/g, '').length;
+                const selectedDigits = inputEl.value.slice(start, end).replace(/\D/g, '').length;
+                if (totalDigits - selectedDigits >= MAX_SERVICE_EFT_DIGITS) {
+                  e.preventDefault();
+                }
+              });
+
+              servListEl.addEventListener('beforeinput', (e) => {
+                if (e.target.dataset.carField !== 'amountEft') return;
+                if (e.inputType && e.inputType.startsWith('insert') && typeof e.data === 'string' && !/^\d+$/.test(e.data)) {
+                  e.preventDefault();
+                }
+              });
+
+              servListEl.addEventListener('paste', (e) => {
+                if (e.target.dataset.carField !== 'amountEft') return;
+                e.preventDefault();
+                const inputEl = e.target;
+                const text = (e.clipboardData || window.clipboardData)?.getData('text') || '';
+                const digits = text.replace(/\D/g, '');
+                const start = inputEl.selectionStart ?? inputEl.value.length;
+                const end = inputEl.selectionEnd ?? inputEl.value.length;
+                const digitsBefore = countDigitsBefore(inputEl.value, start) + digits.length;
+                const nextRaw = inputEl.value.slice(0, start) + digits + inputEl.value.slice(end);
+                applyCustomServiceEft(inputEl, nextRaw, digitsBefore);
+              });
+
+              servListEl.addEventListener('focusin', (e) => {
+                if (e.target.dataset.carField === 'amountEft') e.target.select();
+              });
+
+              servListEl.addEventListener('focusout', (e) => {
+                if (e.target.dataset.carField !== 'amountEft') return;
+                const inputEl = e.target;
+                const sanitized = sanitizeServiceEftInput(inputEl.value);
+                inputEl.value = fmtNum(sanitized.numeric);
+                const row = inputEl.closest('[data-car-custom-id]');
+                const item = row && (state.customServiceItems || []).find(it => it.id === row.dataset.carCustomId);
+                if (item) {
+                  item.amountFt = sanitized.numeric * 1000;
+                  recalculateAndRender();
+                  saveState();
+                }
+              });
+
+              servListEl.addEventListener('input', (e) => {
+                const row = e.target.closest('[data-car-custom-id]');
+                if (!row) return;
+                const item = (state.customServiceItems || []).find(it => it.id === row.dataset.carCustomId);
+                if (!item) return;
+                const field = e.target.dataset.carField;
+                if (field === 'amountEft') {
+                  const start = e.target.selectionStart ?? e.target.value.length;
+                  applyCustomServiceEft(e.target, e.target.value, countDigitsBefore(e.target.value, start));
+                  return;
+                }
+                if (field === 'name') {
+                  item.name = e.target.value;
+                } else if (field === 'periodVal') {
+                  const mode = (item.periodMode === 'km' || item.periodMode === 'years') ? item.periodMode : 'months';
+                  const maxVal = mode === 'km' ? 999999 : (mode === 'years' ? 30 : 240);
+                  const parsed = Math.min(maxVal, Math.max(0, parseInt(e.target.value, 10) || 0));
+                  if (mode === 'km') item.periodKm = parsed;
+                  else if (mode === 'years') item.periodYears = parsed;
+                  else item.periodMonths = parsed;
+                } else {
+                  return;
+                }
+                state.userTouched = true;
+                recalculateAndRender();
+                saveState();
+              });
+
+              servListEl.addEventListener('change', (e) => {
+                const row = e.target.closest('[data-car-custom-id]');
+                if (!row) return;
+                const item = (state.customServiceItems || []).find(it => it.id === row.dataset.carCustomId);
+                if (!item) return;
+                const field = e.target.dataset.carField;
+                if (field === 'active') {
+                  item.active = e.target.checked;
+                  applyRowActiveVisual(row, item.active);
+                } else if (field === 'periodMode') {
+                  const nextMode = (e.target.value === 'km' || e.target.value === 'years') ? e.target.value : 'months';
+                  item.periodMode = nextMode;
+                  const pInput = row.querySelector('input[data-car-field="periodVal"]');
+                  if (pInput) {
+                    if (nextMode === 'km') {
+                      pInput.min = '100'; pInput.max = '999999'; pInput.step = '1000';
+                      pInput.value = String(item.periodKm ?? 15000);
+                    } else if (nextMode === 'years') {
+                      pInput.min = '1'; pInput.max = '30'; pInput.step = '1';
+                      pInput.value = String(item.periodYears ?? 1);
+                    } else {
+                      pInput.min = '1'; pInput.max = '240'; pInput.step = '1';
+                      pInput.value = String(item.periodMonths ?? 12);
+                    }
+                  }
+                } else {
+                  return;
+                }
+                state.userTouched = true;
+                recalculateAndRender();
+                saveState();
+              });
+            }
+
+            // Delegált eseménykezelés: Fix fenntartási egyedi tételek
+            const fixedListEl = document.getElementById('carCustomFixedItems');
+            if (fixedListEl) {
+              fixedListEl.addEventListener('click', (e) => {
+                const delBtn = e.target.closest('[data-car-action="delete"]');
+                if (!delBtn) return;
+                const row = delBtn.closest('[data-car-custom-id]');
+                if (!row) return;
+                const id = row.dataset.carCustomId;
+                state.customFixedItems = (state.customFixedItems || []).filter(it => it.id !== id);
+                state.userTouched = true;
+                renderCustomFixedItems();
+                recalculateAndRender();
+                saveState();
+              });
+              fixedListEl.addEventListener('input', (e) => {
+                const row = e.target.closest('[data-car-custom-id]');
+                if (!row) return;
+                const item = (state.customFixedItems || []).find(it => it.id === row.dataset.carCustomId);
+                if (!item) return;
+                const field = e.target.dataset.carField;
+                if (field === 'name') item.name = e.target.value;
+                else if (field === 'amountFt') item.amountFt = Math.max(0, parseFloat(e.target.value) || 0);
+                else return;
+                state.userTouched = true;
+                recalculateAndRender();
+                saveState();
+              });
+              fixedListEl.addEventListener('change', (e) => {
+                const row = e.target.closest('[data-car-custom-id]');
+                if (!row) return;
+                const item = (state.customFixedItems || []).find(it => it.id === row.dataset.carCustomId);
+                if (!item) return;
+                const field = e.target.dataset.carField;
+                if (field === 'active') {
+                  item.active = e.target.checked;
+                  applyRowActiveVisual(row, item.active);
+                } else if (field === 'period') {
+                  item.period = (e.target.value === 'monthly' || e.target.value === '2years') ? e.target.value : 'yearly';
+                } else {
+                  return;
+                }
+                state.userTouched = true;
+                recalculateAndRender();
+                saveState();
+              });
+            }
+
+            // Delegált eseménykezelés: Futásarányos egyedi tételek
+            const usageListEl = document.getElementById('carCustomUsageItems');
+            if (usageListEl) {
+              usageListEl.addEventListener('click', (e) => {
+                const delBtn = e.target.closest('[data-car-action="delete"]');
+                if (!delBtn) return;
+                const row = delBtn.closest('[data-car-custom-id]');
+                if (!row) return;
+                const id = row.dataset.carCustomId;
+                state.customUsageItems = (state.customUsageItems || []).filter(it => it.id !== id);
+                state.userTouched = true;
+                renderCustomUsageItems();
+                recalculateAndRender();
+                saveState();
+              });
+              usageListEl.addEventListener('input', (e) => {
+                const row = e.target.closest('[data-car-custom-id]');
+                if (!row) return;
+                const item = (state.customUsageItems || []).find(it => it.id === row.dataset.carCustomId);
+                if (!item) return;
+                const field = e.target.dataset.carField;
+                if (field === 'name') item.name = e.target.value;
+                else if (field === 'amountFt') item.amountFt = Math.max(0, parseFloat(e.target.value) || 0);
+                else return;
+                state.userTouched = true;
+                recalculateAndRender();
+                saveState();
+              });
+              usageListEl.addEventListener('change', (e) => {
+                const row = e.target.closest('[data-car-custom-id]');
+                if (!row) return;
+                const item = (state.customUsageItems || []).find(it => it.id === row.dataset.carCustomId);
+                if (!item) return;
+                const field = e.target.dataset.carField;
+                if (field === 'active') {
+                  item.active = e.target.checked;
+                  applyRowActiveVisual(row, item.active);
+                } else if (field === 'unit') {
+                  item.unit = ['per1km', 'per100km', 'per1000km', 'per10000km'].includes(e.target.value) ? e.target.value : 'per100km';
+                } else {
+                  return;
+                }
+                state.userTouched = true;
+                recalculateAndRender();
+                saveState();
+              });
+            }
 
             syncInputsFromState();
             recalculateAndRender();
@@ -15181,13 +15997,58 @@
             }
             state.serviceAnnualFt = ftToServiceEft(state.serviceAnnualFt) * 1000;
             state.tiresAnnualFt = ftToServiceEft(state.tiresAnnualFt) * 1000;
+            state.winterTiresAnnualFt = ftToServiceEft(state.winterTiresAnnualFt) * 1000;
             state.repairAnnualFt = ftToServiceEft(state.repairAnnualFt) * 1000;
+            state.washActive = saved.washActive !== undefined ? Boolean(saved.washActive) : true;
+            state.washMonthlyFt = Math.max(0, Number(state.washMonthlyFt) || 0);
             SERVICE_PERIOD_ITEMS.forEach((cfg) => {
               state[cfg.modeKey] = (state[cfg.modeKey] === 'km' || state[cfg.modeKey] === 'years') ? state[cfg.modeKey] : 'months';
               state[cfg.monthsKey] = Math.min(240, Math.max(0, parseInt(state[cfg.monthsKey], 10) || 0));
               state[cfg.yearsKey] = Math.min(30, Math.max(0, parseInt(state[cfg.yearsKey], 10) || 0));
               state[cfg.kmKey] = Math.min(999999, Math.max(0, parseInt(state[cfg.kmKey], 10) || 0));
             });
+
+            // Egyedi költségtételek normalizálása (v9)
+            state.customPurchaseItems = Array.isArray(saved.customPurchaseItems)
+              ? saved.customPurchaseItems.filter(it => it && typeof it === 'object').map((it) => ({
+                  id: String(it.id || genCarCustomId('car_purch')),
+                  active: it.active !== undefined ? Boolean(it.active) : true,
+                  name: String(it.name || ''),
+                  note: String(it.note || ''),
+                  amountFt: Math.max(0, Number(it.amountFt) || 0)
+                }))
+              : [];
+            state.customServiceItems = Array.isArray(saved.customServiceItems)
+              ? saved.customServiceItems.filter(it => it && typeof it === 'object').map((it) => ({
+                  id: String(it.id || genCarCustomId('car_serv')),
+                  active: it.active !== undefined ? Boolean(it.active) : true,
+                  name: String(it.name || ''),
+                  periodMode: (it.periodMode === 'km' || it.periodMode === 'years') ? it.periodMode : 'months',
+                  periodMonths: Math.min(240, Math.max(0, parseInt(it.periodMonths, 10) || 12)),
+                  periodYears: Math.min(30, Math.max(0, parseInt(it.periodYears, 10) || 1)),
+                  periodKm: Math.min(999999, Math.max(0, parseInt(it.periodKm, 10) || 15000)),
+                  amountFt: ftToServiceEft(it.amountFt) * 1000
+                }))
+              : [];
+            state.customFixedItems = Array.isArray(saved.customFixedItems)
+              ? saved.customFixedItems.filter(it => it && typeof it === 'object').map((it) => ({
+                  id: String(it.id || genCarCustomId('car_fix')),
+                  active: it.active !== undefined ? Boolean(it.active) : true,
+                  name: String(it.name || ''),
+                  period: (it.period === 'monthly' || it.period === '2years') ? it.period : 'yearly',
+                  amountFt: Math.max(0, Number(it.amountFt) || 0)
+                }))
+              : [];
+            state.customUsageItems = Array.isArray(saved.customUsageItems)
+              ? saved.customUsageItems.filter(it => it && typeof it === 'object').map((it) => ({
+                  id: String(it.id || genCarCustomId('car_use')),
+                  active: it.active !== undefined ? Boolean(it.active) : true,
+                  name: String(it.name || ''),
+                  unit: ['per1km', 'per100km', 'per1000km', 'per10000km'].includes(it.unit) ? it.unit : 'per100km',
+                  amountFt: Math.max(0, Number(it.amountFt) || 0)
+                }))
+              : [];
+
             syncInputsFromState();
             recalculateAndRender();
           },
@@ -15202,9 +16063,16 @@
             const featureEnabled = !(window.FeatureFlags && typeof window.FeatureFlags.isEnabled === 'function')
               ? true
               : window.FeatureFlags.isEnabled('gepjarmuPlanner');
+            const hasCustomItems = (
+              (Array.isArray(st.customPurchaseItems) && st.customPurchaseItems.length > 0) ||
+              (Array.isArray(st.customServiceItems) && st.customServiceItems.length > 0) ||
+              (Array.isArray(st.customFixedItems) && st.customFixedItems.length > 0) ||
+              (Array.isArray(st.customUsageItems) && st.customUsageItems.length > 0)
+            );
             const shouldIncludeInReport = Boolean(
               featureEnabled && (
                 st.userTouched ||
+                hasCustomItems ||
                 String(st.make || '').trim() ||
                 String(st.model || '').trim() ||
                 String(st.plate || '').trim()
@@ -15308,6 +16176,12 @@
       }
 
       const EMBEDDED_CHANGELOG = [
+        {
+          version: 'v145',
+          releasedAt: '2026-12-01T20:00:23+01:00',
+          timezone: 'Europe/Budapest',
+          summary: 'Gépjármű: kézzel felvehető tételek minden költségblokkban, külön nyári / 4 évszakos és téli gumi, külön Mosás, autókozmetika sor (adatverzió v9)'
+        },
         {
           version: 'v144',
           releasedAt: '2026-12-01T17:52:10+01:00',
