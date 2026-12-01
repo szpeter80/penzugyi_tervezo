@@ -1,7 +1,55 @@
 {
-  "version": 134,
-  "label": "v134",
+  "version": 142,
+  "label": "v142",
   "changelog": [
+    {
+      "version": "v142",
+      "releasedAt": "2026-12-01T15:01:30+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Szerviz költségeknél hó / év / km legördülő, max. 6 jegyű tagolt eFt összeg és eFt/hó havi bontás; autópálya e-matricánál kézi bevitel (adatverzió v8)"
+    },
+    {
+      "version": "v141",
+      "releasedAt": "2026-12-01T14:51:30+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Megtakarítási grafikon blokk teljes képernyős kinagyítása"
+    },
+    {
+      "version": "v140",
+      "releasedAt": "2026-12-01T14:44:30+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Szerviz költségeknél Periódus oszlop (x hónap vagy km váltógomb, akár többéves ciklusra), adatverzió v7"
+    },
+    {
+      "version": "v139",
+      "releasedAt": "2026-12-01T14:11:30+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "15 év feletti értékvesztés mező \"--\", JSZP gomb és közvetlen JSZP link a Jármű törzsadatai blokkban"
+    },
+    {
+      "version": "v138",
+      "releasedAt": "2026-12-01T14:05:30+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "NAV gépjárműadó sáv mobilon egymás alatt (pont nélkül), adatverzió emelése v6-ra"
+    },
+    {
+      "version": "v137",
+      "releasedAt": "2026-12-01T14:01:05+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Éves értékvesztés 10% (15 év felett nem számolt), max. 4 jegyű év, 2027-es e-matrica, egységes autó költségblokkok, megoszlás blokk törlése"
+    },
+    {
+      "version": "v136",
+      "releasedAt": "2026-12-01T13:47:30+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Jármű állapota: Km. óra utolsó állása (dátum, max. 7 jegyű km) és egymás melletti címkék"
+    },
+    {
+      "version": "v135",
+      "releasedAt": "2026-12-01T13:42:30+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Havi fenntartási költség KPI alatt egyetlen Éves költség (eFt) sor, törzsadat mezők egymás mellett"
+    },
     {
       "version": "v134",
       "releasedAt": "2026-11-30T19:23:30+01:00",
