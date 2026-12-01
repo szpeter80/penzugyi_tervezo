@@ -1,7 +1,13 @@
 {
-  "version": 142,
-  "label": "v142",
+  "version": 143,
+  "label": "v143",
   "changelog": [
+    {
+      "version": "v143",
+      "releasedAt": "2026-12-01T15:30:10+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Megtakarítási grafikon kijelzősáv: kiemelt Teljes megtakarítás elöl, majd Eseti be- / kifizetés és Nettó befizetett tőke"
+    },
     {
       "version": "v142",
       "releasedAt": "2026-12-01T15:01:30+01:00",

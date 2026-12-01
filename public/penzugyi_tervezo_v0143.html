@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v142)</title>
+  <title>Pénzügyi Tervező (v143)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -450,7 +450,7 @@
 
           <!-- 3. Program és adat verzió (statikus szöveg) -->
           <div class="mt-1.5 pt-2 pb-1 px-3.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v142</strong></span>
+            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v143</strong></span>
             <span class="mx-1.5 text-slate-300">|</span>
             <span>Adat: <strong id="menuDataVersion" class="font-semibold text-slate-600">v8</strong></span>
           </div>
@@ -1118,17 +1118,14 @@
           </div>
 
           <!-- Fix pozíciójú, nem ugráló grafikon adat-kijelző sáv (a rajzon kívül, kurzorhoz kötve) -->
-          <div id="chartHoverReadout" class="mb-2 px-2.5 py-2 rounded-xl bg-slate-50/90 border border-slate-200/80 grid grid-cols-2 sm:grid-cols-4 gap-x-3 gap-y-1.5 text-xs">
-            <div class="min-w-0">
-              <div class="flex items-center justify-between gap-1 text-[10.5px] font-semibold text-slate-500 leading-tight">
-                <span>Időpont</span>
-                <span id="readoutStepTag" class="text-[10px] font-semibold text-slate-400 truncate">Záró</span>
-              </div>
-              <div id="readoutDate" class="mt-0.5 text-[13px] font-bold text-slate-900 tabular-nums whitespace-nowrap">2034.11</div>
+          <div id="chartHoverReadout" class="mb-2 px-2.5 py-2 rounded-xl bg-slate-50/90 border border-slate-200/80 grid grid-cols-2 sm:grid-cols-4 items-center gap-x-3 gap-y-1.5 text-xs">
+            <div class="min-w-0 px-2 py-1 rounded-lg bg-emerald-50/90 border border-emerald-200/90">
+              <div class="text-[10.5px] font-bold text-emerald-800 leading-tight truncate">Teljes megtakarítás</div>
+              <div id="readoutBalance" class="mt-0.5 text-sm font-extrabold text-emerald-700 tabular-nums whitespace-nowrap">28 652 174 Ft</div>
             </div>
             <div class="min-w-0">
-              <div class="text-[10.5px] font-semibold text-slate-500 leading-tight truncate">Teljes megtakarítás</div>
-              <div id="readoutBalance" class="mt-0.5 text-[13px] font-bold text-emerald-700 tabular-nums whitespace-nowrap">28 652 174 Ft</div>
+              <div class="text-[10.5px] font-semibold text-slate-500 leading-tight truncate">Eseti be- / kifizetés</div>
+              <div id="readoutOneTime" class="mt-0.5 text-[13px] font-bold text-slate-400 tabular-nums whitespace-nowrap">—</div>
             </div>
             <div class="min-w-0">
               <div class="text-[10.5px] font-semibold text-slate-500 leading-tight truncate">Nettó befizetett tőke</div>
@@ -1137,6 +1134,13 @@
             <div class="min-w-0">
               <div id="readoutInterestLabel" class="text-[10.5px] font-semibold text-slate-500 leading-tight truncate">Jóváírt kamat</div>
               <div id="readoutInterest" class="mt-0.5 text-[13px] font-bold text-emerald-700 tabular-nums whitespace-nowrap">—</div>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center justify-between gap-1 text-[10.5px] font-semibold text-slate-500 leading-tight">
+                <span>Időpont</span>
+                <span id="readoutStepTag" class="text-[10px] font-semibold text-slate-400 truncate">Záró</span>
+              </div>
+              <div id="readoutDate" class="mt-0.5 text-[13px] font-bold text-slate-900 tabular-nums whitespace-nowrap">2034.11</div>
             </div>
             <div class="min-w-0">
               <div class="text-[10.5px] font-semibold text-slate-500 leading-tight truncate">Optimista cél</div>
@@ -1149,10 +1153,6 @@
             <div class="min-w-0">
               <div class="text-[10.5px] font-semibold text-slate-500 leading-tight truncate">Pesszimista cél</div>
               <div id="readoutPessimistic" class="mt-0.5 text-[13px] font-bold text-rose-700 tabular-nums whitespace-nowrap">59 098 218 Ft</div>
-            </div>
-            <div class="min-w-0">
-              <div class="text-[10.5px] font-semibold text-slate-500 leading-tight truncate">Eseti be- / kifizetés</div>
-              <div id="readoutOneTime" class="mt-0.5 text-[13px] font-bold text-slate-400 tabular-nums whitespace-nowrap">—</div>
             </div>
           </div>
 
@@ -2865,7 +2865,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v142</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v143</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v8</strong></span>
     </div>
@@ -3032,7 +3032,7 @@
       <div id="featureFlagsList" class="px-5 py-4 overflow-y-auto divide-y divide-slate-100"></div>
 
       <div class="px-5 py-2.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v142</strong></span>
+        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v143</strong></span>
         <span class="mx-1.5 text-slate-300">|</span>
         <span>Adat: <strong id="serviceMenuDataVersion" class="font-semibold text-slate-600">v8</strong></span>
       </div>
@@ -3114,15 +3114,15 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v142), fájlnévben "vxxxx" formátum (v0142)
-      const APP_VERSION_NUM = 142;
+      // Felületen "vX" formátum (v143), fájlnévben "vxxxx" formátum (v0143)
+      const APP_VERSION_NUM = 143;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 8;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'penzugyi_tervezo_state_v142';
-      const LEGACY_STORAGE_KEYS = ['penzugyi_tervezo_state_v141', 'penzugyi_tervezo_state_v140'];
+      const STORAGE_KEY = 'penzugyi_tervezo_state_v143';
+      const LEGACY_STORAGE_KEYS = ['penzugyi_tervezo_state_v142', 'penzugyi_tervezo_state_v141'];
       const TARGET_SAVINGS_EFT = 0; // Kezdeti havi rendszeres befektetés (0 eFt)
       const DEFAULT_SAVINGS_GOAL_NOTE = 'Havi rendszerességű befizetés a hosszú távú megtakarításba';
       const MAX_PERIOD_DIGITS = 5;
@@ -6562,13 +6562,13 @@
               <!-- Záró adat-kijelző sáv (4x2, megegyezik a felület fix kijelzősávjával) -->
               <table style="width:100%;border-collapse:collapse;font-size:9.5px;border:1px solid #b5b5b5;margin-bottom:7px;table-layout:fixed;">
                 <tr>
-                  <td style="padding:4px 7px;border:1px solid #cccccc;background:#f8f8f8;">
-                    <div style="color:#444444;font-size:8.5px;">Időpont (Záró)</div>
-                    <div style="font-weight:700;color:#000000;margin-top:1px;">${escapeHtml(lastPt.label || savReport.endLabel)}</div>
+                  <td style="padding:4px 7px;border:1.4px solid #000000;background:#ebebeb;">
+                    <div style="color:#111111;font-size:8.7px;font-weight:700;">Teljes megtakarítás</div>
+                    <div style="font-size:10.5px;font-weight:800;color:#000000;margin-top:1px;">${fmtFt(lastBalance)}</div>
                   </td>
                   <td style="padding:4px 7px;border:1px solid #cccccc;background:#f8f8f8;">
-                    <div style="color:#444444;font-size:8.5px;">Teljes megtakarítás</div>
-                    <div style="font-weight:700;color:#000000;margin-top:1px;">${fmtFt(lastBalance)}</div>
+                    <div style="color:#444444;font-size:8.5px;">Eseti be- / kifizetés</div>
+                    <div style="font-weight:700;color:#000000;margin-top:1px;">${escapeHtml(lastOneTimeStr)}</div>
                   </td>
                   <td style="padding:4px 7px;border:1px solid #cccccc;background:#f8f8f8;">
                     <div style="color:#444444;font-size:8.5px;">Nettó befizetett tőke</div>
@@ -6581,6 +6581,10 @@
                 </tr>
                 <tr>
                   <td style="padding:4px 7px;border:1px solid #cccccc;background:#ffffff;">
+                    <div style="color:#444444;font-size:8.5px;">Időpont (Záró)</div>
+                    <div style="font-weight:700;color:#000000;margin-top:1px;">${escapeHtml(lastPt.label || savReport.endLabel)}</div>
+                  </td>
+                  <td style="padding:4px 7px;border:1px solid #cccccc;background:#ffffff;">
                     <div style="color:#444444;font-size:8.5px;">Optimista cél (${fmtPct1(ms.inflationRates.optimistic)})</div>
                     <div style="font-weight:700;color:#000000;margin-top:1px;">${fmtFt(lastOpt)}</div>
                   </td>
@@ -6591,10 +6595,6 @@
                   <td style="padding:4px 7px;border:1px solid #cccccc;background:#ffffff;">
                     <div style="color:#444444;font-size:8.5px;">Pesszimista cél (${fmtPct1(ms.inflationRates.pessimistic)})</div>
                     <div style="font-weight:700;color:#000000;margin-top:1px;">${fmtFt(lastPess)}</div>
-                  </td>
-                  <td style="padding:4px 7px;border:1px solid #cccccc;background:#ffffff;">
-                    <div style="color:#444444;font-size:8.5px;">Eseti be- / kifizetés</div>
-                    <div style="font-weight:700;color:#000000;margin-top:1px;">${escapeHtml(lastOneTimeStr)}</div>
                   </td>
                 </tr>
               </table>
@@ -7729,11 +7729,11 @@
           // Vektoros grafikon blokk
           const chartSvgStr = buildSavingsChartSvgForPdf(sim, 'Roboto', clientData.birthDate);
           const legendSvgStr = buildSavingsLegendSvgForPdf();
-          const statCell = (label, val, fillColor) => ({
+          const statCell = (label, val, fillColor, emphasized = false) => ({
             fillColor,
             stack: [
-              { text: label, fontSize: 6.8, color: '#444444' },
-              { text: val, fontSize: 8, bold: true, color: '#000000', margin: [0, 1, 0, 0] }
+              { text: label, fontSize: emphasized ? 7.1 : 6.8, bold: emphasized, color: emphasized ? '#111111' : '#444444' },
+              { text: val, fontSize: emphasized ? 8.8 : 8, bold: true, color: '#000000', margin: [0, 1, 0, 0] }
             ]
           });
 
@@ -7753,16 +7753,16 @@
                       widths: ['*', '*', '*', '*'],
                       body: [
                         [
-                          statCell('Időpont (Záró)', lastPt.label || savReport.endLabel, '#f8f8f8'),
-                          statCell('Teljes megtakarítás', fmtFt(lastBalance), '#f8f8f8'),
+                          statCell('Teljes megtakarítás', fmtFt(lastBalance), '#ebebeb', true),
+                          statCell('Eseti be- / kifizetés', lastOneTimeStr, '#f8f8f8'),
                           statCell('Nettó befizetett tőke', fmtFt(lastPrincipal), '#f8f8f8'),
                           statCell(lastInterestLabel, lastInterestVal, '#f8f8f8')
                         ],
                         [
+                          statCell('Időpont (Záró)', lastPt.label || savReport.endLabel, '#ffffff'),
                           statCell(`Optimista cél (${fmtPct1(ms.inflationRates.optimistic)})`, fmtFt(lastOpt), '#ffffff'),
                           statCell(`Realista cél (${fmtPct1(ms.inflationRates.realistic)})`, fmtFt(lastReal), '#ffffff'),
-                          statCell(`Pesszimista cél (${fmtPct1(ms.inflationRates.pessimistic)})`, fmtFt(lastPess), '#ffffff'),
-                          statCell('Eseti be- / kifizetés', lastOneTimeStr, '#ffffff')
+                          statCell(`Pesszimista cél (${fmtPct1(ms.inflationRates.pessimistic)})`, fmtFt(lastPess), '#ffffff')
                         ]
                       ]
                     },
@@ -15183,6 +15183,12 @@
       }
 
       const EMBEDDED_CHANGELOG = [
+        {
+          version: 'v143',
+          releasedAt: '2026-12-01T15:30:10+01:00',
+          timezone: 'Europe/Budapest',
+          summary: 'Megtakarítási grafikon kijelzősáv: kiemelt Teljes megtakarítás elöl, majd Eseti be- / kifizetés és Nettó befizetett tőke'
+        },
         {
           version: 'v142',
           releasedAt: '2026-12-01T15:01:30+01:00',
