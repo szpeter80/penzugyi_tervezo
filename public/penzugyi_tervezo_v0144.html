@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v143)</title>
+  <title>Pénzügyi Tervező (v144)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -146,6 +146,50 @@
         writing-mode: vertical-rl;
         transform: rotate(180deg);
       }
+    }
+
+    /* Kinagyított megtakarítási grafikon automatikus fekvő elforgatása álló mobilnézetben */
+    #savingsChartCard.chart-fs-landscape {
+      position: fixed !important;
+      top: 50% !important;
+      left: 50% !important;
+      right: auto !important;
+      bottom: auto !important;
+      width: 100vh !important;
+      width: 100dvh !important;
+      height: 100vw !important;
+      transform: translate(-50%, -50%) rotate(90deg);
+      transform-origin: center center;
+      z-index: 60 !important;
+      padding: 0.45rem 0.75rem !important;
+      overflow: hidden !important;
+    }
+    #savingsChartCard.chart-fs-landscape > div:first-child {
+      padding-bottom: 0.3rem !important;
+    }
+    #savingsChartCard.chart-fs-landscape #chartSubtitle {
+      display: none !important;
+    }
+    #savingsChartCard.chart-fs-landscape > div:nth-child(2) {
+      padding-top: 0.25rem !important;
+      padding-bottom: 0.25rem !important;
+    }
+    #savingsChartCard.chart-fs-landscape #chartHoverReadout {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      padding: 0.3rem 0.5rem !important;
+      margin-bottom: 0.35rem !important;
+      row-gap: 0.2rem !important;
+      column-gap: 0.5rem !important;
+    }
+    #savingsChartCard.chart-fs-landscape #chartContainer {
+      min-height: 0 !important;
+      flex: 1 1 0% !important;
+    }
+    #savingsChartCard.chart-fs-landscape #savingsChart {
+      touch-action: none;
+    }
+    #savingsChartCard.chart-fs-landscape > div:last-child {
+      padding-top: 0.25rem !important;
     }
 
     /* Költségtervező drag & drop átrendezés */
@@ -450,7 +494,7 @@
 
           <!-- 3. Program és adat verzió (statikus szöveg) -->
           <div class="mt-1.5 pt-2 pb-1 px-3.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v143</strong></span>
+            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v144</strong></span>
             <span class="mx-1.5 text-slate-300">|</span>
             <span>Adat: <strong id="menuDataVersion" class="font-semibold text-slate-600">v8</strong></span>
           </div>
@@ -2865,7 +2909,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v143</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v144</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v8</strong></span>
     </div>
@@ -3032,7 +3076,7 @@
       <div id="featureFlagsList" class="px-5 py-4 overflow-y-auto divide-y divide-slate-100"></div>
 
       <div class="px-5 py-2.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v143</strong></span>
+        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v144</strong></span>
         <span class="mx-1.5 text-slate-300">|</span>
         <span>Adat: <strong id="serviceMenuDataVersion" class="font-semibold text-slate-600">v8</strong></span>
       </div>
@@ -3114,15 +3158,15 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v143), fájlnévben "vxxxx" formátum (v0143)
-      const APP_VERSION_NUM = 143;
+      // Felületen "vX" formátum (v144), fájlnévben "vxxxx" formátum (v0144)
+      const APP_VERSION_NUM = 144;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 8;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'penzugyi_tervezo_state_v143';
-      const LEGACY_STORAGE_KEYS = ['penzugyi_tervezo_state_v142', 'penzugyi_tervezo_state_v141'];
+      const STORAGE_KEY = 'penzugyi_tervezo_state_v144';
+      const LEGACY_STORAGE_KEYS = ['penzugyi_tervezo_state_v143', 'penzugyi_tervezo_state_v142'];
       const TARGET_SAVINGS_EFT = 0; // Kezdeti havi rendszeres befektetés (0 eFt)
       const DEFAULT_SAVINGS_GOAL_NOTE = 'Havi rendszerességű befizetés a hosszú távú megtakarításba';
       const MAX_PERIOD_DIGITS = 5;
@@ -10173,29 +10217,82 @@
     }
 
     // --- Chart.js Grafikon ---
+    function mapRotatedClientPointToChart(clientX, clientY, chart) {
+      const canvas = chart && chart.canvas;
+      if (!canvas) return null;
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return null;
+      const x = ((clientY - rect.top) / rect.height) * chart.width;
+      const y = ((rect.right - clientX) / rect.width) * chart.height;
+      return { x, y };
+    }
+
     const verticalCrosshairPlugin = {
       id: 'verticalCrosshairPlugin',
+      beforeEvent(chart, args) {
+        if (!isChartLandscapeRotated) return;
+        const evt = args.event;
+        const nativeEvt = evt && evt.native;
+        if (!nativeEvt || evt.type === 'mouseout') return;
+        const pt = (nativeEvt.touches && nativeEvt.touches[0])
+          || (nativeEvt.changedTouches && nativeEvt.changedTouches[0])
+          || nativeEvt;
+        if (typeof pt.clientX !== 'number' || typeof pt.clientY !== 'number') return;
+        const mapped = mapRotatedClientPointToChart(pt.clientX, pt.clientY, chart);
+        if (!mapped) return;
+        evt.x = mapped.x;
+        evt.y = mapped.y;
+        const ca = chart.chartArea;
+        if (ca) {
+          args.inChartArea = mapped.x >= ca.left && mapped.x <= ca.right && mapped.y >= ca.top && mapped.y <= ca.bottom;
+        }
+      },
       afterEvent(chart, args) {
         const evt = args.event;
         if (!evt) return;
-        if (evt.type === 'mouseout' || !args.inChartArea) {
+        const ca = chart.chartArea;
+        const inArea = isChartLandscapeRotated && ca && Number.isFinite(evt.x) && Number.isFinite(evt.y)
+          ? (evt.x >= ca.left && evt.x <= ca.right && evt.y >= ca.top && evt.y <= ca.bottom)
+          : args.inChartArea;
+        if (evt.type === 'mouseout' || !inArea) {
           if (activeHoverIndex !== null) {
             activeHoverIndex = null;
             updateChartReadout(null);
+            if (isChartLandscapeRotated) {
+              chart.setActiveElements([]);
+            }
             args.changed = true;
           }
           return;
         }
-        const elems = chart.getElementsAtEventForMode(
-          evt,
-          'index',
-          { axis: 'x', intersect: false },
-          false
-        );
-        const nextIdx = elems && elems.length > 0 ? elems[0].index : null;
+        let nextIdx = null;
+        if (isChartLandscapeRotated && chart.scales && chart.scales.x && latestSimData && latestSimData.metaPoints.length > 0) {
+          const rawIdx = chart.scales.x.getValueForPixel(evt.x);
+          if (Number.isFinite(rawIdx)) {
+            nextIdx = Math.max(0, Math.min(latestSimData.metaPoints.length - 1, Math.round(rawIdx)));
+          }
+        } else {
+          const elems = chart.getElementsAtEventForMode(
+            evt,
+            'index',
+            { axis: 'x', intersect: false },
+            false
+          );
+          nextIdx = elems && elems.length > 0 ? elems[0].index : null;
+        }
         if (nextIdx !== activeHoverIndex) {
           activeHoverIndex = nextIdx;
           updateChartReadout(activeHoverIndex);
+          if (isChartLandscapeRotated && nextIdx !== null) {
+            const activeEls = [];
+            chart.data.datasets.forEach((ds, dsIdx) => {
+              const meta = chart.getDatasetMeta(dsIdx);
+              if (meta && !meta.hidden && meta.data && meta.data[nextIdx]) {
+                activeEls.push({ datasetIndex: dsIdx, index: nextIdx });
+              }
+            });
+            chart.setActiveElements(activeEls);
+          }
           args.changed = true;
         }
       },
@@ -10878,32 +10975,64 @@
     }
 
     let isChartFullscreen = false;
-    function setChartFullscreen(expanded) {
+    let isChartLandscapeRotated = false;
+
+    function shouldUseLandscapeChartFullscreen() {
+      return window.innerWidth < 768 && window.innerHeight > window.innerWidth;
+    }
+
+    function applyChartFullscreenLayout() {
       const card = document.getElementById('savingsChartCard');
+      const useLandscape = isChartFullscreen && shouldUseLandscapeChartFullscreen();
+      isChartLandscapeRotated = useLandscape;
+
+      if (card) {
+        card.classList.toggle('chart-fs-landscape', useLandscape);
+        card.classList.toggle('fixed', isChartFullscreen && !useLandscape);
+        card.classList.toggle('inset-0', isChartFullscreen && !useLandscape);
+        card.classList.toggle('z-[60]', isChartFullscreen && !useLandscape);
+        card.classList.toggle('w-screen', isChartFullscreen && !useLandscape);
+        card.classList.toggle('h-dvh', isChartFullscreen && !useLandscape);
+        card.classList.toggle('overflow-y-auto', isChartFullscreen && !useLandscape);
+        card.classList.toggle('rounded-none', isChartFullscreen);
+        card.classList.toggle('border-0', isChartFullscreen);
+        card.classList.toggle('sm:p-5', isChartFullscreen && !useLandscape);
+        card.classList.toggle('rounded-2xl', !isChartFullscreen);
+        card.classList.toggle('border', !isChartFullscreen);
+        card.classList.toggle('border-slate-200/90', !isChartFullscreen);
+        card.classList.toggle('shadow-2xs', !isChartFullscreen);
+        card.classList.toggle('min-h-[380px]', !isChartFullscreen);
+        card.classList.toggle('lg:min-h-[600px]', !isChartFullscreen);
+      }
+
+      const triggerChartResize = () => {
+        if (!savingsChart) return;
+        const container = document.getElementById('chartContainer');
+        if (isChartLandscapeRotated && container && container.clientWidth > 0 && container.clientHeight > 0) {
+          savingsChart.resize(container.clientWidth, container.clientHeight);
+        } else {
+          savingsChart.resize();
+        }
+        savingsChart.update('none');
+      };
+      requestAnimationFrame(triggerChartResize);
+      setTimeout(triggerChartResize, 80);
+    }
+
+    function setChartFullscreen(expanded) {
       const btn = document.getElementById('btnToggleChartFullscreen');
       const iconExpand = document.getElementById('iconChartExpand');
       const iconCollapse = document.getElementById('iconChartCollapse');
       const next = Boolean(expanded);
       isChartFullscreen = next;
 
-      if (card) {
-        card.classList.toggle('fixed', next);
-        card.classList.toggle('inset-0', next);
-        card.classList.toggle('z-[60]', next);
-        card.classList.toggle('w-screen', next);
-        card.classList.toggle('h-dvh', next);
-        card.classList.toggle('overflow-y-auto', next);
-        card.classList.toggle('rounded-none', next);
-        card.classList.toggle('border-0', next);
-        card.classList.toggle('sm:p-5', next);
-        card.classList.toggle('rounded-2xl', !next);
-        card.classList.toggle('border', !next);
-        card.classList.toggle('border-slate-200/90', !next);
-        card.classList.toggle('shadow-2xs', !next);
-        card.classList.toggle('min-h-[380px]', !next);
-        card.classList.toggle('lg:min-h-[600px]', !next);
+      if (!next && activeHoverIndex !== null) {
+        activeHoverIndex = null;
+        updateChartReadout(null);
+        if (savingsChart) savingsChart.setActiveElements([]);
       }
 
+      applyChartFullscreenLayout();
       document.body.classList.toggle('overflow-hidden', next);
 
       if (btn) {
@@ -10914,15 +11043,6 @@
       }
       if (iconExpand) iconExpand.classList.toggle('hidden', next);
       if (iconCollapse) iconCollapse.classList.toggle('hidden', !next);
-
-      const triggerChartResize = () => {
-        if (savingsChart) {
-          savingsChart.resize();
-          savingsChart.update('none');
-        }
-      };
-      requestAnimationFrame(triggerChartResize);
-      setTimeout(triggerChartResize, 60);
     }
 
     function syncInputsFromState() {
@@ -11080,6 +11200,11 @@
           window.addEventListener('beforeprint', () => {
             if (isChartFullscreen) setChartFullscreen(false);
           });
+          const handleChartFullscreenViewportChange = () => {
+            if (isChartFullscreen) applyChartFullscreenLayout();
+          };
+          window.addEventListener('resize', handleChartFullscreenViewportChange);
+          window.addEventListener('orientationchange', handleChartFullscreenViewportChange);
 
           const inflationInputs = {
             optimistic: 'inputInflationOptimistic',
@@ -15183,6 +15308,12 @@
       }
 
       const EMBEDDED_CHANGELOG = [
+        {
+          version: 'v144',
+          releasedAt: '2026-12-01T17:52:10+01:00',
+          timezone: 'Europe/Budapest',
+          summary: 'Álló mobilnézetben a kinagyított megtakarítási grafikon automatikus fekvő (90°-os) elforgatása'
+        },
         {
           version: 'v143',
           releasedAt: '2026-12-01T15:30:10+01:00',

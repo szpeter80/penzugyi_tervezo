@@ -1,7 +1,13 @@
 {
-  "version": 143,
-  "label": "v143",
+  "version": 144,
+  "label": "v144",
   "changelog": [
+    {
+      "version": "v144",
+      "releasedAt": "2026-12-01T17:52:10+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Álló mobilnézetben a kinagyított megtakarítási grafikon automatikus fekvő (90°-os) elforgatása"
+    },
     {
       "version": "v143",
       "releasedAt": "2026-12-01T15:30:10+01:00",
