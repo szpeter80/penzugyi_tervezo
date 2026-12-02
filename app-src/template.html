@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pénzügyi Tervező (__APP_VERSION__)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: IBM Plex Sans (400, 500, 600, 700) üres közepű nullával és teljes magyar ékezetkészlettel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js könyvtár a Megtakarítás tervezőhöz -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Vektoros PDF generálás (pdfmake), JSON-csatolmány kezelés (pdf-lib) és JSZP PDF feldolgozás (pdf.js) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.12/pdfmake.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.12/vfs_fonts.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['IBM Plex Sans', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+<!-- @include styles/main.css -->
+  </style>
+</head>
+<body class="bg-slate-100/80 text-slate-800 antialiased selection:bg-sky-100 selection:text-sky-900 min-h-screen flex flex-col">
+
+<!-- @include html/header.html -->
+<!-- @include html/panel-adatok.html -->
+<!-- @include html/panel-cashflow.html -->
+<!-- @include html/panel-megtakaritas.html -->
+<!-- @include html/panel-hitel.html -->
+<!-- @include html/panel-gepjarmu.html -->
+<!-- @include html/footer.html -->
+<!-- @include html/modals.html -->
+  <script>
+    (function () {
+<!-- @include js/01-core-state.js -->
+<!-- @include js/02-cashflow.js -->
+<!-- @include js/03-export-pdf.js -->
+<!-- @include js/04-ui-client-tabs.js -->
+<!-- @include js/05-megtakaritas.js -->
+<!-- @include js/06-hitel.js -->
+<!-- @include js/07-gepjarmu.js -->
+<!-- @include js/08-service-boot.js -->
+    })();
+  </script>
+</body>
+</html>

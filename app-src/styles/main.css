@@ -1,0 +1,413 @@
+    :root {
+      --header-h: 52px;
+      --tabbar-h: 48px;
+    }
+
+    html {
+      font-size: 16.5px;
+      font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    /* KÖTELEZŐ TIPOGRÁFIAI SZABÁLY:
+       Üres közepű nulla ("zero" 0) és egymás alá pontosan igazodó számjegyek ("tnum" 1) minden szövegen és számmezőn */
+    *, *::before, *::after, body, input, textarea, select, button {
+      font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      font-feature-settings: "zero" 0, "tnum" 1 !important;
+      font-variant-numeric: tabular-nums lining-nums !important;
+    }
+
+    /* Finom görgetősáv */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Számmező nyilak diszkrét elrejtése a letisztult üzleti megjelenésért */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* Automatikusan méreteződő megjegyzés mező */
+    textarea.note-field {
+      resize: none;
+      overflow: hidden;
+      min-height: 38px;
+      line-height: 1.45;
+    }
+
+    /* Teljes képernyős háttér biztosítása és felső fejléc elrejtése több függőleges helyért */
+    :fullscreen {
+      background-color: #f8fafc;
+      overflow-y: auto;
+    }
+    :-webkit-full-screen {
+      background-color: #f8fafc;
+      overflow-y: auto;
+    }
+    body.is-fullscreen #appHeader {
+      display: none !important;
+    }
+    :fullscreen #appHeader {
+      display: none !important;
+    }
+    :-webkit-full-screen #appHeader {
+      display: none !important;
+    }
+
+    /* Ügyfélnév blokk: álló/keskeny mobil nézetben a felső fejlécben marad, fekvő és nagyobb nézetekben a modulok sorába kerül át (a felső fejléc ilyenkor rejtve van) */
+    #appHeader {
+      display: block;
+    }
+    .client-name-in-header {
+      display: flex;
+    }
+    .client-name-in-tabbar {
+      display: none;
+    }
+    @media (min-width: 1024px), (min-width: 640px) and (orientation: landscape) {
+      :root {
+        --header-h: 0px;
+      }
+      #appHeader {
+        display: none !important;
+      }
+      .client-name-in-header {
+        display: none !important;
+      }
+      .client-name-in-tabbar {
+        display: flex !important;
+      }
+      #tabBarScrollWrap {
+        flex: 0 1 auto;
+        min-width: 0;
+      }
+    }
+    @media (min-width: 1024px) {
+      #tabBarScrollWrap {
+        flex: 0 0 auto;
+      }
+    }
+
+    /* Összecsukott Terv paraméterei oldalsáv függőleges felirata asztali nézetben */
+    @media (min-width: 1024px) {
+      .params-rail-label {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+      }
+    }
+
+    /* Kinagyított megtakarítási grafikon automatikus fekvő elforgatása álló mobilnézetben */
+    #savingsChartCard.chart-fs-landscape {
+      position: fixed !important;
+      top: 50% !important;
+      left: 50% !important;
+      right: auto !important;
+      bottom: auto !important;
+      width: 100vh;
+      width: 100dvh;
+      height: 100vw;
+      max-width: none !important;
+      max-height: none !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important;
+      transform: translate(-50%, -50%) rotate(90deg);
+      transform-origin: center center;
+      z-index: 60 !important;
+      padding: 0.3rem 0.55rem !important;
+      overflow: hidden !important;
+    }
+    #savingsChartCard.chart-fs-landscape #chartHeaderBar {
+      padding-bottom: 0.2rem !important;
+      align-items: center !important;
+      flex-shrink: 0 !important;
+    }
+    #savingsChartCard.chart-fs-landscape #chartMainTitle {
+      font-size: 0.78rem !important;
+      line-height: 1.15 !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+    #savingsChartCard.chart-fs-landscape #btnToggleChartFullscreen {
+      width: 1.75rem !important;
+      height: 1.75rem !important;
+    }
+    #savingsChartCard.chart-fs-landscape #chartSubtitle,
+    #savingsChartCard.chart-fs-landscape #chartLegendBar,
+    #savingsChartCard.chart-fs-landscape #chartFooterBar {
+      display: none !important;
+    }
+    #savingsChartCard.chart-fs-landscape #chartHoverReadout {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      padding: 0.22rem 0.4rem !important;
+      margin-top: 0.2rem !important;
+      margin-bottom: 0.2rem !important;
+      row-gap: 0.12rem !important;
+      column-gap: 0.45rem !important;
+      flex-shrink: 0 !important;
+    }
+    #savingsChartCard.chart-fs-landscape #chartHoverReadout > div:first-child {
+      padding: 0.12rem 0.35rem !important;
+    }
+    #savingsChartCard.chart-fs-landscape #chartHoverReadout .text-\[10\.5px\] {
+      font-size: 9.5px !important;
+      line-height: 1.05 !important;
+    }
+    #savingsChartCard.chart-fs-landscape #chartHoverReadout .text-\[13px\] {
+      font-size: 11px !important;
+      line-height: 1.15 !important;
+      margin-top: 0.05rem !important;
+    }
+    #savingsChartCard.chart-fs-landscape #readoutBalance {
+      font-size: 11.5px !important;
+      line-height: 1.15 !important;
+      margin-top: 0.05rem !important;
+    }
+    #savingsChartCard.chart-fs-landscape #chartContainer {
+      position: relative !important;
+      flex: 1 1 0% !important;
+      min-height: 0 !important;
+      width: 100% !important;
+      overflow: hidden !important;
+    }
+    #savingsChartCard.chart-fs-landscape #savingsChart {
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      display: block !important;
+      touch-action: none !important;
+    }
+    #savingsChartCard.chart-fs-landscape #chartAxisBar {
+      padding-top: 0.2rem !important;
+      flex-shrink: 0 !important;
+    }
+    #savingsChartCard.chart-fs-landscape #chartAxisBar > div {
+      padding: 0.15rem !important;
+    }
+    #savingsChartCard.chart-fs-landscape #chartAxisBar .axis-mode-btn {
+      padding: 0.15rem 0.5rem !important;
+      font-size: 10px !important;
+      line-height: 1.2 !important;
+    }
+
+    /* Költségtervező drag & drop átrendezés */
+    .cashflow-drag-handle {
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .cashflow-drag-handle:active {
+      cursor: grabbing;
+    }
+    body.cashflow-dragging,
+    body.cashflow-dragging * {
+      cursor: grabbing !important;
+      user-select: none !important;
+      -webkit-user-select: none !important;
+    }
+    .cashflow-drag-source {
+      opacity: 0.38 !important;
+      background-color: #f0f9ff !important;
+    }
+    .cashflow-drag-ghost {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      pointer-events: none;
+      box-shadow: 0 14px 32px -8px rgba(15, 23, 42, 0.24), 0 4px 12px -4px rgba(15, 23, 42, 0.12);
+      border: 1.5px solid #0284c7;
+      border-radius: 0.75rem;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(4px);
+      will-change: transform;
+    }
+    .cashflow-drop-indicator {
+      position: fixed;
+      z-index: 9998;
+      height: 3px;
+      border-radius: 9999px;
+      background-color: #0284c7;
+      pointer-events: none;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.92);
+    }
+    .cashflow-drop-indicator::before,
+    .cashflow-drop-indicator::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background-color: #0284c7;
+      border: 2px solid #ffffff;
+      transform: translateY(-50%);
+    }
+    .cashflow-drop-indicator::before {
+      left: -4px;
+    }
+    .cashflow-drop-indicator::after {
+      right: -4px;
+    }
+    .cashflow-drop-group-highlight {
+      outline: 2px solid #0284c7 !important;
+      outline-offset: -1px;
+      background-color: #f0f9ff !important;
+    }
+
+    /* Nyomtatás / PDF előnézeti modál optimalizálása (f/f lézernyomtató-barát) */
+    .print-sheet-table {
+      width: auto;
+      border-collapse: collapse;
+    }
+    .print-sheet-table td {
+      padding: 0;
+    }
+    .print-footer-spacer,
+    .print-fixed-footer {
+      display: none;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+
+    @media print {
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      body * {
+        visibility: hidden;
+      }
+      #printFallbackModal, #printFallbackModal * {
+        visibility: visible;
+      }
+      #printFallbackModal {
+        position: static !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+      #printFallbackCard {
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+      }
+      #printFallbackContent {
+        padding: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+      }
+      .print-sheet-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        table-layout: fixed !important;
+      }
+      .print-sheet-table td {
+        padding: 0 !important;
+        vertical-align: top !important;
+      }
+      #pdfReportRoot {
+        width: 100% !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+      }
+      .print-screen-footer {
+        display: none !important;
+      }
+      .print-footer-spacer {
+        display: block !important;
+        height: 28px !important;
+      }
+      .print-fixed-footer {
+        display: block !important;
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        padding-top: 5px !important;
+        box-sizing: border-box !important;
+        z-index: 9999 !important;
+      }
+      [data-pdf-block], .pdf-keep-together, #pdfReportRoot tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .pdf-page-break-before, [data-pdf-page-break-before="1"] {
+        break-before: page !important;
+        page-break-before: always !important;
+        margin-top: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    /* Modulválasztó sáv (sötét fejléchez igazodó téma, inverz aktív állapottal) */
+    .tab-bar,
+    .tab-scroll {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .tab-bar::-webkit-scrollbar,
+    .tab-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .tab-scroll {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+    .tab-btn {
+      position: relative;
+      color: #cbd5e1;
+      transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    @media (min-width: 1024px) {
+      .tab-btn {
+        white-space: nowrap;
+      }
+    }
+    .tab-btn[aria-selected="true"] {
+      color: #0f172a;
+      background-color: #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.25);
+    }
+    .tab-btn:hover:not([aria-selected="true"]) {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }

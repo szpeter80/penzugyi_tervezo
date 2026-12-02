@@ -1,0 +1,576 @@
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <!-- FÜL PANEL: LAKÁSHITEL KALKULÁTOR                                    -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <div id="panel-hitel" role="tabpanel" aria-labelledby="tab-hitel" class="tab-panel">
+    <main class="max-w-[1640px] w-full mx-auto px-3 sm:px-6 py-3.5 sm:py-5 flex-1 space-y-4 sm:space-y-5">
+      <!-- Felső 4 KPI Összefoglaló Kártya -->
+      <section aria-label="Lakáshitel fő pénzügyi mutatók" class="md:sticky md:top-[calc(var(--header-h)+var(--tabbar-h))] z-10 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5 py-1 sm:py-2 bg-slate-50/95 backdrop-blur-sm">
+        <!-- KPI 1: Szükséges hitelösszeg -->
+        <div id="kpiCardLoan" class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-3 flex flex-col relative overflow-hidden transition-colors">
+          <div class="flex items-center justify-between gap-2 min-h-[22px]">
+            <span class="text-xs font-semibold text-slate-500">1. Szükséges hitelösszeg</span>
+          </div>
+          <div class="mt-1.5 flex items-baseline justify-between gap-2">
+            <div id="kpiLoanAmount" class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight tabular-nums">
+              35 000 000 Ft
+            </div>
+          </div>
+          <div class="mt-auto pt-1.5 space-y-0.5 text-xs">
+            <div title="Effektív önerő: az a tényleges összeg, amely a vételárból az önerőre jut az eseti költségek figyelembevétele után." class="flex items-center justify-between gap-2 text-slate-500">
+              <span>Effektív önerő:</span>
+              <span id="kpiEffectiveEquity" class="font-semibold text-slate-700 tabular-nums">25 000 000 Ft</span>
+            </div>
+            <div title="LTV: hitelösszeg aránya a bank által elfogadott ingatlanértékhez képest. HBÉ: hitelbiztosítéki érték." class="flex items-center justify-between gap-2 text-slate-500">
+              <span>LTV (HBÉ):</span>
+              <span id="kpiLtvBadge" class="font-semibold text-emerald-700 tabular-nums">64,8%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 2: Havi törlesztőrészlet -->
+        <div id="kpiCardMonthly" class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-3 flex flex-col relative overflow-hidden transition-colors">
+          <div class="flex items-center justify-between gap-2 min-h-[22px]">
+            <span class="text-xs font-semibold text-slate-500">2. Havi törlesztőrészlet</span>
+          </div>
+          <div class="mt-1.5 flex items-baseline justify-between gap-2">
+            <div id="kpiMonthlyPayment" class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight tabular-nums">
+              267 666 Ft/hó
+            </div>
+          </div>
+          <div class="mt-auto pt-1.5 space-y-0.5 text-xs">
+            <div class="flex items-center justify-between gap-2 text-slate-500">
+              <span>MNB limit:</span>
+              <span id="kpiMaxLegalInstallment" class="font-semibold text-slate-700 tabular-nums">137 500 Ft</span>
+            </div>
+            <div title="JTM: a havi hiteltörlesztők aránya az igazolt nettó jövedelemhez képest." class="flex items-center justify-between gap-2 text-slate-500">
+              <span>JTM terhelés:</span>
+              <span id="kpiJtmBadge" class="font-semibold text-rose-700 tabular-nums">97,3% / 50%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 3: Összes induló tőkeszükséglet -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-3 flex flex-col relative overflow-hidden">
+          <div class="flex items-center justify-between gap-2 min-h-[22px]">
+            <span class="text-xs font-semibold text-slate-500">3. Összes induló tőkeszükséglet</span>
+          </div>
+          <div class="mt-1.5 flex items-baseline justify-between gap-2">
+            <div id="kpiTotalInitialCash" class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight tabular-nums">
+              28 250 200 Ft
+            </div>
+          </div>
+          <div class="mt-auto pt-1.5 space-y-0.5 text-xs">
+            <div class="flex items-center justify-between gap-2 text-slate-500">
+              <span>Eseti költségek:</span>
+              <span id="kpiOneOffBadge" class="font-semibold text-slate-700 tabular-nums">+3 250 200 Ft</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-slate-500">
+              <span class="shrink-0">Költségek fedezete:</span>
+              <span id="kpiEquityModeShort" class="font-semibold text-slate-700 truncate">További forrásból</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 4: Teljes visszafizetendő összeg és kamatköltség -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-3 flex flex-col relative overflow-hidden">
+          <div class="flex items-center justify-between gap-2 min-h-[22px]">
+            <span class="text-xs font-semibold text-slate-500">4. Teljes visszafizetendő</span>
+          </div>
+          <div class="mt-1.5 flex items-baseline justify-between gap-2">
+            <div id="kpiTotalRepayment" class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight tabular-nums">
+              61 027 848 Ft
+            </div>
+          </div>
+          <div class="mt-auto pt-1.5 space-y-0.5 text-xs">
+            <div class="flex items-center justify-between gap-2 text-slate-500">
+              <span>Teljes kamat:</span>
+              <span id="kpiTotalInterestBadge" class="font-semibold text-amber-700 tabular-nums">26 027 848 Ft</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-slate-500">
+              <span>Futamidő:</span>
+              <span id="kpiTermMonthsShort" class="font-semibold text-slate-700 tabular-nums">228 hónap</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    <!-- 3. FŐ 3 OSZLOPOS MUNKAAREA -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- OSZLOP 1 (4/12): HITELFELVÉTEL ADATAI -->
+      <section class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/90 shadow-xs flex flex-col min-h-0 overflow-hidden">
+        <div class="px-4 py-2.5 border-b border-slate-100 bg-slate-50/80 flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2">
+            <h2 class="text-xs sm:text-sm font-bold text-slate-800">Hitelfelvétel adatai</h2>
+          </div>
+        </div>
+
+        <div class="p-3.5 overflow-y-auto space-y-3 text-xs">
+
+          <!-- A) Hitel paraméterek blokk -->
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Hitel paraméterek</div>
+
+            <!-- Vásárlás időpontja (Év + Hónap) -->
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1 min-w-0">
+                <label for="selectPurchaseYear" class="font-semibold text-slate-700 truncate">Vásárlás időpontja</label>
+                <button id="btnTogglePurchaseDateLink" type="button" aria-pressed="true"
+                  title="Összekapcsolja a vásárlás időpontját a Megtakarítás tervező lejárata utáni első hónappal"
+                  aria-label="Vásárlás időpontja kapcsolatának váltása a Megtakarítás tervezővel"
+                  class="no-print inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-700 bg-slate-200/80 hover:bg-slate-200 border border-slate-300/90 shrink-0 transition cursor-pointer">
+                  <svg id="iconPurchaseDateLinked" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+                  </svg>
+                  <svg id="iconPurchaseDateUnlinked" class="w-3 h-3 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4l16 16" />
+                  </svg>
+                </button>
+              </div>
+              <div id="purchaseDateWrap" class="flex items-center gap-1 shrink-0">
+                <select id="selectPurchaseYear" aria-label="Vásárlás éve" disabled
+                  class="bg-slate-100/90 text-slate-800 text-xs font-bold px-2 py-1 rounded-lg border border-slate-200 focus:outline-none tabular-nums cursor-default"></select>
+                <select id="selectPurchaseMonth" aria-label="Vásárlás hónapja" disabled
+                  class="w-14 bg-slate-100/90 text-slate-800 text-xs font-bold px-1.5 py-1 rounded-lg border border-slate-200 focus:outline-none tabular-nums cursor-default"></select>
+              </div>
+            </div>
+
+            <!-- Ingatlan vételára (MFt, 1 tizedesjegy) -->
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1 min-w-0">
+                <label for="inputPrice" class="font-semibold text-slate-700 truncate">Ingatlan vételára</label>
+                <button id="btnTogglePropertyPriceLink" type="button" aria-pressed="true"
+                  title="Összekapcsolja a vételárat a Megtakarítás tervező reális inflációval növelt megtakarítási céljával"
+                  aria-label="Ingatlan vételára kapcsolatának váltása a Megtakarítás tervezővel"
+                  class="no-print inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-700 bg-slate-200/80 hover:bg-slate-200 border border-slate-300/90 shrink-0 transition cursor-pointer">
+                  <svg id="iconPropertyPriceLinked" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+                  </svg>
+                  <svg id="iconPropertyPriceUnlinked" class="w-3 h-3 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4l16 16" />
+                  </svg>
+                </button>
+              </div>
+              <div id="inputPriceWrap" class="flex items-center gap-1.5 bg-slate-100/90 border border-slate-200 rounded-lg px-2 sm:px-2.5 py-1 shrink-0 transition-colors">
+                <input id="inputPrice" type="text" inputmode="decimal" value="0,0" readonly
+                  class="w-20 sm:w-24 bg-transparent text-right font-bold text-slate-900 focus:outline-none tabular-nums cursor-default" />
+                <span class="text-xs text-slate-400 font-semibold shrink-0 select-none">MFt</span>
+              </div>
+            </div>
+
+            <!-- Megtakarítás (MFt, 1 tizedesjegy) -->
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1 min-w-0">
+                <label for="inputEquity" class="font-semibold text-slate-700 truncate">Megtakarítás</label>
+                <button id="btnToggleEquityLink" type="button" aria-pressed="true"
+                  title="Összekapcsolja a mezőt a Megtakarítási cél reális inflációval növelt összegével"
+                  aria-label="Megtakarítás kapcsolatának váltása a Megtakarítás tervezővel"
+                  class="no-print inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-700 bg-slate-200/80 hover:bg-slate-200 border border-slate-300/90 shrink-0 transition cursor-pointer">
+                  <svg id="iconEquityLinked" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+                  </svg>
+                  <svg id="iconEquityUnlinked" class="w-3 h-3 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4l16 16" />
+                  </svg>
+                </button>
+              </div>
+              <div id="inputEquityWrap" class="flex items-center gap-1.5 bg-slate-100/90 border border-slate-200 rounded-lg px-2 sm:px-2.5 py-1 shrink-0 transition-colors">
+                <input id="inputEquity" type="text" inputmode="decimal" value="0,0" readonly
+                  class="w-20 sm:w-24 bg-transparent text-right font-bold text-emerald-700 focus:outline-none tabular-nums cursor-default" />
+                <span class="text-xs text-slate-400 font-semibold shrink-0 select-none">MFt</span>
+              </div>
+            </div>
+
+            <!-- A megtakarítással hogy számoljunk? -->
+            <div class="pt-1 space-y-1.5">
+              <span class="block text-[11px] font-semibold text-slate-600">A megtakarítással hogy számoljunk?</span>
+              <div class="grid grid-cols-1 gap-1.5">
+                <label class="flex items-start gap-2 p-2 rounded-lg border cursor-pointer transition bg-white border-emerald-400 ring-1 ring-emerald-400/40" id="lblModePure">
+                  <input type="radio" name="equityMode" value="pure" checked class="mt-0.5 accent-emerald-600 shrink-0" />
+                  <div class="font-semibold text-slate-800 text-[11px] leading-snug">A megtakarításon felül még van további forrásom, ami fedezi a járulékos költségeket</div>
+                </label>
+                <label class="flex items-start gap-2 p-2 rounded-lg border cursor-pointer transition bg-white border-slate-200 hover:border-slate-300" id="lblModeInclusive">
+                  <input type="radio" name="equityMode" value="inclusive" class="mt-0.5 accent-emerald-600 shrink-0" />
+                  <div class="font-semibold text-slate-800 text-[11px] leading-snug">A megtakarításból fizetem a járulékos költségeket és a vételár egy részét is</div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Maximális és szükséges hitelösszeg -->
+            <div class="space-y-1.5">
+              <div title="A fedezeti korlát (MNB HFM 80%) és az igazolt jövedelem (MNB JTM) alapján felvehető maximális hitelösszeg."
+                class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200/90">
+                <span class="font-semibold text-slate-600 text-[11px]">Maximális hitelösszeg</span>
+                <span id="computedMaxLoanPill" class="font-mono text-xs font-bold text-slate-900 tabular-nums">0 Ft</span>
+              </div>
+              <div id="computedLoanBox" class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200/90 transition-colors">
+                <span id="computedLoanLabel" class="font-semibold text-slate-600 text-[11px]">Szükséges hitelösszeg</span>
+                <span id="computedLoanPill" class="font-mono text-xs font-bold text-slate-900 tabular-nums">35 000 000 Ft</span>
+              </div>
+            </div>
+
+            <!-- THM (0% - 15%, csúszka + számmező) -->
+            <div class="pt-2 border-t border-slate-200/80 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <label for="inputRate" class="font-semibold text-slate-700">THM (éves)</label>
+                <div class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 shrink-0">
+                  <input id="inputRate" type="number" step="0.1" min="0" max="15" value="0"
+                    class="w-16 text-right font-bold text-slate-900 focus:outline-none tabular-nums" />
+                  <span class="text-xs text-slate-400 font-semibold shrink-0">%</span>
+                </div>
+              </div>
+              <input id="sliderRate" type="range" min="0" max="15" step="0.1" value="0" class="w-full" />
+            </div>
+
+            <!-- Futamidő (0 - 30 év, csúszka + számmező) -->
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <label for="inputTerm" class="font-semibold text-slate-700">Futamidő</label>
+                <div class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 shrink-0">
+                  <input id="inputTerm" type="number" step="1" min="0" max="30" value="0"
+                    class="w-16 text-right font-bold text-slate-900 focus:outline-none tabular-nums" />
+                  <span class="text-xs text-slate-400 font-semibold shrink-0">év</span>
+                </div>
+              </div>
+              <input id="sliderTerm" type="range" min="0" max="30" step="1" value="0" class="w-full" />
+            </div>
+
+            <!-- Vásárláskori életkor & Banki max. életkor -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <div class="flex items-center gap-1.5 mb-1">
+                  <label for="inputAge" class="text-xs font-semibold text-slate-700 truncate">Életkor vásárláskor</label>
+                  <button id="btnToggleAgeLink" type="button" aria-pressed="true"
+                    title="Összekapcsolja a mezőt az Adatok modul születési dátuma és a Vásárlás időpontja alapján számított életkorral"
+                    aria-label="Vásárláskori életkor kapcsolatának váltása az Adatok modullal és a vásárlás időpontjával"
+                    class="no-print inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-700 bg-slate-200/80 hover:bg-slate-200 border border-slate-300/90 shrink-0 transition cursor-pointer">
+                    <svg id="iconAgeLinked" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+                    </svg>
+                    <svg id="iconAgeUnlinked" class="w-3 h-3 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 4l16 16" />
+                    </svg>
+                  </button>
+                </div>
+                <div id="inputAgeWrap" class="flex items-center bg-slate-100/90 border border-slate-200 rounded-lg px-2.5 py-0.5 shrink-0 transition-colors">
+                  <input id="inputAge" type="number" min="0" max="80" step="1" value="0" readonly
+                    class="w-full bg-transparent text-right font-bold text-slate-900 focus:outline-none tabular-nums cursor-default" />
+                  <span class="text-xs text-slate-400 ml-1 shrink-0 select-none">év</span>
+                </div>
+              </div>
+              <div>
+                <div class="flex items-center min-h-[20px] mb-1">
+                  <label for="selectMaxBankAge" class="text-xs font-semibold text-slate-700 truncate">Banki max. életkor</label>
+                </div>
+                <select id="selectMaxBankAge" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1 font-semibold text-slate-800 focus:outline-none focus:border-emerald-500 cursor-pointer">
+                  <option value="65">65 év lejáratkor</option>
+                  <option value="70" selected>70 év lejáratkor</option>
+                  <option value="75">75 év lejáratkor</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Kamatperiódus & Banki HBÉ diszkont -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5">
+              <div>
+                <label for="selectRatePeriod" title="Ennyi ideig nem változhat a hitel kamata; lejártakor a bank új kamatot állapíthat meg." class="block text-xs font-semibold text-slate-700 mb-1">Kamatperiódus</label>
+                <select id="selectRatePeriod" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1 font-semibold text-slate-800 focus:outline-none focus:border-emerald-500 cursor-pointer">
+                  <option value="fixed_all">Végig fix</option>
+                  <option value="fixed_10" selected>10 évig fix</option>
+                  <option value="fixed_5">5 évig fix</option>
+                </select>
+              </div>
+              <div>
+                <label for="inputAppraisalDiscount" title="HBÉ: hitelbiztosítéki érték. A bank a fedezetet gyakran a vételárnál alacsonyabb értéken veszi figyelembe." class="block text-xs font-semibold text-slate-700 mb-1">HBÉ diszkont (%)</label>
+                <div class="flex items-center bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 shrink-0">
+                  <input id="inputAppraisalDiscount" type="number" min="0" max="40" step="1" value="0"
+                    class="w-full text-right font-bold text-amber-700 focus:outline-none tabular-nums" />
+                  <span class="text-xs text-slate-400 ml-1 shrink-0">%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- B) Jövedelmi és háztartási adatok -->
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Jövedelem, megélhetés</span>
+            </div>
+
+            <!-- Hivatalos nettó jövedelem -->
+            <div class="flex items-center justify-between gap-2">
+              <label for="inputOfficialIncome" class="font-semibold text-slate-700 leading-tight">
+                Hivatalos nettó bér
+                <span title="JTM: a törlesztők és az igazolt nettó jövedelem aránya. A bank ezt használja a terhelhetőség vizsgálatához." class="block text-xs font-normal text-emerald-700">Bankilag igazolt (JTM alap)</span>
+              </label>
+              <div class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 shrink-0">
+                <input id="inputOfficialIncome" type="text" inputmode="numeric" maxlength="4" value="0"
+                  class="w-12 text-right font-bold text-emerald-700 focus:outline-none tabular-nums" />
+                <span class="text-xs text-slate-400 shrink-0">eFt</span>
+              </div>
+            </div>
+
+            <!-- Készpénzes jövedelem -->
+            <div class="flex items-center justify-between gap-2">
+              <label for="inputCashIncome" class="font-semibold text-slate-700 leading-tight">
+                Készpénzes jövedelem
+                <span title="JTM: a törlesztők és az igazolt nettó jövedelem aránya. Nem igazolt jövedelmet a bank jellemzően nem számít bele." class="block text-xs font-normal text-amber-700">Nem hivatalos (JTM: 0 eFt)</span>
+              </label>
+              <div class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 shrink-0">
+                <input id="inputCashIncome" type="text" inputmode="numeric" maxlength="4" value="0"
+                  class="w-12 text-right font-bold text-amber-700 focus:outline-none tabular-nums" />
+                <span class="text-xs text-slate-400 shrink-0">eFt</span>
+              </div>
+            </div>
+
+            <!-- Jelenlegi havi megélhetési kiadások -->
+            <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/80">
+              <label for="inputLivingExpenses" class="font-semibold text-slate-700 leading-tight">
+                Meglévő havi kiadások
+                <span class="block text-xs font-normal text-slate-500">Hitel és lakásbizt. nélkül</span>
+              </label>
+              <div class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 shrink-0">
+                <input id="inputLivingExpenses" type="text" inputmode="numeric" maxlength="4" value="0"
+                  class="w-12 text-right font-bold text-slate-900 focus:outline-none tabular-nums" />
+                <span class="text-xs text-slate-400 shrink-0">eFt</span>
+              </div>
+            </div>
+
+            <!-- Banki belső JTM scoring puffer -->
+            <div class="flex items-center justify-between gap-2">
+              <label for="inputBankJtmBuffer" title="A bank saját, óvatosabb belső terhelhetőségi küszöbe. Nem jogszabály, bankonként eltérhet." class="font-medium text-slate-600 text-xs">
+                Banki belső JTM scoring limit
+              </label>
+              <div class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 shrink-0">
+                <input id="inputBankJtmBuffer" type="text" inputmode="numeric" maxlength="2" value="0"
+                  class="w-8 text-right font-bold text-slate-800 focus:outline-none tabular-nums" />
+                <span class="text-xs text-slate-400 shrink-0">%</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- OSZLOP 2 (4/12): TÉTÉLES ESETI ÉS HAVI JÁRULÉKOS KÖLTSÉGEK -->
+      <section class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/90 shadow-xs flex flex-col min-h-0 overflow-hidden">
+        <div class="px-4 py-2.5 border-b border-slate-100 bg-slate-50/80 flex items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2 min-w-0">
+            <h2 class="text-xs sm:text-sm font-bold text-slate-800 truncate">Járulékos költségek</h2>
+          </div>
+          <span id="col2HeaderSum" class="font-mono text-xs font-extrabold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-lg border border-sky-200 tabular-nums shrink-0">
+            0 eFt
+          </span>
+        </div>
+
+        <div class="p-3.5 overflow-y-auto space-y-2.5 text-xs flex-1">
+          <!-- Alcím: Eseti költségek -->
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Eseti költségek a vételáron felül</span>
+          </div>
+
+          <!-- Dinamikus eseti költség tételek listája -->
+          <div id="oneOffCostsContainer" class="space-y-2">
+            <!-- JS rendereli a tételeket -->
+          </div>
+
+          <!-- Új eseti költség gomb a tételek alatt -->
+          <div class="flex justify-end">
+            <button id="btnAddOneOffCost" type="button"
+              class="px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-sky-600 hover:bg-sky-500 text-white shadow-xs transition flex items-center gap-1 cursor-pointer shrink-0">
+              <span>+ Új eseti költség</span>
+            </button>
+          </div>
+
+          <!-- Havi járulékos lakásköltségek (hitel mellett) -->
+          <div class="pt-2 border-t border-slate-200/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Havi járulékos lakásköltségek</span>
+              <span id="valMonthlyExtraBadge" class="font-mono text-[11px] font-bold text-sky-800">10 eFt/hó</span>
+            </div>
+
+            <div class="p-2.5 rounded-xl border border-sky-200 bg-sky-50/50 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <button id="toggleMonthlyExtra" type="button" role="switch" aria-checked="true"
+                  aria-label="Ingatlan biztosítás engedélyezése"
+                  class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-1 bg-emerald-500">
+                  <span class="pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-xs transition duration-200 ease-in-out translate-x-4"></span>
+                </button>
+                <div class="min-w-0 leading-tight">
+                  <div class="font-semibold text-slate-800 truncate">Ingatlan biztosítás</div>
+                  <div class="text-[10px] text-slate-500">Jelzáloghitel esetén kötelező</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <div class="flex items-center gap-1 bg-white border border-sky-200 rounded-lg px-2 py-0.5 shrink-0">
+                  <input id="inputMonthlyExtra" type="text" inputmode="numeric" maxlength="5" value="10"
+                    class="w-16 text-right font-bold text-slate-900 focus:outline-none tabular-nums" />
+                  <span class="text-xs text-slate-400 shrink-0">eFt/hó</span>
+                </div>
+                <span title="Alapértelmezett tétel, nem törölhető" aria-label="Nem törölhető tétel"
+                  class="p-1 text-slate-400 select-none inline-flex items-center justify-center">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OSZLOP 3 (4/12): TÖRVÉNYI SZABÁLYOK, BANKI GYAKORLAT & VALÓS CASH-FLOW -->
+      <section class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/90 shadow-xs flex flex-col min-h-0 overflow-hidden">
+        <div class="px-4 py-2.5 border-b border-slate-100 bg-slate-50/80 flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2">
+            <h2 title="A jogszabályi korlátok és a bank saját hitelbírálati szempontjai alapján készülő ellenőrzés." class="text-xs sm:text-sm font-bold text-slate-800">Törvényi és banki megfelelőség</h2>
+          </div>
+          <span id="overallStatusPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-200">
+            Nem felel meg
+          </span>
+        </div>
+
+        <div class="p-3.5 overflow-y-auto space-y-2.5 text-xs">
+
+          <!-- MNB HFM / LTV szabály (max. 80% fedezeti arány) -->
+          <div id="cardHfm" class="p-3 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div title="HFM/LTV: a hitelösszeg aránya az ingatlan bank által elfogadott fedezeti értékéhez. MNB: Magyar Nemzeti Bank." class="font-bold text-slate-900">MNB HFM / LTV szabály (max. 80%)</div>
+              <span id="badgeHfm" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-600 text-white">MEGFELEL</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-1.5 text-[11px] bg-white p-2 rounded-lg border border-slate-200/80">
+              <div>
+                <div title="LTV: a hitelösszeg aránya a vételárhoz képest." class="text-[10px] text-slate-500">Vételár LTV:</div>
+                <div id="valLtvPrice" class="font-mono font-bold text-slate-900">58,3%</div>
+              </div>
+              <div>
+                <div title="HBÉ: hitelbiztosítéki érték; LTV: hitel/fedezeti érték arány. Ez a banki fedezetvizsgálat alapja." class="text-[10px] text-slate-500">HBÉ LTV (<span id="lblHbeRatio">90%</span>):</div>
+                <div id="valLtvAppraised" class="font-mono font-bold text-emerald-700">64,8%</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-slate-500">Max. hitel (80%):</div>
+                <div id="valMaxLoanHfm" class="font-mono font-bold text-slate-900">0 eFt</div>
+              </div>
+            </div>
+            <p id="descHfm" class="text-[10.5px] text-slate-600 leading-snug">
+              Diszkontált HBÉ érték: <strong id="valHbeAmount" class="font-mono">0 eFt</strong>. A fedezeti arány 80% alatt van.
+            </p>
+          </div>
+
+          <!-- MNB JTM & Banki Scoring -->
+          <div id="cardJtm" class="p-3 rounded-xl border border-rose-200 bg-rose-50/40 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div title="JTM: törlesztők aránya az igazolt jövedelemhez. Scoring: a bank saját kockázati értékelése. MNB: Magyar Nemzeti Bank." class="font-bold text-slate-900">MNB JTM & Banki Scoring</div>
+              <span id="badgeJtm" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white">NEM FELEL MEG</span>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] font-semibold">
+                <span title="JTM: a havi törlesztők aránya az igazolt nettó jövedelemhez képest.">Igazolt JTM: <strong id="valJtmActual" class="font-mono text-rose-700">97,3%</strong></span>
+                <span title="Az MNB jogszabályi korlátja; a bank ennél szigorúbb saját limitet is alkalmazhat.">MNB limit: <strong id="valJtmLimit" class="font-mono text-slate-800">50,0%</strong> <span class="text-slate-400 font-normal">(Banki: <span id="lblBankJtmLimit">45%</span>)</span></span>
+              </div>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div id="barJtmFill" class="h-full bg-rose-500 transition-all duration-300" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <div class="p-2 rounded-lg bg-white border border-slate-200 space-y-1 text-[11px]">
+              <div class="flex justify-between">
+                <span class="text-slate-600">Igazolt bérrel max. hitel (<span id="lblCurrentMaxInst">0 eFt</span>/hó):</span>
+                <strong id="valMaxLoanCurrent" class="font-mono text-emerald-700">0 eFt</strong>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">Szükséges nettó bér (MNB <span id="lblMnbPctShort">50%</span>):</span>
+                <strong id="valReqIncomeMnb" class="font-mono text-rose-700">0 eFt/hó</strong>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">Szükséges nettó bér (Banki <span id="lblBankPctShort">45%</span>):</span>
+                <strong id="valReqIncomeBank" class="font-mono text-amber-700">0 eFt/hó</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Életkori korlát a futamidő végén -->
+          <div id="cardAge" class="p-3 rounded-xl border border-amber-200 bg-amber-50/40 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-bold text-slate-900">Életkori korlát a futamidő végén</div>
+              <span id="badgeAge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500 text-white">FIGYELEM</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px] bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
+              <span>Vásárláskor: <strong id="ageStartDisp" class="font-mono">0 év</strong> + <strong id="ageTermDisp" class="font-mono">0 év</strong></span>
+              <span class="font-mono font-extrabold text-slate-900">Lejáratkor: <span id="ageEndDisp">0 év</span></span>
+            </div>
+            <p id="descAge" class="text-[10.5px] text-slate-600 leading-snug">
+              —
+            </p>
+          </div>
+
+          <!-- Valós háztartási Cash-Flow elemzés (készpénzes bevétellel együtt) -->
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/80 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-bold text-slate-900">Valós háztartási Cash-Flow</div>
+              <span id="badgeCashflow" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800 border border-rose-200">
+                0 eFt/hó
+              </span>
+            </div>
+
+            <!-- Vizuális megoszlási sáv -->
+            <div class="space-y-1">
+              <div class="flex justify-between text-[10px] text-slate-500 font-medium">
+                <span>Összes bevétel megoszlása:</span>
+                <span id="cfTotalIncomeTop" class="font-mono font-bold text-slate-800">0 eFt (100%)</span>
+              </div>
+              <div id="cfStackedBar" class="w-full h-4 bg-slate-200 rounded-full overflow-hidden flex text-[9px] font-bold text-white">
+                <div id="barCfLiving" class="bg-sky-600 h-full flex items-center justify-center transition-all duration-300" style="width: 0%"></div>
+                <div id="barCfMortgage" class="bg-indigo-600 h-full flex items-center justify-center transition-all duration-300" style="width: 0%"></div>
+                <div id="barCfExtra" class="bg-amber-500 h-full flex items-center justify-center transition-all duration-300" style="width: 0%"></div>
+                <div id="barCfFree" class="bg-emerald-500 h-full flex items-center justify-center transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-[10px] text-slate-600">
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-600"></span>Megélhetés</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-indigo-600"></span>Törlesztő</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Bizt./NAV</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Szabad egyenleg</span>
+              </div>
+            </div>
+
+            <!-- Részletes cash-flow sorok -->
+            <div class="bg-white p-2 rounded-lg border border-slate-200 space-y-1 text-[11px]">
+              <div class="flex justify-between">
+                <span class="text-slate-600">Összes bevétel (hivatalos + készpénz):</span>
+                <strong id="cfIncomeVal" class="font-mono text-emerald-700">+0 eFt</strong>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">Meglévő kiadások:</span>
+                <span id="cfLivingVal" class="font-mono text-slate-700">-0 eFt</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">Új hiteltörlesztő:</span>
+                <span id="cfMortgageVal" class="font-mono text-slate-700">-0 eFt</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">Ingatlan biztosítás:</span>
+                <span id="cfExtraVal" class="font-mono text-slate-700">-0 eFt</span>
+              </div>
+              <div id="cfDutyInstallmentRow" class="hidden flex justify-between text-amber-700">
+                <span>1. évi NAV illetékrészlet (12 hó):</span>
+                <span id="cfDutyInstallmentVal" class="font-mono font-semibold">-0 eFt</span>
+              </div>
+              <div class="flex justify-between pt-1 border-t border-slate-100 font-bold">
+                <span>Havi szabad egyenleg:</span>
+                <span id="cfNetVal" class="font-mono text-rose-600">0 eFt/hó</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+    </main>
+  </div>

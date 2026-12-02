@@ -1,0 +1,931 @@
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <!-- FÜL PANEL: GÉPJÁRMŰ KÖLTSÉGTERVEZŐ                                     -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <div id="panel-gepjarmu" role="tabpanel" aria-labelledby="tab-gepjarmu" class="tab-panel">
+    <!-- Helyőrző nézet (ha a gépjármű feature flag ki van kapcsolva) -->
+    <main id="gepjarmuPlaceholderWrap" class="max-w-[1640px] w-full mx-auto px-3 sm:px-6 py-10 sm:py-16 flex-1 flex items-center justify-center">
+      <div class="w-full max-w-sm bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-7 sm:p-9 text-center flex flex-col items-center gap-5">
+        <div class="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14M6 17a2 2 0 1 1-4 0m4 0H4a1 1 0 0 1-1-1v-4.2a2 2 0 0 1 .7-1.52l2.1-1.78L7.4 5.9A2 2 0 0 1 9.15 5h5.7a2 2 0 0 1 1.75.9l1.6 2.6 2.1 1.78a2 2 0 0 1 .7 1.52V16a1 1 0 0 1-1 1h-2m0 0a2 2 0 1 1-4 0m4 0h-4m-6 0a2 2 0 1 0 4 0" />
+          </svg>
+        </div>
+        <div class="inline-flex items-center px-5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-base sm:text-lg font-bold uppercase tracking-wider text-amber-800">
+          Fejlesztés alatt
+        </div>
+      </div>
+    </main>
+
+    <!-- Aktív gépjármű költségtervező (feature flag bekapcsolásakor látható) -->
+    <main id="gepjarmuActiveWrap" class="hidden max-w-[1640px] w-full mx-auto px-3 sm:px-6 py-3.5 sm:py-5 space-y-4 sm:space-y-5 flex-1">
+
+      <!-- FELSŐ ÁTTEKINTŐ KPI KÁRTYA (Havi fenntartási költség) -->
+      <section aria-label="Gépjármű fő pénzügyi mutató" class="md:sticky md:top-[calc(var(--header-h)+var(--tabbar-h))] z-10 grid grid-cols-1 gap-2.5 sm:gap-4 py-1 sm:py-2 bg-slate-50/95 backdrop-blur-sm">
+
+        <!-- KPI 1: Havi fenntartási költség -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-3 sm:p-4 shadow-2xs flex flex-col relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1.5 h-full bg-sky-600"></div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-3">
+            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500">Havi fenntartási költség</span>
+            <div id="carKpiMonthlyCash" class="text-lg sm:text-2xl xl:text-[26px] font-bold text-slate-900 tracking-tight tabular-nums whitespace-nowrap">
+              0 Ft/hó
+            </div>
+          </div>
+          <div class="mt-2 pt-1.5 border-t border-slate-100 text-[11px] sm:text-xs">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="text-slate-500">Éves költség</span>
+              <span id="carKpiAnnualCost" class="font-semibold text-slate-800 tabular-nums whitespace-nowrap">0 eFt</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- OPCIONÁLIS ELSŐ BLOKK (CSAK AUTÓ VÁSÁRLÁSA MÓDBAN): AUTÓVÁSÁRLÁS ADATAI (ÖSSZECSUKHATÓ) -->
+      <section id="carPurchaseBlock" aria-labelledby="headingCarPurchase" class="hidden bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
+        <!-- Blokk fejléc -->
+        <div id="carPurchaseHeader" class="px-4 sm:px-5 py-3 bg-slate-900/[0.03] border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 flex-wrap">
+            <button id="btnToggleCarPurchaseData" type="button" aria-expanded="true" aria-controls="carPurchaseDataBody"
+              title="Autóvásárlás adatai összecsukása"
+              class="inline-flex items-center gap-1.5 sm:gap-2 text-left group cursor-pointer focus:outline-none shrink-0">
+              <span class="no-print p-1 -ml-1 rounded-lg text-slate-500 group-hover:text-slate-900 group-hover:bg-slate-200/70 transition">
+                <svg id="iconToggleCarPurchaseData" class="w-4 h-4 transform transition-transform duration-200 rotate-0"
+                  fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
+              <h2 id="headingCarPurchase" class="text-sm sm:text-lg font-bold text-slate-900 tracking-tight whitespace-nowrap">
+                Autóvásárlás adatai
+              </h2>
+            </button>
+            <span id="carPurchaseCollapsedSummary" class="hidden text-xs font-medium text-slate-500 truncate tabular-nums"></span>
+            <button id="btnAddCarPurchaseItem" type="button"
+              class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 hover:border-slate-300 shadow-2xs transition cursor-pointer shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Új tétel</span>
+            </button>
+            <button id="btnCarResetTransferAuto" type="button"
+              class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-sky-50 text-sky-700 border border-slate-200 hover:border-sky-200 shadow-2xs transition cursor-pointer">
+              Auto újraszámolás
+            </button>
+          </div>
+          <div class="text-xs sm:text-sm text-slate-600 flex items-center gap-2 shrink-0">
+            <span>Induló költségek (vételár nélkül):</span>
+            <strong id="carOneOffTotalDisplay" class="font-bold text-slate-900 tabular-nums">0 Ft</strong>
+          </div>
+        </div>
+
+        <!-- Blokk tartalom -->
+        <div id="carPurchaseDataBody">
+        <!-- Vételár, finanszírozás sáv -->
+        <div class="p-4 sm:p-5 bg-slate-50/40 border-b border-slate-200/80 space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 items-end text-xs">
+            <div>
+              <label for="carPurchasePriceEft" class="block text-[11px] font-semibold text-slate-600 mb-1">Jármű vételára</label>
+              <div class="relative">
+                <input id="carPurchasePriceEft" type="number" min="0" max="999999" step="50" placeholder="0"
+                  class="w-full pl-3 pr-10 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">eFt</span>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <label for="carDepreciationPctPurchase" class="block text-[11px] font-semibold text-slate-600">Éves értékvesztés</label>
+                <span id="carDepPurchaseExemptHint" class="hidden text-[10.5px] font-medium text-slate-400">15 év felett nem számolt</span>
+              </div>
+              <div class="relative">
+                <input id="carDepreciationPctPurchase" type="number" min="0" max="50" step="0.5" placeholder="10"
+                  class="w-full pl-3 pr-8 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">%</span>
+              </div>
+            </div>
+            <div>
+              <span class="block text-[11px] font-semibold text-slate-600 mb-1">Finanszírozás módja</span>
+              <div class="flex items-center gap-4 px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-slate-700">
+                  <input id="carFinTypeCash" type="radio" name="carFinancingType" value="cash" class="accent-sky-600 cursor-pointer" checked />
+                  <span>Készpénz</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-slate-700">
+                  <input id="carFinTypeLoan" type="radio" name="carFinancingType" value="loan" class="accent-sky-600 cursor-pointer" />
+                  <span>Autóhitel / lízing</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div id="carLoanFieldsWrap" class="hidden pt-3 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-end text-xs">
+            <div>
+              <label for="carDownPaymentEft" class="block text-[11px] font-semibold text-slate-600 mb-1">Önerő</label>
+              <div class="relative">
+                <input id="carDownPaymentEft" type="number" min="0" max="999999" step="50"
+                  class="w-full pl-3 pr-10 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">eFt</span>
+              </div>
+            </div>
+            <div>
+              <label for="carLoanRatePct" class="block text-[11px] font-semibold text-slate-600 mb-1">Kamat / THM</label>
+              <div class="relative">
+                <input id="carLoanRatePct" type="number" min="0" max="40" step="0.1"
+                  class="w-full pl-3 pr-8 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">%</span>
+              </div>
+            </div>
+            <div>
+              <label for="carLoanTermMonths" class="block text-[11px] font-semibold text-slate-600 mb-1">Futamidő</label>
+              <div class="relative">
+                <input id="carLoanTermMonths" type="number" min="6" max="120" step="6"
+                  class="w-full pl-3 pr-9 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">hó</span>
+              </div>
+            </div>
+            <div class="px-3.5 py-2 rounded-xl bg-white border border-slate-200/80 space-y-0.5 text-xs">
+              <div class="flex items-center justify-between gap-2 text-slate-600">
+                <span>Hitelösszeg:</span>
+                <strong id="carLoanPrincipalDisplay" class="text-slate-900 tabular-nums">0 Ft</strong>
+              </div>
+              <div class="flex items-center justify-between gap-2 text-slate-600">
+                <span>Havi törlesztő:</span>
+                <strong id="carLoanMonthlyDisplay" class="text-sky-700 tabular-nums">0 Ft/hó</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-slate-500">Hatósági átírási illeték / Eredetiség (2026):</span>
+            <strong id="carDerivedTransferRule" class="text-slate-900 tabular-nums">—</strong>
+          </div>
+        </div>
+
+        <!-- Oszlopfejlécek (asztali nézetben) -->
+        <div class="hidden md:flex items-center gap-3 px-4 sm:px-5 py-2 bg-slate-50 border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+          <div class="w-12 text-center shrink-0">Aktív</div>
+          <div class="w-[34%] shrink-0">Tevékenység / költség</div>
+          <div class="flex-1 min-w-0">Megjegyzés / számítási alap</div>
+          <div class="w-40 text-right pr-2 shrink-0">Összeg</div>
+          <div class="w-8 shrink-0 no-print" aria-hidden="true"></div>
+        </div>
+
+        <!-- Tulajdonszerzéssel kapcsolatos költségek sorai -->
+        <div class="divide-y divide-slate-100 text-xs sm:text-sm">
+          <div class="flex flex-wrap md:flex-nowrap items-center gap-2.5 md:gap-3 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
+            <div class="w-12 flex justify-center shrink-0">
+              <input id="carOneOffTransferDutyActive" type="checkbox" class="h-4 w-4 accent-sky-600 cursor-pointer" checked />
+            </div>
+            <label for="carOneOffTransferDutyActive" class="flex-1 md:flex-none md:w-[34%] font-semibold text-slate-800 cursor-pointer shrink-0">
+              Vagyonszerzési (átírási) illeték
+            </label>
+            <div id="carOneOffTransferDutyNote" class="w-full md:w-auto md:flex-1 text-xs text-slate-500 pl-14 md:pl-0">
+              kW és életkor alapján
+            </div>
+            <div class="ml-auto md:ml-0 w-40 flex items-center justify-end gap-1.5 shrink-0">
+              <input id="carOneOffTransferDutyFt" type="number" min="0" max="5000000" step="100"
+                class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+              <span class="text-xs font-semibold text-slate-400 w-7">Ft</span>
+            </div>
+            <div class="hidden md:block w-8 shrink-0 no-print" aria-hidden="true"></div>
+          </div>
+
+          <div class="flex flex-wrap md:flex-nowrap items-center gap-2.5 md:gap-3 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
+            <div class="w-12 flex justify-center shrink-0">
+              <input id="carOneOffOriginActive" type="checkbox" class="h-4 w-4 accent-sky-600 cursor-pointer" checked />
+            </div>
+            <label for="carOneOffOriginActive" class="flex-1 md:flex-none md:w-[34%] font-semibold text-slate-800 cursor-pointer shrink-0">
+              Eredetiségvizsgálat
+            </label>
+            <div id="carOneOffOriginNote" class="w-full md:w-auto md:flex-1 text-xs text-slate-500 pl-14 md:pl-0">
+              Hengerűrtartalom alapján
+            </div>
+            <div class="ml-auto md:ml-0 w-40 flex items-center justify-end gap-1.5 shrink-0">
+              <input id="carOneOffOriginFt" type="number" min="0" max="500000" step="25"
+                class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+              <span class="text-xs font-semibold text-slate-400 w-7">Ft</span>
+            </div>
+            <div class="hidden md:block w-8 shrink-0 no-print" aria-hidden="true"></div>
+          </div>
+
+          <div class="flex flex-wrap md:flex-nowrap items-center gap-2.5 md:gap-3 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
+            <div class="w-12 flex justify-center shrink-0">
+              <input id="carOneOffDocsActive" type="checkbox" class="h-4 w-4 accent-sky-600 cursor-pointer" checked />
+            </div>
+            <label for="carOneOffDocsActive" class="flex-1 md:flex-none md:w-[34%] font-semibold text-slate-800 cursor-pointer shrink-0">
+              Új forgalmi engedély, törzskönyv
+            </label>
+            <div class="w-full md:w-auto md:flex-1 text-xs text-slate-500 pl-14 md:pl-0">
+              6 000 Ft, 6 000 Ft okmánydíj
+            </div>
+            <div class="ml-auto md:ml-0 w-40 flex items-center justify-end gap-1.5 shrink-0">
+              <input id="carOneOffDocsFt" type="number" min="0" max="200000" step="1000"
+                class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+              <span class="text-xs font-semibold text-slate-400 w-7">Ft</span>
+            </div>
+            <div class="hidden md:block w-8 shrink-0 no-print" aria-hidden="true"></div>
+          </div>
+
+          <div class="flex flex-wrap md:flex-nowrap items-center gap-2.5 md:gap-3 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
+            <div class="w-12 flex justify-center shrink-0">
+              <input id="carOneOffInitialServiceActive" type="checkbox" class="h-4 w-4 accent-sky-600 cursor-pointer" checked />
+            </div>
+            <label for="carOneOffInitialServiceActive" class="flex-1 md:flex-none md:w-[34%] font-semibold text-slate-800 cursor-pointer shrink-0">
+              Átvizsgálás, kezdő szerviz
+            </label>
+            <div class="w-full md:w-auto md:flex-1 text-xs text-slate-500 pl-14 md:pl-0">
+              Vétel előtti állapotfelmérés, olaj, szűrők, vezérlés
+            </div>
+            <div class="ml-auto md:ml-0 w-40 flex items-center justify-end gap-1.5 shrink-0">
+              <input id="carOneOffInitialServiceFt" type="number" min="0" max="5000000" step="5000"
+                class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+              <span class="text-xs font-semibold text-slate-400 w-7">Ft</span>
+            </div>
+            <div class="hidden md:block w-8 shrink-0 no-print" aria-hidden="true"></div>
+          </div>
+
+          <!-- Egyedi tulajdonszerzési tételek -->
+          <div id="carCustomPurchaseItems" class="divide-y divide-slate-100"></div>
+        </div>
+        </div>
+      </section>
+
+      <!-- JÁRMŰ TÖRZSADATAI BLOKK (ÖSSZECSUKHATÓ) -->
+      <section aria-labelledby="headingCarData" class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
+        <!-- Blokk fejléc -->
+        <div id="carMasterDataHeader" class="px-4 sm:px-5 py-3 bg-slate-900/[0.03] border-b border-slate-200 flex items-center justify-between gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 min-w-0 flex-1 flex-wrap">
+            <button id="btnToggleCarMasterData" type="button" aria-expanded="true" aria-controls="carMasterDataBody"
+              title="Jármű törzsadatai összecsukása"
+              class="inline-flex items-center gap-1.5 sm:gap-2 text-left group cursor-pointer focus:outline-none shrink-0">
+              <span class="no-print p-1 -ml-1 rounded-lg text-slate-500 group-hover:text-slate-900 group-hover:bg-slate-200/70 transition">
+                <svg id="iconToggleCarMasterData" class="w-4 h-4 transform transition-transform duration-200 rotate-0"
+                  fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
+              <h2 id="headingCarData" class="text-sm sm:text-lg font-bold text-slate-900 tracking-tight whitespace-nowrap">
+                Jármű törzsadatai
+              </h2>
+            </button>
+            <span id="carBadgePlate" class="hidden px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-800 tracking-wider tabular-nums shadow-2xs shrink-0"></span>
+            <span id="carMasterCollapsedSummary" class="hidden text-xs font-medium text-slate-500 truncate"></span>
+          </div>
+
+          <div class="flex items-center shrink-0">
+            <label for="carModeSelect" class="sr-only">Gépjármű kalkulátor üzemmód</label>
+            <select id="carModeSelect" aria-label="Gépjármű kalkulátor üzemmód"
+              class="px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 text-xs font-semibold text-slate-900 shadow-2xs focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition cursor-pointer">
+              <option value="owned">Meglévő autó</option>
+              <option value="purchase">Autó vásárlása</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Blokk tartalom -->
+        <div id="carMasterDataBody" class="p-4 sm:p-5 space-y-4">
+          <!-- JSZP direkt link és PDF beolvasás -->
+          <div class="no-print pt-1.5 pb-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3">
+            <a id="linkOpenJszp" href="https://magyarorszag.hu/jszp_szuf" target="_blank" rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 hover:bg-sky-50 text-sky-700 hover:text-sky-800 border border-slate-200 hover:border-sky-200 shadow-2xs transition">
+              <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7m0 0v7m0-7L10 14M5 7H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1" />
+              </svg>
+              <span>JSZP lekérdezés (magyarorszag.hu)</span>
+            </a>
+            <input id="jszpPdfFileInput" type="file" accept=".pdf,application/pdf" class="hidden" />
+            <button id="btnImportJszpPdf" type="button"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-sky-600 hover:bg-sky-700 text-white shadow-2xs transition cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0-4 4m4-4 4 4M4 17v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1" />
+              </svg>
+              <span>JSZP PDF beolvasása</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-5 gap-y-2.5 text-xs">
+            <div class="flex items-center gap-2 sm:gap-2.5">
+              <label for="carMake" class="w-[136px] sm:w-40 shrink-0 text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight">Gyártmány <span class="text-slate-400 font-normal">(D.1)</span></label>
+              <input id="carMake" type="text" placeholder="Gyártmány"
+                class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+            </div>
+            <div class="flex items-center gap-2 sm:gap-2.5">
+              <label for="carModel" class="w-[136px] sm:w-40 shrink-0 text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight">Típus / modell <span class="text-slate-400 font-normal">(D.3)</span></label>
+              <input id="carModel" type="text" placeholder="Típus / modell"
+                class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+            </div>
+            <div class="flex items-center gap-2 sm:gap-2.5">
+              <label for="carPlate" class="w-[136px] sm:w-40 shrink-0 text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight">Rendszám <span class="text-slate-400 font-normal">(A)</span></label>
+              <input id="carPlate" type="text" placeholder="AAA-000" maxlength="12"
+                class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold uppercase focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+            </div>
+            <div class="flex items-center gap-2 sm:gap-2.5">
+              <label for="carYear" class="w-[136px] sm:w-40 shrink-0 text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight">Gyártási év <span class="text-slate-400 font-normal">(B)</span></label>
+              <input id="carYear" type="text" inputmode="numeric" maxlength="4" placeholder="ÉÉÉÉ"
+                class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-2.5">
+              <div class="w-[136px] sm:w-40 shrink-0 leading-tight">
+                <label for="carPowerKw" class="block text-[11px] sm:text-xs font-semibold text-slate-600">Teljesítmény <span class="text-slate-400 font-normal">(P.2)</span></label>
+                <span id="carPowerHpHint" class="block text-[10.5px] font-semibold text-slate-400 tabular-nums">— LE</span>
+              </div>
+              <div class="relative flex-1 min-w-0">
+                <input id="carPowerKw" type="number" min="0" max="1500" step="1" placeholder="0"
+                  class="w-full pl-3 pr-10 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">kW</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-2.5">
+              <label for="carDisplacementCc" class="w-[136px] sm:w-40 shrink-0 text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight">Hengerűrtartalom <span class="text-slate-400 font-normal">(P.1)</span></label>
+              <div class="relative flex-1 min-w-0">
+                <input id="carDisplacementCc" type="number" min="0" max="10000" step="1" placeholder="0"
+                  class="w-full pl-3 pr-12 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">cm³</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-2.5">
+              <label for="carFuel" class="w-[136px] sm:w-40 shrink-0 text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight">Üzemanyag <span class="text-slate-400 font-normal">(P.3)</span></label>
+              <select id="carFuel"
+                class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition cursor-pointer">
+                <option value="benzin">Benzin</option>
+                <option value="dizel">Gázolaj (Dízel)</option>
+                <option value="hibrid">Hibrid (HEV)</option>
+                <option value="phev">Plug-in hibrid (PHEV)</option>
+                <option value="elektromos">Tisztán elektromos (EV)</option>
+                <option value="lpg">LPG / Autógáz</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-2.5">
+              <label for="carEnvClass" class="w-[136px] sm:w-40 shrink-0 text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight">Körny. osztály <span class="text-slate-400 font-normal">(V.9)</span></label>
+              <select id="carEnvClass"
+                class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition cursor-pointer">
+                <option value="09">09 – Euro IV</option>
+                <option value="14">14 – Euro V</option>
+                <option value="15">15 – Euro VI</option>
+                <option value="5E">5E – Tisztán elektromos (adómentes)</option>
+                <option value="5Z">5Z – Zéró emisszió (adómentes)</option>
+                <option value="5P">5P – Tölthető hibrid</option>
+                <option value="5N">5N – Növelt hatótávú hibrid</option>
+                <option value="06">06 / 04 – Euro II–III</option>
+                <option value="other">Egyéb / régebbi</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-2.5">
+              <label for="carCategory" class="w-[136px] sm:w-40 shrink-0 text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight">Kategória <span class="text-slate-400 font-normal">(J)</span></label>
+              <select id="carCategory"
+                class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition cursor-pointer">
+                <option value="M1">M1 – Személygépkocsi</option>
+                <option value="N1">N1 – Kisteher (≤ 3,5 t)</option>
+                <option value="L">L – Motorkerékpár</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-2.5">
+              <label for="carSeats" class="w-[136px] sm:w-40 shrink-0 text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight">Ülések száma <span class="text-slate-400 font-normal">(S.1)</span></label>
+              <input id="carSeats" type="number" min="1" max="15" step="1" placeholder="0"
+                class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+            </div>
+            <div class="flex items-center gap-2 sm:gap-2.5">
+              <label for="carGrossWeight" class="w-[136px] sm:w-40 shrink-0 text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight">Össztömeg <span class="text-slate-400 font-normal">(F.1)</span></label>
+              <div class="relative flex-1 min-w-0">
+                <input id="carGrossWeight" type="number" min="0" max="10000" step="1" placeholder="0"
+                  class="w-full pl-3 pr-9 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">kg</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-2.5">
+              <label for="carCurbWeight" class="w-[136px] sm:w-40 shrink-0 text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight">Saját tömeg <span class="text-slate-400 font-normal">(G)</span></label>
+              <div class="relative flex-1 min-w-0">
+                <input id="carCurbWeight" type="number" min="0" max="10000" step="1" placeholder="0"
+                  class="w-full pl-3 pr-9 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">kg</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-2.5">
+              <label for="carTransmission" class="w-[136px] sm:w-40 shrink-0 text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight">Sebességváltó</label>
+              <select id="carTransmission"
+                class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition cursor-pointer">
+                <option value="manual">Mechanikus (kézi)</option>
+                <option value="automatic">Automata / DSG / CVT</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-2.5">
+              <label for="carAwd" class="w-[136px] sm:w-40 shrink-0 text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight">Összkerékhajtás (4×4)</label>
+              <select id="carAwd"
+                class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition cursor-pointer">
+                <option value="no">Nem (2WD)</option>
+                <option value="yes">Igen (4×4 / AWD)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Automatikus 2026-os hatósági besorolás összegző sáv -->
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-4 text-xs">
+            <div class="flex items-center justify-between gap-2 md:border-r md:border-slate-200/80 md:pr-4">
+              <span class="text-slate-500">E-matrica díjkategória (2027):</span>
+              <strong id="carDerivedVignetteCat" class="text-slate-900">D1</strong>
+            </div>
+            <div class="flex items-start sm:items-center justify-between gap-2">
+              <span class="text-slate-500 shrink-0">Gépjárműadó sáv (NAV):</span>
+              <strong id="carDerivedTaxRule" class="text-slate-900 tabular-nums flex flex-col items-end sm:flex-row sm:items-center sm:gap-1.5 text-right leading-tight">
+                <span id="carDerivedTaxRuleBand">—</span>
+                <span class="hidden sm:inline text-slate-400" aria-hidden="true">•</span>
+                <span id="carDerivedTaxRuleAmount"></span>
+              </strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- JÁRMŰ ÁLLAPOTA BLOKK (ÖSSZECSUKHATÓ) -->
+      <section id="carStatusBlock" aria-labelledby="headingCarStatus" class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
+        <!-- Blokk fejléc -->
+        <div id="carStatusHeader" class="px-4 sm:px-5 py-3 bg-slate-900/[0.03] border-b border-slate-200 flex items-center justify-between gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 min-w-0 flex-1 flex-wrap">
+            <button id="btnToggleCarStatusData" type="button" aria-expanded="true" aria-controls="carStatusDataBody"
+              title="Jármű állapota összecsukása"
+              class="inline-flex items-center gap-1.5 sm:gap-2 text-left group cursor-pointer focus:outline-none shrink-0">
+              <span class="no-print p-1 -ml-1 rounded-lg text-slate-500 group-hover:text-slate-900 group-hover:bg-slate-200/70 transition">
+                <svg id="iconToggleCarStatusData" class="w-4 h-4 transform transition-transform duration-200 rotate-0"
+                  fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
+              <h2 id="headingCarStatus" class="text-sm sm:text-lg font-bold text-slate-900 tracking-tight whitespace-nowrap">
+                Jármű állapota
+              </h2>
+            </button>
+            <span id="carStatusCollapsedSummary" class="hidden text-xs font-medium text-slate-500 truncate tabular-nums"></span>
+          </div>
+        </div>
+
+        <!-- Blokk tartalom -->
+        <div id="carStatusDataBody" class="p-4 sm:p-5 space-y-2.5">
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-5 gap-y-2.5 text-xs">
+            <div class="flex items-center gap-2 sm:gap-2.5">
+              <label for="carMotValidUntil" class="w-[136px] sm:w-40 shrink-0 text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight">Műszaki érvényesség</label>
+              <input id="carMotValidUntil" type="date"
+                class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+            </div>
+            <div class="flex items-center gap-2 sm:gap-2.5">
+              <label for="carOdometerDate" class="w-[136px] sm:w-40 shrink-0 text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight">Km. óra leolvasva</label>
+              <input id="carOdometerDate" type="date" aria-label="Km. óra leolvasva" title="Km. óra leolvasva"
+                class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+            </div>
+            <div class="flex items-center gap-2 sm:gap-2.5">
+              <label for="carOdometerKm" class="w-[136px] sm:w-40 shrink-0 text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight">Km. óra állása</label>
+              <div class="relative flex-1 min-w-0">
+                <input id="carOdometerKm" type="text" inputmode="numeric" maxlength="7" placeholder="0" aria-label="Km. óra állása"
+                  class="w-full pl-3 pr-10 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">km</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- MEGLÉVŐ AUTÓ PIACI ÉRTÉK, ÉRTÉKVESZTÉS MEZŐK -->
+          <div id="carOwnedValueBlock" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-5 gap-y-2.5 items-center text-xs">
+            <div class="flex items-center gap-2 sm:gap-2.5">
+              <label for="carCurrentValueEft" class="w-[136px] sm:w-40 shrink-0 text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight">Becsült piaci érték</label>
+              <div class="relative flex-1 min-w-0">
+                <input id="carCurrentValueEft" type="number" min="0" max="999999" step="10" placeholder="0"
+                  class="w-full pl-3 pr-10 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">eFt</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-2.5">
+              <label for="carDepreciationPctOwned" class="w-[136px] sm:w-40 shrink-0 text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight">Éves értékvesztés</label>
+              <div class="relative flex-1 min-w-0">
+                <input id="carDepreciationPctOwned" type="number" min="0" max="50" step="0.5" placeholder="10"
+                  class="w-full pl-3 pr-8 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">%</span>
+              </div>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-slate-50/70 border border-slate-200/80 flex items-center justify-between gap-2">
+              <span class="text-xs text-slate-500">Becsült értékvesztés (TCO):</span>
+              <strong id="carDepOwnedDisplay" class="text-xs sm:text-sm text-slate-900 tabular-nums whitespace-nowrap">0 Ft/hó (0 Ft/év)</strong>
+            </div>
+          </div>
+
+          <!-- JSZP óraállás-előzmény sáv (ha van beolvasott történet) -->
+          <div id="carJszpHistoryBox" class="hidden p-3.5 rounded-xl bg-sky-50/70 border border-sky-200/80 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="space-y-0.5 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-sky-900">JSZP futásteljesítmény-előzmény</span>
+                <span id="carJszpHistoryCount" class="px-2 py-0.5 rounded-md bg-white border border-sky-200 text-[11px] font-semibold text-sky-700 tabular-nums">0 rögzítés</span>
+              </div>
+              <div id="carJszpHistorySummary" class="text-xs text-slate-700 leading-relaxed tabular-nums"></div>
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <button id="btnApplyJszpAvgAll" type="button"
+                class="px-3 py-1.5 rounded-xl bg-white hover:bg-sky-100 border border-sky-200 text-xs font-semibold text-sky-800 transition cursor-pointer">
+                Teljes átlag átvétele
+              </button>
+              <button id="btnApplyJszpAvgRecent" type="button"
+                class="px-3 py-1.5 rounded-xl bg-white hover:bg-sky-100 border border-sky-200 text-xs font-semibold text-sky-800 transition cursor-pointer">
+                Friss trend átvétele
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SZERVIZ KÖLTSÉGEK BLOKK (ÖSSZECSUKHATÓ) -->
+      <section id="carServiceBlock" aria-labelledby="headingCarService" class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
+        <!-- Blokk fejléc -->
+        <div id="carServiceHeader" class="px-4 sm:px-5 py-3 bg-slate-900/[0.03] border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1 flex-wrap">
+            <button id="btnToggleCarServiceData" type="button" aria-expanded="true" aria-controls="carServiceDataBody"
+              title="Szerviz költségek összecsukása"
+              class="inline-flex items-center gap-1.5 sm:gap-2 text-left group cursor-pointer focus:outline-none shrink-0">
+              <span class="no-print p-1 -ml-1 rounded-lg text-slate-500 group-hover:text-slate-900 group-hover:bg-slate-200/70 transition">
+                <svg id="iconToggleCarServiceData" class="w-4 h-4 transform transition-transform duration-200 rotate-0"
+                  fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
+              <h2 id="headingCarService" class="text-sm sm:text-lg font-bold text-slate-900 tracking-tight whitespace-nowrap">
+                Szerviz költségek
+              </h2>
+            </button>
+            <button id="btnAddCarServiceItem" type="button"
+              class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 hover:border-slate-300 shadow-2xs transition cursor-pointer shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Új tétel</span>
+            </button>
+          </div>
+          <strong id="carServiceTotalMonthly" class="text-xs sm:text-sm font-bold text-slate-900 tabular-nums shrink-0">0 eFt/hó</strong>
+        </div>
+
+        <!-- Blokk tartalom -->
+        <div id="carServiceDataBody">
+          <!-- Oszlopfejlécek (asztali nézetben) -->
+          <div class="hidden md:flex items-center gap-3 px-4 sm:px-5 py-2 bg-slate-50 border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <div class="w-4 shrink-0"></div>
+            <div class="w-52 shrink-0">Megnevezés</div>
+            <div class="w-[154px] shrink-0">Periódus</div>
+            <div class="w-[146px] shrink-0">Összeg</div>
+            <div class="ml-auto text-right">Havi bontás</div>
+            <div class="w-8 shrink-0 no-print" aria-hidden="true"></div>
+          </div>
+
+          <!-- Szerviz költségek sorai -->
+          <div class="divide-y divide-slate-100 text-xs sm:text-sm">
+
+            <!-- Időszakos szerviz, olajcsere -->
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
+              <input id="carCostServiceActive" type="checkbox" class="h-4 w-4 accent-sky-600 cursor-pointer shrink-0" checked />
+              <label for="carCostServiceActive" class="flex-1 min-w-[165px] sm:flex-none sm:w-52 shrink-0 font-semibold text-slate-800 cursor-pointer leading-tight">
+                Időszakos szerviz, olajcsere
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input id="carCostServicePeriodVal" type="number" min="1" max="30" step="1" aria-label="Időszakos szerviz periódus értéke"
+                  class="w-20 text-right px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                <select id="carCostServicePeriodMode" aria-label="Időszakos szerviz periódus mértékegység"
+                  class="w-[68px] px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 cursor-pointer shrink-0">
+                  <option value="months">hó</option>
+                  <option value="years" selected>év</option>
+                  <option value="km">km</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input id="carCostServiceAnnual" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" value="0" aria-label="Időszakos szerviz összege (eFt)"
+                  class="w-24 sm:w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                <span class="text-xs font-semibold text-slate-400 w-7">eFt</span>
+              </div>
+              <div id="carCostServiceSub" class="text-xs text-slate-500 tabular-nums md:ml-auto">
+                0 eFt/hó
+              </div>
+              <div class="hidden md:block w-8 shrink-0 no-print" aria-hidden="true"></div>
+            </div>
+
+            <!-- Gumiabroncs, nyári / 4 évszakos -->
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
+              <input id="carCostTiresActive" type="checkbox" class="h-4 w-4 accent-sky-600 cursor-pointer shrink-0" checked />
+              <label for="carCostTiresActive" class="flex-1 min-w-[165px] sm:flex-none sm:w-52 shrink-0 font-semibold text-slate-800 cursor-pointer leading-tight">
+                Gumiabroncs, nyári / 4 évszakos
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input id="carCostTiresPeriodVal" type="number" min="1" max="30" step="1" aria-label="Nyári vagy 4 évszakos gumiabroncs periódus értéke"
+                  class="w-20 text-right px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                <select id="carCostTiresPeriodMode" aria-label="Nyári vagy 4 évszakos gumiabroncs periódus mértékegység"
+                  class="w-[68px] px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 cursor-pointer shrink-0">
+                  <option value="months">hó</option>
+                  <option value="years" selected>év</option>
+                  <option value="km">km</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input id="carCostTiresAnnual" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" value="0" aria-label="Nyári vagy 4 évszakos gumiabroncs összege (eFt)"
+                  class="w-24 sm:w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                <span class="text-xs font-semibold text-slate-400 w-7">eFt</span>
+              </div>
+              <div id="carCostTiresSub" class="text-xs text-slate-500 tabular-nums md:ml-auto">
+                0 eFt/hó
+              </div>
+              <div class="hidden md:block w-8 shrink-0 no-print" aria-hidden="true"></div>
+            </div>
+
+            <!-- Gumiabroncs, téli -->
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
+              <input id="carCostWinterTiresActive" type="checkbox" class="h-4 w-4 accent-sky-600 cursor-pointer shrink-0" checked />
+              <label for="carCostWinterTiresActive" class="flex-1 min-w-[165px] sm:flex-none sm:w-52 shrink-0 font-semibold text-slate-800 cursor-pointer leading-tight">
+                Gumiabroncs, téli
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input id="carCostWinterTiresPeriodVal" type="number" min="1" max="30" step="1" aria-label="Téli gumiabroncs periódus értéke"
+                  class="w-20 text-right px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                <select id="carCostWinterTiresPeriodMode" aria-label="Téli gumiabroncs periódus mértékegység"
+                  class="w-[68px] px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 cursor-pointer shrink-0">
+                  <option value="months">hó</option>
+                  <option value="years" selected>év</option>
+                  <option value="km">km</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input id="carCostWinterTiresAnnual" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" value="0" aria-label="Téli gumiabroncs összege (eFt)"
+                  class="w-24 sm:w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                <span class="text-xs font-semibold text-slate-400 w-7">eFt</span>
+              </div>
+              <div id="carCostWinterTiresSub" class="text-xs text-slate-500 tabular-nums md:ml-auto">
+                0 eFt/hó
+              </div>
+              <div class="hidden md:block w-8 shrink-0 no-print" aria-hidden="true"></div>
+            </div>
+
+            <!-- Váratlan javítási tartalék -->
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
+              <input id="carCostRepairActive" type="checkbox" class="h-4 w-4 accent-sky-600 cursor-pointer shrink-0" checked />
+              <label for="carCostRepairActive" class="flex-1 min-w-[165px] sm:flex-none sm:w-52 shrink-0 font-semibold text-slate-800 cursor-pointer leading-tight">
+                Váratlan javítási tartalék
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input id="carCostRepairPeriodVal" type="number" min="1" max="30" step="1" aria-label="Váratlan javítási tartalék periódus értéke"
+                  class="w-20 text-right px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                <select id="carCostRepairPeriodMode" aria-label="Váratlan javítási tartalék periódus mértékegység"
+                  class="w-[68px] px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 cursor-pointer shrink-0">
+                  <option value="months">hó</option>
+                  <option value="years" selected>év</option>
+                  <option value="km">km</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input id="carCostRepairAnnual" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" value="0" aria-label="Váratlan javítási tartalék összege (eFt)"
+                  class="w-24 sm:w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                <span class="text-xs font-semibold text-slate-400 w-7">eFt</span>
+              </div>
+              <div id="carCostRepairSub" class="text-xs text-slate-500 tabular-nums md:ml-auto">
+                0 eFt/hó
+              </div>
+              <div class="hidden md:block w-8 shrink-0 no-print" aria-hidden="true"></div>
+            </div>
+
+            <!-- Egyedi szerviz tételek -->
+            <div id="carCustomServiceItems" class="divide-y divide-slate-100"></div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- FIX FENNTARTÁSI KÖLTSÉGEK BLOKK (ÖSSZECSUKHATÓ) -->
+      <section id="carFixedCostsBlock" aria-labelledby="headingCarFixedCosts" class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
+        <!-- Blokk fejléc -->
+        <div id="carFixedHeader" class="px-4 sm:px-5 py-3 bg-slate-900/[0.03] border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1 flex-wrap">
+            <button id="btnToggleCarFixedData" type="button" aria-expanded="true" aria-controls="carFixedDataBody"
+              title="Fix fenntartási költségek összecsukása"
+              class="inline-flex items-center gap-1.5 sm:gap-2 text-left group cursor-pointer focus:outline-none min-w-0">
+              <span class="no-print p-1 -ml-1 rounded-lg text-slate-500 group-hover:text-slate-900 group-hover:bg-slate-200/70 transition shrink-0">
+                <svg id="iconToggleCarFixedData" class="w-4 h-4 transform transition-transform duration-200 rotate-0"
+                  fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
+              <h2 id="headingCarFixedCosts" class="text-sm sm:text-lg font-bold text-slate-900 tracking-tight">
+                Fix fenntartási költségek
+              </h2>
+            </button>
+            <button id="btnAddCarFixedItem" type="button"
+              class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 hover:border-slate-300 shadow-2xs transition cursor-pointer shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Új tétel</span>
+            </button>
+          </div>
+          <strong id="carFixedTotalMonthly" class="text-xs sm:text-sm font-bold text-slate-900 tabular-nums shrink-0">0 eFt/hó</strong>
+        </div>
+
+        <!-- Blokk tartalom -->
+        <div id="carFixedDataBody">
+          <!-- Fix fenntartási költségek sorai -->
+          <div class="divide-y divide-slate-100 text-xs sm:text-sm">
+
+            <!-- Gépjárműadó -->
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
+              <input id="carCostTaxActive" type="checkbox" class="h-4 w-4 accent-sky-600 cursor-pointer shrink-0" checked />
+              <label for="carCostTaxActive" class="w-[165px] sm:w-52 shrink-0 font-semibold text-slate-800 cursor-pointer leading-tight">
+                Gépjárműadó (NAV)
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input id="carCostTaxAnnual" type="number" min="0" max="5000000" step="100"
+                  class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                <span class="text-xs font-semibold text-slate-400 w-12">Ft/év</span>
+                <button id="btnCarTaxAuto" type="button" title="Visszaállítás automatikus számításra"
+                  class="px-2 py-1 rounded-md bg-sky-50 hover:bg-sky-100 text-[10.5px] font-bold text-sky-700 border border-sky-200 cursor-pointer shrink-0">Auto</button>
+              </div>
+              <div id="carCostTaxSub" class="text-xs text-slate-500 tabular-nums sm:ml-auto">
+                Éves díj • 0 Ft/hó
+              </div>
+              <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
+            </div>
+
+            <!-- KGFB -->
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
+              <input id="carCostKgfbActive" type="checkbox" class="h-4 w-4 accent-sky-600 cursor-pointer shrink-0" checked />
+              <label for="carCostKgfbActive" class="w-[165px] sm:w-52 shrink-0 font-semibold text-slate-800 cursor-pointer leading-tight">
+                Kötelező biztosítás (KGFB)
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input id="carCostKgfbAnnual" type="number" min="0" max="5000000" step="1000"
+                  class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                <span class="text-xs font-semibold text-slate-400 w-12">Ft/év</span>
+              </div>
+              <div id="carCostKgfbSub" class="text-xs text-slate-500 tabular-nums sm:ml-auto">
+                Éves díj • 0 Ft/hó
+              </div>
+              <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
+            </div>
+
+            <!-- CASCO -->
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
+              <input id="carCostCascoActive" type="checkbox" class="h-4 w-4 accent-sky-600 cursor-pointer shrink-0" />
+              <label for="carCostCascoActive" class="w-[165px] sm:w-52 shrink-0 font-semibold text-slate-800 cursor-pointer leading-tight">
+                CASCO biztosítás
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input id="carCostCascoAnnual" type="number" min="0" max="5000000" step="5000"
+                  class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                <span class="text-xs font-semibold text-slate-400 w-12">Ft/év</span>
+              </div>
+              <div id="carCostCascoSub" class="text-xs text-slate-500 tabular-nums sm:ml-auto">
+                Éves díj • 0 Ft/hó
+              </div>
+              <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
+            </div>
+
+            <!-- Műszaki vizsga -->
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
+              <input id="carCostMotActive" type="checkbox" class="h-4 w-4 accent-sky-600 cursor-pointer shrink-0" checked />
+              <label for="carCostMotActive" class="w-[165px] sm:w-52 shrink-0 font-semibold text-slate-800 cursor-pointer leading-tight">
+                Műszaki vizsga (2 évente)
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input id="carCostMotPer2Years" type="number" min="0" max="500000" step="1000"
+                  class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                <span class="text-xs font-semibold text-slate-400 w-12">Ft/2év</span>
+              </div>
+              <div id="carCostMotSub" class="text-xs text-slate-500 tabular-nums sm:ml-auto">
+                2 éves ciklus • 0 Ft/hó
+              </div>
+              <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
+            </div>
+
+            <!-- Autópálya e-matrica -->
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
+              <input id="carCostVignetteActive" type="checkbox" class="h-4 w-4 accent-sky-600 cursor-pointer shrink-0" checked />
+              <label for="carCostVignetteActive" class="w-[165px] sm:w-52 shrink-0 font-semibold text-slate-800 cursor-pointer leading-tight">
+                Autópálya e-matrica
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input id="carCostVignetteAnnual" type="number" min="0" max="1000000" step="10"
+                  class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                <span class="text-xs font-semibold text-slate-400 w-12">Ft/év</span>
+              </div>
+              <div id="carCostVignetteSub" class="text-xs text-slate-500 tabular-nums sm:ml-auto">D1 • 0 Ft/hó</div>
+              <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
+            </div>
+
+            <!-- Parkolás, garázs -->
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
+              <input id="carCostParkingActive" type="checkbox" class="h-4 w-4 accent-sky-600 cursor-pointer shrink-0" checked />
+              <label for="carCostParkingActive" class="w-[165px] sm:w-52 shrink-0 font-semibold text-slate-800 cursor-pointer leading-tight">
+                Parkolás, garázs
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input id="carCostParkingMonthly" type="number" min="0" max="500000" step="1000"
+                  class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                <span class="text-xs font-semibold text-slate-400 w-12">Ft/hó</span>
+              </div>
+              <div id="carCostParkingSub" class="text-xs text-slate-500 tabular-nums sm:ml-auto">
+                Havi díj • 0 Ft/év
+              </div>
+              <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
+            </div>
+
+            <!-- Mosás, autókozmetika -->
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
+              <input id="carCostWashActive" type="checkbox" class="h-4 w-4 accent-sky-600 cursor-pointer shrink-0" checked />
+              <label for="carCostWashActive" class="w-[165px] sm:w-52 shrink-0 font-semibold text-slate-800 cursor-pointer leading-tight">
+                Mosás, autókozmetika
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input id="carCostWashMonthly" type="number" min="0" max="500000" step="1000"
+                  class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                <span class="text-xs font-semibold text-slate-400 w-12">Ft/hó</span>
+              </div>
+              <div id="carCostWashSub" class="text-xs text-slate-500 tabular-nums sm:ml-auto">
+                Havi díj • 0 Ft/év
+              </div>
+              <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
+            </div>
+
+            <!-- Egyedi fix fenntartási tételek -->
+            <div id="carCustomFixedItems" class="divide-y divide-slate-100"></div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- FUTÁSTELJESÍTMÉNNYEL ARÁNYOS KÖLTSÉGEK BLOKK (ÖSSZECSUKHATÓ) -->
+      <section id="carUsageCostsBlock" aria-labelledby="headingCarUsageCosts" class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
+        <!-- Blokk fejléc -->
+        <div id="carUsageHeader" class="px-4 sm:px-5 py-3 bg-slate-900/[0.03] border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1 flex-wrap">
+            <button id="btnToggleCarUsageData" type="button" aria-expanded="true" aria-controls="carUsageDataBody"
+              title="Futásteljesítménnyel arányos költségek összecsukása"
+              class="inline-flex items-center gap-1.5 sm:gap-2 text-left group cursor-pointer focus:outline-none min-w-0">
+              <span class="no-print p-1 -ml-1 rounded-lg text-slate-500 group-hover:text-slate-900 group-hover:bg-slate-200/70 transition shrink-0">
+                <svg id="iconToggleCarUsageData" class="w-4 h-4 transform transition-transform duration-200 rotate-0"
+                  fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
+              <h2 id="headingCarUsageCosts" class="text-sm sm:text-lg font-bold text-slate-900 tracking-tight">
+                Futásteljesítménnyel arányos költségek
+              </h2>
+            </button>
+            <button id="btnAddCarUsageItem" type="button"
+              class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 hover:border-slate-300 shadow-2xs transition cursor-pointer shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Új tétel</span>
+            </button>
+          </div>
+          <strong id="carUsageTotalMonthly" class="text-xs sm:text-sm font-bold text-slate-900 tabular-nums shrink-0">0 eFt/hó</strong>
+        </div>
+
+        <!-- Blokk tartalom -->
+        <div id="carUsageDataBody">
+          <div class="divide-y divide-slate-100 text-xs sm:text-sm">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
+              <label for="carAnnualKm" class="w-[185px] sm:w-[236px] shrink-0 font-semibold text-slate-800 leading-tight">
+                Éves futás
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input id="carAnnualKm" type="number" min="0" max="300000" step="500" placeholder="0"
+                  class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                <span class="text-xs font-semibold text-slate-400 w-12">km</span>
+              </div>
+              <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
+              <label for="carConsumption" class="w-[185px] sm:w-[236px] shrink-0 font-semibold text-slate-800 leading-tight">
+                Átlagfogyasztás
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input id="carConsumption" type="number" min="0" max="50" step="0.1" placeholder="0"
+                  class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                <span id="carConsumptionUnit" class="text-xs font-semibold text-slate-400 w-12">l/100</span>
+              </div>
+              <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
+              <label for="carFuelPrice" class="w-[185px] sm:w-[236px] shrink-0 font-semibold text-slate-800 leading-tight">
+                Üzemanyag egységár
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input id="carFuelPrice" type="number" min="0" max="5000" step="5" placeholder="0"
+                  class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                <span id="carFuelPriceUnit" class="text-xs font-semibold text-slate-400 w-12">Ft/l</span>
+              </div>
+              <div class="text-xs text-slate-500 tabular-nums sm:ml-auto">
+                Havi átlag: <strong id="carFuelMonthlyDisplay" class="font-semibold text-slate-700">0 Ft/hó</strong> • Éves: <strong id="carFuelAnnualDisplay" class="font-semibold text-slate-700">0 Ft/év</strong>
+              </div>
+              <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
+            </div>
+
+            <!-- Egyedi futásteljesítménnyel arányos tételek -->
+            <div id="carCustomUsageItems" class="divide-y divide-slate-100"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+

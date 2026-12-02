@@ -1,7 +1,13 @@
 {
-  "version": 146,
-  "label": "v146",
+  "version": 147,
+  "label": "v147",
   "changelog": [
+    {
+      "version": "v147",
+      "releasedAt": "2026-12-02T09:25:55+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Forráskód moduláris szétbontása és automatikus egyfájlos HTML összefűző build bevezetése"
+    },
     {
       "version": "v146",
       "releasedAt": "2026-12-01T20:10:39+01:00",

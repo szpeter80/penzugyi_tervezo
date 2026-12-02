@@ -1,0 +1,250 @@
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <!-- FÜL PANEL: ADATOK                                                    -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <div id="panel-adatok" role="tabpanel" aria-labelledby="tab-adatok" class="tab-panel active">
+    <main class="max-w-[1640px] w-full mx-auto px-3 sm:px-6 py-3.5 sm:py-5 space-y-4 sm:space-y-5 flex-1">
+
+      <section aria-label="Ügyfél személyes adatai" class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs">
+        <!-- Szekció fejléc -->
+        <div class="px-4 sm:px-5 py-3.5 bg-slate-900/[0.03] border-b border-slate-200 rounded-t-2xl flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-sky-600 text-white font-bold text-xs flex items-center justify-center shadow-2xs">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+            </span>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
+              Ügyfél személyes adatai
+            </h2>
+          </div>
+
+        </div>
+
+        <!-- Adatok űrlap -->
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Általános személyes adatok rács -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+            <!-- Név -->
+            <div class="space-y-1.5">
+              <label for="dataFullName" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Teljes név</label>
+              <input id="dataFullName" type="text" data-client-field="fullName"
+                placeholder="Teljes név"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-white focus:bg-white text-sm font-semibold text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition" />
+            </div>
+
+            <!-- Születési dátum -->
+            <div class="space-y-1.5">
+              <label for="dataBirthDateDisplay" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Születési dátum</label>
+              <div class="relative" data-hu-date-picker data-min-year="1925" data-max-year-offset="0" data-default-year="1990">
+                <input id="dataBirthDate" type="hidden" data-client-field="birthDate" />
+                <input id="dataBirthDateDisplay" type="text" data-hu-date-display inputmode="numeric" maxlength="10" autocomplete="off"
+                  placeholder="ÉÉÉÉ.HH.NN"
+                  class="w-full pl-3 pr-16 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-white focus:bg-white text-sm font-semibold text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition tabular-nums" />
+                <div class="absolute right-1.5 inset-y-0 flex items-center gap-0.5">
+                  <button type="button" data-hu-date-clear title="Dátum törlése" aria-label="Dátum törlése"
+                    class="hidden w-6 h-6 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                  </button>
+                  <button type="button" data-hu-date-toggle title="Naptár megnyitása" aria-label="Naptár megnyitása"
+                    class="w-7 h-7 rounded-lg text-slate-500 hover:text-sky-600 hover:bg-sky-50 flex items-center justify-center transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                  </button>
+                </div>
+                <div data-hu-date-popover class="hidden absolute left-0 top-full mt-1.5 z-40 w-[288px] max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-xl border border-slate-200 p-3 select-none"></div>
+              </div>
+            </div>
+
+            <!-- Családi állapot -->
+            <div class="space-y-1.5">
+              <label for="dataMaritalStatus" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Családi állapot</label>
+              <select id="dataMaritalStatus" data-client-field="maritalStatus"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-white focus:bg-white text-sm font-semibold text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition cursor-pointer">
+                <option value="">Válassz...</option>
+                <option value="egyedulallo">Egyedülálló</option>
+                <option value="parkapcsolat">Párkapcsolatban él</option>
+                <option value="hazas">Házas</option>
+                <option value="elvalt">Elvált</option>
+                <option value="ozvegy">Özvegy</option>
+              </select>
+            </div>
+
+            <!-- Foglalkozás -->
+            <div class="space-y-1.5">
+              <label for="dataOccupation" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Foglalkozás</label>
+              <select id="dataOccupation" data-client-field="occupation"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-white focus:bg-white text-sm font-semibold text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition cursor-pointer">
+                <option value="">Válassz...</option>
+                <option value="alkalmazott">Alkalmazott</option>
+                <option value="egyeni_vallalkozo">Egyéni vállalkozó</option>
+                <option value="tarsas_vallalkozo">Társas vállalkozás tulajdonosa / vezetője</option>
+                <option value="nyugdijas">Nyugdíjas</option>
+                <option value="ostermelo">Őstermelő</option>
+                <option value="megbizasi">Megbízási jogviszony / szabadúszó</option>
+                <option value="ellatas">Ellátásban részesülő (pl. GYES/GYED)</option>
+                <option value="egyeb">Egyéb</option>
+              </select>
+            </div>
+
+            <!-- Munkaviszony adatai -->
+            <div class="space-y-1.5">
+              <label for="dataEmploymentStartDateDisplay" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Munkaviszony kezdete</label>
+              <div class="relative" data-hu-date-picker data-min-year="1970" data-max-year-offset="1" data-default-year="current">
+                <input id="dataEmploymentStartDate" type="hidden" data-client-field="employmentStartDate" />
+                <input id="dataEmploymentStartDateDisplay" type="text" data-hu-date-display inputmode="numeric" maxlength="10" autocomplete="off"
+                  placeholder="ÉÉÉÉ.HH.NN"
+                  class="w-full pl-3 pr-16 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-white focus:bg-white text-sm font-semibold text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition tabular-nums" />
+                <div class="absolute right-1.5 inset-y-0 flex items-center gap-0.5">
+                  <button type="button" data-hu-date-clear title="Dátum törlése" aria-label="Dátum törlése"
+                    class="hidden w-6 h-6 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                  </button>
+                  <button type="button" data-hu-date-toggle title="Naptár megnyitása" aria-label="Naptár megnyitása"
+                    class="w-7 h-7 rounded-lg text-slate-500 hover:text-sky-600 hover:bg-sky-50 flex items-center justify-center transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                  </button>
+                </div>
+                <div data-hu-date-popover class="hidden absolute left-0 top-full mt-1.5 z-40 w-[288px] max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-xl border border-slate-200 p-3 select-none"></div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="dataEmploymentType" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Munkaviszony típusa</label>
+              <select id="dataEmploymentType" data-client-field="employmentType"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-white focus:bg-white text-sm font-semibold text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition cursor-pointer">
+                <option value="">Válassz...</option>
+                <option value="hatarozatlan">Határozatlan idejű</option>
+                <option value="hatarozott">Határozott idejű</option>
+                <option value="kozoszolgalati">Közszolgálati jogviszony</option>
+                <option value="megbizasi">Megbízási jogviszony</option>
+                <option value="egyeb">Egyéb</option>
+              </select>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="dataNoticePeriod" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Felmondás alatt áll?</label>
+              <select id="dataNoticePeriod" data-client-field="noticePeriod"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-white focus:bg-white text-sm font-semibold text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition cursor-pointer">
+                <option value="">Válassz...</option>
+                <option value="igen">Igen</option>
+                <option value="nem">Nem</option>
+              </select>
+            </div>
+
+            <!-- Legmagasabb iskolai végzettség -->
+            <div class="space-y-1.5">
+              <label for="dataEducation" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Legmagasabb iskolai végzettség</label>
+              <select id="dataEducation" data-client-field="education"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-white focus:bg-white text-sm font-semibold text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition cursor-pointer">
+                <option value="">Válassz...</option>
+                <option value="altalanos">Általános iskola</option>
+                <option value="szakmunkas">Szakmunkásképző / Szakiskola</option>
+                <option value="erettsegi">Gimnázium / Szakközépiskola (Érettségi)</option>
+                <option value="felso_szakkepzes">Felsőfokú szakképzés</option>
+                <option value="foiskola_bsc">Főiskola / Alapképzés (BSc/BA)</option>
+                <option value="egyetem_msc">Egyetem / Mesterképzés (MSc/MA)</option>
+                <option value="doktori">Doktori fokozat (PhD/DLA)</option>
+              </select>
+            </div>
+
+          </div>
+
+          <!-- Gyermekek szekció (Mindig a mezők végén: Meglévő gyermekek + Tervezett további gyermekek) -->
+          <div class="pt-4 border-t border-slate-200/80 space-y-4">
+            
+            <!-- 1. Meglévő gyermekek kártya (bal oldalon szám, jobb oldalon lista egymás mellett) -->
+            <div class="bg-slate-50/60 border border-slate-200 rounded-2xl p-4 sm:p-5">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                
+                <!-- Bal oszlop: Meglévő gyermekek száma -->
+                <div class="lg:col-span-4 space-y-1.5">
+                  <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-lg bg-sky-100 text-sky-700 text-xs font-bold flex items-center justify-center shrink-0">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                      </svg>
+                    </span>
+                    <label for="dataChildrenCount" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Gyermekek száma (meglévő)</label>
+                  </div>
+                  <div class="relative flex items-center">
+                    <input id="dataChildrenCount" type="number" min="0" max="20" step="1" data-client-field="childrenCount"
+                      placeholder="0"
+                      class="w-full pl-3.5 pr-10 py-2 rounded-xl border border-slate-200 bg-white hover:border-slate-300 focus:border-sky-500 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition tabular-nums" />
+                    <div class="absolute right-1 inset-y-1 flex flex-col justify-center gap-0.5 w-7">
+                      <button type="button" data-stepper-target="dataChildrenCount" data-stepper-step="1" title="Növelés"
+                        class="h-[15px] flex items-center justify-center rounded bg-slate-100 hover:bg-sky-100 text-slate-600 hover:text-sky-700 transition cursor-pointer select-none">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" /></svg>
+                      </button>
+                      <button type="button" data-stepper-target="dataChildrenCount" data-stepper-step="-1" title="Csökkentés"
+                        class="h-[15px] flex items-center justify-center rounded bg-slate-100 hover:bg-sky-100 text-slate-600 hover:text-sky-700 transition cursor-pointer select-none">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Jobb oszlop: Meglévő gyermekek részletezése -->
+                <div class="lg:col-span-8">
+                  <div id="childrenListContainer" class="space-y-2.5"></div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- 2. Tervezett további gyermekek kártya (bal oldalon szám, jobb oldalon lista egymás mellett) -->
+            <div class="bg-slate-50/60 border border-slate-200 rounded-2xl p-4 sm:p-5">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                
+                <!-- Bal oszlop: Tervezett gyermekek száma -->
+                <div class="lg:col-span-4 space-y-1.5">
+                  <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center shrink-0">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                      </svg>
+                    </span>
+                    <label for="dataPlannedChildrenCount" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Tervezett további gyermekek száma</label>
+                  </div>
+                  <div class="relative flex items-center">
+                    <input id="dataPlannedChildrenCount" type="number" min="0" max="20" step="1" data-client-field="plannedChildrenCount"
+                      placeholder="0"
+                      class="w-full pl-3.5 pr-10 py-2 rounded-xl border border-slate-200 bg-white hover:border-slate-300 focus:border-indigo-500 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 transition tabular-nums" />
+                    <div class="absolute right-1 inset-y-1 flex flex-col justify-center gap-0.5 w-7">
+                      <button type="button" data-stepper-target="dataPlannedChildrenCount" data-stepper-step="1" title="Növelés"
+                        class="h-[15px] flex items-center justify-center rounded bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 transition cursor-pointer select-none">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" /></svg>
+                      </button>
+                      <button type="button" data-stepper-target="dataPlannedChildrenCount" data-stepper-step="-1" title="Csökkentés"
+                        class="h-[15px] flex items-center justify-center rounded bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 transition cursor-pointer select-none">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Jobb oszlop: Tervezett gyermekek listája (ha nem 0) -->
+                <div class="lg:col-span-8">
+                  <div id="plannedChildrenListContainer" class="space-y-2.5"></div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Megjegyzések (nagyobb mező) -->
+          <div class="pt-4 border-t border-slate-200/80 space-y-1.5">
+            <label for="dataNotes" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Megjegyzések</label>
+            <textarea id="dataNotes" rows="3" data-client-field="notes"
+              placeholder="Megjegyzés..."
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-white focus:bg-white text-sm text-slate-700 focus:text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition resize-y min-h-[76px]"></textarea>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>

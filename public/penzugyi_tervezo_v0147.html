@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v146)</title>
+  <title>Pénzügyi Tervező (v147)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -547,7 +547,7 @@
 
           <!-- 3. Program és adat verzió (statikus szöveg) -->
           <div class="mt-1.5 pt-2 pb-1 px-3.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v146</strong></span>
+            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v147</strong></span>
             <span class="mx-1.5 text-slate-300">|</span>
             <span>Adat: <strong id="menuDataVersion" class="font-semibold text-slate-600">v9</strong></span>
           </div>
@@ -3064,7 +3064,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v146</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v147</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v9</strong></span>
     </div>
@@ -3231,7 +3231,7 @@
       <div id="featureFlagsList" class="px-5 py-4 overflow-y-auto divide-y divide-slate-100"></div>
 
       <div class="px-5 py-2.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v146</strong></span>
+        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v147</strong></span>
         <span class="mx-1.5 text-slate-300">|</span>
         <span>Adat: <strong id="serviceMenuDataVersion" class="font-semibold text-slate-600">v9</strong></span>
       </div>
@@ -3313,15 +3313,15 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v146), fájlnévben "vxxxx" formátum (v0146)
-      const APP_VERSION_NUM = 146;
+      // Felületen "vX" formátum (v147), fájlnévben "vxxxx" formátum (v0147)
+      const APP_VERSION_NUM = 147;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 9;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'penzugyi_tervezo_state_v146';
-      const LEGACY_STORAGE_KEYS = ['penzugyi_tervezo_state_v145', 'penzugyi_tervezo_state_v144', 'penzugyi_tervezo_state_v143'];
+      const STORAGE_KEY = `penzugyi_tervezo_state_${APP_VERSION}`;
+      const LEGACY_STORAGE_KEYS = [1, 2, 3].map((d) => `penzugyi_tervezo_state_v${APP_VERSION_NUM - d}`);
       const TARGET_SAVINGS_EFT = 0; // Kezdeti havi rendszeres befektetés (0 eFt)
       const DEFAULT_SAVINGS_GOAL_NOTE = 'Havi rendszerességű befizetés a hosszú távú megtakarításba';
       const MAX_PERIOD_DIGITS = 5;
@@ -16260,144 +16260,150 @@
 
       const EMBEDDED_CHANGELOG = [
         {
-          version: 'v146',
-          releasedAt: '2026-12-01T20:10:39+01:00',
-          timezone: 'Europe/Budapest',
-          summary: 'Álló mobil teljes képernyős fekvő grafikon kirajzolás és méretezés javítása'
+          version: "v147",
+          releasedAt: "2026-12-02T09:25:55+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Forráskód moduláris szétbontása és automatikus egyfájlos HTML összefűző build bevezetése"
         },
         {
-          version: 'v145',
-          releasedAt: '2026-12-01T20:00:23+01:00',
-          timezone: 'Europe/Budapest',
-          summary: 'Gépjármű: kézzel felvehető tételek minden költségblokkban, külön nyári / 4 évszakos és téli gumi, külön Mosás, autókozmetika sor (adatverzió v9)'
+          version: "v146",
+          releasedAt: "2026-12-01T20:10:39+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Álló mobil teljes képernyős fekvő grafikon kirajzolás és méretezés javítása"
         },
         {
-          version: 'v144',
-          releasedAt: '2026-12-01T17:52:10+01:00',
-          timezone: 'Europe/Budapest',
-          summary: 'Álló mobilnézetben a kinagyított megtakarítási grafikon automatikus fekvő (90°-os) elforgatása'
+          version: "v145",
+          releasedAt: "2026-12-01T20:00:23+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Gépjármű: kézzel felvehető tételek minden költségblokkban, külön nyári / 4 évszakos és téli gumi, külön Mosás, autókozmetika sor (adatverzió v9)"
         },
         {
-          version: 'v143',
-          releasedAt: '2026-12-01T15:30:10+01:00',
-          timezone: 'Europe/Budapest',
-          summary: 'Megtakarítási grafikon kijelzősáv: kiemelt Teljes megtakarítás elöl, majd Eseti be- / kifizetés és Nettó befizetett tőke'
+          version: "v144",
+          releasedAt: "2026-12-01T17:52:10+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Álló mobilnézetben a kinagyított megtakarítási grafikon automatikus fekvő (90°-os) elforgatása"
         },
         {
-          version: 'v142',
-          releasedAt: '2026-12-01T15:01:30+01:00',
-          timezone: 'Europe/Budapest',
-          summary: 'Szerviz költségeknél hó / év / km legördülő, max. 6 jegyű tagolt eFt összeg és eFt/hó havi bontás; autópálya e-matricánál kézi bevitel (adatverzió v8)'
+          version: "v143",
+          releasedAt: "2026-12-01T15:30:10+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Megtakarítási grafikon kijelzősáv: kiemelt Teljes megtakarítás elöl, majd Eseti be- / kifizetés és Nettó befizetett tőke"
         },
         {
-          version: 'v141',
-          releasedAt: '2026-12-01T14:51:30+01:00',
-          timezone: 'Europe/Budapest',
-          summary: 'Megtakarítási grafikon blokk teljes képernyős kinagyítása'
+          version: "v142",
+          releasedAt: "2026-12-01T15:01:30+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Szerviz költségeknél hó / év / km legördülő, max. 6 jegyű tagolt eFt összeg és eFt/hó havi bontás; autópálya e-matricánál kézi bevitel (adatverzió v8)"
         },
         {
-          version: 'v140',
-          releasedAt: '2026-12-01T14:44:30+01:00',
-          timezone: 'Europe/Budapest',
-          summary: 'Szerviz költségeknél Periódus oszlop (x hónap vagy km váltógomb, akár többéves ciklusra), adatverzió v7'
+          version: "v141",
+          releasedAt: "2026-12-01T14:51:30+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Megtakarítási grafikon blokk teljes képernyős kinagyítása"
         },
         {
-          version: 'v139',
-          releasedAt: '2026-12-01T14:11:30+01:00',
-          timezone: 'Europe/Budapest',
-          summary: '15 év feletti értékvesztés mező "--", JSZP gomb és közvetlen JSZP link a Jármű törzsadatai blokkban'
+          version: "v140",
+          releasedAt: "2026-12-01T14:44:30+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Szerviz költségeknél Periódus oszlop (x hónap vagy km váltógomb, akár többéves ciklusra), adatverzió v7"
         },
         {
-          version: 'v138',
-          releasedAt: '2026-12-01T14:05:30+01:00',
-          timezone: 'Europe/Budapest',
-          summary: 'NAV gépjárműadó sáv mobilon egymás alatt (pont nélkül), adatverzió emelése v6-ra'
+          version: "v139",
+          releasedAt: "2026-12-01T14:11:30+01:00",
+          timezone: "Europe/Budapest",
+          summary: "15 év feletti értékvesztés mező \"--\", JSZP gomb és közvetlen JSZP link a Jármű törzsadatai blokkban"
         },
         {
-          version: 'v137',
-          releasedAt: '2026-12-01T14:01:05+01:00',
-          timezone: 'Europe/Budapest',
-          summary: 'Éves értékvesztés 10% (15 év felett nem számolt), max. 4 jegyű év, 2027-es e-matrica, egységes autó költségblokkok, megoszlás blokk törlése'
+          version: "v138",
+          releasedAt: "2026-12-01T14:05:30+01:00",
+          timezone: "Europe/Budapest",
+          summary: "NAV gépjárműadó sáv mobilon egymás alatt (pont nélkül), adatverzió emelése v6-ra"
         },
         {
-          version: 'v136',
-          releasedAt: '2026-12-01T13:47:30+01:00',
-          timezone: 'Europe/Budapest',
-          summary: 'Jármű állapota: Km. óra utolsó állása (dátum, max. 7 jegyű km) és egymás melletti címkék'
+          version: "v137",
+          releasedAt: "2026-12-01T14:01:05+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Éves értékvesztés 10% (15 év felett nem számolt), max. 4 jegyű év, 2027-es e-matrica, egységes autó költségblokkok, megoszlás blokk törlése"
         },
         {
-          version: 'v135',
-          releasedAt: '2026-12-01T13:42:30+01:00',
-          timezone: 'Europe/Budapest',
-          summary: 'Havi fenntartási költség KPI alatt egyetlen Éves költség (eFt) sor, törzsadat mezők egymás mellett'
+          version: "v136",
+          releasedAt: "2026-12-01T13:47:30+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Jármű állapota: Km. óra utolsó állása (dátum, max. 7 jegyű km) és egymás melletti címkék"
         },
         {
-          version: 'v134',
-          releasedAt: '2026-11-30T19:23:30+01:00',
-          timezone: 'Europe/Budapest',
-          summary: 'Összecsukható autó blokkok (vásárlás, állapot, fix, futásarányos, szerviz), vessző + / & helyett'
+          version: "v135",
+          releasedAt: "2026-12-01T13:42:30+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Havi fenntartási költség KPI alatt egyetlen Éves költség (eFt) sor, törzsadat mezők egymás mellett"
         },
         {
-          version: 'v133',
-          releasedAt: '2026-11-30T19:05:07+01:00',
-          timezone: 'Europe/Budapest',
-          summary: 'Autóvásárlás adatai blokk a Jármű törzsadatai előtt minden tulajdonszerzési mezővel'
+          version: "v134",
+          releasedAt: "2026-11-30T19:23:30+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Összecsukható autó blokkok (vásárlás, állapot, fix, futásarányos, szerviz), vessző + / & helyett"
         },
         {
-          version: 'v132',
-          releasedAt: '2026-11-30T19:01:32+01:00',
-          timezone: 'Europe/Budapest',
-          summary: 'Jármű törzsadatai fejlécében legördülő módválasztó (Meglévő autó / Autó vásárlása)'
+          version: "v133",
+          releasedAt: "2026-11-30T19:05:07+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Autóvásárlás adatai blokk a Jármű törzsadatai előtt minden tulajdonszerzési mezővel"
         },
         {
-          version: 'v131',
-          releasedAt: '2026-11-30T18:54:18+01:00',
-          timezone: 'Europe/Budapest',
-          summary: 'Összecsukható Jármű törzsadatai blokk és külön JSZP beolvasás gomb felette'
+          version: "v132",
+          releasedAt: "2026-11-30T19:01:32+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Jármű törzsadatai fejlécében legördülő módválasztó (Meglévő autó / Autó vásárlása)"
         },
         {
-          version: 'v130',
-          releasedAt: '2026-11-30T13:53:00+01:00',
-          timezone: 'Europe/Budapest',
-          summary: 'Szerviz menü verzió lábléc és letisztított Változásjegyzék megtekintése gomb'
+          version: "v131",
+          releasedAt: "2026-11-30T18:54:18+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Összecsukható Jármű törzsadatai blokk és külön JSZP beolvasás gomb felette"
         },
         {
-          version: 'v129',
-          releasedAt: '2026-11-30T13:45:40+01:00',
-          timezone: 'Europe/Budapest',
-          summary: 'Változásjegyzék ablak letisztítása'
+          version: "v130",
+          releasedAt: "2026-11-30T13:53:00+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Szerviz menü verzió lábléc és letisztított Változásjegyzék megtekintése gomb"
         },
         {
-          version: 'v128',
-          releasedAt: '2026-11-30T13:39:30+01:00',
-          timezone: 'Europe/Budapest',
-          summary: 'Changelog nézet pontos időbélyeggel, keskenyebb menügomb, dupla térköz és görgetésjelző nyilak'
+          version: "v129",
+          releasedAt: "2026-11-30T13:45:40+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Változásjegyzék ablak letisztítása"
         },
         {
-          version: 'v127',
-          releasedAt: '2026-11-30T13:18:30+01:00',
-          timezone: 'Europe/Budapest',
-          summary: 'Görgethető mobil modulsor, azonos méretű menügomb, fejléchiba és gépjármű KPI javítás'
+          version: "v128",
+          releasedAt: "2026-11-30T13:39:30+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Changelog nézet pontos időbélyeggel, keskenyebb menügomb, dupla térköz és görgetésjelző nyilak"
         },
         {
-          version: 'v126',
-          summary: 'Ügyfél adatok törlése áthelyezése a hamburger menübe'
+          version: "v127",
+          releasedAt: "2026-11-30T13:18:30+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Görgethető mobil modulsor, azonos méretű menügomb, fejléchiba és gépjármű KPI javítás"
         },
         {
-          version: 'v125',
-          summary: 'Drag & drop sorrendezés a költségtervezőben'
+          version: "v126",
+          summary: "Ügyfél adatok törlése áthelyezése a hamburger menübe"
         },
         {
-          version: 'v124',
-          summary: 'Lakáshitel linkelt vételár és vásárlás időpontja, QR a menüben'
+          version: "v125",
+          summary: "Drag & drop sorrendezés a költségtervezőben"
         },
         {
-          version: 'v123',
-          summary: 'Fix publikált webcím visszaállítása a QR-kódhoz'
+          version: "v124",
+          summary: "Lakáshitel linkelt vételár és vásárlás időpontja, QR a menüben"
         },
         {
-          version: 'v122',
-          summary: 'Személyes adatok és helykitöltők adatvédelmi tisztítása'
+          version: "v123",
+          summary: "Fix publikált webcím visszaállítása a QR-kódhoz"
+        },
+        {
+          version: "v122",
+          summary: "Személyes adatok és helykitöltők adatvédelmi tisztítása"
         }
       ];
       let cachedChangelogItems = EMBEDDED_CHANGELOG.slice();
