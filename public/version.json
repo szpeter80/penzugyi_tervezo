@@ -1,7 +1,25 @@
 {
-  "version": 149,
-  "label": "v149",
+  "version": 152,
+  "label": "v152",
   "changelog": [
+    {
+      "version": "v152",
+      "releasedAt": "2026-12-02T11:10:45+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Lakáshitel kalkulátor: a Futamidő kijelzett értéke vörösre vált, ha meghaladja a banki max. életkort"
+    },
+    {
+      "version": "v151",
+      "releasedAt": "2026-12-02T11:07:15+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Lakáshitel kalkulátor: a banki belső JTM scoring limit alapértéke 45%"
+    },
+    {
+      "version": "v150",
+      "releasedAt": "2026-12-02T11:04:48+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Lakáshitel alapértékek törlés után: HBÉ diszkont 10%, THM 6%, vagyonszerzési illeték 4%, ügyvédi munkadíj 200 eFt, közjegyzői okirat díja 110 eFt"
+    },
     {
       "version": "v149",
       "releasedAt": "2026-12-02T10:47:12+01:00",

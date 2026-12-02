@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v149)</title>
+  <title>Pénzügyi Tervező (v152)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -547,7 +547,7 @@
 
           <!-- 3. Program és adat verzió (statikus szöveg) -->
           <div class="mt-1.5 pt-2 pb-1 px-3.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v149</strong></span>
+            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v152</strong></span>
             <span class="mx-1.5 text-slate-300">|</span>
             <span>Adat: <strong id="menuDataVersion" class="font-semibold text-slate-600">v10</strong></span>
           </div>
@@ -1751,7 +1751,7 @@
                 Banki belső JTM scoring limit
               </label>
               <div class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 shrink-0">
-                <input id="inputBankJtmBuffer" type="text" inputmode="numeric" maxlength="2" value="0"
+                <input id="inputBankJtmBuffer" type="text" inputmode="numeric" maxlength="2" value="45"
                   class="w-8 text-right font-bold text-slate-800 focus:outline-none tabular-nums" />
                 <span class="text-xs text-slate-400 shrink-0">%</span>
               </div>
@@ -1934,12 +1934,12 @@
               <div class="flex items-center justify-between gap-2">
                 <label for="inputRate" class="font-semibold text-slate-700">THM (éves)</label>
                 <div class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 shrink-0">
-                  <input id="inputRate" type="number" step="0.1" min="0" max="15" value="0"
+                  <input id="inputRate" type="number" step="0.1" min="0" max="15" value="6"
                     class="w-16 text-right font-bold text-slate-900 focus:outline-none tabular-nums" />
                   <span class="text-xs text-slate-400 font-semibold shrink-0">%</span>
                 </div>
               </div>
-              <input id="sliderRate" type="range" min="0" max="15" step="0.1" value="0" class="w-full" />
+              <input id="sliderRate" type="range" min="0" max="15" step="0.1" value="6" class="w-full" />
             </div>
 
             <!-- Futamidő (0 - 30 év, csúszka + számmező) -->
@@ -2004,7 +2004,7 @@
               <div>
                 <label for="inputAppraisalDiscount" title="HBÉ: hitelbiztosítéki érték. A bank a fedezetet gyakran a vételárnál alacsonyabb értéken veszi figyelembe." class="block text-xs font-semibold text-slate-700 mb-1">HBÉ diszkont (%)</label>
                 <div class="flex items-center bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 shrink-0">
-                  <input id="inputAppraisalDiscount" type="number" min="0" max="40" step="1" value="0"
+                  <input id="inputAppraisalDiscount" type="number" min="0" max="40" step="1" value="10"
                     class="w-full text-right font-bold text-amber-700 focus:outline-none tabular-nums" />
                   <span class="text-xs text-slate-400 ml-1 shrink-0">%</span>
                 </div>
@@ -3113,7 +3113,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v149</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v152</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v10</strong></span>
     </div>
@@ -3280,7 +3280,7 @@
       <div id="featureFlagsList" class="px-5 py-4 overflow-y-auto divide-y divide-slate-100"></div>
 
       <div class="px-5 py-2.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v149</strong></span>
+        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v152</strong></span>
         <span class="mx-1.5 text-slate-300">|</span>
         <span>Adat: <strong id="serviceMenuDataVersion" class="font-semibold text-slate-600">v10</strong></span>
       </div>
@@ -3362,8 +3362,8 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v149), fájlnévben "vxxxx" formátum (v0149)
-      const APP_VERSION_NUM = 149;
+      // Felületen "vX" formátum (v152), fájlnévben "vxxxx" formátum (v0152)
+      const APP_VERSION_NUM = 152;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 10;
@@ -11962,20 +11962,20 @@
           equityAmount: 0,
           equityLinked: true,
           equityMode: 'pure',
-          interestRate: 0,
+          interestRate: 6,
           termYears: 0,
           ratePeriod: 'fixed_10',
           maxBankAge: 70,
           buyerAge: 0,
           buyerAgeLinked: true,
-          appraisalDiscountPct: 0,
+          appraisalDiscountPct: 10,
           officialIncome: 0,
           officialIncomeLinked: true,
           cashIncome: 0,
           cashIncomeLinked: true,
           livingExpenses: 0,
           livingExpensesLinked: true,
-          bankJtmBufferPct: 0,
+          bankJtmBufferPct: 45,
           monthlyExtraActive: false,
           monthlyExtraAmount: 0,
           oneOffCosts: [
@@ -11985,7 +11985,7 @@
               builtIn: true,
               active: true,
               mode: 'percent',
-              value: 0,
+              value: 4,
               note: '',
               payIn12Installments: false
             },
@@ -11994,8 +11994,8 @@
               name: 'Ügyvédi munkadíj',
               builtIn: true,
               active: true,
-              mode: 'percent',
-              value: 0,
+              mode: 'fixed',
+              value: 200000,
               note: ''
             },
             {
@@ -12022,7 +12022,7 @@
               builtIn: true,
               active: true,
               mode: 'fixed',
-              value: 0,
+              value: 110000,
               note: ''
             }
           ]
@@ -12038,15 +12038,15 @@
           id: 'duty',
           name: 'Vagyonszerzési illeték',
           mode: 'percent',
-          value: 0,
+          value: 4,
           note: '',
           payIn12Installments: false
         },
         {
           id: 'lawyer',
           name: 'Ügyvédi munkadíj',
-          mode: 'percent',
-          value: 0,
+          mode: 'fixed',
+          value: 200000,
           note: ''
         },
         {
@@ -12067,7 +12067,7 @@
           id: 'notary',
           name: 'Közjegyzői okirat díja',
           mode: 'fixed',
-          value: 0,
+          value: 110000,
           note: ''
         }
       ];
@@ -12509,6 +12509,14 @@
           computedLoanLabel.className = `font-semibold text-[11px] ${isLoanOverMax ? 'text-rose-700' : 'text-slate-600'}`;
         }
         computedLoanPill.className = `font-mono text-xs font-bold tabular-nums ${isLoanOverMax ? 'text-rose-700' : 'text-slate-900'}`;
+
+        const inputTermEl = document.getElementById('inputTerm');
+        if (inputTermEl) {
+          inputTermEl.className = `w-16 text-right font-bold focus:outline-none tabular-nums transition-colors ${!isAgeOk ? 'text-rose-600' : 'text-slate-900'}`;
+          inputTermEl.title = !isAgeOk
+            ? `A lejáratkori életkor (${maturityAge} év) meghaladja a banki max. életkort (${maxAge} év; max. ${maxPossibleTermAtBank} év futamidő).`
+            : '';
+        }
 
         // --- Oszlop 2 összegző jelvények ---
         document.getElementById('col2HeaderSum').textContent = formatEftVal(totalOneOffAll);
@@ -16567,6 +16575,24 @@
       }
 
       const EMBEDDED_CHANGELOG = [
+        {
+          version: "v152",
+          releasedAt: "2026-12-02T11:10:45+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Lakáshitel kalkulátor: a Futamidő kijelzett értéke vörösre vált, ha meghaladja a banki max. életkort"
+        },
+        {
+          version: "v151",
+          releasedAt: "2026-12-02T11:07:15+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Lakáshitel kalkulátor: a banki belső JTM scoring limit alapértéke 45%"
+        },
+        {
+          version: "v150",
+          releasedAt: "2026-12-02T11:04:48+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Lakáshitel alapértékek törlés után: HBÉ diszkont 10%, THM 6%, vagyonszerzési illeték 4%, ügyvédi munkadíj 200 eFt, közjegyzői okirat díja 110 eFt"
+        },
         {
           version: "v149",
           releasedAt: "2026-12-02T10:47:12+01:00",

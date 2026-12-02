@@ -16,20 +16,20 @@
           equityAmount: 0,
           equityLinked: true,
           equityMode: 'pure',
-          interestRate: 0,
+          interestRate: 6,
           termYears: 0,
           ratePeriod: 'fixed_10',
           maxBankAge: 70,
           buyerAge: 0,
           buyerAgeLinked: true,
-          appraisalDiscountPct: 0,
+          appraisalDiscountPct: 10,
           officialIncome: 0,
           officialIncomeLinked: true,
           cashIncome: 0,
           cashIncomeLinked: true,
           livingExpenses: 0,
           livingExpensesLinked: true,
-          bankJtmBufferPct: 0,
+          bankJtmBufferPct: 45,
           monthlyExtraActive: false,
           monthlyExtraAmount: 0,
           oneOffCosts: [
@@ -39,7 +39,7 @@
               builtIn: true,
               active: true,
               mode: 'percent',
-              value: 0,
+              value: 4,
               note: '',
               payIn12Installments: false
             },
@@ -48,8 +48,8 @@
               name: 'Ügyvédi munkadíj',
               builtIn: true,
               active: true,
-              mode: 'percent',
-              value: 0,
+              mode: 'fixed',
+              value: 200000,
               note: ''
             },
             {
@@ -76,7 +76,7 @@
               builtIn: true,
               active: true,
               mode: 'fixed',
-              value: 0,
+              value: 110000,
               note: ''
             }
           ]
@@ -92,15 +92,15 @@
           id: 'duty',
           name: 'Vagyonszerzési illeték',
           mode: 'percent',
-          value: 0,
+          value: 4,
           note: '',
           payIn12Installments: false
         },
         {
           id: 'lawyer',
           name: 'Ügyvédi munkadíj',
-          mode: 'percent',
-          value: 0,
+          mode: 'fixed',
+          value: 200000,
           note: ''
         },
         {
@@ -121,7 +121,7 @@
           id: 'notary',
           name: 'Közjegyzői okirat díja',
           mode: 'fixed',
-          value: 0,
+          value: 110000,
           note: ''
         }
       ];
@@ -563,6 +563,14 @@
           computedLoanLabel.className = `font-semibold text-[11px] ${isLoanOverMax ? 'text-rose-700' : 'text-slate-600'}`;
         }
         computedLoanPill.className = `font-mono text-xs font-bold tabular-nums ${isLoanOverMax ? 'text-rose-700' : 'text-slate-900'}`;
+
+        const inputTermEl = document.getElementById('inputTerm');
+        if (inputTermEl) {
+          inputTermEl.className = `w-16 text-right font-bold focus:outline-none tabular-nums transition-colors ${!isAgeOk ? 'text-rose-600' : 'text-slate-900'}`;
+          inputTermEl.title = !isAgeOk
+            ? `A lejáratkori életkor (${maturityAge} év) meghaladja a banki max. életkort (${maxAge} év; max. ${maxPossibleTermAtBank} év futamidő).`
+            : '';
+        }
 
         // --- Oszlop 2 összegző jelvények ---
         document.getElementById('col2HeaderSum').textContent = formatEftVal(totalOneOffAll);
