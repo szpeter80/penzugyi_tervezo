@@ -1,7 +1,31 @@
 {
-  "version": 152,
-  "label": "v152",
+  "version": 156,
+  "label": "v156",
   "changelog": [
+    {
+      "version": "v156",
+      "releasedAt": "2026-12-02T13:31:30+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Gépjármű költségtervező: feature flag eltávolítva, a modul fixen elérhető"
+    },
+    {
+      "version": "v155",
+      "releasedAt": "2026-12-02T11:18:30+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Lakáshitel kalkulátor: Hiányzó forrás mező a Szükséges hitelösszeg alatt, ha meghaladja a maximális hitelösszeget"
+    },
+    {
+      "version": "v154",
+      "releasedAt": "2026-12-02T11:15:35+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Lakáshitel kalkulátor: Életkor vásárláskor és Banki max. életkor címke és érték egy sorban"
+    },
+    {
+      "version": "v153",
+      "releasedAt": "2026-12-02T11:13:45+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Lakáshitel kalkulátor: THM és Futamidő csúszka és kijelzett érték egy sorban"
+    },
     {
       "version": "v152",
       "releasedAt": "2026-12-02T11:10:45+01:00",

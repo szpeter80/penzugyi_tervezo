@@ -4,11 +4,6 @@
       const FEATURE_FLAGS_STORAGE_KEY = 'penzugyi_tervezo_feature_flags_v1';
       const FEATURE_FLAG_DEFINITIONS = [
         {
-          key: 'gepjarmuPlanner',
-          label: 'Gépjármű költségtervező',
-          defaultValue: false
-        },
-        {
           key: 'fastUpdateCheck',
           label: 'Frissítés figyelése (1 mp)',
           defaultValue: false
@@ -49,11 +44,7 @@
       function updateAppFooterVisibility() {
         const footerEl = document.getElementById('appFooter');
         if (!footerEl) return;
-        const carEnabled = window.FeatureFlags
-          ? window.FeatureFlags.isEnabled('gepjarmuPlanner')
-          : isFeatureEnabled('gepjarmuPlanner');
-        const hideFooter = activeTabId === 'tab-gepjarmu' && !carEnabled;
-        footerEl.classList.toggle('hidden', hideFooter);
+        footerEl.classList.remove('hidden');
       }
 
       // ═══════════════════════════════════════════════════════════════
@@ -235,11 +226,6 @@
       }
 
       function applyFeatureFlags() {
-        const carEnabled = isFeatureEnabled('gepjarmuPlanner');
-        const placeholderEl = document.getElementById('gepjarmuPlaceholderWrap');
-        const activeEl = document.getElementById('gepjarmuActiveWrap');
-        if (placeholderEl) placeholderEl.classList.toggle('hidden', carEnabled);
-        if (activeEl) activeEl.classList.toggle('hidden', !carEnabled);
         updateAppFooterVisibility();
         syncUpdatePollingSchedule(true);
       }

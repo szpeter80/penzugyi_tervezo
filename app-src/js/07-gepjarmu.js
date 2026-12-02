@@ -2657,9 +2657,6 @@
           getReportData: function () {
             const st = JSON.parse(JSON.stringify(state));
             const metrics = computeMetrics(st);
-            const featureEnabled = !(window.FeatureFlags && typeof window.FeatureFlags.isEnabled === 'function')
-              ? true
-              : window.FeatureFlags.isEnabled('gepjarmuPlanner');
             const hasCustomItems = (
               (Array.isArray(st.customPurchaseItems) && st.customPurchaseItems.length > 0) ||
               (Array.isArray(st.customServiceItems) && st.customServiceItems.length > 0) ||
@@ -2667,13 +2664,11 @@
               (Array.isArray(st.customUsageItems) && st.customUsageItems.length > 0)
             );
             const shouldIncludeInReport = Boolean(
-              featureEnabled && (
-                st.userTouched ||
-                hasCustomItems ||
-                String(st.make || '').trim() ||
-                String(st.model || '').trim() ||
-                String(st.plate || '').trim()
-              )
+              st.userTouched ||
+              hasCustomItems ||
+              String(st.make || '').trim() ||
+              String(st.model || '').trim() ||
+              String(st.plate || '').trim()
             );
             return { state: st, metrics, shouldIncludeInReport };
           },

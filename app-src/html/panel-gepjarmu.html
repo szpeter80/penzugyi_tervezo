@@ -2,22 +2,8 @@
   <!-- FÜL PANEL: GÉPJÁRMŰ KÖLTSÉGTERVEZŐ                                     -->
   <!-- ══════════════════════════════════════════════════════════════════════ -->
   <div id="panel-gepjarmu" role="tabpanel" aria-labelledby="tab-gepjarmu" class="tab-panel">
-    <!-- Helyőrző nézet (ha a gépjármű feature flag ki van kapcsolva) -->
-    <main id="gepjarmuPlaceholderWrap" class="max-w-[1640px] w-full mx-auto px-3 sm:px-6 py-10 sm:py-16 flex-1 flex items-center justify-center">
-      <div class="w-full max-w-sm bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-7 sm:p-9 text-center flex flex-col items-center gap-5">
-        <div class="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14M6 17a2 2 0 1 1-4 0m4 0H4a1 1 0 0 1-1-1v-4.2a2 2 0 0 1 .7-1.52l2.1-1.78L7.4 5.9A2 2 0 0 1 9.15 5h5.7a2 2 0 0 1 1.75.9l1.6 2.6 2.1 1.78a2 2 0 0 1 .7 1.52V16a1 1 0 0 1-1 1h-2m0 0a2 2 0 1 1-4 0m4 0h-4m-6 0a2 2 0 1 0 4 0" />
-          </svg>
-        </div>
-        <div class="inline-flex items-center px-5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-base sm:text-lg font-bold uppercase tracking-wider text-amber-800">
-          Fejlesztés alatt
-        </div>
-      </div>
-    </main>
-
-    <!-- Aktív gépjármű költségtervező (feature flag bekapcsolásakor látható) -->
-    <main id="gepjarmuActiveWrap" class="hidden max-w-[1640px] w-full mx-auto px-3 sm:px-6 py-3.5 sm:py-5 space-y-4 sm:space-y-5 flex-1">
+    <!-- Gépjármű költségtervező -->
+    <main id="gepjarmuActiveWrap" class="max-w-[1640px] w-full mx-auto px-3 sm:px-6 py-3.5 sm:py-5 space-y-4 sm:space-y-5 flex-1">
 
       <!-- FELSŐ ÁTTEKINTŐ KPI KÁRTYA (Havi fenntartási költség) -->
       <section aria-label="Gépjármű fő pénzügyi mutató" class="md:sticky md:top-[calc(var(--header-h)+var(--tabbar-h))] z-10 grid grid-cols-1 gap-2.5 sm:gap-4 py-1 sm:py-2 bg-slate-50/95 backdrop-blur-sm">

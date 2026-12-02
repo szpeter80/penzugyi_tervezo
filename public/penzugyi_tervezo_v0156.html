@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v152)</title>
+  <title>Pénzügyi Tervező (v156)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -547,7 +547,7 @@
 
           <!-- 3. Program és adat verzió (statikus szöveg) -->
           <div class="mt-1.5 pt-2 pb-1 px-3.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v152</strong></span>
+            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v156</strong></span>
             <span class="mx-1.5 text-slate-300">|</span>
             <span>Adat: <strong id="menuDataVersion" class="font-semibold text-slate-600">v10</strong></span>
           </div>
@@ -1927,68 +1927,71 @@
                 <span id="computedLoanLabel" class="font-semibold text-slate-600 text-[11px]">Szükséges hitelösszeg</span>
                 <span id="computedLoanPill" class="font-mono text-xs font-bold text-slate-900 tabular-nums">35 000 000 Ft</span>
               </div>
+              <div id="computedMissingFundsBox" title="A szükséges és a maximálisan felvehető hitelösszeg különbsége."
+                class="hidden flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-rose-50/65 border border-rose-500 transition-colors">
+                <span class="font-semibold text-rose-700 text-[11px]">Hiányzó forrás</span>
+                <span id="computedMissingFundsPill" class="font-mono text-xs font-bold text-rose-700 tabular-nums">0 Ft</span>
+              </div>
             </div>
 
-            <!-- THM (0% - 15%, csúszka + számmező) -->
+            <!-- THM (0% - 15%, csúszka + számmező egy sorban) -->
             <div class="pt-2 border-t border-slate-200/80 space-y-1">
-              <div class="flex items-center justify-between gap-2">
-                <label for="inputRate" class="font-semibold text-slate-700">THM (éves)</label>
+              <label for="inputRate" class="block font-semibold text-slate-700">THM (éves)</label>
+              <div class="flex items-center gap-2.5">
+                <input id="sliderRate" type="range" min="0" max="15" step="0.1" value="6" class="flex-1 min-w-0" />
                 <div class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 shrink-0">
                   <input id="inputRate" type="number" step="0.1" min="0" max="15" value="6"
                     class="w-16 text-right font-bold text-slate-900 focus:outline-none tabular-nums" />
-                  <span class="text-xs text-slate-400 font-semibold shrink-0">%</span>
+                  <span class="w-4 text-right text-xs text-slate-400 font-semibold shrink-0">%</span>
                 </div>
               </div>
-              <input id="sliderRate" type="range" min="0" max="15" step="0.1" value="6" class="w-full" />
             </div>
 
-            <!-- Futamidő (0 - 30 év, csúszka + számmező) -->
+            <!-- Futamidő (0 - 30 év, csúszka + számmező egy sorban) -->
             <div class="space-y-1">
-              <div class="flex items-center justify-between gap-2">
-                <label for="inputTerm" class="font-semibold text-slate-700">Futamidő</label>
+              <label for="inputTerm" class="block font-semibold text-slate-700">Futamidő</label>
+              <div class="flex items-center gap-2.5">
+                <input id="sliderTerm" type="range" min="0" max="30" step="1" value="0" class="flex-1 min-w-0" />
                 <div class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 shrink-0">
                   <input id="inputTerm" type="number" step="1" min="0" max="30" value="0"
                     class="w-16 text-right font-bold text-slate-900 focus:outline-none tabular-nums" />
-                  <span class="text-xs text-slate-400 font-semibold shrink-0">év</span>
+                  <span class="w-4 text-right text-xs text-slate-400 font-semibold shrink-0">év</span>
                 </div>
               </div>
-              <input id="sliderTerm" type="range" min="0" max="30" step="1" value="0" class="w-full" />
             </div>
 
-            <!-- Vásárláskori életkor & Banki max. életkor -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <div>
-                <div class="flex items-center gap-1.5 mb-1">
-                  <label for="inputAge" class="text-xs font-semibold text-slate-700 truncate">Életkor vásárláskor</label>
-                  <button id="btnToggleAgeLink" type="button" aria-pressed="true"
-                    title="Összekapcsolja a mezőt az Adatok modul születési dátuma és a Vásárlás időpontja alapján számított életkorral"
-                    aria-label="Vásárláskori életkor kapcsolatának váltása az Adatok modullal és a vásárlás időpontjával"
-                    class="no-print inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-700 bg-slate-200/80 hover:bg-slate-200 border border-slate-300/90 shrink-0 transition cursor-pointer">
-                    <svg id="iconAgeLinked" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
-                    </svg>
-                    <svg id="iconAgeUnlinked" class="w-3 h-3 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 4l16 16" />
-                    </svg>
-                  </button>
-                </div>
-                <div id="inputAgeWrap" class="flex items-center bg-slate-100/90 border border-slate-200 rounded-lg px-2.5 py-0.5 shrink-0 transition-colors">
-                  <input id="inputAge" type="number" min="0" max="80" step="1" value="0" readonly
-                    class="w-full bg-transparent text-right font-bold text-slate-900 focus:outline-none tabular-nums cursor-default" />
-                  <span class="text-xs text-slate-400 ml-1 shrink-0 select-none">év</span>
-                </div>
+            <!-- Életkor vásárláskor -->
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <label for="inputAge" class="text-xs font-semibold text-slate-700 truncate">Életkor vásárláskor</label>
+                <button id="btnToggleAgeLink" type="button" aria-pressed="true"
+                  title="Összekapcsolja a mezőt az Adatok modul születési dátuma és a Vásárlás időpontja alapján számított életkorral"
+                  aria-label="Vásárláskori életkor kapcsolatának váltása az Adatok modullal és a vásárlás időpontjával"
+                  class="no-print inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-700 bg-slate-200/80 hover:bg-slate-200 border border-slate-300/90 shrink-0 transition cursor-pointer">
+                  <svg id="iconAgeLinked" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+                  </svg>
+                  <svg id="iconAgeUnlinked" class="w-3 h-3 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4l16 16" />
+                  </svg>
+                </button>
               </div>
-              <div>
-                <div class="flex items-center min-h-[20px] mb-1">
-                  <label for="selectMaxBankAge" class="text-xs font-semibold text-slate-700 truncate">Banki max. életkor</label>
-                </div>
-                <select id="selectMaxBankAge" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1 font-semibold text-slate-800 focus:outline-none focus:border-emerald-500 cursor-pointer">
-                  <option value="65">65 év lejáratkor</option>
-                  <option value="70" selected>70 év lejáratkor</option>
-                  <option value="75">75 év lejáratkor</option>
-                </select>
+              <div id="inputAgeWrap" class="flex items-center gap-1.5 bg-slate-100/90 border border-slate-200 rounded-lg px-2.5 py-0.5 shrink-0 transition-colors">
+                <input id="inputAge" type="number" min="0" max="80" step="1" value="0" readonly
+                  class="w-16 bg-transparent text-right font-bold text-slate-900 focus:outline-none tabular-nums cursor-default" />
+                <span class="w-4 text-right text-xs text-slate-400 font-semibold shrink-0 select-none">év</span>
               </div>
+            </div>
+
+            <!-- Banki max. életkor -->
+            <div class="flex items-center justify-between gap-2">
+              <label for="selectMaxBankAge" class="text-xs font-semibold text-slate-700 truncate">Banki max. életkor</label>
+              <select id="selectMaxBankAge" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1 font-semibold text-slate-800 focus:outline-none focus:border-emerald-500 cursor-pointer shrink-0">
+                <option value="65">65 év lejáratkor</option>
+                <option value="70" selected>70 év lejáratkor</option>
+                <option value="75">75 év lejáratkor</option>
+              </select>
             </div>
 
             <!-- Kamatperiódus & Banki HBÉ diszkont -->
@@ -2180,22 +2183,8 @@
   <!-- FÜL PANEL: GÉPJÁRMŰ KÖLTSÉGTERVEZŐ                                     -->
   <!-- ══════════════════════════════════════════════════════════════════════ -->
   <div id="panel-gepjarmu" role="tabpanel" aria-labelledby="tab-gepjarmu" class="tab-panel">
-    <!-- Helyőrző nézet (ha a gépjármű feature flag ki van kapcsolva) -->
-    <main id="gepjarmuPlaceholderWrap" class="max-w-[1640px] w-full mx-auto px-3 sm:px-6 py-10 sm:py-16 flex-1 flex items-center justify-center">
-      <div class="w-full max-w-sm bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-7 sm:p-9 text-center flex flex-col items-center gap-5">
-        <div class="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14M6 17a2 2 0 1 1-4 0m4 0H4a1 1 0 0 1-1-1v-4.2a2 2 0 0 1 .7-1.52l2.1-1.78L7.4 5.9A2 2 0 0 1 9.15 5h5.7a2 2 0 0 1 1.75.9l1.6 2.6 2.1 1.78a2 2 0 0 1 .7 1.52V16a1 1 0 0 1-1 1h-2m0 0a2 2 0 1 1-4 0m4 0h-4m-6 0a2 2 0 1 0 4 0" />
-          </svg>
-        </div>
-        <div class="inline-flex items-center px-5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-base sm:text-lg font-bold uppercase tracking-wider text-amber-800">
-          Fejlesztés alatt
-        </div>
-      </div>
-    </main>
-
-    <!-- Aktív gépjármű költségtervező (feature flag bekapcsolásakor látható) -->
-    <main id="gepjarmuActiveWrap" class="hidden max-w-[1640px] w-full mx-auto px-3 sm:px-6 py-3.5 sm:py-5 space-y-4 sm:space-y-5 flex-1">
+    <!-- Gépjármű költségtervező -->
+    <main id="gepjarmuActiveWrap" class="max-w-[1640px] w-full mx-auto px-3 sm:px-6 py-3.5 sm:py-5 space-y-4 sm:space-y-5 flex-1">
 
       <!-- FELSŐ ÁTTEKINTŐ KPI KÁRTYA (Havi fenntartási költség) -->
       <section aria-label="Gépjármű fő pénzügyi mutató" class="md:sticky md:top-[calc(var(--header-h)+var(--tabbar-h))] z-10 grid grid-cols-1 gap-2.5 sm:gap-4 py-1 sm:py-2 bg-slate-50/95 backdrop-blur-sm">
@@ -3113,7 +3102,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v152</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v156</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v10</strong></span>
     </div>
@@ -3280,7 +3269,7 @@
       <div id="featureFlagsList" class="px-5 py-4 overflow-y-auto divide-y divide-slate-100"></div>
 
       <div class="px-5 py-2.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v152</strong></span>
+        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v156</strong></span>
         <span class="mx-1.5 text-slate-300">|</span>
         <span>Adat: <strong id="serviceMenuDataVersion" class="font-semibold text-slate-600">v10</strong></span>
       </div>
@@ -3362,8 +3351,8 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v152), fájlnévben "vxxxx" formátum (v0152)
-      const APP_VERSION_NUM = 152;
+      // Felületen "vX" formátum (v156), fájlnévben "vxxxx" formátum (v0156)
+      const APP_VERSION_NUM = 156;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 10;
@@ -7094,7 +7083,7 @@
                 <div style="line-height:1.55;color:#333333;">
                   <div>Vásárlás időpontja: <strong style="color:#000000;">${(ls.purchaseYear && ls.purchaseMonth) ? `${ls.purchaseYear}.${String(ls.purchaseMonth).padStart(2, '0')}` : '—'}</strong> | Ingatlan vételára: <strong style="color:#000000;">${(Math.round(((Number(ls.propertyPrice) || 0) / 1000000) * 10) / 10).toFixed(1).replace('.', ',')} MFt</strong> | Megtakarítás: <strong style="color:#000000;">${(Math.round(((Number(ls.equityAmount) || 0) / 1000000) * 10) / 10).toFixed(1).replace('.', ',')} MFt</strong></div>
                   <div>A megtakarítással hogy számoljunk?: <strong style="color:#000000;">${escapeHtml(equityModeText)}</strong></div>
-                  <div>Maximális hitelösszeg: <strong style="color:#000000;">${fmtFt(m.maxLoanOverall)}</strong> | Szükséges hitelösszeg: <strong style="color:#000000;">${fmtFt(m.loanAmount)}</strong></div>
+                  <div>Maximális hitelösszeg: <strong style="color:#000000;">${fmtFt(m.maxLoanOverall)}</strong> | Szükséges hitelösszeg: <strong style="color:#000000;">${fmtFt(m.loanAmount)}</strong>${m.missingFunds > 0 ? ` | Hiányzó forrás: <strong style="color:#000000;">${fmtFt(m.missingFunds)}</strong>` : ''}</div>
                   <div>THM (éves): <strong style="color:#000000;">${fmtPct1(ls.interestRate)}</strong> | Futamidő: <strong style="color:#000000;">${ls.termYears} év</strong> | Életkor / Max. banki életkor: <strong style="color:#000000;">${m.hasAge ? `${m.age} év` : '—'} / ${m.maxAge} év</strong></div>
                   <div>Kamatperiódus: <strong style="color:#000000;">${escapeHtml(RATE_PERIOD_LABELS[ls.ratePeriod] || ls.ratePeriod)}</strong> | HBÉ diszkont: <strong style="color:#000000;">${m.hbeDiscount}%</strong></div>
                 </div>
@@ -8316,7 +8305,7 @@
                     { text: 'Hitel paraméterek', fontSize: 8, bold: true, color: '#000000', margin: [0, 0, 0, 4] },
                     { text: [{ text: 'Vásárlás időpontja: ', color: '#333333' }, { text: purchaseDatePdf, bold: true }, { text: '  |  Ingatlan vételára: ', color: '#333333' }, { text: `${propMft} MFt`, bold: true }, { text: '  |  Megtakarítás: ', color: '#333333' }, { text: `${eqMft} MFt`, bold: true }], margin: [0, 0, 0, 2] },
                     { text: [{ text: 'A megtakarítással hogy számoljunk?: ', color: '#333333' }, { text: equityModeText, bold: true }], margin: [0, 0, 0, 2] },
-                    { text: [{ text: 'Maximális hitelösszeg: ', color: '#333333' }, { text: fmtFt(m.maxLoanOverall), bold: true }, { text: '  |  Szükséges hitelösszeg: ', color: '#333333' }, { text: fmtFt(m.loanAmount), bold: true }], margin: [0, 0, 0, 2] },
+                    { text: [{ text: 'Maximális hitelösszeg: ', color: '#333333' }, { text: fmtFt(m.maxLoanOverall), bold: true }, { text: '  |  Szükséges hitelösszeg: ', color: '#333333' }, { text: fmtFt(m.loanAmount), bold: true }, ...(m.missingFunds > 0 ? [{ text: '  |  Hiányzó forrás: ', color: '#333333' }, { text: fmtFt(m.missingFunds), bold: true }] : [])], margin: [0, 0, 0, 2] },
                     { text: [{ text: 'THM (éves): ', color: '#333333' }, { text: fmtPct1(ls.interestRate), bold: true }, { text: '  |  Futamidő: ', color: '#333333' }, { text: `${ls.termYears} év`, bold: true }, { text: '  |  Életkor / Max. banki életkor: ', color: '#333333' }, { text: `${m.hasAge ? `${m.age} év` : '—'} / ${m.maxAge} év`, bold: true }], margin: [0, 0, 0, 2] },
                     { text: [{ text: 'Kamatperiódus: ', color: '#333333' }, { text: RATE_PERIOD_LABELS[ls.ratePeriod] || ls.ratePeriod, bold: true }, { text: '  |  HBÉ diszkont: ', color: '#333333' }, { text: `${m.hbeDiscount}%`, bold: true }] }
                   ]
@@ -12435,6 +12424,7 @@
         const maxLoanCurrentIncome = calcMaxLoanFromInstallment(maxLegalInstallment, rate, term);
         const maxLoanOverall = Math.min(maxLoanHfm, Math.round(maxLoanCurrentIncome));
         const isLoanOverMax = loanAmount > maxLoanOverall;
+        const missingFunds = isLoanOverMax ? Math.max(0, loanAmount - maxLoanOverall) : 0;
         const reqIncomeMnb = mnbJtmLimitPct > 0 ? monthlyInstallment / (mnbJtmLimitPct / 100) : 0;
         const reqIncomeBank = bankJtmLimitPct > 0 ? monthlyInstallment / (bankJtmLimitPct / 100) : 0;
 
@@ -12509,6 +12499,15 @@
           computedLoanLabel.className = `font-semibold text-[11px] ${isLoanOverMax ? 'text-rose-700' : 'text-slate-600'}`;
         }
         computedLoanPill.className = `font-mono text-xs font-bold tabular-nums ${isLoanOverMax ? 'text-rose-700' : 'text-slate-900'}`;
+
+        const computedMissingFundsBox = document.getElementById('computedMissingFundsBox');
+        const computedMissingFundsPill = document.getElementById('computedMissingFundsPill');
+        if (computedMissingFundsBox) {
+          computedMissingFundsBox.classList.toggle('hidden', !isLoanOverMax);
+        }
+        if (computedMissingFundsPill) {
+          computedMissingFundsPill.textContent = formatFt(missingFunds);
+        }
 
         const inputTermEl = document.getElementById('inputTerm');
         if (inputTermEl) {
@@ -12898,12 +12897,12 @@
         if (inputEl) {
           inputEl.readOnly = isLinked;
           inputEl.setAttribute('aria-readonly', isLinked ? 'true' : 'false');
-          inputEl.className = `w-full bg-transparent text-right font-bold text-slate-900 focus:outline-none tabular-nums${isLinked ? ' cursor-default' : ''}`;
+          inputEl.className = `w-16 bg-transparent text-right font-bold text-slate-900 focus:outline-none tabular-nums${isLinked ? ' cursor-default' : ''}`;
         }
         if (wrapEl) {
           wrapEl.className = isLinked
-            ? 'flex items-center bg-slate-100/90 border border-slate-200 rounded-lg px-2.5 py-0.5 shrink-0 transition-colors'
-            : 'flex items-center bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 focus-within:border-emerald-500 shrink-0 transition-colors';
+            ? 'flex items-center gap-1.5 bg-slate-100/90 border border-slate-200 rounded-lg px-2.5 py-0.5 shrink-0 transition-colors'
+            : 'flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 focus-within:border-emerald-500 shrink-0 transition-colors';
           wrapEl.title = isLinked
             ? 'Az Adatok modul születési dátumához és a Vásárlás időpontjához kapcsolva'
             : '';
@@ -13637,6 +13636,7 @@
         const maxLegalInstallment = officialInc * (mnbJtmLimitPct / 100);
         const maxLoanCurrentIncome = calcMaxLoanFromInstallment(maxLegalInstallment, rate, term);
         const maxLoanOverall = Math.min(maxLoanHfm, Math.round(maxLoanCurrentIncome));
+        const missingFunds = Math.max(0, loanAmount - maxLoanOverall);
         const reqIncomeMnb = mnbJtmLimitPct > 0 ? monthlyInstallment / (mnbJtmLimitPct / 100) : 0;
         const reqIncomeBank = bankJtmLimitPct > 0 ? monthlyInstallment / (bankJtmLimitPct / 100) : 0;
         const isJtmMnbOk = actualJtmPct <= mnbJtmLimitPct;
@@ -13682,7 +13682,7 @@
             monthlyInstallment, totalMonths, totalRepayment, totalInterest,
             hbeAmount, hbeDiscount, ltvPricePct, ltvAppraisedPct, maxLoanHfm, isHfmOk,
             officialInc, cashInc, livingExp, monthlyExtra, totalRealIncome, netRealCashflow,
-            mnbJtmLimitPct, bankJtmLimitPct, actualJtmPct, maxLegalInstallment, maxLoanCurrentIncome, maxLoanOverall,
+            mnbJtmLimitPct, bankJtmLimitPct, actualJtmPct, maxLegalInstallment, maxLoanCurrentIncome, maxLoanOverall, missingFunds,
             reqIncomeMnb, reqIncomeBank, isJtmMnbOk, isJtmBankOk,
             hasAge, age, maxAge, maturityAge, isAgeOk,
             hfmBadgeText, hfmDescText, jtmBadgeText, ageBadgeText, ageDescText, overallStatusText
@@ -16459,9 +16459,6 @@
           getReportData: function () {
             const st = JSON.parse(JSON.stringify(state));
             const metrics = computeMetrics(st);
-            const featureEnabled = !(window.FeatureFlags && typeof window.FeatureFlags.isEnabled === 'function')
-              ? true
-              : window.FeatureFlags.isEnabled('gepjarmuPlanner');
             const hasCustomItems = (
               (Array.isArray(st.customPurchaseItems) && st.customPurchaseItems.length > 0) ||
               (Array.isArray(st.customServiceItems) && st.customServiceItems.length > 0) ||
@@ -16469,13 +16466,11 @@
               (Array.isArray(st.customUsageItems) && st.customUsageItems.length > 0)
             );
             const shouldIncludeInReport = Boolean(
-              featureEnabled && (
-                st.userTouched ||
-                hasCustomItems ||
-                String(st.make || '').trim() ||
-                String(st.model || '').trim() ||
-                String(st.plate || '').trim()
-              )
+              st.userTouched ||
+              hasCustomItems ||
+              String(st.make || '').trim() ||
+              String(st.model || '').trim() ||
+              String(st.plate || '').trim()
             );
             return { state: st, metrics, shouldIncludeInReport };
           },
@@ -16489,11 +16484,6 @@
       // ═══════════════════════════════════════════════════════════════
       const FEATURE_FLAGS_STORAGE_KEY = 'penzugyi_tervezo_feature_flags_v1';
       const FEATURE_FLAG_DEFINITIONS = [
-        {
-          key: 'gepjarmuPlanner',
-          label: 'Gépjármű költségtervező',
-          defaultValue: false
-        },
         {
           key: 'fastUpdateCheck',
           label: 'Frissítés figyelése (1 mp)',
@@ -16535,11 +16525,7 @@
       function updateAppFooterVisibility() {
         const footerEl = document.getElementById('appFooter');
         if (!footerEl) return;
-        const carEnabled = window.FeatureFlags
-          ? window.FeatureFlags.isEnabled('gepjarmuPlanner')
-          : isFeatureEnabled('gepjarmuPlanner');
-        const hideFooter = activeTabId === 'tab-gepjarmu' && !carEnabled;
-        footerEl.classList.toggle('hidden', hideFooter);
+        footerEl.classList.remove('hidden');
       }
 
       // ═══════════════════════════════════════════════════════════════
@@ -16575,6 +16561,30 @@
       }
 
       const EMBEDDED_CHANGELOG = [
+        {
+          version: "v156",
+          releasedAt: "2026-12-02T13:31:30+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Gépjármű költségtervező: feature flag eltávolítva, a modul fixen elérhető"
+        },
+        {
+          version: "v155",
+          releasedAt: "2026-12-02T11:18:30+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Lakáshitel kalkulátor: Hiányzó forrás mező a Szükséges hitelösszeg alatt, ha meghaladja a maximális hitelösszeget"
+        },
+        {
+          version: "v154",
+          releasedAt: "2026-12-02T11:15:35+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Lakáshitel kalkulátor: Életkor vásárláskor és Banki max. életkor címke és érték egy sorban"
+        },
+        {
+          version: "v153",
+          releasedAt: "2026-12-02T11:13:45+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Lakáshitel kalkulátor: THM és Futamidő csúszka és kijelzett érték egy sorban"
+        },
         {
           version: "v152",
           releasedAt: "2026-12-02T11:10:45+01:00",
@@ -16898,11 +16908,6 @@
       }
 
       function applyFeatureFlags() {
-        const carEnabled = isFeatureEnabled('gepjarmuPlanner');
-        const placeholderEl = document.getElementById('gepjarmuPlaceholderWrap');
-        const activeEl = document.getElementById('gepjarmuActiveWrap');
-        if (placeholderEl) placeholderEl.classList.toggle('hidden', carEnabled);
-        if (activeEl) activeEl.classList.toggle('hidden', !carEnabled);
         updateAppFooterVisibility();
         syncUpdatePollingSchedule(true);
       }

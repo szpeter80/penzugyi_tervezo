@@ -489,6 +489,7 @@
         const maxLoanCurrentIncome = calcMaxLoanFromInstallment(maxLegalInstallment, rate, term);
         const maxLoanOverall = Math.min(maxLoanHfm, Math.round(maxLoanCurrentIncome));
         const isLoanOverMax = loanAmount > maxLoanOverall;
+        const missingFunds = isLoanOverMax ? Math.max(0, loanAmount - maxLoanOverall) : 0;
         const reqIncomeMnb = mnbJtmLimitPct > 0 ? monthlyInstallment / (mnbJtmLimitPct / 100) : 0;
         const reqIncomeBank = bankJtmLimitPct > 0 ? monthlyInstallment / (bankJtmLimitPct / 100) : 0;
 
@@ -563,6 +564,15 @@
           computedLoanLabel.className = `font-semibold text-[11px] ${isLoanOverMax ? 'text-rose-700' : 'text-slate-600'}`;
         }
         computedLoanPill.className = `font-mono text-xs font-bold tabular-nums ${isLoanOverMax ? 'text-rose-700' : 'text-slate-900'}`;
+
+        const computedMissingFundsBox = document.getElementById('computedMissingFundsBox');
+        const computedMissingFundsPill = document.getElementById('computedMissingFundsPill');
+        if (computedMissingFundsBox) {
+          computedMissingFundsBox.classList.toggle('hidden', !isLoanOverMax);
+        }
+        if (computedMissingFundsPill) {
+          computedMissingFundsPill.textContent = formatFt(missingFunds);
+        }
 
         const inputTermEl = document.getElementById('inputTerm');
         if (inputTermEl) {
@@ -952,12 +962,12 @@
         if (inputEl) {
           inputEl.readOnly = isLinked;
           inputEl.setAttribute('aria-readonly', isLinked ? 'true' : 'false');
-          inputEl.className = `w-full bg-transparent text-right font-bold text-slate-900 focus:outline-none tabular-nums${isLinked ? ' cursor-default' : ''}`;
+          inputEl.className = `w-16 bg-transparent text-right font-bold text-slate-900 focus:outline-none tabular-nums${isLinked ? ' cursor-default' : ''}`;
         }
         if (wrapEl) {
           wrapEl.className = isLinked
-            ? 'flex items-center bg-slate-100/90 border border-slate-200 rounded-lg px-2.5 py-0.5 shrink-0 transition-colors'
-            : 'flex items-center bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 focus-within:border-emerald-500 shrink-0 transition-colors';
+            ? 'flex items-center gap-1.5 bg-slate-100/90 border border-slate-200 rounded-lg px-2.5 py-0.5 shrink-0 transition-colors'
+            : 'flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 focus-within:border-emerald-500 shrink-0 transition-colors';
           wrapEl.title = isLinked
             ? 'Az Adatok modul születési dátumához és a Vásárlás időpontjához kapcsolva'
             : '';
@@ -1691,6 +1701,7 @@
         const maxLegalInstallment = officialInc * (mnbJtmLimitPct / 100);
         const maxLoanCurrentIncome = calcMaxLoanFromInstallment(maxLegalInstallment, rate, term);
         const maxLoanOverall = Math.min(maxLoanHfm, Math.round(maxLoanCurrentIncome));
+        const missingFunds = Math.max(0, loanAmount - maxLoanOverall);
         const reqIncomeMnb = mnbJtmLimitPct > 0 ? monthlyInstallment / (mnbJtmLimitPct / 100) : 0;
         const reqIncomeBank = bankJtmLimitPct > 0 ? monthlyInstallment / (bankJtmLimitPct / 100) : 0;
         const isJtmMnbOk = actualJtmPct <= mnbJtmLimitPct;
@@ -1736,7 +1747,7 @@
             monthlyInstallment, totalMonths, totalRepayment, totalInterest,
             hbeAmount, hbeDiscount, ltvPricePct, ltvAppraisedPct, maxLoanHfm, isHfmOk,
             officialInc, cashInc, livingExp, monthlyExtra, totalRealIncome, netRealCashflow,
-            mnbJtmLimitPct, bankJtmLimitPct, actualJtmPct, maxLegalInstallment, maxLoanCurrentIncome, maxLoanOverall,
+            mnbJtmLimitPct, bankJtmLimitPct, actualJtmPct, maxLegalInstallment, maxLoanCurrentIncome, maxLoanOverall, missingFunds,
             reqIncomeMnb, reqIncomeBank, isJtmMnbOk, isJtmBankOk,
             hasAge, age, maxAge, maturityAge, isAgeOk,
             hfmBadgeText, hfmDescText, jtmBadgeText, ageBadgeText, ageDescText, overallStatusText
