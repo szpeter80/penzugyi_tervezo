@@ -24,8 +24,11 @@
           buyerAgeLinked: true,
           appraisalDiscountPct: 0,
           officialIncome: 0,
+          officialIncomeLinked: true,
           cashIncome: 0,
+          cashIncomeLinked: true,
           livingExpenses: 0,
+          livingExpensesLinked: true,
           bankJtmBufferPct: 0,
           monthlyExtraActive: false,
           monthlyExtraAmount: 0,
@@ -649,10 +652,10 @@
           document.getElementById('descAge').innerHTML = `A lejáratkori életkor (${maturityAge} év) minden hazai bank életkori feltételének megfelel.`;
         }
 
-        // --- Oszlop 3: 4. Valós háztartási Cash-Flow ---
+        // --- Összevont blokk: Valós háztartási Cash-Flow ---
         const badgeCashflow = document.getElementById('badgeCashflow');
         badgeCashflow.textContent = formatSignedEftVal(netRealCashflow, ' eFt/hó');
-        badgeCashflow.className = `px-2 py-0.5 rounded-full text-[10px] font-extrabold border tabular-nums ${
+        badgeCashflow.className = `px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border tabular-nums shrink-0 ${
           netRealCashflow >= 0
             ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
             : 'bg-rose-100 text-rose-800 border-rose-200'
@@ -870,8 +873,8 @@
       function getLinkedSavingsEquityFt(overrideSavingsFt) {
         const rawFt = Number.isFinite(overrideSavingsFt)
           ? Math.max(0, overrideSavingsFt)
-          : (window.MegtakaritasModule && typeof window.MegtakaritasModule.getRealisticInflatedGoalFt === 'function'
-              ? window.MegtakaritasModule.getRealisticInflatedGoalFt()
+          : (window.MegtakaritasModule && typeof window.MegtakaritasModule.getExpectedSavingsFt === 'function'
+              ? window.MegtakaritasModule.getExpectedSavingsFt()
               : 0);
         return parseMftToFt(formatMft1(rawFt));
       }
@@ -886,7 +889,7 @@
 
         if (btn) {
           btn.setAttribute('aria-pressed', isLinked ? 'true' : 'false');
-          btn.title = 'Összekapcsolja a mezőt a Megtakarítási cél reális inflációval növelt összegével';
+          btn.title = 'Összekapcsolja a mezőt a Megtakarítás tervező várható megtakarítás összegével';
           btn.className = isLinked
             ? 'no-print inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-700 bg-slate-200/80 hover:bg-slate-200 border border-slate-300/90 shrink-0 transition cursor-pointer'
             : 'no-print inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-400 bg-white hover:bg-slate-100 hover:text-slate-700 border border-slate-200 hover:border-slate-300 shrink-0 transition cursor-pointer';
@@ -904,7 +907,7 @@
             ? 'flex items-center gap-1.5 bg-slate-100/90 border border-slate-200 rounded-lg px-2 sm:px-2.5 py-1 shrink-0 transition-colors'
             : 'flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2 sm:px-2.5 py-1 focus-within:border-emerald-500 shrink-0 transition-colors';
           wrapEl.title = isLinked
-            ? 'A Megtakarítási cél reális inflációval növelt összegéhez kapcsolva'
+            ? 'A Megtakarítás tervező várható megtakarítás összegéhez kapcsolva'
             : '';
         }
       }
@@ -953,6 +956,100 @@
         }
       }
 
+      const CASHFLOW_LINK_FIELDS = [
+        {
+          stateKey: 'officialIncome',
+          linkedKey: 'officialIncomeLinked',
+          linkedValKey: 'officialIncomeFt',
+          inputId: 'inputOfficialIncome',
+          wrapId: 'inputOfficialIncomeWrap',
+          btnId: 'btnToggleOfficialIncomeLink',
+          iconLinkedId: 'iconOfficialIncomeLinked',
+          iconUnlinkedId: 'iconOfficialIncomeUnlinked',
+          textColorClass: 'text-emerald-700',
+          btnTitle: 'Összekapcsolja a mezőt a Bevétel és kiadás tervező „Banki elfogadott” bevételeinek összegével',
+          wrapLinkedTitle: 'A Bevétel és kiadás tervező „Banki elfogadott” bevételeihez kapcsolva'
+        },
+        {
+          stateKey: 'cashIncome',
+          linkedKey: 'cashIncomeLinked',
+          linkedValKey: 'cashIncomeFt',
+          inputId: 'inputCashIncome',
+          wrapId: 'inputCashIncomeWrap',
+          btnId: 'btnToggleCashIncomeLink',
+          iconLinkedId: 'iconCashIncomeLinked',
+          iconUnlinkedId: 'iconCashIncomeUnlinked',
+          textColorClass: 'text-amber-700',
+          btnTitle: 'Összekapcsolja a mezőt a Bevétel és kiadás tervező „Bank nem fogadja el” bevételeinek összegével',
+          wrapLinkedTitle: 'A Bevétel és kiadás tervező „Bank nem fogadja el” bevételeihez kapcsolva'
+        },
+        {
+          stateKey: 'livingExpenses',
+          linkedKey: 'livingExpensesLinked',
+          linkedValKey: 'livingExpensesFt',
+          inputId: 'inputLivingExpenses',
+          wrapId: 'inputLivingExpensesWrap',
+          btnId: 'btnToggleLivingExpensesLink',
+          iconLinkedId: 'iconLivingExpensesLinked',
+          iconUnlinkedId: 'iconLivingExpensesUnlinked',
+          textColorClass: 'text-slate-900',
+          btnTitle: 'Összekapcsolja a mezőt a Bevétel és kiadás tervező havi kiadásaival (a Rendszeres befektetés nélkül)',
+          wrapLinkedTitle: 'A Bevétel és kiadás tervező havi kiadásaihoz kapcsolva (Rendszeres befektetés nélkül)'
+        }
+      ];
+
+      function getLinkedCashflowValues(precomputedTotals) {
+        const totals = (precomputedTotals && typeof precomputedTotals === 'object')
+          ? precomputedTotals
+          : (typeof calculateTotals === 'function' ? calculateTotals() : null);
+        if (!totals) {
+          return { officialIncomeFt: 0, cashIncomeFt: 0, livingExpensesFt: 0 };
+        }
+        const officialEft = Math.min(MAX_INCOME_EFT, Math.max(0, Math.round(Number(totals.bankAcceptedIncome) || 0)));
+        const cashEft = Math.min(MAX_INCOME_EFT, Math.max(0, Math.round(Number(totals.nonBankAcceptedIncome) || 0)));
+        const livingEft = Math.min(MAX_INCOME_EFT, Math.max(0, Math.round(Number(totals.nonSavingsExpense) || 0)));
+        return {
+          officialIncomeFt: officialEft * 1000,
+          cashIncomeFt: cashEft * 1000,
+          livingExpensesFt: livingEft * 1000
+        };
+      }
+
+      function updateCashflowFieldLinkUI(cfg) {
+        const btn = document.getElementById(cfg.btnId);
+        const iconLinked = document.getElementById(cfg.iconLinkedId);
+        const iconUnlinked = document.getElementById(cfg.iconUnlinkedId);
+        const wrapEl = document.getElementById(cfg.wrapId);
+        const inputEl = document.getElementById(cfg.inputId);
+        const isLinked = Boolean(state[cfg.linkedKey]);
+
+        if (btn) {
+          btn.setAttribute('aria-pressed', isLinked ? 'true' : 'false');
+          btn.title = cfg.btnTitle;
+          btn.className = isLinked
+            ? 'no-print inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-700 bg-slate-200/80 hover:bg-slate-200 border border-slate-300/90 shrink-0 transition cursor-pointer'
+            : 'no-print inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-400 bg-white hover:bg-slate-100 hover:text-slate-700 border border-slate-200 hover:border-slate-300 shrink-0 transition cursor-pointer';
+        }
+        if (iconLinked) iconLinked.classList.toggle('hidden', !isLinked);
+        if (iconUnlinked) iconUnlinked.classList.toggle('hidden', isLinked);
+
+        if (inputEl) {
+          inputEl.readOnly = isLinked;
+          inputEl.setAttribute('aria-readonly', isLinked ? 'true' : 'false');
+          inputEl.className = `w-12 bg-transparent text-right font-bold ${cfg.textColorClass} focus:outline-none tabular-nums${isLinked ? ' cursor-default' : ''}`;
+        }
+        if (wrapEl) {
+          wrapEl.className = isLinked
+            ? 'flex items-center gap-1.5 bg-slate-100/90 border border-slate-200 rounded-lg px-2.5 py-0.5 shrink-0 transition-colors'
+            : 'flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 focus-within:border-emerald-500 shrink-0 transition-colors';
+          wrapEl.title = isLinked ? cfg.wrapLinkedTitle : '';
+        }
+      }
+
+      function updateAllCashflowLinkUI() {
+        CASHFLOW_LINK_FIELDS.forEach(updateCashflowFieldLinkUI);
+      }
+
       // --- Bemeneti mezők és csúszkák szinkronizálása az állapotból ---
       function syncInputsFromState() {
         syncPurchaseDateSelectors();
@@ -990,6 +1087,7 @@
         document.getElementById('inputOfficialIncome').value = String(ftToEftClamped(state.officialIncome, MAX_INCOME_EFT));
         document.getElementById('inputCashIncome').value = String(ftToEftClamped(state.cashIncome, MAX_INCOME_EFT));
         document.getElementById('inputLivingExpenses').value = String(ftToEftClamped(state.livingExpenses, MAX_INCOME_EFT));
+        updateAllCashflowLinkUI();
         document.getElementById('inputBankJtmBuffer').value = String(Math.min(70, Math.max(0, Math.round(Number(state.bankJtmBufferPct) || 0))));
 
         const toggleExtra = document.getElementById('toggleMonthlyExtra');
@@ -1190,25 +1288,44 @@
           recalculate();
         });
 
-        const moneyFields = [
-          ['inputOfficialIncome', 'officialIncome'],
-          ['inputCashIncome', 'cashIncome'],
-          ['inputLivingExpenses', 'livingExpenses']
-        ];
-        moneyFields.forEach(([elId, key]) => {
-          const el = document.getElementById(elId);
-          el.addEventListener('input', () => {
-            const { digits, num } = parseEftInput(el.value, MAX_INCOME_EFT_DIGITS);
-            if (el.value !== digits) el.value = digits;
-            state[key] = num * 1000;
-            recalculate();
-          });
-          el.addEventListener('change', () => {
-            const { num } = parseEftInput(el.value, MAX_INCOME_EFT_DIGITS);
-            state[key] = num * 1000;
-            el.value = String(num);
-            recalculate();
-          });
+        CASHFLOW_LINK_FIELDS.forEach(cfg => {
+          const el = document.getElementById(cfg.inputId);
+          if (el) {
+            el.addEventListener('input', () => {
+              if (state[cfg.linkedKey]) return;
+              const { digits, num } = parseEftInput(el.value, MAX_INCOME_EFT_DIGITS);
+              if (el.value !== digits) el.value = digits;
+              state[cfg.stateKey] = num * 1000;
+              recalculate();
+            });
+            el.addEventListener('change', () => {
+              if (state[cfg.linkedKey]) return;
+              const { num } = parseEftInput(el.value, MAX_INCOME_EFT_DIGITS);
+              state[cfg.stateKey] = num * 1000;
+              el.value = String(num);
+              recalculate();
+            });
+          }
+
+          const btn = document.getElementById(cfg.btnId);
+          if (btn) {
+            btn.addEventListener('click', () => {
+              state[cfg.linkedKey] = !state[cfg.linkedKey];
+              if (state[cfg.linkedKey]) {
+                const linkedVals = getLinkedCashflowValues();
+                state[cfg.stateKey] = linkedVals[cfg.linkedValKey];
+                syncInputsFromState();
+                recalculate();
+              } else {
+                updateCashflowFieldLinkUI(cfg);
+                saveState();
+                if (el) {
+                  el.focus();
+                  el.select();
+                }
+              }
+            });
+          }
         });
 
         const inputMonthlyExtraEl = document.getElementById('inputMonthlyExtra');
@@ -1372,6 +1489,12 @@
           if (state.buyerAgeLinked) {
             state.buyerAge = getLinkedClientAge();
           }
+          const linkedCashflow = getLinkedCashflowValues();
+          CASHFLOW_LINK_FIELDS.forEach(cfg => {
+            if (state[cfg.linkedKey]) {
+              state[cfg.stateKey] = linkedCashflow[cfg.linkedValKey];
+            }
+          });
           syncInputsFromState();
           recalculate();
           isInitialized = true;
@@ -1396,11 +1519,15 @@
           recalculate();
         }
       },
-      syncFromSavings: function(overrideSavingsFt, overrideSavingsEnd) {
+      syncFromSavings: function(payload, legacyEnd) {
         if (!isInitialized) return;
-        const targetPriceFt = getLinkedPropertyPriceFt(overrideSavingsFt);
+        const hasObj = payload && typeof payload === 'object';
+        const overrideGoalFt = hasObj ? payload.realisticGoalFt : payload;
+        const overrideSavingsFt = hasObj ? payload.expectedSavingsFt : undefined;
+        const overrideEnd = hasObj ? payload : legacyEnd;
+        const targetPriceFt = getLinkedPropertyPriceFt(overrideGoalFt);
         const targetEquityFt = getLinkedSavingsEquityFt(overrideSavingsFt);
-        const targetPurchaseDate = getLinkedPurchaseYearMonth(overrideSavingsEnd);
+        const targetPurchaseDate = getLinkedPurchaseYearMonth(overrideEnd);
         let priceChanged = false;
         let equityChanged = false;
         let dateChanged = false;
@@ -1455,6 +1582,26 @@
           recalculate();
         }
       },
+      syncFromCashflow: function(precomputedTotals) {
+        if (!isInitialized) return;
+        const linkedVals = getLinkedCashflowValues(precomputedTotals);
+        let anyChanged = false;
+        CASHFLOW_LINK_FIELDS.forEach(cfg => {
+          const nextFt = linkedVals[cfg.linkedValKey];
+          if (state[cfg.linkedKey] && state[cfg.stateKey] !== nextFt) {
+            state[cfg.stateKey] = nextFt;
+            const inputEl = document.getElementById(cfg.inputId);
+            if (inputEl) {
+              inputEl.value = String(ftToEftClamped(state[cfg.stateKey], MAX_INCOME_EFT));
+            }
+            anyChanged = true;
+          }
+          updateCashflowFieldLinkUI(cfg);
+        });
+        if (anyChanged) {
+          recalculate();
+        }
+      },
       applyTransferFromSavings: function(payload) {
         if (!payload || typeof payload !== 'object') return;
         if (Number.isFinite(payload.propertyPrice)) {
@@ -1470,6 +1617,7 @@
           state.buyerAge = Math.min(85, Math.max(0, Math.round(Number(payload.buyerAge))));
         }
         if (Number.isFinite(payload.livingExpenses)) {
+          state.livingExpensesLinked = false;
           state.livingExpenses = Math.max(0, Math.round(payload.livingExpenses));
         }
         syncInputsFromState();
@@ -1643,6 +1791,18 @@
         state.officialIncome = ftToEftClamped(state.officialIncome, MAX_INCOME_EFT) * 1000;
         state.cashIncome = ftToEftClamped(state.cashIncome, MAX_INCOME_EFT) * 1000;
         state.livingExpenses = ftToEftClamped(state.livingExpenses, MAX_INCOME_EFT) * 1000;
+        const linkedCashflow = getLinkedCashflowValues();
+        CASHFLOW_LINK_FIELDS.forEach(cfg => {
+          const targetFt = linkedCashflow[cfg.linkedValKey];
+          if (typeof saved[cfg.linkedKey] === 'boolean') {
+            state[cfg.linkedKey] = saved[cfg.linkedKey];
+          } else {
+            state[cfg.linkedKey] = state[cfg.stateKey] === targetFt;
+          }
+          if (state[cfg.linkedKey]) {
+            state[cfg.stateKey] = targetFt;
+          }
+        });
         state.monthlyExtraAmount = ftToEftClamped(state.monthlyExtraAmount) * 1000;
         state.bankJtmBufferPct = Math.min(70, Math.max(0, Math.round(Number(state.bankJtmBufferPct) || 0)));
         populatePurchaseDateSelectors();
@@ -1667,6 +1827,12 @@
         if (state.buyerAgeLinked) {
           state.buyerAge = getLinkedClientAge();
         }
+        const linkedCashflow = getLinkedCashflowValues();
+        CASHFLOW_LINK_FIELDS.forEach(cfg => {
+          if (state[cfg.linkedKey]) {
+            state[cfg.stateKey] = linkedCashflow[cfg.linkedValKey];
+          }
+        });
         populatePurchaseDateSelectors();
         syncInputsFromState();
         renderOneOffCosts();

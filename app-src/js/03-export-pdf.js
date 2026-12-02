@@ -147,8 +147,12 @@
           }
         }
 
-        if (parsed && parsed.hitelData && window.HitelModule) {
-          window.HitelModule.loadState(parsed.hitelData);
+        if (window.HitelModule) {
+          if (parsed && parsed.hitelData) {
+            window.HitelModule.loadState(parsed.hitelData);
+          } else {
+            window.HitelModule.resetState();
+          }
         }
         if (window.GepjarmuModule) {
           if (parsed && parsed.gepjarmuData) {
@@ -697,7 +701,7 @@
         // 2. SZEKCIÓ: BEVÉTEL ÉS KIADÁS TERVEZŐ (eFt) – pontos felületi egyezés
         // ════════════════════════════════════════════════════════════════
         const incomeRowsHtml = appState.incomes.length === 0
-          ? `<tr style="break-inside:avoid;page-break-inside:avoid;"><td colspan="6" style="padding:9px;text-align:center;color:#555555;font-style:italic;font-size:10.5px;">Nincs rögzített bevételi tétel.</td></tr>`
+          ? `<tr style="break-inside:avoid;page-break-inside:avoid;"><td colspan="7" style="padding:9px;text-align:center;color:#555555;font-style:italic;font-size:10.5px;">Nincs rögzített bevételi tétel.</td></tr>`
           : appState.incomes.map(inc => {
               const isAct = Boolean(inc.enabled);
               const textColor = isAct ? '#000000' : '#888888';
@@ -710,13 +714,16 @@
                 ? 'font-weight:400;color:#888888;text-decoration:line-through;'
                 : (incVar.tone === 'empty' ? 'font-weight:400;color:#666666;' : 'font-weight:700;color:#000000;');
               const monthlyPlanStr = normalizeFrequency(inc.frequency) === 'monthly' ? '' : formatEft(inc.amount);
+              const isBankAccepted = inc.bankAccepted !== false;
+              const bankStatusText = isBankAccepted ? 'Banki elfogadott' : 'Bank nem fogadja el';
               return `
                 <tr data-pdf-row="1" style="background:#ffffff;border-bottom:1px solid #d4d4d4;color:${textColor};${strikeCss}break-inside:avoid;page-break-inside:avoid;">
-                  <td style="padding:5.5px 7px;vertical-align:top;font-weight:600;width:165px;line-height:1.35;${strikeCss}">${escapeHtml(inc.name || 'Névtelen bevétel')}</td>
-                  <td style="padding:5.5px 6px;vertical-align:top;white-space:nowrap;width:72px;line-height:1.35;color:${isAct ? '#333333' : '#888888'};${strikeCss}">${escapeHtml(freqLabel)}</td>
-                  <td style="padding:5.5px 6px;vertical-align:top;text-align:right;font-weight:600;white-space:nowrap;width:66px;line-height:1.35;${strikeCss}">${formatEft(periodAmt)}</td>
-                  <td style="padding:5.5px 6px;vertical-align:top;text-align:right;white-space:nowrap;width:66px;line-height:1.35;${actualStyle}">${actualStr}</td>
-                  <td style="padding:5.5px 6px;vertical-align:top;text-align:right;font-weight:700;white-space:nowrap;width:66px;line-height:1.35;${strikeCss}">${monthlyPlanStr}</td>
+                  <td style="padding:5.5px 7px;vertical-align:top;font-weight:600;width:150px;line-height:1.35;${strikeCss}">${escapeHtml(inc.name || 'Névtelen bevétel')}</td>
+                  <td style="padding:5.5px 6px;vertical-align:top;white-space:nowrap;width:66px;line-height:1.35;color:${isAct ? '#333333' : '#888888'};${strikeCss}">${escapeHtml(freqLabel)}</td>
+                  <td style="padding:5.5px 6px;vertical-align:top;text-align:right;font-weight:600;white-space:nowrap;width:60px;line-height:1.35;${strikeCss}">${formatEft(periodAmt)}</td>
+                  <td style="padding:5.5px 6px;vertical-align:top;text-align:right;white-space:nowrap;width:60px;line-height:1.35;${actualStyle}">${actualStr}</td>
+                  <td style="padding:5.5px 6px;vertical-align:top;text-align:right;font-weight:700;white-space:nowrap;width:60px;line-height:1.35;${strikeCss}">${monthlyPlanStr}</td>
+                  <td style="padding:5.5px 6px;vertical-align:top;white-space:nowrap;width:96px;font-size:9.5px;font-weight:${isBankAccepted ? '600' : '700'};line-height:1.35;color:${isAct ? '#111111' : '#888888'};${strikeCss}">${bankStatusText}</td>
                   <td style="padding:5.5px 7px;vertical-align:top;font-size:10px;line-height:1.4;color:${isAct ? '#333333' : '#888888'};${strikeCss}">${escapeHtml(inc.note || '—')}</td>
                 </tr>
               `;
@@ -857,11 +864,12 @@
             <table style="width:100%;border-collapse:collapse;font-size:10.5px;">
               <thead>
                 <tr style="background:#ffffff;border-bottom:1px solid #b5b5b5;color:#333333;font-size:9px;text-transform:uppercase;letter-spacing:0.04em;">
-                  <th style="padding:4.5px 7px;text-align:left;width:165px;">Bevétel megnevezése</th>
-                  <th style="padding:4.5px 6px;text-align:left;width:72px;">Gyakoriság</th>
-                  <th style="padding:4.5px 6px;text-align:right;width:66px;">Terv</th>
-                  <th style="padding:4.5px 6px;text-align:right;width:66px;">Tény</th>
-                  <th style="padding:4.5px 6px;text-align:right;width:66px;">Havi terv</th>
+                  <th style="padding:4.5px 7px;text-align:left;width:150px;">Bevétel megnevezése</th>
+                  <th style="padding:4.5px 6px;text-align:left;width:66px;">Gyakoriság</th>
+                  <th style="padding:4.5px 6px;text-align:right;width:60px;">Terv</th>
+                  <th style="padding:4.5px 6px;text-align:right;width:60px;">Tény</th>
+                  <th style="padding:4.5px 6px;text-align:right;width:60px;">Havi terv</th>
+                  <th style="padding:4.5px 6px;text-align:left;width:96px;">Banki elfogadás</th>
                   <th style="padding:4.5px 7px;text-align:left;">Megjegyzés</th>
                 </tr>
               </thead>
@@ -1209,30 +1217,45 @@
               </div>
             </div>
 
-            <!-- Lakáshitel blokk: Hitelfelvétel adatai (felületi sorrendben) -->
+            <!-- Lakáshitel összevont blokk: Jövedelem, megélhetés és valós háztartási Cash-Flow -->
             <div data-pdf-block="1" class="pdf-keep-together" style="margin-bottom:10px;box-sizing:border-box;break-inside:avoid;page-break-inside:avoid;">
-              <div style="font-size:11px;font-weight:700;color:#000000;margin-bottom:5px;">Hitelfelvétel adatai</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                <span style="font-size:11px;font-weight:700;color:#000000;">Jövedelem, megélhetés és valós háztartási Cash-Flow</span>
+                <span style="border:1px solid #000000;border-radius:4px;padding:1px 6px;font-size:9.5px;font-weight:700;color:#000000;">${fmtSignedFt(Math.round(m.netRealCashflow / 1000), ' eFt/hó')}</span>
+              </div>
               <div style="display:flex;width:100%;box-sizing:border-box;font-size:10px;">
-                <div style="flex:58 1 0;min-width:0;box-sizing:border-box;margin-right:7px;border:1px solid #999999;border-radius:6px;padding:7px 9px;background:#ffffff;">
-                  <div style="font-weight:700;color:#000000;border-bottom:1px solid #cccccc;padding-bottom:3px;margin-bottom:5px;">Hitel paraméterek</div>
-                  <div style="line-height:1.55;color:#333333;">
-                    <div>Vásárlás időpontja: <strong style="color:#000000;">${(ls.purchaseYear && ls.purchaseMonth) ? `${ls.purchaseYear}.${String(ls.purchaseMonth).padStart(2, '0')}` : '—'}</strong></div>
-                    <div>Ingatlan vételára: <strong style="color:#000000;">${(Math.round(((Number(ls.propertyPrice) || 0) / 1000000) * 10) / 10).toFixed(1).replace('.', ',')} MFt</strong> | Megtakarítás: <strong style="color:#000000;">${(Math.round(((Number(ls.equityAmount) || 0) / 1000000) * 10) / 10).toFixed(1).replace('.', ',')} MFt</strong></div>
-                    <div>A megtakarítással hogy számoljunk?: <strong style="color:#000000;">${escapeHtml(equityModeText)}</strong></div>
-                    <div>Maximális hitelösszeg: <strong style="color:#000000;">${fmtFt(m.maxLoanOverall)}</strong> | Szükséges hitelösszeg: <strong style="color:#000000;">${fmtFt(m.loanAmount)}</strong></div>
-                    <div>THM (éves): <strong style="color:#000000;">${fmtPct1(ls.interestRate)}</strong> | Futamidő: <strong style="color:#000000;">${ls.termYears} év</strong></div>
-                    <div>Életkor / Max. banki életkor: <strong style="color:#000000;">${m.hasAge ? `${m.age} év` : '—'} / ${m.maxAge} év</strong></div>
-                    <div>Kamatperiódus: <strong style="color:#000000;">${escapeHtml(RATE_PERIOD_LABELS[ls.ratePeriod] || ls.ratePeriod)}</strong> | HBÉ diszkont: <strong style="color:#000000;">${m.hbeDiscount}%</strong></div>
-                  </div>
-                </div>
-                <div style="flex:42 1 0;min-width:0;box-sizing:border-box;margin-right:0;border:1px solid #999999;border-radius:6px;padding:7px 9px;background:#ffffff;">
+                <div style="flex:46 1 0;min-width:0;box-sizing:border-box;margin-right:7px;border:1px solid #999999;border-radius:6px;padding:7px 9px;background:#ffffff;">
                   <div style="font-weight:700;color:#000000;border-bottom:1px solid #cccccc;padding-bottom:3px;margin-bottom:5px;">Jövedelem, megélhetés</div>
                   <div style="line-height:1.55;color:#333333;">
-                    <div>Hivatalos nettó bér: <strong style="color:#000000;">${formatEft(Math.round(m.officialInc / 1000))}</strong></div>
-                    <div>Készpénzes jövedelem: <strong style="color:#000000;">${formatEft(Math.round(m.cashInc / 1000))}</strong></div>
+                    <div>Banki elfogadott jövedelem: <strong style="color:#000000;">${formatEft(Math.round(m.officialInc / 1000))}</strong></div>
+                    <div>Bank által nem elfogadott: <strong style="color:#000000;">${formatEft(Math.round(m.cashInc / 1000))}</strong></div>
                     <div>Meglévő havi kiadások: <strong style="color:#000000;">${formatEft(Math.round(m.livingExp / 1000))}</strong></div>
                     <div>Banki belső JTM limit: <strong style="color:#000000;">${m.bankJtmLimitPct}%</strong></div>
                   </div>
+                </div>
+                <div style="flex:54 1 0;min-width:0;box-sizing:border-box;margin-right:0;border:1px solid #999999;border-radius:6px;padding:7px 9px;background:#ffffff;">
+                  <div style="font-weight:700;color:#000000;border-bottom:1px solid #cccccc;padding-bottom:3px;margin-bottom:5px;">Valós háztartási Cash-Flow</div>
+                  <div style="line-height:1.5;color:#333333;">
+                    <div>Összes bevétel (banki elfogadott + nem elfogadott): <strong style="color:#000000;">+${formatEft(Math.round(m.totalRealIncome / 1000))}</strong></div>
+                    <div>Meglévő kiadások: <strong style="color:#000000;">−${formatEft(Math.round(m.livingExp / 1000))}</strong> | Új hiteltörlesztő: <strong style="color:#000000;">−${formatEft(Math.round(m.monthlyInstallment / 1000))}</strong></div>
+                    <div>Ingatlan biztosítás: <strong style="color:#000000;">−${formatEft(Math.round(m.monthlyExtra / 1000))}</strong>${m.dutyMonthly12 > 0 ? ` | 1. évi NAV illeték: <strong style="color:#000000;">−${formatEft(Math.round(m.dutyMonthly12 / 1000))}</strong>` : ''}</div>
+                    <div style="margin-top:3px;padding-top:3px;border-top:1px solid #cccccc;font-weight:700;color:#000000;">Havi szabad egyenleg: ${fmtSignedFt(Math.round(m.netRealCashflow / 1000), ' eFt/hó')}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lakáshitel blokk: Hitelfelvétel adatai (felületi sorrendben) -->
+            <div data-pdf-block="1" class="pdf-keep-together" style="margin-bottom:10px;box-sizing:border-box;break-inside:avoid;page-break-inside:avoid;">
+              <div style="font-size:11px;font-weight:700;color:#000000;margin-bottom:5px;">Hitelfelvétel adatai</div>
+              <div style="border:1px solid #999999;border-radius:6px;padding:7px 9px;background:#ffffff;font-size:10px;">
+                <div style="font-weight:700;color:#000000;border-bottom:1px solid #cccccc;padding-bottom:3px;margin-bottom:5px;">Hitel paraméterek</div>
+                <div style="line-height:1.55;color:#333333;">
+                  <div>Vásárlás időpontja: <strong style="color:#000000;">${(ls.purchaseYear && ls.purchaseMonth) ? `${ls.purchaseYear}.${String(ls.purchaseMonth).padStart(2, '0')}` : '—'}</strong> | Ingatlan vételára: <strong style="color:#000000;">${(Math.round(((Number(ls.propertyPrice) || 0) / 1000000) * 10) / 10).toFixed(1).replace('.', ',')} MFt</strong> | Megtakarítás: <strong style="color:#000000;">${(Math.round(((Number(ls.equityAmount) || 0) / 1000000) * 10) / 10).toFixed(1).replace('.', ',')} MFt</strong></div>
+                  <div>A megtakarítással hogy számoljunk?: <strong style="color:#000000;">${escapeHtml(equityModeText)}</strong></div>
+                  <div>Maximális hitelösszeg: <strong style="color:#000000;">${fmtFt(m.maxLoanOverall)}</strong> | Szükséges hitelösszeg: <strong style="color:#000000;">${fmtFt(m.loanAmount)}</strong></div>
+                  <div>THM (éves): <strong style="color:#000000;">${fmtPct1(ls.interestRate)}</strong> | Futamidő: <strong style="color:#000000;">${ls.termYears} év</strong> | Életkor / Max. banki életkor: <strong style="color:#000000;">${m.hasAge ? `${m.age} év` : '—'} / ${m.maxAge} év</strong></div>
+                  <div>Kamatperiódus: <strong style="color:#000000;">${escapeHtml(RATE_PERIOD_LABELS[ls.ratePeriod] || ls.ratePeriod)}</strong> | HBÉ diszkont: <strong style="color:#000000;">${m.hbeDiscount}%</strong></div>
                 </div>
               </div>
             </div>
@@ -1294,28 +1317,14 @@
                   </div>
                 </div>
               </div>
-              <div style="display:flex;width:100%;box-sizing:border-box;font-size:10px;margin-bottom:0;">
-                <div style="flex:1 1 0;min-width:0;box-sizing:border-box;margin-right:7px;border:1px solid #999999;border-radius:6px;padding:7px 9px;background:#ffffff;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cccccc;padding-bottom:3px;margin-bottom:5px;">
-                    <strong style="color:#000000;">Életkori korlát a futamidő végén</strong>
-                    <span style="border:1px solid #111111;border-radius:3px;padding:0.5px 5px;font-size:8.5px;font-weight:700;color:#000000;">${escapeHtml(m.ageBadgeText)}</span>
-                  </div>
-                  <div style="line-height:1.5;color:#333333;">
-                    <div>Vásárláskor: <strong style="color:#000000;">${m.hasAge ? `${m.age} év` : '—'}</strong> + <strong style="color:#000000;">${ls.termYears} év</strong> &rarr; Lejáratkor: <strong style="color:#000000;">${m.hasAge ? `${m.maturityAge} év` : '—'}</strong></div>
-                    <div style="margin-top:3px;font-size:9.5px;">${escapeHtml(m.ageDescText)}</div>
-                  </div>
+              <div style="border:1px solid #999999;border-radius:6px;padding:7px 9px;background:#ffffff;font-size:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cccccc;padding-bottom:3px;margin-bottom:5px;">
+                  <strong style="color:#000000;">Életkori korlát a futamidő végén</strong>
+                  <span style="border:1px solid #111111;border-radius:3px;padding:0.5px 5px;font-size:8.5px;font-weight:700;color:#000000;">${escapeHtml(m.ageBadgeText)}</span>
                 </div>
-                <div style="flex:1 1 0;min-width:0;box-sizing:border-box;margin-right:0;border:1px solid #999999;border-radius:6px;padding:7px 9px;background:#ffffff;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cccccc;padding-bottom:3px;margin-bottom:5px;">
-                    <strong style="color:#000000;">Valós háztartási Cash-Flow</strong>
-                    <span style="border:1px solid #000000;border-radius:3px;padding:0.5px 5px;font-size:9px;font-weight:700;color:#000000;">${fmtSignedFt(Math.round(m.netRealCashflow / 1000), ' eFt/hó')}</span>
-                  </div>
-                  <div style="line-height:1.5;color:#333333;">
-                    <div>Összes bevétel (hivatalos + készpénz): <strong style="color:#000000;">+${formatEft(Math.round(m.totalRealIncome / 1000))}</strong></div>
-                    <div>Meglévő kiadások: <strong style="color:#000000;">−${formatEft(Math.round(m.livingExp / 1000))}</strong> | Új hiteltörlesztő: <strong style="color:#000000;">−${formatEft(Math.round(m.monthlyInstallment / 1000))}</strong></div>
-                    <div>Ingatlan biztosítás: <strong style="color:#000000;">−${formatEft(Math.round(m.monthlyExtra / 1000))}</strong>${m.dutyMonthly12 > 0 ? ` | 1. évi NAV illeték: <strong style="color:#000000;">−${formatEft(Math.round(m.dutyMonthly12 / 1000))}</strong>` : ''}</div>
-                    <div style="margin-top:3px;padding-top:3px;border-top:1px solid #cccccc;font-weight:700;color:#000000;">Havi szabad egyenleg: ${fmtSignedFt(Math.round(m.netRealCashflow / 1000), ' eFt/hó')}</div>
-                  </div>
+                <div style="line-height:1.5;color:#333333;">
+                  <div>Vásárláskor: <strong style="color:#000000;">${m.hasAge ? `${m.age} év` : '—'}</strong> + <strong style="color:#000000;">${ls.termYears} év</strong> &rarr; Lejáratkor: <strong style="color:#000000;">${m.hasAge ? `${m.maturityAge} év` : '—'}</strong></div>
+                  <div style="margin-top:3px;font-size:9.5px;">${escapeHtml(m.ageDescText)}</div>
                 </div>
               </div>
             </div>
@@ -1920,7 +1929,7 @@
         // Bevételek tábla
         const incomeTableBody = [
           [
-            { text: 'Bevételek (eFt)', colSpan: 4, bold: true, fontSize: 9, color: '#000000', fillColor: '#f3f4f6' }, {}, {}, {},
+            { text: 'Bevételek (eFt)', colSpan: 5, bold: true, fontSize: 9, color: '#000000', fillColor: '#f3f4f6' }, {}, {}, {}, {},
             { text: `Összesen: ${formatEft(totals.totalIncome)}`, colSpan: 2, bold: true, fontSize: 8.5, color: '#000000', alignment: 'right', fillColor: '#f3f4f6' }, {}
           ],
           [
@@ -1929,12 +1938,13 @@
             { text: 'TERV', fontSize: 7, bold: true, color: '#333333', alignment: 'right' },
             { text: 'TÉNY', fontSize: 7, bold: true, color: '#333333', alignment: 'right' },
             { text: 'HAVI TERV', fontSize: 7, bold: true, color: '#333333', alignment: 'right' },
+            { text: 'BANKI ELFOGADÁS', fontSize: 7, bold: true, color: '#333333' },
             { text: 'MEGJEGYZÉS', fontSize: 7, bold: true, color: '#333333' }
           ]
         ];
         if (appState.incomes.length === 0) {
           incomeTableBody.push([
-            { text: 'Nincs rögzített bevételi tétel.', colSpan: 6, alignment: 'center', italics: true, color: '#555555', fontSize: 8 }, {}, {}, {}, {}, {}
+            { text: 'Nincs rögzített bevételi tétel.', colSpan: 7, alignment: 'center', italics: true, color: '#555555', fontSize: 8 }, {}, {}, {}, {}, {}, {}
           ]);
         } else {
           appState.incomes.forEach(inc => {
@@ -1945,12 +1955,15 @@
             const actualStr = (inc.actual !== null && inc.actual !== undefined) ? formatEft(inc.actual) : '—';
             const incVar = computeVarianceMeta(periodAmt, inc.actual, 'income', inc.frequency);
             const dec = !isAct ? 'lineThrough' : undefined;
+            const isBankAccepted = inc.bankAccepted !== false;
+            const bankStatusText = isBankAccepted ? 'Banki elfogadott' : 'Bank nem fogadja el';
             incomeTableBody.push([
               { text: inc.name || 'Névtelen bevétel', bold: true, color: tCol, decoration: dec },
               { text: freqLabel, color: isAct ? '#333333' : '#888888', decoration: dec, noWrap: true },
               { text: formatEft(periodAmt), bold: true, alignment: 'right', color: tCol, decoration: dec, noWrap: true },
               { text: actualStr, bold: isAct && incVar.tone !== 'empty', alignment: 'right', color: !isAct ? '#888888' : (incVar.tone === 'empty' ? '#666666' : '#000000'), decoration: dec, noWrap: true },
               { text: normalizeFrequency(inc.frequency) === 'monthly' ? '' : formatEft(inc.amount), bold: true, alignment: 'right', color: tCol, decoration: dec, noWrap: true },
+              { text: bankStatusText, fontSize: 7.2, bold: !isBankAccepted, color: isAct ? '#111111' : '#888888', decoration: dec, noWrap: true },
               { text: inc.note || '—', fontSize: 7.5, color: isAct ? '#333333' : '#888888', decoration: dec }
             ]);
           });
@@ -1962,7 +1975,7 @@
             headerRows: 2,
             dontBreakRows: true,
             keepWithHeaderRows: 1,
-            widths: [122, 54, 48, 48, 48, '*'],
+            widths: [110, 48, 44, 44, 44, 76, '*'],
             body: incomeTableBody
           },
           layout: dataTableLayout
@@ -2418,32 +2431,56 @@
             unbreakable: true,
             margin: [0, 0, 0, 8],
             stack: [
+              {
+                margin: [0, 0, 0, 4],
+                columns: [
+                  { text: 'Jövedelem, megélhetés és valós háztartási Cash-Flow', fontSize: 8.8, bold: true, color: '#000000', width: '*' },
+                  { text: `[${fmtSignedFt(Math.round(m.netRealCashflow / 1000), ' eFt/hó')}]`, fontSize: 7.6, bold: true, color: '#000000', width: 'auto', alignment: 'right' }
+                ]
+              },
+              buildEqualHeightCardRow([
+                {
+                  fontSize: 7.5,
+                  stack: [
+                    { text: 'Jövedelem, megélhetés', fontSize: 8, bold: true, color: '#000000', margin: [0, 0, 0, 4] },
+                    { text: [{ text: 'Banki elfogadott jövedelem: ', color: '#333333' }, { text: formatEft(Math.round(m.officialInc / 1000)), bold: true }], margin: [0, 0, 0, 2] },
+                    { text: [{ text: 'Bank által nem elfogadott: ', color: '#333333' }, { text: formatEft(Math.round(m.cashInc / 1000)), bold: true }], margin: [0, 0, 0, 2] },
+                    { text: [{ text: 'Meglévő havi kiadások: ', color: '#333333' }, { text: formatEft(Math.round(m.livingExp / 1000)), bold: true }], margin: [0, 0, 0, 2] },
+                    { text: [{ text: 'Banki belső JTM limit: ', color: '#333333' }, { text: `${m.bankJtmLimitPct}%`, bold: true }] }
+                  ]
+                },
+                {
+                  fontSize: 7.4,
+                  stack: [
+                    { text: 'Valós háztartási Cash-Flow', fontSize: 8, bold: true, color: '#000000', margin: [0, 0, 0, 4] },
+                    { text: [{ text: 'Összes bevétel (banki elfogadott + nem elfogadott): ', color: '#333333' }, { text: `+${formatEft(Math.round(m.totalRealIncome / 1000))}`, bold: true }], margin: [0, 0, 0, 1.5] },
+                    { text: [{ text: 'Meglévő kiadások: ', color: '#333333' }, { text: `−${formatEft(Math.round(m.livingExp / 1000))}`, bold: true }, { text: '  |  Új hiteltörlesztő: ', color: '#333333' }, { text: `−${formatEft(Math.round(m.monthlyInstallment / 1000))}`, bold: true }], margin: [0, 0, 0, 1.5] },
+                    { text: [{ text: 'Ingatlan biztosítás: ', color: '#333333' }, { text: `−${formatEft(Math.round(m.monthlyExtra / 1000))}`, bold: true }, ...(m.dutyMonthly12 > 0 ? [{ text: '  |  1. évi NAV illeték: ', color: '#333333' }, { text: `−${formatEft(Math.round(m.dutyMonthly12 / 1000))}`, bold: true }] : [])], margin: [0, 0, 0, 2] },
+                    { text: `Havi szabad egyenleg: ${fmtSignedFt(Math.round(m.netRealCashflow / 1000), ' eFt/hó')}`, fontSize: 7.6, bold: true, color: '#000000' }
+                  ]
+                }
+              ], ['46%', '*'], { minHeight: 74, margin: [0, 0, 0, 0] })
+            ]
+          });
+
+          content.push({
+            unbreakable: true,
+            margin: [0, 0, 0, 8],
+            stack: [
               { text: 'Hitelfelvétel adatai', fontSize: 8.8, bold: true, color: '#000000', margin: [0, 0, 0, 4] },
               buildEqualHeightCardRow([
                 {
                   fontSize: 7.6,
                   stack: [
                     { text: 'Hitel paraméterek', fontSize: 8, bold: true, color: '#000000', margin: [0, 0, 0, 4] },
-                    { text: [{ text: 'Vásárlás időpontja: ', color: '#333333' }, { text: purchaseDatePdf, bold: true }], margin: [0, 0, 0, 2] },
-                    { text: [{ text: 'Ingatlan vételára: ', color: '#333333' }, { text: `${propMft} MFt`, bold: true }, { text: '  |  Megtakarítás: ', color: '#333333' }, { text: `${eqMft} MFt`, bold: true }], margin: [0, 0, 0, 2] },
+                    { text: [{ text: 'Vásárlás időpontja: ', color: '#333333' }, { text: purchaseDatePdf, bold: true }, { text: '  |  Ingatlan vételára: ', color: '#333333' }, { text: `${propMft} MFt`, bold: true }, { text: '  |  Megtakarítás: ', color: '#333333' }, { text: `${eqMft} MFt`, bold: true }], margin: [0, 0, 0, 2] },
                     { text: [{ text: 'A megtakarítással hogy számoljunk?: ', color: '#333333' }, { text: equityModeText, bold: true }], margin: [0, 0, 0, 2] },
                     { text: [{ text: 'Maximális hitelösszeg: ', color: '#333333' }, { text: fmtFt(m.maxLoanOverall), bold: true }, { text: '  |  Szükséges hitelösszeg: ', color: '#333333' }, { text: fmtFt(m.loanAmount), bold: true }], margin: [0, 0, 0, 2] },
-                    { text: [{ text: 'THM (éves): ', color: '#333333' }, { text: fmtPct1(ls.interestRate), bold: true }, { text: '  |  Futamidő: ', color: '#333333' }, { text: `${ls.termYears} év`, bold: true }], margin: [0, 0, 0, 2] },
-                    { text: [{ text: 'Életkor / Max. banki életkor: ', color: '#333333' }, { text: `${m.hasAge ? `${m.age} év` : '—'} / ${m.maxAge} év`, bold: true }], margin: [0, 0, 0, 2] },
+                    { text: [{ text: 'THM (éves): ', color: '#333333' }, { text: fmtPct1(ls.interestRate), bold: true }, { text: '  |  Futamidő: ', color: '#333333' }, { text: `${ls.termYears} év`, bold: true }, { text: '  |  Életkor / Max. banki életkor: ', color: '#333333' }, { text: `${m.hasAge ? `${m.age} év` : '—'} / ${m.maxAge} év`, bold: true }], margin: [0, 0, 0, 2] },
                     { text: [{ text: 'Kamatperiódus: ', color: '#333333' }, { text: RATE_PERIOD_LABELS[ls.ratePeriod] || ls.ratePeriod, bold: true }, { text: '  |  HBÉ diszkont: ', color: '#333333' }, { text: `${m.hbeDiscount}%`, bold: true }] }
                   ]
-                },
-                {
-                  fontSize: 7.6,
-                  stack: [
-                    { text: 'Jövedelem, megélhetés', fontSize: 8, bold: true, color: '#000000', margin: [0, 0, 0, 4] },
-                    { text: [{ text: 'Hivatalos nettó bér: ', color: '#333333' }, { text: formatEft(Math.round(m.officialInc / 1000)), bold: true }], margin: [0, 0, 0, 2.5] },
-                    { text: [{ text: 'Készpénzes jövedelem: ', color: '#333333' }, { text: formatEft(Math.round(m.cashInc / 1000)), bold: true }], margin: [0, 0, 0, 2.5] },
-                    { text: [{ text: 'Meglévő havi kiadások: ', color: '#333333' }, { text: formatEft(Math.round(m.livingExp / 1000)), bold: true }], margin: [0, 0, 0, 2.5] },
-                    { text: [{ text: 'Banki belső JTM limit: ', color: '#333333' }, { text: `${m.bankJtmLimitPct}%`, bold: true }] }
-                  ]
                 }
-              ], ['58%', '*'], { minHeight: 82, margin: [0, 0, 0, 0] })
+              ], ['*'], { minHeight: 68, margin: [0, 0, 0, 0] })
             ]
           });
 
@@ -2538,14 +2575,8 @@
                 ruleBoxCell('Életkori korlát a futamidő végén', m.ageBadgeText, [
                   { text: [{ text: 'Vásárláskor: ', color: '#333333' }, { text: m.hasAge ? `${m.age} év` : '—', bold: true }, { text: ' + ', color: '#333333' }, { text: `${ls.termYears} év`, bold: true }, { text: ' → Lejáratkor: ', color: '#333333' }, { text: m.hasAge ? `${m.maturityAge} év` : '—', bold: true }], fontSize: 7.4, margin: [0, 0, 0, 2] },
                   { text: m.ageDescText || '', fontSize: 7.2, color: '#333333' }
-                ]),
-                ruleBoxCell('Valós háztartási Cash-Flow', fmtSignedFt(Math.round(m.netRealCashflow / 1000), ' eFt/hó'), [
-                  { text: [{ text: 'Összes bevétel (hivatalos + készpénz): ', color: '#333333' }, { text: `+${formatEft(Math.round(m.totalRealIncome / 1000))}`, bold: true }], fontSize: 7.3, margin: [0, 0, 0, 1] },
-                  { text: [{ text: 'Meglévő kiadások: ', color: '#333333' }, { text: `−${formatEft(Math.round(m.livingExp / 1000))}`, bold: true }, { text: '  |  Új hiteltörlesztő: ', color: '#333333' }, { text: `−${formatEft(Math.round(m.monthlyInstallment / 1000))}`, bold: true }], fontSize: 7.3, margin: [0, 0, 0, 1] },
-                  { text: [{ text: 'Ingatlan biztosítás: ', color: '#333333' }, { text: `−${formatEft(Math.round(m.monthlyExtra / 1000))}`, bold: true }, ...(m.dutyMonthly12 > 0 ? [{ text: '  |  1. évi NAV illeték: ', color: '#333333' }, { text: `−${formatEft(Math.round(m.dutyMonthly12 / 1000))}`, bold: true }] : [])], fontSize: 7.3, margin: [0, 0, 0, 2] },
-                  { text: `Havi szabad egyenleg: ${fmtSignedFt(Math.round(m.netRealCashflow / 1000), ' eFt/hó')}`, fontSize: 7.5, bold: true, color: '#000000' }
                 ])
-              ], ['*', '*'], { minHeight: 62, margin: [0, 0, 0, 0] })
+              ], ['*'], { minHeight: 46, margin: [0, 0, 0, 0] })
             ]
           });
         }

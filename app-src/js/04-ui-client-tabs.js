@@ -750,6 +750,9 @@
             if (typeof window.HitelModule.syncFromSavings === 'function') {
               window.HitelModule.syncFromSavings();
             }
+            if (typeof window.HitelModule.syncFromCashflow === 'function') {
+              window.HitelModule.syncFromCashflow();
+            }
           }
         }
       }

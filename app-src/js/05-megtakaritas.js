@@ -1506,7 +1506,10 @@
       if (window.HitelModule && typeof window.HitelModule.syncFromSavings === 'function') {
         const realSeries = latestSimData && Array.isArray(latestSimData.realisticTargetSeries) ? latestSimData.realisticTargetSeries : [];
         const finalRealTargetFt = realSeries.length > 0 ? realSeries[realSeries.length - 1] : 0;
-        window.HitelModule.syncFromSavings(finalRealTargetFt, {
+        const finalExpectedSavingsFt = Math.max(0, Number(latestSimData && latestSimData.finalBalance) || 0);
+        window.HitelModule.syncFromSavings({
+          realisticGoalFt: finalRealTargetFt,
+          expectedSavingsFt: finalExpectedSavingsFt,
           endYear: state.endYear,
           endMonth: state.endMonth
         });

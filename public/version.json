@@ -1,7 +1,19 @@
 {
-  "version": 147,
-  "label": "v147",
+  "version": 149,
+  "label": "v149",
   "changelog": [
+    {
+      "version": "v149",
+      "releasedAt": "2026-12-02T10:47:12+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Bevételeknél kattintható Banki elfogadott / nem elfogadott oszlop JTM magyarázattal; Lakáshitel KPI-k alatt összevont, kapcsolt Jövedelem, megélhetés és valós háztartási Cash-Flow blokk (adatverzió v10)"
+    },
+    {
+      "version": "v148",
+      "releasedAt": "2026-12-02T10:33:26+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Lakáshitel kalkulátor: a Megtakarítás mező a várható megtakarítás záróegyenleget hozza át, régi importnál hiteladatok nullázása"
+    },
     {
       "version": "v147",
       "releasedAt": "2026-12-02T09:25:55+01:00",

@@ -3,7 +3,7 @@
       const APP_VERSION_NUM = /* @build:APP_VERSION_NUM */ 0;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
-      const DATA_VERSION_NUM = 9;
+      const DATA_VERSION_NUM = 10;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
       const STORAGE_KEY = `penzugyi_tervezo_state_${APP_VERSION}`;
@@ -123,7 +123,7 @@
         if (sourceDataVersionNum < 5 && rawActual !== null && rawActual !== undefined && String(rawActual).trim() !== '' && freqMeta && freqMeta.divisor > 1) {
           rawActual = Math.round(Math.max(0, Number(rawActual) || 0) * freqMeta.divisor);
         }
-        return {
+        const item = {
           id: (raw && raw.id) || generateId(idPrefix),
           enabled: !raw || raw.enabled !== false,
           name: String((raw && raw.name) || ''),
@@ -133,6 +133,10 @@
           actual: sanitizeOptionalCashflowAmount(rawActual, MAX_ACTUAL_DIGITS, MAX_ACTUAL_AMOUNT).numeric,
           note: String((raw && raw.note) || '')
         };
+        if (idPrefix === 'inc') {
+          item.bankAccepted = !raw || raw.bankAccepted !== false;
+        }
+        return item;
       }
 
       const CASHFLOW_ROW_BASE_CLASS = 'px-2.5 sm:px-5 py-2.5 transition-colors flex flex-col lg:flex-row lg:flex-wrap xl:flex-nowrap lg:items-center gap-2 lg:gap-x-2.5 lg:gap-y-1.5';
@@ -266,7 +270,7 @@
       ];
 
       function createDefaultCashflowItem(prefix, name, monthlyEft = 0) {
-        return {
+        const item = {
           id: generateId(prefix),
           enabled: true,
           name,
@@ -276,6 +280,10 @@
           actual: null,
           note: ''
         };
+        if (prefix === 'inc') {
+          item.bankAccepted = true;
+        }
+        return item;
       }
 
       // Alapértelmezett kiindulási adatok (megegyezik az Adatok törlése utáni tiszta sablonnal)

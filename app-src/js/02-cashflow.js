@@ -1,16 +1,27 @@
       // Összesítések és KPI-k kiszámítása (kizárólag aktív tételekből, eFt-ban)
       function calculateTotals() {
         let totalIncome = 0;
+        let bankAcceptedIncome = 0;
+        let nonBankAcceptedIncome = 0;
         let activeIncomeCount = 0;
         const totalIncomeCount = appState.incomes.length;
 
         appState.incomes.forEach(item => {
           item.frequency = normalizeFrequency(item.frequency);
+          if (typeof item.bankAccepted !== 'boolean') {
+            item.bankAccepted = true;
+          }
           const pAmt = item.periodAmount !== undefined ? item.periodAmount : item.amount;
           item.amount = computeMonthlyPlanEft(pAmt, item.frequency);
           if (item.enabled) {
             activeIncomeCount++;
-            totalIncome += Math.max(0, Number(item.amount) || 0);
+            const monthlyVal = Math.max(0, Number(item.amount) || 0);
+            totalIncome += monthlyVal;
+            if (item.bankAccepted !== false) {
+              bankAcceptedIncome += monthlyVal;
+            } else {
+              nonBankAcceptedIncome += monthlyVal;
+            }
           }
         });
 
@@ -84,6 +95,8 @@
 
         return {
           totalIncome,
+          bankAcceptedIncome,
+          nonBankAcceptedIncome,
           activeIncomeCount,
           totalIncomeCount,
           inactiveIncomeCount,
@@ -169,6 +182,11 @@
         if (window.MegtakaritasModule && typeof window.MegtakaritasModule.syncFromCashflow === 'function') {
           window.MegtakaritasModule.syncFromCashflow(totals);
         }
+
+        // Lakáshitel kalkulátor kapcsolt jövedelem és megélhetési kiadás mezőinek élő szinkronizálása
+        if (window.HitelModule && typeof window.HitelModule.syncFromCashflow === 'function') {
+          window.HitelModule.syncFromCashflow(totals);
+        }
       }
 
       // Toggle Switch HTML sablon
@@ -215,7 +233,8 @@
           periodAmount: 0,
           amount: 0,
           actual: null,
-          note: ''
+          note: '',
+          bankAccepted: true
         });
         saveState();
         renderAll();
@@ -274,6 +293,16 @@
           const variance = computeVarianceMeta(periodVal, item.actual, 'income', item.frequency);
           const rowClass = getCashflowRowClass(item.enabled, 'income');
           const actualInputClass = getActualInputClass(item.enabled, variance.tone);
+          const isBankAccepted = item.bankAccepted !== false;
+          const bankBtnLabel = isBankAccepted ? 'Banki elfogadott' : 'Bank nem fogadja el';
+          const bankBtnTitle = isBankAccepted
+            ? 'Banki elfogadott jövedelem — beleszámít a JTM-be (Jövedelemarányos Törlesztőrészlet Mutató): a bank az igazolt nettó jövedelmek alapján számolja a maximálisan vállalható havi törlesztőrészletet (jellemzően 50% / 60% limit). Kattints az átváltáshoz.'
+            : 'Bank nem fogadja el — a JTM-be (Jövedelemarányos Törlesztőrészlet Mutató) 0 eFt-tal számít bele, így a hivatalos hitelbírálatnál nem növeli a felvehető hitelösszeget, de a valós háztartási cash-flow-ban teljes összeggel megjelenik. Kattints az átváltáshoz.';
+          const bankBtnClass = !item.enabled
+            ? 'w-full min-h-[34px] inline-flex items-center justify-center px-2 py-1 rounded-lg border text-xs font-semibold transition cursor-pointer whitespace-nowrap bg-slate-100 text-slate-400 border-slate-200 line-through'
+            : (isBankAccepted
+              ? 'w-full min-h-[34px] inline-flex items-center justify-center px-2 py-1 rounded-lg border text-xs font-semibold transition cursor-pointer whitespace-nowrap bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200/90'
+              : 'w-full min-h-[34px] inline-flex items-center justify-center px-2 py-1 rounded-lg border text-xs font-semibold transition cursor-pointer whitespace-nowrap bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-200/90');
 
           return `
             <div data-income-id="${item.id}"
@@ -290,7 +319,7 @@
                 </div>
 
                 <!-- 2. Név -->
-                <div class="flex-1 min-w-0 xl:flex-none xl:w-[19%] shrink-0">
+                <div class="flex-1 min-w-0 xl:flex-none xl:w-[17%] shrink-0">
                   <input type="text" data-field="name" value="${escapeHtml(item.name)}"
                     placeholder="Bevétel megnevezése..."
                     class="w-full bg-transparent hover:bg-white/75 focus:bg-white text-sm sm:text-base font-semibold text-slate-900 px-1.5 sm:px-2 py-1.5 rounded-lg border border-transparent hover:border-slate-200 focus:border-sky-500 focus:outline-none transition" />
@@ -347,6 +376,17 @@
                   <div data-monthly-plan="1" title="${isMonthlyFreq ? '' : 'A gyakoriságból automatikusan havira számolt terv'}"
                     class="${monthlyPlanClass}">${isMonthlyFreq ? '' : formatEft(item.amount)}</div>
                 </div>
+              </div>
+
+              <!-- 3e. Banki elfogadás (JTM) kattintható kijelző -->
+              <div class="w-full lg:w-[148px] shrink-0">
+                <span class="lg:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Banki elfogadás (JTM)</span>
+                <button type="button" data-action="toggle-income-bank" aria-pressed="${isBankAccepted ? 'true' : 'false'}"
+                  title="${escapeHtml(bankBtnTitle)}"
+                  aria-label="${escapeHtml(`${item.name || 'Bevételi tétel'}: ${bankBtnLabel} – kattints az átváltáshoz`)}"
+                  class="${bankBtnClass}">
+                  ${bankBtnLabel}
+                </button>
               </div>
 
               <!-- 4. Hosszabb szöveges megjegyzés (tablet nézetben a vezérlők alatt külön sorban, xl+ asztali nézetben az oszlopok mellett) -->
@@ -798,6 +838,10 @@
 
         if (action === 'toggle-income') {
           appState.incomes[idx].enabled = !appState.incomes[idx].enabled;
+          saveState();
+          renderAll();
+        } else if (action === 'toggle-income-bank') {
+          appState.incomes[idx].bankAccepted = (appState.incomes[idx].bankAccepted === false);
           saveState();
           renderAll();
         } else if (action === 'delete-income') {
@@ -1624,8 +1668,12 @@
               window.MegtakaritasModule.syncPeriodBoundsFromClient();
             }
           }
-          if (window.HitelModule && undoSnapshot.hitelData) {
-            window.HitelModule.loadState(undoSnapshot.hitelData);
+          if (window.HitelModule) {
+            if (undoSnapshot.hitelData) {
+              window.HitelModule.loadState(undoSnapshot.hitelData);
+            } else {
+              window.HitelModule.resetState();
+            }
           }
           if (window.GepjarmuModule && undoSnapshot.gepjarmuData) {
             window.GepjarmuModule.loadState(undoSnapshot.gepjarmuData);
