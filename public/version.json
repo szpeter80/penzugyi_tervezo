@@ -1,7 +1,13 @@
 {
-  "version": 145,
-  "label": "v145",
+  "version": 146,
+  "label": "v146",
   "changelog": [
+    {
+      "version": "v146",
+      "releasedAt": "2026-12-01T20:10:39+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Álló mobil teljes képernyős fekvő grafikon kirajzolás és méretezés javítása"
+    },
     {
       "version": "v145",
       "releasedAt": "2026-12-01T20:00:23+01:00",

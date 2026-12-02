@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v145)</title>
+  <title>Pénzügyi Tervező (v146)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -155,41 +155,94 @@
       left: 50% !important;
       right: auto !important;
       bottom: auto !important;
-      width: 100vh !important;
-      width: 100dvh !important;
-      height: 100vw !important;
+      width: 100vh;
+      width: 100dvh;
+      height: 100vw;
+      max-width: none !important;
+      max-height: none !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important;
       transform: translate(-50%, -50%) rotate(90deg);
       transform-origin: center center;
       z-index: 60 !important;
-      padding: 0.45rem 0.75rem !important;
+      padding: 0.3rem 0.55rem !important;
       overflow: hidden !important;
     }
-    #savingsChartCard.chart-fs-landscape > div:first-child {
-      padding-bottom: 0.3rem !important;
+    #savingsChartCard.chart-fs-landscape #chartHeaderBar {
+      padding-bottom: 0.2rem !important;
+      align-items: center !important;
+      flex-shrink: 0 !important;
     }
-    #savingsChartCard.chart-fs-landscape #chartSubtitle {
+    #savingsChartCard.chart-fs-landscape #chartMainTitle {
+      font-size: 0.78rem !important;
+      line-height: 1.15 !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+    #savingsChartCard.chart-fs-landscape #btnToggleChartFullscreen {
+      width: 1.75rem !important;
+      height: 1.75rem !important;
+    }
+    #savingsChartCard.chart-fs-landscape #chartSubtitle,
+    #savingsChartCard.chart-fs-landscape #chartLegendBar,
+    #savingsChartCard.chart-fs-landscape #chartFooterBar {
       display: none !important;
-    }
-    #savingsChartCard.chart-fs-landscape > div:nth-child(2) {
-      padding-top: 0.25rem !important;
-      padding-bottom: 0.25rem !important;
     }
     #savingsChartCard.chart-fs-landscape #chartHoverReadout {
       grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-      padding: 0.3rem 0.5rem !important;
-      margin-bottom: 0.35rem !important;
-      row-gap: 0.2rem !important;
-      column-gap: 0.5rem !important;
+      padding: 0.22rem 0.4rem !important;
+      margin-top: 0.2rem !important;
+      margin-bottom: 0.2rem !important;
+      row-gap: 0.12rem !important;
+      column-gap: 0.45rem !important;
+      flex-shrink: 0 !important;
+    }
+    #savingsChartCard.chart-fs-landscape #chartHoverReadout > div:first-child {
+      padding: 0.12rem 0.35rem !important;
+    }
+    #savingsChartCard.chart-fs-landscape #chartHoverReadout .text-\[10\.5px\] {
+      font-size: 9.5px !important;
+      line-height: 1.05 !important;
+    }
+    #savingsChartCard.chart-fs-landscape #chartHoverReadout .text-\[13px\] {
+      font-size: 11px !important;
+      line-height: 1.15 !important;
+      margin-top: 0.05rem !important;
+    }
+    #savingsChartCard.chart-fs-landscape #readoutBalance {
+      font-size: 11.5px !important;
+      line-height: 1.15 !important;
+      margin-top: 0.05rem !important;
     }
     #savingsChartCard.chart-fs-landscape #chartContainer {
-      min-height: 0 !important;
+      position: relative !important;
       flex: 1 1 0% !important;
+      min-height: 0 !important;
+      width: 100% !important;
+      overflow: hidden !important;
     }
     #savingsChartCard.chart-fs-landscape #savingsChart {
-      touch-action: none;
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      display: block !important;
+      touch-action: none !important;
     }
-    #savingsChartCard.chart-fs-landscape > div:last-child {
-      padding-top: 0.25rem !important;
+    #savingsChartCard.chart-fs-landscape #chartAxisBar {
+      padding-top: 0.2rem !important;
+      flex-shrink: 0 !important;
+    }
+    #savingsChartCard.chart-fs-landscape #chartAxisBar > div {
+      padding: 0.15rem !important;
+    }
+    #savingsChartCard.chart-fs-landscape #chartAxisBar .axis-mode-btn {
+      padding: 0.15rem 0.5rem !important;
+      font-size: 10px !important;
+      line-height: 1.2 !important;
     }
 
     /* Költségtervező drag & drop átrendezés */
@@ -494,7 +547,7 @@
 
           <!-- 3. Program és adat verzió (statikus szöveg) -->
           <div class="mt-1.5 pt-2 pb-1 px-3.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v145</strong></span>
+            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v146</strong></span>
             <span class="mx-1.5 text-slate-300">|</span>
             <span>Adat: <strong id="menuDataVersion" class="font-semibold text-slate-600">v9</strong></span>
           </div>
@@ -1098,7 +1151,7 @@
         <!-- Bal oldali Grafikon Kártya -->
         <div id="savingsChartCard" class="flex-1 min-w-0 bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-3.5 sm:p-4 flex flex-col justify-between min-h-[380px] lg:min-h-[600px]">
           <!-- Grafikon fejléc -->
-          <div class="pb-2.5 border-b border-slate-100 flex items-start justify-between gap-2.5">
+          <div id="chartHeaderBar" class="pb-2.5 border-b border-slate-100 flex items-start justify-between gap-2.5">
             <div class="min-w-0">
               <h2 id="chartMainTitle" class="text-sm sm:text-base font-bold text-slate-900">
                 Megtakarítási egyenleg és befizetett tőke alakulása (2026.11 – 2034.11)
@@ -1122,7 +1175,7 @@
           </div>
 
           <!-- Jelmagyarázat sáv (kattintható sorozat-kapcsolókkal) -->
-          <div class="flex flex-wrap items-center justify-between gap-2 py-2 text-xs">
+          <div id="chartLegendBar" class="flex flex-wrap items-center justify-between gap-2 py-2 text-xs">
             <div class="flex flex-wrap items-center gap-2 sm:gap-3">
               <button type="button" data-dataset-index="0"
                 class="legend-toggle inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50/80 border border-emerald-200 text-emerald-950 font-medium transition cursor-pointer">
@@ -1206,7 +1259,7 @@
           </div>
 
           <!-- Időtengely felbontás váltó (grafikon alatt) -->
-          <div class="pt-2 flex flex-wrap items-center justify-center gap-2 no-print">
+          <div id="chartAxisBar" class="pt-2 flex flex-wrap items-center justify-center gap-2 no-print">
             <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80">
               <button type="button" data-axis-mode="auto"
                 class="axis-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-900 shadow-2xs transition cursor-pointer">
@@ -1224,7 +1277,7 @@
           </div>
 
           <!-- Alsó megjegyzés a kamatjóváírásról -->
-          <div class="pt-2 mt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+          <div id="chartFooterBar" class="pt-2 mt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
             <span id="chartFooterNote">
               * A lépcsős emelkedések a kamatjóváírásokat jelzik. Eseti kifizetés esetén a rendszer a tőkéből vonja le az összeget, és a fennmaradó egyenlegre számolja tovább a kamatot.
             </span>
@@ -3011,7 +3064,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v145</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v146</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v9</strong></span>
     </div>
@@ -3178,7 +3231,7 @@
       <div id="featureFlagsList" class="px-5 py-4 overflow-y-auto divide-y divide-slate-100"></div>
 
       <div class="px-5 py-2.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v145</strong></span>
+        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v146</strong></span>
         <span class="mx-1.5 text-slate-300">|</span>
         <span>Adat: <strong id="serviceMenuDataVersion" class="font-semibold text-slate-600">v9</strong></span>
       </div>
@@ -3260,15 +3313,15 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v145), fájlnévben "vxxxx" formátum (v0145)
-      const APP_VERSION_NUM = 145;
+      // Felületen "vX" formátum (v146), fájlnévben "vxxxx" formátum (v0146)
+      const APP_VERSION_NUM = 146;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 9;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
 
-      const STORAGE_KEY = 'penzugyi_tervezo_state_v145';
-      const LEGACY_STORAGE_KEYS = ['penzugyi_tervezo_state_v144', 'penzugyi_tervezo_state_v143', 'penzugyi_tervezo_state_v142'];
+      const STORAGE_KEY = 'penzugyi_tervezo_state_v146';
+      const LEGACY_STORAGE_KEYS = ['penzugyi_tervezo_state_v145', 'penzugyi_tervezo_state_v144', 'penzugyi_tervezo_state_v143'];
       const TARGET_SAVINGS_EFT = 0; // Kezdeti havi rendszeres befektetés (0 eFt)
       const DEFAULT_SAVINGS_GOAL_NOTE = 'Havi rendszerességű befizetés a hosszú távú megtakarításba';
       const MAX_PERIOD_DIGITS = 5;
@@ -11105,20 +11158,46 @@
         card.classList.toggle('shadow-2xs', !isChartFullscreen);
         card.classList.toggle('min-h-[380px]', !isChartFullscreen);
         card.classList.toggle('lg:min-h-[600px]', !isChartFullscreen);
+        if (useLandscape) {
+          const vpW = Math.max(240, Math.round(document.documentElement.clientWidth || window.innerWidth));
+          const vpH = Math.max(320, Math.round(document.documentElement.clientHeight || window.innerHeight));
+          card.style.width = `${vpH}px`;
+          card.style.height = `${vpW}px`;
+        } else {
+          card.style.width = '';
+          card.style.height = '';
+        }
+      }
+
+      if (savingsChart) {
+        savingsChart.options.responsive = !useLandscape;
+        if (savingsChart.options.layout && savingsChart.options.layout.padding) {
+          savingsChart.options.layout.padding.top = useLandscape ? 18 : 26;
+        }
       }
 
       const triggerChartResize = () => {
         if (!savingsChart) return;
         const container = document.getElementById('chartContainer');
-        if (isChartLandscapeRotated && container && container.clientWidth > 0 && container.clientHeight > 0) {
-          savingsChart.resize(container.clientWidth, container.clientHeight);
+        if (isChartLandscapeRotated && container) {
+          const w = Math.floor(container.clientWidth);
+          const h = Math.floor(container.clientHeight);
+          if (w > 20 && h > 20) {
+            savingsChart.resize(w, h);
+            savingsChart.canvas.style.width = `${w}px`;
+            savingsChart.canvas.style.height = `${h}px`;
+            savingsChart.update('none');
+          }
         } else {
+          savingsChart.canvas.style.width = '';
+          savingsChart.canvas.style.height = '';
           savingsChart.resize();
+          savingsChart.update('none');
         }
-        savingsChart.update('none');
       };
       requestAnimationFrame(triggerChartResize);
-      setTimeout(triggerChartResize, 80);
+      setTimeout(triggerChartResize, 60);
+      setTimeout(triggerChartResize, 180);
     }
 
     function setChartFullscreen(expanded) {
@@ -11516,6 +11595,10 @@
         }
       },
       resizeChart: function() {
+        if (isChartFullscreen) {
+          applyChartFullscreenLayout();
+          return;
+        }
         if (savingsChart) {
           savingsChart.resize();
           savingsChart.update('none');
@@ -16176,6 +16259,12 @@
       }
 
       const EMBEDDED_CHANGELOG = [
+        {
+          version: 'v146',
+          releasedAt: '2026-12-01T20:10:39+01:00',
+          timezone: 'Europe/Budapest',
+          summary: 'Álló mobil teljes képernyős fekvő grafikon kirajzolás és méretezés javítása'
+        },
         {
           version: 'v145',
           releasedAt: '2026-12-01T20:00:23+01:00',
