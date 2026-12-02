@@ -1,7 +1,19 @@
 {
-  "version": 156,
-  "label": "v156",
+  "version": 158,
+  "label": "v158",
   "changelog": [
+    {
+      "version": "v158",
+      "releasedAt": "2026-12-02T16:41:00+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Teljes képernyős módban felső alkalmazás-fejléc (Pénzügyi Tervező) a kamera-sziget elkerülésére"
+    },
+    {
+      "version": "v157",
+      "releasedAt": "2026-12-02T13:51:00+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Smaragdzöld, dollárjeles vektoros SVG favicon hozzáadása"
+    },
     {
       "version": "v156",
       "releasedAt": "2026-12-02T13:31:30+01:00",

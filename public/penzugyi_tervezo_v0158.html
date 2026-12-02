@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v156)</title>
+  <title>Pénzügyi Tervező (v158)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%2310b981%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23047857%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%2714%27%20fill%3D%27url(%23bg)%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2724%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%270.18%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M32%2010.5V53.5%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%274.8%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M42.5%2022C41.5%2015%2021%2015%2021%2023.5C21%2031.5%2043%2032.5%2043%2040.5C43%2049%2022.5%2049%2021.5%2042%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -104,6 +105,19 @@
     }
     :-webkit-full-screen #appHeader {
       display: none !important;
+    }
+    /* Kizárólag teljes képernyőn megjelenő felső alkalmazás-fejléc (kamera-sziget elkerülésére) */
+    #fullscreenAppBar {
+      display: none;
+      padding-top: calc(env(safe-area-inset-top, 0px) + 0.55rem);
+      padding-bottom: 0.45rem;
+      min-height: 42px;
+      align-items: center;
+    }
+    body.is-fullscreen #fullscreenAppBar,
+    :fullscreen #fullscreenAppBar,
+    :-webkit-full-screen #fullscreenAppBar {
+      display: flex !important;
     }
 
     /* Ügyfélnév blokk: álló/keskeny mobil nézetben a felső fejlécben marad, fekvő és nagyobb nézetekben a modulok sorába kerül át (a felső fejléc ilyenkor rejtve van) */
@@ -451,8 +465,14 @@
 </head>
 <body class="bg-slate-100/80 text-slate-800 antialiased selection:bg-sky-100 selection:text-sky-900 min-h-screen flex flex-col">
 
-  <!-- EGYSÉGES TAPADÓ FELSŐ SÁV (ügyfélnév + modulválasztó egyetlen folytonos sötét konténerben, sávok közötti rés nélkül) -->
+  <!-- EGYSÉGES TAPADÓ FELSŐ SÁV (fullscreen fejléc / ügyfélnév + modulválasztó egyetlen folytonos sötét konténerben, sávok közötti rés nélkül) -->
   <div id="topStickyChrome" class="sticky top-0 z-30 bg-slate-900 bg-gradient-to-r from-[#0f172a] via-slate-900 to-[#1e293b] shadow-md">
+  <!-- TELJES KÉPERNYŐS FELSŐ FEJLÉC (kizárólag fullscreen módban látható: az alkalmazás nevével, a kamera-sziget alá tolva a modulválasztó sávot) -->
+  <div id="fullscreenAppBar" class="hidden no-print text-white border-b border-slate-800/90 select-none">
+    <div class="w-full max-w-[1640px] mx-auto px-3 sm:px-6 flex items-center">
+      <span class="text-[13px] sm:text-sm font-bold tracking-tight text-slate-100 leading-none truncate">Pénzügyi Tervező</span>
+    </div>
+  </div>
   <!-- FELSŐ ÜGYFÉLNÉV SÁV (kizárólag álló mobil nézetben látható; fekvő és nagyobb nézetekben a modulok sorába kerül át) -->
   <header id="appHeader" class="text-white border-b border-slate-800">
     <div class="max-w-[1640px] mx-auto px-3 sm:px-6 py-2 flex items-center">
@@ -547,7 +567,7 @@
 
           <!-- 3. Program és adat verzió (statikus szöveg) -->
           <div class="mt-1.5 pt-2 pb-1 px-3.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v156</strong></span>
+            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v158</strong></span>
             <span class="mx-1.5 text-slate-300">|</span>
             <span>Adat: <strong id="menuDataVersion" class="font-semibold text-slate-600">v10</strong></span>
           </div>
@@ -3102,7 +3122,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v156</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v158</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v10</strong></span>
     </div>
@@ -3269,7 +3289,7 @@
       <div id="featureFlagsList" class="px-5 py-4 overflow-y-auto divide-y divide-slate-100"></div>
 
       <div class="px-5 py-2.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v156</strong></span>
+        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v158</strong></span>
         <span class="mx-1.5 text-slate-300">|</span>
         <span>Adat: <strong id="serviceMenuDataVersion" class="font-semibold text-slate-600">v10</strong></span>
       </div>
@@ -3351,8 +3371,8 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v156), fájlnévben "vxxxx" formátum (v0156)
-      const APP_VERSION_NUM = 156;
+      // Felületen "vX" formátum (v158), fájlnévben "vxxxx" formátum (v0158)
+      const APP_VERSION_NUM = 158;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 10;
@@ -8732,6 +8752,10 @@
         const appHeaderEl = document.getElementById('appHeader');
         if (appHeaderEl) {
           appHeaderEl.classList.toggle('hidden', isFs);
+        }
+        const fsAppBarEl = document.getElementById('fullscreenAppBar');
+        if (fsAppBarEl) {
+          fsAppBarEl.classList.toggle('hidden', !isFs);
         }
         document.getElementById('iconFsExpand').classList.toggle('hidden', isFs);
         document.getElementById('iconFsCompress').classList.toggle('hidden', !isFs);
@@ -16561,6 +16585,18 @@
       }
 
       const EMBEDDED_CHANGELOG = [
+        {
+          version: "v158",
+          releasedAt: "2026-12-02T16:41:00+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Teljes képernyős módban felső alkalmazás-fejléc (Pénzügyi Tervező) a kamera-sziget elkerülésére"
+        },
+        {
+          version: "v157",
+          releasedAt: "2026-12-02T13:51:00+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Smaragdzöld, dollárjeles vektoros SVG favicon hozzáadása"
+        },
         {
           version: "v156",
           releasedAt: "2026-12-02T13:31:30+01:00",

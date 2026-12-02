@@ -16,6 +16,10 @@
         if (appHeaderEl) {
           appHeaderEl.classList.toggle('hidden', isFs);
         }
+        const fsAppBarEl = document.getElementById('fullscreenAppBar');
+        if (fsAppBarEl) {
+          fsAppBarEl.classList.toggle('hidden', !isFs);
+        }
         document.getElementById('iconFsExpand').classList.toggle('hidden', isFs);
         document.getElementById('iconFsCompress').classList.toggle('hidden', !isFs);
         const label = isFs ? 'Kilépés a teljes képernyőből' : 'Teljes képernyő';

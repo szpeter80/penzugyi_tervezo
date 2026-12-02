@@ -69,6 +69,19 @@
     :-webkit-full-screen #appHeader {
       display: none !important;
     }
+    /* Kizárólag teljes képernyőn megjelenő felső alkalmazás-fejléc (kamera-sziget elkerülésére) */
+    #fullscreenAppBar {
+      display: none;
+      padding-top: calc(env(safe-area-inset-top, 0px) + 0.55rem);
+      padding-bottom: 0.45rem;
+      min-height: 42px;
+      align-items: center;
+    }
+    body.is-fullscreen #fullscreenAppBar,
+    :fullscreen #fullscreenAppBar,
+    :-webkit-full-screen #fullscreenAppBar {
+      display: flex !important;
+    }
 
     /* Ügyfélnév blokk: álló/keskeny mobil nézetben a felső fejlécben marad, fekvő és nagyobb nézetekben a modulok sorába kerül át (a felső fejléc ilyenkor rejtve van) */
     #appHeader {

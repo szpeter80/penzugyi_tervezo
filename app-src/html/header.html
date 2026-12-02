@@ -1,5 +1,11 @@
-  <!-- EGYSÉGES TAPADÓ FELSŐ SÁV (ügyfélnév + modulválasztó egyetlen folytonos sötét konténerben, sávok közötti rés nélkül) -->
+  <!-- EGYSÉGES TAPADÓ FELSŐ SÁV (fullscreen fejléc / ügyfélnév + modulválasztó egyetlen folytonos sötét konténerben, sávok közötti rés nélkül) -->
   <div id="topStickyChrome" class="sticky top-0 z-30 bg-slate-900 bg-gradient-to-r from-[#0f172a] via-slate-900 to-[#1e293b] shadow-md">
+  <!-- TELJES KÉPERNYŐS FELSŐ FEJLÉC (kizárólag fullscreen módban látható: az alkalmazás nevével, a kamera-sziget alá tolva a modulválasztó sávot) -->
+  <div id="fullscreenAppBar" class="hidden no-print text-white border-b border-slate-800/90 select-none">
+    <div class="w-full max-w-[1640px] mx-auto px-3 sm:px-6 flex items-center">
+      <span class="text-[13px] sm:text-sm font-bold tracking-tight text-slate-100 leading-none truncate">Pénzügyi Tervező</span>
+    </div>
+  </div>
   <!-- FELSŐ ÜGYFÉLNÉV SÁV (kizárólag álló mobil nézetben látható; fekvő és nagyobb nézetekben a modulok sorába kerül át) -->
   <header id="appHeader" class="text-white border-b border-slate-800">
     <div class="max-w-[1640px] mx-auto px-3 sm:px-6 py-2 flex items-center">
