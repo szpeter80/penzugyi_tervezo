@@ -853,6 +853,11 @@
           setText('carFixedTotalMonthly', fmtFt(Math.round(m.monthlyFixedFt / 1000), ' eFt/hó'));
           setText('carUsageTotalMonthly', fmtFt(Math.round(m.monthlyUsageFt / 1000), ' eFt/hó'));
           setText('carServiceTotalMonthly', fmtFt(Math.round(m.monthlyServiceFt / 1000), ' eFt/hó'));
+
+          // Élő szinkron a Bevétel és kiadás tervező linkelt közlekedési soraihoz
+          if (typeof window.syncCashflowFromGepjarmu === 'function') {
+            window.syncCashflowFromGepjarmu({ fromGepjarmu: true });
+          }
         }
 
         function bindNumeric(id, stateKey, onChangeExtra) {
@@ -1898,6 +1903,16 @@
             state = JSON.parse(JSON.stringify(INITIAL_STATE));
             syncInputsFromState();
             recalculateAndRender();
+          },
+          getCashflowSummary: function () {
+            const m = computeMetrics(state);
+            const cap = typeof MAX_PERIOD_AMOUNT === 'number' ? MAX_PERIOD_AMOUNT : 99999;
+            return {
+              fuelMonthlyEft: Math.min(cap, Math.max(0, Math.round((Number(m.monthlyUsageFt) || 0) / 1000))),
+              fixedAnnualEft: Math.min(cap, Math.max(0, Math.round((Number(m.annualFixedFt) || 0) / 1000))),
+              serviceAnnualEft: Math.min(cap, Math.max(0, Math.round((Number(m.annualServiceFt) || 0) / 1000))),
+              loanMonthlyEft: Math.min(cap, Math.max(0, Math.round((Number(m.monthlyLoanFt) || 0) / 1000)))
+            };
           },
           getReportData: function () {
             const st = JSON.parse(JSON.stringify(state));

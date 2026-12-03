@@ -1,7 +1,13 @@
 {
-  "version": 166,
-  "label": "v166",
+  "version": 167,
+  "label": "v167",
   "changelog": [
+    {
+      "version": "v167",
+      "releasedAt": "2026-12-04T00:05:02+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Bevétel és kiadás tervező: fix Lakhatás/Közlekedés blokkok és 4 linkelt gépjármű tétel"
+    },
     {
       "version": "v166",
       "releasedAt": "2026-12-03T23:37:47+01:00",

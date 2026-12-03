@@ -600,5 +600,107 @@ export function runSmokeTests(assembledHtml) {
   assert.equal(s3.document.getElementById('dataFullName').value, '', 'Legacy v10 state must not hydrate');
   results.push('v11-gate');
 
+  // ── Test 7: Fixed Lakhatás/Közlekedés groups + 4 linked car items ───────
+  const carLinkStorage = new Map();
+  const s4 = bootAppInSandbox(assembledHtml, carLinkStorage);
+  const s4BootState = JSON.parse(carLinkStorage.get('penzugyi_tervezo_state_v11'));
+  assert.equal(s4BootState.expenseGroups[0].systemKey, 'housing', 'First group must be fixed housing');
+  assert.equal(s4BootState.expenseGroups[1].systemKey, 'transport', 'Second group must be fixed transport');
+  const transportItems = s4BootState.expenseGroups[1].items;
+  assert.deepEqual(
+    transportItems.slice(0, 4).map((it) => [it.carLinkKey, it.frequency, it.linked]),
+    [
+      ['fuel', 'monthly', true],
+      ['fixed', 'annual', true],
+      ['service', 'annual', true],
+      ['loan', 'monthly', true],
+    ],
+    'Transport must lead with 4 linked vehicle items with canonical frequencies'
+  );
+  assert.ok(!transportItems.some((it) => it.name === 'Tankolás' || it.name === 'Autókozmetika'), 'Legacy Tankolás/Autókozmetika defaults should be removed');
+
+  // Verify fixed group headers omit drag/toggle/delete while group 3+ keeps them
+  const renderedGroupsHtml = s4.document.getElementById('expenseGroupsContainer').innerHTML;
+  const housingBlock = renderedGroupsHtml.split('data-system-key="transport"')[0];
+  assert.ok(!housingBlock.includes('data-action="toggle-group"'), 'Fixed housing header must not render toggle-group');
+  assert.ok(!housingBlock.includes('data-action="delete-group"'), 'Fixed housing header must not render delete-group');
+  assert.ok(!housingBlock.includes('data-drag-handle="group"'), 'Fixed housing header must not render group drag handle');
+  const afterTransport = renderedGroupsHtml.split('data-system-key="transport"')[1] || '';
+  const thirdGroupStart = afterTransport.indexOf('Családi kiadások');
+  assert.ok(thirdGroupStart > 0, 'Third group should exist after transport');
+  const transportOnlyHtml = afterTransport.slice(0, thirdGroupStart);
+  assert.ok(!transportOnlyHtml.includes('data-action="toggle-group"'), 'Fixed transport header must not render toggle-group');
+  assert.ok(!transportOnlyHtml.includes('data-action="delete-group"'), 'Fixed transport header must not render delete-group');
+  assert.ok(afterTransport.slice(thirdGroupStart - 1200).includes('data-action="delete-group"'), 'Non-fixed group 3+ must keep delete-group');
+
+  // Feed Gepjarmu values -> verify live sync into the 4 linked transport rows
+  s4.window.GepjarmuModule.loadState({
+    mode: 'purchase',
+    financingType: 'loan',
+    purchasePriceEft: 8000,
+    downPaymentEft: 2000,
+    loanRatePct: 8,
+    loanTermMonths: 60,
+    annualKm: 15000,
+    consumption: 7.5,
+    fuelPrice: 600,
+    taxAuto: false,
+    taxAnnualFt: 36000,
+    kgfbAnnualFt: 120000,
+    serviceAnnualFt: 150000,
+    servicePeriodMode: 'years',
+    servicePeriodYears: 1,
+  });
+  const carSum = s4.window.GepjarmuModule.getCashflowSummary();
+  assert.ok(carSum.fuelMonthlyEft > 50, 'Fuel monthly eFt should be positive');
+  assert.ok(carSum.fixedAnnualEft >= 156, 'Fixed annual eFt should reflect tax + kgfb');
+  assert.ok(carSum.serviceAnnualEft >= 150, 'Service annual eFt should reflect service');
+  assert.ok(carSum.loanMonthlyEft > 100, 'Loan monthly eFt should reflect monthly installment');
+
+  s4.dispatchWindowEvent('pagehide');
+  const s4SyncedState = JSON.parse(carLinkStorage.get('penzugyi_tervezo_state_v11'));
+  const syncedTransport = s4SyncedState.expenseGroups[1].items;
+  assert.equal(syncedTransport[0].periodAmount, carSum.fuelMonthlyEft, 'Fuel row must live-sync monthly eFt');
+  assert.equal(syncedTransport[1].periodAmount, carSum.fixedAnnualEft, 'Fixed row must live-sync annual eFt');
+  assert.equal(syncedTransport[2].periodAmount, carSum.serviceAnnualEft, 'Service row must live-sync annual eFt');
+  assert.equal(syncedTransport[3].periodAmount, carSum.loanMonthlyEft, 'Loan row must live-sync monthly eFt');
+
+  // Guard: attempting to delete fixed group or car-linked item must be ignored
+  const groupsEl = s4.document.getElementById('expenseGroupsContainer');
+  const transportGroupId = s4SyncedState.expenseGroups[1].id;
+  const fuelItemId = syncedTransport[0].id;
+  const mockGroupCard = createMockElement('div', '', { 'data-group-id': transportGroupId });
+  const mockDelGroupBtn = createMockElement('button', '', { 'data-action': 'delete-group' });
+  mockDelGroupBtn.closest = (sel) => (sel === '[data-action]' ? mockDelGroupBtn : sel === '[data-group-id]' ? mockGroupCard : null);
+  groupsEl.dispatchEvent({ type: 'click', target: mockDelGroupBtn });
+
+  const mockFuelRow = createMockElement('div', '', { 'data-expense-id': fuelItemId, 'data-group-id': transportGroupId });
+  const mockDelFuelBtn = createMockElement('button', '', { 'data-action': 'delete-expense' });
+  mockDelFuelBtn.closest = (sel) => (sel === '[data-action]' ? mockDelFuelBtn : sel === '[data-expense-id]' ? mockFuelRow : sel === '[data-group-id]' ? mockGroupCard : null);
+  groupsEl.dispatchEvent({ type: 'click', target: mockDelFuelBtn });
+
+  // Unlink fuel row -> edit manually -> change car fuel price -> verify manual value persists across F5
+  const mockToggleLinkBtn = createMockElement('button', '', { 'data-action': 'toggle-car-link' });
+  mockToggleLinkBtn.closest = (sel) => (sel === '[data-action]' ? mockToggleLinkBtn : sel === '[data-expense-id]' ? mockFuelRow : sel === '[data-group-id]' ? mockGroupCard : null);
+  groupsEl.dispatchEvent({ type: 'click', target: mockToggleLinkBtn });
+
+  const mockFuelPeriodInput = createMockElement('input', '', { 'data-field': 'periodAmount', value: '99' });
+  mockFuelPeriodInput.closest = (sel) => (sel === '[data-field]' ? mockFuelPeriodInput : sel === '[data-expense-id]' ? mockFuelRow : sel === '[data-group-id]' ? mockGroupCard : null);
+  groupsEl.dispatchEvent({ type: 'input', target: mockFuelPeriodInput });
+
+  const fuelPriceEl = s4.document.getElementById('carFuelPrice');
+  fuelPriceEl.value = '800';
+  fuelPriceEl.dispatchEvent({ type: 'input', target: fuelPriceEl });
+  s4.dispatchWindowEvent('pagehide');
+
+  const s5 = bootAppInSandbox(assembledHtml, carLinkStorage);
+  const s5State = JSON.parse(carLinkStorage.get('penzugyi_tervezo_state_v11'));
+  assert.equal(s5State.expenseGroups[1].systemKey, 'transport', 'Fixed transport group must survive delete attempt');
+  assert.equal(s5State.expenseGroups[1].items[0].carLinkKey, 'fuel', 'Linked fuel row must survive delete attempt');
+  assert.equal(s5State.expenseGroups[1].items[0].linked, false, 'Unlinked state must survive F5');
+  assert.equal(s5State.expenseGroups[1].items[0].periodAmount, 99, 'Manual unlinked value must not be overwritten by Gepjarmu changes and must survive F5');
+  assert.equal(s5State.expenseGroups[1].items[1].linked, true, 'Other car rows remain linked');
+  results.push('cashflow-fixed-and-car-link');
+
   return results;
 }

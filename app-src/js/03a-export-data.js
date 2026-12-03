@@ -123,13 +123,14 @@
               : DEFAULT_SAVINGS_GOAL_NOTE,
             activeTabId: VALID_TAB_IDS.has(parsed.activeTabId) ? parsed.activeTabId : activeTabId,
             incomes: candidate.incomes.map(inc => normalizeCashflowItem(inc, 'inc')),
-            expenseGroups: candidate.expenseGroups.map(grp => ({
+            expenseGroups: ensureFixedExpenseStructure(candidate.expenseGroups.map(grp => ({
               id: grp.id || generateId('grp'),
+              systemKey: grp.systemKey,
               name: String(grp.name || 'Kiadási csoport'),
               enabled: grp.enabled !== false,
               collapsed: Boolean(grp.collapsed),
               items: Array.isArray(grp.items) ? grp.items.map(item => normalizeCashflowItem(item, 'exp')) : []
-            }))
+            })))
           };
           activeTabId = appState.activeTabId;
 
@@ -168,6 +169,10 @@
             } else {
               window.GepjarmuModule.resetState();
             }
+          }
+
+          if (typeof window.syncCashflowFromGepjarmu === 'function') {
+            window.syncCashflowFromGepjarmu({ skipRender: true, skipSave: true });
           }
 
           renderAll();

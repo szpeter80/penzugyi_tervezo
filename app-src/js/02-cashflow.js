@@ -501,6 +501,100 @@
         `;
       }
 
+      function getFixedGroupCount() {
+        let count = 0;
+        for (let i = 0; i < appState.expenseGroups.length; i++) {
+          if (isFixedExpenseGroup(appState.expenseGroups[i])) count++;
+          else break;
+        }
+        return count;
+      }
+
+      function getLeadingCarLinkedCount(group) {
+        if (!group || !Array.isArray(group.items)) return 0;
+        let count = 0;
+        for (let i = 0; i < group.items.length; i++) {
+          if (isCarLinkedExpenseItem(group.items[i])) count++;
+          else break;
+        }
+        return count;
+      }
+
+      function renderCarLinkButtonHtml(item, padClass = 'p-1.5') {
+        const isLinked = item && item.linked !== false;
+        const btnCls = isLinked
+          ? `${padClass} inline-flex items-center justify-center rounded-lg text-slate-700 bg-slate-200/80 hover:bg-slate-200 border border-slate-300/90 transition cursor-pointer`
+          : `${padClass} inline-flex items-center justify-center rounded-lg text-slate-400 bg-white hover:text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer`;
+        const title = isLinked
+          ? 'Összekapcsolva a Gépjármű költségtervezővel – kattints a leválasztáshoz (kézi szerkesztéshez)'
+          : 'Kézi szerkesztés – kattints a Gépjármű költségtervezővel való visszakapcsoláshoz';
+        const ariaLabel = `${item.name || 'Gépjármű tétel'} kapcsolatának váltása a Gépjármű költségtervezővel`;
+        const svgPath = isLinked
+          ? '<path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />'
+          : '<path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" /><path stroke-linecap="round" stroke-linejoin="round" d="M4 4l16 16" />';
+        return `
+          <button type="button" data-action="toggle-car-link" aria-pressed="${isLinked ? 'true' : 'false'}"
+            title="${escapeHtml(title)}" aria-label="${escapeHtml(ariaLabel)}"
+            class="${btnCls}">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+              ${svgPath}
+            </svg>
+          </button>
+        `;
+      }
+
+      // Élő szinkron: Gépjármű költségtervező sarokszámai -> Közlekedés 4 linkelt kiadási sora
+      function syncCashflowFromGepjarmu(options = {}) {
+        if (!window.GepjarmuModule || typeof window.GepjarmuModule.getCashflowSummary !== 'function') {
+          return false;
+        }
+        const summary = window.GepjarmuModule.getCashflowSummary();
+        if (!summary || !appState || !Array.isArray(appState.expenseGroups)) return false;
+
+        const transportGroup = appState.expenseGroups.find(g => g && g.systemKey === 'transport');
+        if (!transportGroup || !Array.isArray(transportGroup.items)) return false;
+
+        let changed = false;
+        transportGroup.items.forEach((item) => {
+          if (!isCarLinkedExpenseItem(item) || item.linked === false) return;
+          const spec = CAR_LINK_SPEC_MAP[item.carLinkKey];
+          if (!spec) return;
+          const nextPeriod = Math.min(MAX_PERIOD_AMOUNT, Math.max(0, Math.round(Number(summary[spec.summaryField]) || 0)));
+          const nextFreq = spec.frequency;
+          const nextAmount = computeMonthlyPlanEft(nextPeriod, nextFreq);
+          if (item.periodAmount !== nextPeriod || item.frequency !== nextFreq || item.amount !== nextAmount) {
+            item.periodAmount = nextPeriod;
+            item.frequency = nextFreq;
+            item.amount = nextAmount;
+            changed = true;
+          }
+
+          if (!options.skipRender) {
+            const rowEl = document.querySelector(`[data-expense-id="${item.id}"]`);
+            if (rowEl) {
+              const periodInput = rowEl.querySelector('input[data-field="periodAmount"]');
+              if (periodInput && periodInput.value !== String(nextPeriod)) {
+                periodInput.value = String(nextPeriod);
+              }
+              const freqSelect = rowEl.querySelector('select[data-field="frequency"]');
+              if (freqSelect && freqSelect.value !== nextFreq) {
+                freqSelect.value = nextFreq;
+              }
+              updateRowActualFeedback(rowEl, item.periodAmount, item.amount, item.actual, 'expense', true && item.enabled, item.frequency);
+            }
+          }
+        });
+
+        if (changed && !options.skipRender) {
+          updateSummaryUI();
+        }
+        if (changed && !options.skipSave && !isHydratingState) {
+          saveState();
+        }
+        return changed;
+      }
+      window.syncCashflowFromGepjarmu = syncCashflowFromGepjarmu;
+
       // 2. Blokk renderelése: Kiadások (eFt) csoportosítva
       function renderExpenseGroups() {
         const container = document.getElementById('expenseGroupsContainer');
@@ -533,7 +627,8 @@
         }
 
         container.innerHTML = fixedSavingsCardHtml + appState.expenseGroups.map((group) => {
-          const isGroupEnabled = group.enabled;
+          const isFixedGroup = isFixedExpenseGroup(group);
+          const isGroupEnabled = isFixedGroup ? true : group.enabled;
           const isCollapsed = Boolean(group.collapsed);
 
           const groupCardClass = isGroupEnabled
@@ -543,7 +638,13 @@
           const itemsHtml = group.items.length === 0
             ? `<div class="px-5 py-4 text-sm text-slate-400 italic">Ebben a csoportban még nincs tétel. Kattints a <strong class="text-slate-600">+ Új kiadási tétel</strong> gombra.</div>`
             : group.items.map(item => {
-                item.frequency = normalizeFrequency(item.frequency);
+                const isCarRow = isCarLinkedExpenseItem(item);
+                const isCarLinked = isCarRow && item.linked !== false;
+                if (isCarLinked) {
+                  item.frequency = CAR_LINK_SPEC_MAP[item.carLinkKey].frequency;
+                } else {
+                  item.frequency = normalizeFrequency(item.frequency);
+                }
                 const periodVal = item.periodAmount !== undefined ? item.periodAmount : item.amount;
                 item.amount = computeMonthlyPlanEft(periodVal, item.frequency);
                 const isItemEffectivelyActive = isGroupEnabled && item.enabled;
@@ -556,15 +657,23 @@
                 const variance = computeVarianceMeta(periodVal, item.actual, 'expense', item.frequency);
                 const rowClass = getCashflowRowClass(isItemEffectivelyActive, 'expense');
                 const actualInputClass = getActualInputClass(isItemEffectivelyActive, variance.tone);
+                const freqClass = isCarLinked
+                  ? 'w-full bg-slate-100/90 text-xs sm:text-[13px] font-semibold text-slate-500 px-2 py-1.5 min-h-[34px] rounded-lg border border-slate-200 cursor-not-allowed transition'
+                  : 'w-full bg-white hover:bg-slate-50 focus:bg-white text-xs sm:text-[13px] font-semibold text-slate-700 px-2 py-1.5 min-h-[34px] rounded-lg border border-slate-200/90 focus:border-sky-500 focus:outline-none transition cursor-pointer';
+                const periodInputClass = isCarLinked
+                  ? `w-full bg-slate-100/90 text-sm sm:text-[15px] font-bold text-right pl-1.5 pr-7 sm:pr-8 py-1.5 rounded-lg border border-slate-200 focus:outline-none cursor-default transition tabular-nums ${amtClass}`
+                  : `w-full bg-slate-50/80 hover:bg-slate-100/80 focus:bg-white text-sm sm:text-[15px] font-bold text-right pl-1.5 pr-7 sm:pr-8 py-1.5 rounded-lg border border-slate-200/80 focus:border-sky-500 focus:outline-none transition tabular-nums ${amtClass}`;
 
                 return `
-                  <div data-expense-id="${item.id}" data-group-id="${group.id}"
+                  <div data-expense-id="${item.id}" data-group-id="${group.id}"${isCarRow ? ` data-car-link-key="${item.carLinkKey}" data-car-linked="${isCarLinked ? '1' : '0'}"` : ''}
                     class="${rowClass}">
                     
-                    <!-- Mobil/tablet 1. sor: Fogantyú + Kapcsoló + Megnevezés + Törlés (lg+ nézetben lg:contents) -->
+                    <!-- Mobil/tablet 1. sor: Fogantyú + Kapcsoló + Megnevezés + Művelet (lg+ nézetben lg:contents) -->
                     <div class="flex items-center gap-1.5 sm:gap-2 lg:contents">
-                      <!-- 0. Sorrendező fogantyú -->
-                      ${renderDragHandleHtml('expense', `${item.name || 'Kiadási tétel'} sorrendjének átrendezése (húzással vagy fel/le nyíllal)`, 'Sorrend átrendezése vagy áthelyezés másik csoportba húzással')}
+                      <!-- 0. Sorrendező fogantyú (linkelt gépjármű soroknál rögzített pozíció) -->
+                      ${isCarRow
+                        ? '<div class="hidden lg:block w-5 shrink-0 no-print" aria-hidden="true"></div>'
+                        : renderDragHandleHtml('expense', `${item.name || 'Kiadási tétel'} sorrendjének átrendezése (húzással vagy fel/le nyíllal)`, 'Sorrend átrendezése vagy áthelyezés másik csoportba húzással')}
 
                       <!-- 1. Engedélyezés / tiltás kapcsoló -->
                       <div class="w-9 lg:w-12 flex items-center justify-center shrink-0">
@@ -578,14 +687,16 @@
                           class="w-full bg-transparent hover:bg-white/75 focus:bg-white text-sm sm:text-base font-semibold text-slate-900 px-1.5 sm:px-2 py-1.5 rounded-lg border border-transparent hover:border-slate-200 focus:border-sky-500 focus:outline-none transition" />
                       </div>
 
-                      <!-- Mobil/tablet törlés gomb -->
+                      <!-- Mobil/tablet művelet gomb (törlés vagy link kapcsoló) -->
                       <div class="lg:hidden shrink-0 no-print">
-                        <button type="button" data-action="delete-expense" title="Tétel törlése" aria-label="Kiadási tétel törlése"
-                          class="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
-                          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                          </svg>
-                        </button>
+                        ${isCarRow
+                          ? renderCarLinkButtonHtml(item, 'p-1')
+                          : `<button type="button" data-action="delete-expense" title="Tétel törlése" aria-label="Kiadási tétel törlése"
+                              class="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
+                              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                              </svg>
+                            </button>`}
                       </div>
                     </div>
 
@@ -594,8 +705,8 @@
                       <!-- 3a. Gyakoriság -->
                       <div class="lg:w-[106px] shrink-0">
                         <span class="lg:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Gyakoriság</span>
-                        <select data-field="frequency" aria-label="Kiadás gyakorisága"
-                          class="w-full bg-white hover:bg-slate-50 focus:bg-white text-xs sm:text-[13px] font-semibold text-slate-700 px-2 py-1.5 min-h-[34px] rounded-lg border border-slate-200/90 focus:border-sky-500 focus:outline-none transition cursor-pointer">
+                        <select data-field="frequency" aria-label="Kiadás gyakorisága"${isCarLinked ? ' disabled title="A gyakoriság a Gépjármű költségtervezőhöz van kapcsolva"' : ''}
+                          class="${freqClass}">
                           ${renderFrequencyOptionsHtml(item.frequency)}
                         </select>
                       </div>
@@ -604,9 +715,9 @@
                       <div class="lg:w-[92px] shrink-0">
                         <span class="lg:hidden block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Terv</span>
                         <div class="relative flex items-center">
-                          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="${MAX_PERIOD_DIGITS}" autocomplete="off" data-field="periodAmount" value="${periodVal}"
+                          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="${MAX_PERIOD_DIGITS}" autocomplete="off" data-field="periodAmount" value="${periodVal}"${isCarLinked ? ' readonly title="Automatikusan átvéve a Gépjármű költségtervezőből – a jobb oldali lánc ikonnal leválasztható"' : ''}
                             aria-label="Kiadás tervezett összege a választott gyakoriságra ezer forintban"
-                            class="w-full bg-slate-50/80 hover:bg-slate-100/80 focus:bg-white text-sm sm:text-[15px] font-bold text-right pl-1.5 pr-7 sm:pr-8 py-1.5 rounded-lg border border-slate-200/80 focus:border-sky-500 focus:outline-none transition tabular-nums ${amtClass}" />
+                            class="${periodInputClass}" />
                           <span class="absolute right-1.5 sm:right-2 text-[11px] font-semibold text-slate-400 pointer-events-none">eFt</span>
                         </div>
                       </div>
@@ -638,28 +749,30 @@
                         class="note-field w-full bg-transparent hover:bg-white/75 focus:bg-white text-sm sm:text-[15px] text-slate-600 focus:text-slate-900 px-2 py-1.5 rounded-lg border border-transparent hover:border-slate-200 focus:border-sky-500 focus:outline-none transition">${escapeHtml(item.note)}</textarea>
                     </div>
 
-                    <!-- 5. Desktop törlés gomb -->
+                    <!-- 5. Desktop művelet oszlop (törlés vagy Gépjármű link kapcsoló) -->
                     <div class="hidden lg:flex w-10 items-center justify-center shrink-0 no-print">
-                      <button type="button" data-action="delete-expense" title="Tétel törlése" aria-label="Kiadási tétel törlése"
-                        class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                        </svg>
-                      </button>
+                      ${isCarRow
+                        ? renderCarLinkButtonHtml(item, 'p-1.5')
+                        : `<button type="button" data-action="delete-expense" title="Tétel törlése" aria-label="Kiadási tétel törlése"
+                            class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                          </button>`}
                     </div>
                   </div>
                 `;
               }).join('');
 
           return `
-            <div data-group-card="${group.id}" data-group-id="${group.id}" class="rounded-2xl border overflow-hidden transition ${groupCardClass}">
+            <div data-group-card="${group.id}" data-group-id="${group.id}"${group.systemKey ? ` data-system-key="${group.systemKey}"` : ''} class="rounded-2xl border overflow-hidden transition ${groupCardClass}">
               <!-- Csoport fejléc -->
               <div data-group-header="${group.id}" class="px-3 sm:px-5 py-2.5 bg-slate-100/90 border-b border-slate-200/90 flex flex-wrap items-center justify-between gap-2 sm:gap-2.5">
                 
-                <!-- Bal oldal: Fogantyú, csoport engedélyezés/tiltás kapcsoló, összecsukás/kinyitás, szerkeszthető csoportnév -->
+                <!-- Bal oldal: (nem fix csoportnál fogantyú és kapcsoló), összecsukás/kinyitás, szerkeszthető csoportnév -->
                 <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 flex-1 min-w-0">
-                  ${renderDragHandleHtml('group', `${group.name || 'Kiadási csoport'} sorrendjének átrendezése (húzással vagy fel/le nyíllal)`, 'Csoport sorrendjének átrendezése húzással', 'text-slate-400 hover:text-slate-700 -ml-1')}
-                  ${renderToggleSwitch(isGroupEnabled, 'data-action="toggle-group"', `${group.name || 'Csoport'} összes tételének engedélyezése`)}
+                  ${isFixedGroup ? '' : renderDragHandleHtml('group', `${group.name || 'Kiadási csoport'} sorrendjének átrendezése (húzással vagy fel/le nyíllal)`, 'Csoport sorrendjének átrendezése húzással', 'text-slate-400 hover:text-slate-700 -ml-1')}
+                  ${isFixedGroup ? '' : renderToggleSwitch(isGroupEnabled, 'data-action="toggle-group"', `${group.name || 'Csoport'} összes tételének engedélyezése`)}
 
                   <button type="button" data-action="toggle-collapse" title="${isCollapsed ? 'Csoport kinyitása' : 'Csoport összecsukása'}"
                     aria-label="Csoport összecsukása vagy kinyitása"
@@ -694,6 +807,7 @@
                   </button>
                 </div>
 
+                ${isFixedGroup ? '' : `
                 <!-- Jobb oldal: Csoport törlése -->
                 <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap ml-auto">
                   <button type="button" data-action="delete-group" title="Csoport törlése" aria-label="Kiadási csoport törlése"
@@ -702,7 +816,7 @@
                       <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                     </svg>
                   </button>
-                </div>
+                </div>`}
               </div>
 
               <!-- Csoport tartalma (Oszlopfejlécek + Sorok) -->
@@ -956,6 +1070,7 @@
         const group = appState.expenseGroups[gIdx];
 
         if (action === 'toggle-group') {
+          if (isFixedExpenseGroup(group)) return;
           group.enabled = !group.enabled;
           saveState();
           renderAll();
@@ -1008,6 +1123,7 @@
             if (nameInput) nameInput.focus();
           }
         } else if (action === 'delete-group') {
+          if (isFixedExpenseGroup(group)) return;
           const snapshot = cloneData(appState);
           const grpName = group.name || 'Kiadási csoport';
           appState.expenseGroups.splice(gIdx, 1);
@@ -1022,11 +1138,24 @@
           item.enabled = !item.enabled;
           saveState();
           renderAll();
+        } else if (action === 'toggle-car-link') {
+          const expRow = actionEl.closest('[data-expense-id]');
+          if (!expRow) return;
+          const item = group.items.find(i => i.id === expRow.dataset.expenseId);
+          if (!item || !isCarLinkedExpenseItem(item)) return;
+          const nextLinked = item.linked === false;
+          item.linked = nextLinked;
+          if (nextLinked) {
+            syncCashflowFromGepjarmu({ skipRender: true, skipSave: true });
+          }
+          saveState();
+          renderAll();
         } else if (action === 'delete-expense') {
           const expRow = actionEl.closest('[data-expense-id]');
           if (!expRow) return;
           const iIdx = group.items.findIndex(i => i.id === expRow.dataset.expenseId);
           if (iIdx === -1) return;
+          if (isCarLinkedExpenseItem(group.items[iIdx])) return;
           const snapshot = cloneData(appState);
           const itemName = group.items[iIdx].name || 'Kiadási tétel';
           group.items.splice(iIdx, 1);
@@ -1087,6 +1216,7 @@
         if (field === 'name') {
           item.name = fieldEl.value;
         } else if (field === 'periodAmount') {
+          if (isCarLinkedExpenseItem(item) && item.linked !== false) return;
           const sanitized = sanitizeCashflowAmount(fieldEl.value, MAX_PERIOD_DIGITS, MAX_PERIOD_AMOUNT);
           if (fieldEl.value !== sanitized.display) {
             fieldEl.value = sanitized.display;
@@ -1121,6 +1251,7 @@
         if (!expRow) return;
         const item = group.items.find(i => i.id === expRow.dataset.expenseId);
         if (!item) return;
+        if (isCarLinkedExpenseItem(item) && item.linked !== false) return;
 
         item.frequency = normalizeFrequency(fieldEl.value);
         item.amount = computeMonthlyPlanEft(item.periodAmount, item.frequency);
@@ -1130,7 +1261,7 @@
       });
 
       groupsContainer.addEventListener('focusout', (e) => {
-        if (e.target.matches('input[data-field="periodAmount"]') && e.target.value === '') {
+        if (e.target.matches('input[data-field="periodAmount"]') && !e.target.readOnly && e.target.value === '') {
           e.target.value = '0';
         }
       });
@@ -1260,14 +1391,16 @@
               dragState.targetIdx = null;
               return;
             }
+            const minGroupIdx = Math.min(cards.length, getFixedGroupCount());
             let targetIdx = cards.length;
-            for (let i = 0; i < cards.length; i++) {
+            for (let i = minGroupIdx; i < cards.length; i++) {
               const r = cards[i].getBoundingClientRect();
               if (clientY < r.top + r.height / 2) {
                 targetIdx = i;
                 break;
               }
             }
+            if (targetIdx < minGroupIdx) targetIdx = minGroupIdx;
             dragState.targetIdx = targetIdx;
             const refRect = cards[Math.min(targetIdx, cards.length - 1)].getBoundingClientRect();
             let lineY;
@@ -1317,12 +1450,13 @@
             if (!targetGroup) return;
 
             dragState.targetGroupId = targetGroupId;
+            const minExpenseIdx = getLeadingCarLinkedCount(targetGroup);
 
             if (targetGroup.collapsed || targetGroup.items.length === 0) {
               hideIndicatorLine();
               targetCard.classList.add('cashflow-drop-group-highlight');
               dragState.highlightedGroupEl = targetCard;
-              dragState.targetIdx = targetGroup.items.length;
+              dragState.targetIdx = Math.max(minExpenseIdx, targetGroup.items.length);
               return;
             }
 
@@ -1335,18 +1469,19 @@
             const rows = Array.from(targetCard.querySelectorAll('[data-expense-id]'));
             if (rows.length === 0) {
               hideIndicatorLine();
-              dragState.targetIdx = 0;
+              dragState.targetIdx = minExpenseIdx;
               return;
             }
 
             let targetIdx = rows.length;
-            for (let i = 0; i < rows.length; i++) {
+            for (let i = Math.min(minExpenseIdx, rows.length); i < rows.length; i++) {
               const r = rows[i].getBoundingClientRect();
               if (clientY < r.top + r.height / 2) {
                 targetIdx = i;
                 break;
               }
             }
+            if (targetIdx < minExpenseIdx) targetIdx = Math.min(minExpenseIdx, rows.length);
             dragState.targetIdx = targetIdx;
 
             const listRect = (listEl || targetCard).getBoundingClientRect();
@@ -1434,10 +1569,11 @@
             }
           } else if (dragState.kind === 'group' && dragState.targetIdx !== null) {
             const srcIdx = appState.expenseGroups.findIndex(g => g.id === dragState.groupId);
-            const tIdx = dragState.targetIdx;
-            if (srcIdx !== -1 && tIdx !== srcIdx && tIdx !== srcIdx + 1) {
+            const minGroupIdx = getFixedGroupCount();
+            const tIdx = Math.max(minGroupIdx, dragState.targetIdx);
+            if (srcIdx >= minGroupIdx && !isFixedExpenseGroup(appState.expenseGroups[srcIdx]) && tIdx !== srcIdx && tIdx !== srcIdx + 1) {
               const [moved] = appState.expenseGroups.splice(srcIdx, 1);
-              const insertIdx = srcIdx < tIdx ? tIdx - 1 : tIdx;
+              const insertIdx = Math.max(minGroupIdx, srcIdx < tIdx ? tIdx - 1 : tIdx);
               appState.expenseGroups.splice(insertIdx, 0, moved);
               changed = true;
             }
@@ -1446,18 +1582,19 @@
             const dstGroup = appState.expenseGroups.find(g => g.id === dragState.targetGroupId);
             if (srcGroup && dstGroup) {
               const srcIdx = srcGroup.items.findIndex(i => i.id === dragState.itemId);
-              const tIdx = dragState.targetIdx;
-              if (srcIdx !== -1) {
+              if (srcIdx !== -1 && !isCarLinkedExpenseItem(srcGroup.items[srcIdx])) {
+                const minDstIdx = getLeadingCarLinkedCount(dstGroup);
+                const tIdx = Math.max(minDstIdx, dragState.targetIdx);
                 if (srcGroup.id === dstGroup.id) {
                   if (tIdx !== srcIdx && tIdx !== srcIdx + 1) {
                     const [moved] = srcGroup.items.splice(srcIdx, 1);
-                    const insertIdx = srcIdx < tIdx ? tIdx - 1 : tIdx;
+                    const insertIdx = Math.max(minDstIdx, srcIdx < tIdx ? tIdx - 1 : tIdx);
                     srcGroup.items.splice(insertIdx, 0, moved);
                     changed = true;
                   }
                 } else {
                   const [moved] = srcGroup.items.splice(srcIdx, 1);
-                  const insertIdx = Math.max(0, Math.min(tIdx, dstGroup.items.length));
+                  const insertIdx = Math.max(minDstIdx, Math.min(tIdx, dstGroup.items.length));
                   dstGroup.items.splice(insertIdx, 0, moved);
                   if (dstGroup.collapsed) dstGroup.collapsed = false;
                   changed = true;
@@ -1556,7 +1693,7 @@
             if (!row || !groupCard) return;
             const group = appState.expenseGroups.find(g => g.id === groupCard.dataset.groupCard);
             const item = group && group.items.find(i => i.id === row.dataset.expenseId);
-            if (!group || !item) return;
+            if (!group || !item || isCarLinkedExpenseItem(item)) return;
             if (e.pointerType === 'mouse') e.preventDefault();
             beginPotentialDrag(e, {
               kind: 'expense',
@@ -1582,7 +1719,7 @@
           const groupCard = triggerEl.closest('[data-group-card]');
           if (!groupCard) return;
           const group = appState.expenseGroups.find(g => g.id === groupCard.dataset.groupCard);
-          if (!group) return;
+          if (!group || isFixedExpenseGroup(group)) return;
           if (e.pointerType === 'mouse' && grpHandle) e.preventDefault();
           beginPotentialDrag(e, {
             kind: 'group',
@@ -1619,9 +1756,10 @@
             const card = handle.closest('[data-group-card]');
             if (!card) return;
             const id = card.dataset.groupCard;
+            const minGroupIdx = getFixedGroupCount();
             const idx = appState.expenseGroups.findIndex(g => g.id === id);
             const nextIdx = idx + dir;
-            if (idx === -1 || nextIdx < 0 || nextIdx >= appState.expenseGroups.length) return;
+            if (idx < minGroupIdx || nextIdx < minGroupIdx || nextIdx >= appState.expenseGroups.length) return;
             e.preventDefault();
             const [moved] = appState.expenseGroups.splice(idx, 1);
             appState.expenseGroups.splice(nextIdx, 0, moved);
@@ -1637,9 +1775,10 @@
             const itemId = row.dataset.expenseId;
             const group = appState.expenseGroups.find(g => g.id === groupId);
             if (!group) return;
+            const minExpenseIdx = getLeadingCarLinkedCount(group);
             const idx = group.items.findIndex(i => i.id === itemId);
             const nextIdx = idx + dir;
-            if (idx === -1 || nextIdx < 0 || nextIdx >= group.items.length) return;
+            if (idx < minExpenseIdx || nextIdx < minExpenseIdx || nextIdx >= group.items.length) return;
             e.preventDefault();
             const [moved] = group.items.splice(idx, 1);
             group.items.splice(nextIdx, 0, moved);
@@ -1659,6 +1798,7 @@
         if (!undoSnapshot) return;
         if (undoSnapshot.appState) {
           appState = cloneData(undoSnapshot.appState);
+          appState.expenseGroups = ensureFixedExpenseStructure(appState.expenseGroups);
           clientData = { ...getDefaultClientData(), ...cloneData(undoSnapshot.clientData || {}) };
           saveClientData();
           if (window.MegtakaritasModule) {
@@ -1683,7 +1823,9 @@
           switchTab(activeTabId);
         } else {
           appState = cloneData(undoSnapshot);
+          appState.expenseGroups = ensureFixedExpenseStructure(appState.expenseGroups);
         }
+        syncCashflowFromGepjarmu({ skipRender: true, skipSave: true });
         saveStateNow();
         renderAll();
         hideUndoBanner();
@@ -1742,6 +1884,7 @@
         if (window.MegtakaritasModule) window.MegtakaritasModule.resetState();
         if (window.HitelModule) window.HitelModule.resetState();
         if (window.GepjarmuModule) window.GepjarmuModule.resetState();
+        syncCashflowFromGepjarmu({ skipRender: true, skipSave: true });
         saveStateNow();
 
         renderAll();

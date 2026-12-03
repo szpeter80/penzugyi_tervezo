@@ -676,6 +676,10 @@
             window.GepjarmuModule.init();
             if (appState.gepjarmuData) window.GepjarmuModule.loadState(appState.gepjarmuData);
           }
+          if (typeof window.syncCashflowFromGepjarmu === 'function') {
+            window.syncCashflowFromGepjarmu({ skipRender: true, skipSave: true });
+          }
+          renderAll();
           switchTab(activeTabId);
         } finally {
           isHydratingState = false;

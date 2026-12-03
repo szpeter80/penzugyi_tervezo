@@ -481,11 +481,15 @@
           const perKmTcoFt = annualKm > 0 ? Math.round(annualTcoFt / annualKm) : null;
           const perKmFuelFt = annualKm > 0 ? Math.round(annualFuelFt / annualKm) : null;
 
-          // Kategória-megoszlás (havi)
+          // Kategória-megoszlás (havi és pontos éves)
           const sumGroupMonthly = (g) => recurringItems.reduce((s, it) => s + (it.active && it.group === g ? it.monthlyFt : 0), 0);
+          const sumGroupAnnual = (g) => recurringItems.reduce((s, it) => s + (it.active && it.group === g ? it.annualFt : 0), 0);
           const monthlyFixedFt = sumGroupMonthly('tax') + sumGroupMonthly('ins') + sumGroupMonthly('other');
+          const annualFixedFt = sumGroupAnnual('tax') + sumGroupAnnual('ins') + sumGroupAnnual('other');
           const monthlyUsageFt = monthlyFuelFt + sumGroupMonthly('usage');
+          const annualUsageFt = annualFuelFt + sumGroupAnnual('usage');
           const monthlyServiceFt = sumGroupMonthly('maint');
+          const annualServiceFt = sumGroupAnnual('maint');
           const breakdown = [
             { label: isEv ? 'Töltés / áram' : 'Üzemanyag', monthlyFt: monthlyUsageFt, color: 'bg-sky-500' },
             { label: 'Biztosítások (KGFB, CASCO)', monthlyFt: sumGroupMonthly('ins'), color: 'bg-emerald-500' },
@@ -511,8 +515,11 @@
             annualFuelFt,
             monthlyFuelFt,
             monthlyFixedFt,
+            annualFixedFt,
             monthlyUsageFt,
+            annualUsageFt,
             monthlyServiceFt,
+            annualServiceFt,
             serviceDetails: { service: serviceCalc, tires: tiresCalc, winterTires: winterTiresCalc, battery: batteryCalc, repair: repairCalc },
             customServiceDetails,
             customFixedDetails,

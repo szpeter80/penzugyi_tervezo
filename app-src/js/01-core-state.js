@@ -77,8 +77,55 @@
         return m ? (parseInt(m[1], 10) || 0) : 0;
       }
 
+      const FIXED_EXPENSE_GROUP_KEYS = ['housing', 'transport'];
+      const FIXED_EXPENSE_GROUP_SPECS = [
+        { systemKey: 'housing', defaultName: 'Lakhatás és alapvető megélhetés' },
+        { systemKey: 'transport', defaultName: 'Közlekedés' }
+      ];
+      const CAR_LINK_ITEMS_SPEC = [
+        { carLinkKey: 'fuel', defaultName: 'Üzemanyag', frequency: 'monthly', summaryField: 'fuelMonthlyEft' },
+        { carLinkKey: 'fixed', defaultName: 'Fix fenntartás', frequency: 'annual', summaryField: 'fixedAnnualEft' },
+        { carLinkKey: 'service', defaultName: 'Szerviz tartalék', frequency: 'annual', summaryField: 'serviceAnnualEft' },
+        { carLinkKey: 'loan', defaultName: 'Autóhitel', frequency: 'monthly', summaryField: 'loanMonthlyEft' }
+      ];
+      const CAR_LINK_SPEC_MAP = CAR_LINK_ITEMS_SPEC.reduce((acc, spec) => {
+        acc[spec.carLinkKey] = spec;
+        return acc;
+      }, {});
+
+      function isFixedExpenseGroup(group) {
+        return Boolean(group && FIXED_EXPENSE_GROUP_KEYS.includes(group.systemKey));
+      }
+
+      function isCarLinkedExpenseItem(item) {
+        return Boolean(item && item.carLinkKey && CAR_LINK_SPEC_MAP[item.carLinkKey]);
+      }
+
+      function createCarLinkedCashflowItem(carLinkKey) {
+        const spec = CAR_LINK_SPEC_MAP[carLinkKey];
+        return {
+          id: generateId('exp'),
+          enabled: true,
+          name: spec ? spec.defaultName : '',
+          frequency: spec ? spec.frequency : 'monthly',
+          periodAmount: 0,
+          amount: 0,
+          actual: null,
+          note: '',
+          carLinkKey,
+          linked: true
+        };
+      }
+
       function normalizeCashflowItem(raw, idPrefix) {
-        const frequency = normalizeFrequency(raw && raw.frequency);
+        const rawCarLinkKey = (idPrefix === 'exp' && raw && typeof raw.carLinkKey === 'string' && CAR_LINK_SPEC_MAP[raw.carLinkKey])
+          ? raw.carLinkKey
+          : null;
+        const linked = rawCarLinkKey ? (raw.linked !== false) : false;
+        const spec = rawCarLinkKey ? CAR_LINK_SPEC_MAP[rawCarLinkKey] : null;
+        const frequency = (rawCarLinkKey && linked && spec)
+          ? spec.frequency
+          : normalizeFrequency(raw && raw.frequency);
         const rawPeriod = (raw && raw.periodAmount !== undefined && raw.periodAmount !== null && raw.periodAmount !== '')
           ? raw.periodAmount
           : (raw ? raw.amount : 0);
@@ -98,7 +145,84 @@
         if (idPrefix === 'inc') {
           item.bankAccepted = !raw || raw.bankAccepted !== false;
         }
+        if (rawCarLinkKey) {
+          item.carLinkKey = rawCarLinkKey;
+          item.linked = linked;
+        }
         return item;
+      }
+
+      function ensureFixedExpenseStructure(rawGroups) {
+        const groups = Array.isArray(rawGroups) ? rawGroups.slice() : [];
+        const used = new Set();
+
+        const pickGroup = (systemKey, nameRegex) => {
+          let found = groups.find(g => g && !used.has(g) && g.systemKey === systemKey);
+          if (!found) {
+            found = groups.find(g => g && !used.has(g) && nameRegex.test(String(g.name || '').trim()));
+          }
+          if (found) used.add(found);
+          return found || null;
+        };
+
+        const housingRaw = pickGroup('housing', /^lakhat/i);
+        const transportRaw = pickGroup('transport', /^közleked/i);
+
+        const buildFixedGroup = (raw, spec) => ({
+          id: (raw && raw.id) || generateId('grp'),
+          systemKey: spec.systemKey,
+          name: (raw && typeof raw.name === 'string' && raw.name.trim()) ? raw.name : spec.defaultName,
+          enabled: true,
+          collapsed: Boolean(raw && raw.collapsed),
+          items: Array.isArray(raw && raw.items) ? raw.items.map(it => normalizeCashflowItem(it, 'exp')) : []
+        });
+
+        const housingGroup = buildFixedGroup(housingRaw, FIXED_EXPENSE_GROUP_SPECS[0]);
+        const transportGroup = buildFixedGroup(transportRaw, FIXED_EXPENSE_GROUP_SPECS[1]);
+
+        // Közlekedés első 4 sora: linkelt gépjármű sarokszámok fix sorrendben
+        const existingByCarKey = {};
+        const otherTransportItems = [];
+        transportGroup.items.forEach((it) => {
+          if (isCarLinkedExpenseItem(it) && !existingByCarKey[it.carLinkKey]) {
+            existingByCarKey[it.carLinkKey] = it;
+          } else {
+            otherTransportItems.push(it);
+          }
+        });
+        const carItems = CAR_LINK_ITEMS_SPEC.map((spec) => {
+          const existing = existingByCarKey[spec.carLinkKey];
+          if (existing) {
+            existing.carLinkKey = spec.carLinkKey;
+            existing.linked = existing.linked !== false;
+            if (existing.linked) {
+              existing.frequency = spec.frequency;
+              existing.amount = computeMonthlyPlanEft(existing.periodAmount, existing.frequency);
+            }
+            return existing;
+          }
+          return createCarLinkedCashflowItem(spec.carLinkKey);
+        });
+        transportGroup.items = [...carItems, ...otherTransportItems];
+
+        const remainingGroups = groups
+          .filter(g => g && !used.has(g))
+          .map(grp => ({
+            id: grp.id || generateId('grp'),
+            name: String(grp.name || 'Kiadási csoport'),
+            enabled: grp.enabled !== false,
+            collapsed: Boolean(grp.collapsed),
+            items: Array.isArray(grp.items)
+              ? grp.items.map(it => {
+                  const normalized = normalizeCashflowItem(it, 'exp');
+                  delete normalized.carLinkKey;
+                  delete normalized.linked;
+                  return normalized;
+                })
+              : []
+          }));
+
+        return [housingGroup, transportGroup, ...remainingGroups];
       }
 
       const CASHFLOW_ROW_BASE_CLASS = 'px-2.5 sm:px-5 py-2.5 transition-colors flex flex-col lg:flex-row lg:flex-wrap xl:flex-nowrap lg:items-center gap-2 lg:gap-x-2.5 lg:gap-y-1.5';
@@ -264,6 +388,7 @@
           expenseGroups: [
             {
               id: generateId('grp'),
+              systemKey: 'housing',
               name: 'Lakhatás és alapvető megélhetés',
               enabled: true,
               collapsed: false,
@@ -275,12 +400,15 @@
             },
             {
               id: generateId('grp'),
+              systemKey: 'transport',
               name: 'Közlekedés',
               enabled: true,
               collapsed: false,
               items: [
-                createDefaultCashflowItem('exp', 'Tankolás', 0),
-                createDefaultCashflowItem('exp', 'Autókozmetika', 0),
+                createCarLinkedCashflowItem('fuel'),
+                createCarLinkedCashflowItem('fixed'),
+                createCarLinkedCashflowItem('service'),
+                createCarLinkedCashflowItem('loan'),
                 createDefaultCashflowItem('exp', 'Havi bérlet', 0)
               ]
             },
@@ -364,13 +492,14 @@
             ? parsed.monthlySavingsGoalNote
             : DEFAULT_SAVINGS_GOAL_NOTE;
           parsed.incomes = parsed.incomes.map(inc => normalizeCashflowItem(inc, 'inc'));
-          parsed.expenseGroups = parsed.expenseGroups.map(grp => ({
+          parsed.expenseGroups = ensureFixedExpenseStructure(parsed.expenseGroups.map(grp => ({
             id: grp.id || generateId('grp'),
+            systemKey: grp.systemKey,
             name: String(grp.name || 'Kiadási csoport'),
             enabled: grp.enabled !== false,
             collapsed: Boolean(grp.collapsed),
             items: Array.isArray(grp.items) ? grp.items.map(item => normalizeCashflowItem(item, 'exp')) : []
-          }));
+          })));
           parsed.appVersion = APP_VERSION;
           parsed.appVersionNumber = APP_VERSION_NUM;
           parsed.dataVersion = DATA_VERSION;
