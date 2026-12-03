@@ -1,7 +1,19 @@
 {
-  "version": 158,
-  "label": "v158",
+  "version": 160,
+  "label": "v160",
   "changelog": [
+    {
+      "version": "v160",
+      "releasedAt": "2026-12-03T15:06:30+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Alkalmazás webcíme visszahelyezve a QR-kód ablakba, a megnyitó ikon láncszemre cserélve"
+    },
+    {
+      "version": "v159",
+      "releasedAt": "2026-12-03T15:00:30+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Alkalmazás webcímének áthelyezése a QR-kód ablakból a hamburger menü első menüpontjává"
+    },
     {
       "version": "v158",
       "releasedAt": "2026-12-02T16:41:00+01:00",

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v158)</title>
+  <title>Pénzügyi Tervező (v160)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%2310b981%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23047857%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%2714%27%20fill%3D%27url(%23bg)%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2724%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%270.18%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M32%2010.5V53.5%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%274.8%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M42.5%2022C41.5%2015%2021%2015%2021%2023.5C21%2031.5%2043%2032.5%2043%2040.5C43%2049%2022.5%2049%2021.5%2042%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E" />
 
   <!-- Tailwind CSS -->
@@ -506,14 +506,13 @@
 
         <div id="mainMenuDropdown" role="menu" aria-labelledby="btnMainMenu"
           class="hidden absolute left-0 top-full mt-2 w-64 rounded-xl bg-white text-slate-800 border border-slate-200 shadow-xl ring-1 ring-slate-900/5 py-1.5 z-50">
-          <!-- 1. Alkalmazás megnevezés + QR-kód gomb -->
+          <!-- 1. Alkalmazás megnevezés + megosztás/QR-kód gomb (láncszem ikon) -->
           <div class="px-3.5 pt-2 pb-2.5 mb-1 border-b border-slate-100 flex items-center justify-between gap-2 select-none">
             <div class="text-base font-extrabold tracking-tight text-slate-900 leading-tight">Pénzügyi Tervező</div>
-            <button id="btnShowServiceAppQr" type="button" aria-label="QR-kód megjelenítése" title="QR-kód megjelenítése"
+            <button id="btnShowServiceAppQr" type="button" aria-label="Alkalmazás webcíme és QR-kódja" title="Alkalmazás webcíme és QR-kódja"
               class="inline-flex items-center justify-center shrink-0 p-1.5 rounded-lg text-slate-800 bg-slate-100 hover:bg-slate-200 hover:text-slate-950 border border-slate-200/90 shadow-2xs transition cursor-pointer">
-              <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5ZM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5ZM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 13.5 9.375v-4.5Z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 6.75h.75v.75h-.75v-.75ZM6.75 16.5h.75v.75h-.75v-.75ZM16.5 6.75h.75v.75h-.75v-.75ZM13.5 13.5h.75v.75h-.75v-.75ZM13.5 19.5h.75v.75h-.75v-.75ZM19.5 13.5h.75v.75h-.75v-.75ZM19.5 19.5h.75v.75h-.75v-.75ZM16.5 16.5h.75v.75h-.75v-.75Z" />
+              <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
               </svg>
             </button>
           </div>
@@ -567,7 +566,7 @@
 
           <!-- 3. Program és adat verzió (statikus szöveg) -->
           <div class="mt-1.5 pt-2 pb-1 px-3.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v158</strong></span>
+            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v160</strong></span>
             <span class="mx-1.5 text-slate-300">|</span>
             <span>Adat: <strong id="menuDataVersion" class="font-semibold text-slate-600">v10</strong></span>
           </div>
@@ -3122,7 +3121,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v158</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v160</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v10</strong></span>
     </div>
@@ -3289,7 +3288,7 @@
       <div id="featureFlagsList" class="px-5 py-4 overflow-y-auto divide-y divide-slate-100"></div>
 
       <div class="px-5 py-2.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v158</strong></span>
+        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v160</strong></span>
         <span class="mx-1.5 text-slate-300">|</span>
         <span>Adat: <strong id="serviceMenuDataVersion" class="font-semibold text-slate-600">v10</strong></span>
       </div>
@@ -3371,8 +3370,8 @@
   <script>
     (function () {
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v158), fájlnévben "vxxxx" formátum (v0158)
-      const APP_VERSION_NUM = 158;
+      // Felületen "vX" formátum (v160), fájlnévben "vxxxx" formátum (v0160)
+      const APP_VERSION_NUM = 160;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 10;
@@ -16585,6 +16584,18 @@
       }
 
       const EMBEDDED_CHANGELOG = [
+        {
+          version: "v160",
+          releasedAt: "2026-12-03T15:06:30+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Alkalmazás webcíme visszahelyezve a QR-kód ablakba, a megnyitó ikon láncszemre cserélve"
+        },
+        {
+          version: "v159",
+          releasedAt: "2026-12-03T15:00:30+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Alkalmazás webcímének áthelyezése a QR-kód ablakból a hamburger menü első menüpontjává"
+        },
         {
           version: "v158",
           releasedAt: "2026-12-02T16:41:00+01:00",
