@@ -99,6 +99,12 @@
           winterTiresPeriodMonths: 48,
           winterTiresPeriodYears: 4,
           winterTiresPeriodKm: 50000,
+          batteryActive: true,
+          batteryAnnualFt: 0,
+          batteryPeriodMode: 'years', // 'months' | 'years' | 'km'
+          batteryPeriodMonths: 60,
+          batteryPeriodYears: 5,
+          batteryPeriodKm: 80000,
           repairActive: true,
           repairAnnualFt: 0,
           repairPeriodMode: 'years', // 'months' | 'years' | 'km'
@@ -119,12 +125,19 @@
 
         const fmtFt = formatFtAmount;
         const fmtNum = formatGroupedInt;
-        const MAX_SERVICE_EFT_DIGITS = 6;
-        const MAX_SERVICE_EFT = 999999;
+        const MAX_SERVICE_EFT_DIGITS = 4;
+        const MAX_SERVICE_EFT = 9999;
+        const MAX_FIXED_EFT_DIGITS = 6;
+        const MAX_FIXED_EFT = 999999;
 
         const ftToServiceEft = (ft) => {
           const numeric = Math.round((Number(ft) || 0) / 1000);
           return Math.min(MAX_SERVICE_EFT, Math.max(0, numeric));
+        };
+
+        const ftToFixedEft = (ft) => {
+          const numeric = Math.round((Number(ft) || 0) / 1000);
+          return Math.min(MAX_FIXED_EFT, Math.max(0, numeric));
         };
 
         const sanitizeServiceEftInput = (rawValue) => sanitizeGroupedIntInput(rawValue, MAX_SERVICE_EFT_DIGITS, MAX_SERVICE_EFT);
@@ -247,14 +260,14 @@
           const originInfo = computeOriginCheckFee2026(st);
 
           const taxAnnualUsedFt = st.taxAuto
-            ? ftToServiceEft(taxInfo.annualFt) * 1000
-            : ftToServiceEft(st.taxAnnualFt) * 1000;
+            ? ftToFixedEft(taxInfo.annualFt) * 1000
+            : ftToFixedEft(st.taxAnnualFt) * 1000;
           const transferDutyUsedFt = st.transferDutyAuto ? transferInfo.amountFt : Math.max(0, Number(st.transferDutyFt) || 0);
           const originUsedFt = st.originAuto ? originInfo.amountFt : Math.max(0, Number(st.originFt) || 0);
           const docsUsedFt = Math.max(0, Number(st.docsFt) || 0);
           const initialServiceUsedFt = Math.max(0, Number(st.initialServiceFt) || 0);
 
-          const vignetteAnnualUsedFt = ftToServiceEft(st.vignetteAnnualFt) * 1000;
+          const vignetteAnnualUsedFt = ftToFixedEft(st.vignetteAnnualFt) * 1000;
 
           // Üzemanyag
           const annualKm = Math.max(0, Number(st.annualKm) || 0);
@@ -321,9 +334,9 @@
           const totalPurchaseCostFt = isPurchase ? (purchasePriceFt + oneOffTotalFt) : 0;
 
           // Rendszeres fenntartási tételek
-          const kgfbAnnualFt = ftToServiceEft(st.kgfbAnnualFt) * 1000;
-          const cascoAnnualFt = ftToServiceEft(st.cascoAnnualFt) * 1000;
-          const motAnnualFt = Math.round((ftToServiceEft(st.motPer2YearsFt) * 1000) / 2);
+          const kgfbAnnualFt = ftToFixedEft(st.kgfbAnnualFt) * 1000;
+          const cascoAnnualFt = ftToFixedEft(st.cascoAnnualFt) * 1000;
+          const motAnnualFt = Math.round((ftToFixedEft(st.motPer2YearsFt) * 1000) / 2);
 
           const computeServiceItemCost = (amountRaw, modeRaw, monthsRaw, yearsRaw, kmRaw) => {
             const amountFt = Math.max(0, Number(amountRaw) || 0);
@@ -360,10 +373,11 @@
           const serviceCalc = computeServiceItemCost(st.serviceAnnualFt, st.servicePeriodMode, st.servicePeriodMonths, st.servicePeriodYears, st.servicePeriodKm);
           const tiresCalc = computeServiceItemCost(st.tiresAnnualFt, st.tiresPeriodMode, st.tiresPeriodMonths, st.tiresPeriodYears, st.tiresPeriodKm);
           const winterTiresCalc = computeServiceItemCost(st.winterTiresAnnualFt, st.winterTiresPeriodMode, st.winterTiresPeriodMonths, st.winterTiresPeriodYears, st.winterTiresPeriodKm);
+          const batteryCalc = computeServiceItemCost(st.batteryAnnualFt, st.batteryPeriodMode, st.batteryPeriodMonths, st.batteryPeriodYears, st.batteryPeriodKm);
           const repairCalc = computeServiceItemCost(st.repairAnnualFt, st.repairPeriodMode, st.repairPeriodMonths, st.repairPeriodYears, st.repairPeriodKm);
-          const parkingMonthlyFt = ftToServiceEft(st.parkingMonthlyFt) * 1000;
+          const parkingMonthlyFt = ftToFixedEft(st.parkingMonthlyFt) * 1000;
           const parkingAnnualFt = parkingMonthlyFt * 12;
-          const washMonthlyFt = ftToServiceEft(st.washMonthlyFt) * 1000;
+          const washMonthlyFt = ftToFixedEft(st.washMonthlyFt) * 1000;
           const washAnnualFt = washMonthlyFt * 12;
 
           const recurringItems = [
@@ -375,6 +389,7 @@
             { key: 'service', group: 'maint', label: 'Időszakos szerviz, olajcsere', freqLabel: serviceCalc.freqLabel, active: Boolean(st.serviceActive), annualFt: serviceCalc.annualFt, monthlyFt: serviceCalc.monthlyFt },
             { key: 'tires', group: 'maint', label: 'Gumiabroncs, nyári / 4 évszakos', freqLabel: tiresCalc.freqLabel, active: Boolean(st.tiresActive), annualFt: tiresCalc.annualFt, monthlyFt: tiresCalc.monthlyFt },
             { key: 'winterTires', group: 'maint', label: 'Gumiabroncs, téli', freqLabel: winterTiresCalc.freqLabel, active: Boolean(st.winterTiresActive), annualFt: winterTiresCalc.annualFt, monthlyFt: winterTiresCalc.monthlyFt },
+            { key: 'battery', group: 'maint', label: 'Akkumulátor', freqLabel: batteryCalc.freqLabel, active: Boolean(st.batteryActive), annualFt: batteryCalc.annualFt, monthlyFt: batteryCalc.monthlyFt },
             { key: 'repair', group: 'maint', label: 'Váratlan javítási tartalék', freqLabel: repairCalc.freqLabel, active: Boolean(st.repairActive), annualFt: repairCalc.annualFt, monthlyFt: repairCalc.monthlyFt },
             { key: 'parking', group: 'other', label: 'Parkolás, garázs', freqLabel: 'Havi díj', active: Boolean(st.parkingActive), annualFt: parkingAnnualFt, monthlyFt: parkingMonthlyFt },
             { key: 'wash', group: 'other', label: 'Mosás, autókozmetika', freqLabel: 'Havi díj', active: Boolean(st.washActive), annualFt: washAnnualFt, monthlyFt: washMonthlyFt }
@@ -399,7 +414,7 @@
           // Egyedi fix fenntartási költségek (eFt-ra kerekítve)
           const customFixedDetails = {};
           (Array.isArray(st.customFixedItems) ? st.customFixedItems : []).forEach((it) => {
-            const amt = ftToServiceEft(it.amountFt) * 1000;
+            const amt = ftToFixedEft(it.amountFt) * 1000;
             const period = (it.period === 'monthly' || it.period === '2years') ? it.period : 'yearly';
             let annualFt = amt;
             let monthlyFt = Math.round(amt / 12);
@@ -498,7 +513,7 @@
             monthlyFixedFt,
             monthlyUsageFt,
             monthlyServiceFt,
-            serviceDetails: { service: serviceCalc, tires: tiresCalc, winterTires: winterTiresCalc, repair: repairCalc },
+            serviceDetails: { service: serviceCalc, tires: tiresCalc, winterTires: winterTiresCalc, battery: batteryCalc, repair: repairCalc },
             customServiceDetails,
             customFixedDetails,
             customUsageDetails,
@@ -811,7 +826,10 @@
           INITIAL_STATE,
           MAX_SERVICE_EFT_DIGITS,
           MAX_SERVICE_EFT,
+          MAX_FIXED_EFT_DIGITS,
+          MAX_FIXED_EFT,
           ftToServiceEft,
+          ftToFixedEft,
           sanitizeServiceEftInput,
           isZeroEmission,
           deriveVignetteCategory,

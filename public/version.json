@@ -1,7 +1,13 @@
 {
-  "version": 165,
-  "label": "v165",
+  "version": 166,
+  "label": "v166",
   "changelog": [
+    {
+      "version": "v166",
+      "releasedAt": "2026-12-03T23:37:47+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Szerviz költségek: max. 4 jegyű eFt összegmezők és Akkumulátor tétel (alapból 5 év)"
+    },
     {
       "version": "v165",
       "releasedAt": "2026-12-03T23:25:56+01:00",

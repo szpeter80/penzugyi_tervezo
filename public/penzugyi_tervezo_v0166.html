@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v165)</title>
+  <title>Pénzügyi Tervező (v166)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%2310b981%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23047857%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%2714%27%20fill%3D%27url(%23bg)%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2724%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%270.18%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M32%2010.5V53.5%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%274.8%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M42.5%2022C41.5%2015%2021%2015%2021%2023.5C21%2031.5%2043%2032.5%2043%2040.5C43%2049%2022.5%2049%2021.5%2042%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E" />
 
   <!-- Tailwind CSS -->
@@ -475,7 +475,7 @@
 
           <!-- 3. Program és adat verzió (statikus szöveg) -->
           <div class="mt-1.5 pt-2 pb-1 px-3.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v165</strong></span>
+            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v166</strong></span>
             <span class="mx-1.5 text-slate-300">|</span>
             <span>Adat: <strong id="menuDataVersion" class="font-semibold text-slate-600">v11</strong></span>
           </div>
@@ -2720,7 +2720,7 @@
                 </select>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <input id="carCostServiceAnnual" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" value="0" aria-label="Időszakos szerviz összege (eFt)"
+                <input id="carCostServiceAnnual" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="5" autocomplete="off" value="0" aria-label="Időszakos szerviz összege (eFt)"
                   class="w-24 sm:w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
                 <span class="text-xs font-semibold text-slate-400 w-7">eFt</span>
               </div>
@@ -2747,7 +2747,7 @@
                 </select>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <input id="carCostTiresAnnual" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" value="0" aria-label="Nyári vagy 4 évszakos gumiabroncs összege (eFt)"
+                <input id="carCostTiresAnnual" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="5" autocomplete="off" value="0" aria-label="Nyári vagy 4 évszakos gumiabroncs összege (eFt)"
                   class="w-24 sm:w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
                 <span class="text-xs font-semibold text-slate-400 w-7">eFt</span>
               </div>
@@ -2774,11 +2774,38 @@
                 </select>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <input id="carCostWinterTiresAnnual" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" value="0" aria-label="Téli gumiabroncs összege (eFt)"
+                <input id="carCostWinterTiresAnnual" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="5" autocomplete="off" value="0" aria-label="Téli gumiabroncs összege (eFt)"
                   class="w-24 sm:w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
                 <span class="text-xs font-semibold text-slate-400 w-7">eFt</span>
               </div>
               <div id="carCostWinterTiresSub" class="text-xs text-slate-500 tabular-nums md:ml-auto">
+                0 eFt/hó
+              </div>
+              <div class="hidden md:block w-8 shrink-0 no-print" aria-hidden="true"></div>
+            </div>
+
+            <!-- Akkumulátor -->
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 hover:bg-slate-50/70 transition">
+              <input id="carCostBatteryActive" type="checkbox" class="h-4 w-4 accent-sky-600 cursor-pointer shrink-0" checked />
+              <label for="carCostBatteryActive" class="flex-1 min-w-[165px] sm:flex-none sm:w-52 shrink-0 font-semibold text-slate-800 cursor-pointer leading-tight">
+                Akkumulátor
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input id="carCostBatteryPeriodVal" type="number" min="1" max="30" step="1" value="5" aria-label="Akkumulátor periódus értéke"
+                  class="w-20 text-right px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                <select id="carCostBatteryPeriodMode" aria-label="Akkumulátor periódus mértékegység"
+                  class="w-[68px] px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 cursor-pointer shrink-0">
+                  <option value="months">hó</option>
+                  <option value="years" selected>év</option>
+                  <option value="km">km</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input id="carCostBatteryAnnual" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="5" autocomplete="off" value="0" aria-label="Akkumulátor összege (eFt)"
+                  class="w-24 sm:w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                <span class="text-xs font-semibold text-slate-400 w-7">eFt</span>
+              </div>
+              <div id="carCostBatterySub" class="text-xs text-slate-500 tabular-nums md:ml-auto">
                 0 eFt/hó
               </div>
               <div class="hidden md:block w-8 shrink-0 no-print" aria-hidden="true"></div>
@@ -2801,7 +2828,7 @@
                 </select>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <input id="carCostRepairAnnual" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" value="0" aria-label="Váratlan javítási tartalék összege (eFt)"
+                <input id="carCostRepairAnnual" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="5" autocomplete="off" value="0" aria-label="Váratlan javítási tartalék összege (eFt)"
                   class="w-24 sm:w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
                 <span class="text-xs font-semibold text-slate-400 w-7">eFt</span>
               </div>
@@ -3064,7 +3091,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v165</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v166</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v11</strong></span>
     </div>
@@ -3207,7 +3234,7 @@
       <div id="featureFlagsList" class="px-5 py-4 overflow-y-auto divide-y divide-slate-100"></div>
 
       <div class="px-5 py-2.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v165</strong></span>
+        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v166</strong></span>
         <span class="mx-1.5 text-slate-300">|</span>
         <span>Adat: <strong id="serviceMenuDataVersion" class="font-semibold text-slate-600">v11</strong></span>
       </div>
@@ -3443,8 +3470,8 @@
       }
 
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v165), fájlnévben "vxxxx" formátum (v0165)
-      const APP_VERSION_NUM = 165;
+      // Felületen "vX" formátum (v166), fájlnévben "vxxxx" formátum (v0166)
+      const APP_VERSION_NUM = 166;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 11;
@@ -12837,6 +12864,12 @@
           winterTiresPeriodMonths: 48,
           winterTiresPeriodYears: 4,
           winterTiresPeriodKm: 50000,
+          batteryActive: true,
+          batteryAnnualFt: 0,
+          batteryPeriodMode: 'years', // 'months' | 'years' | 'km'
+          batteryPeriodMonths: 60,
+          batteryPeriodYears: 5,
+          batteryPeriodKm: 80000,
           repairActive: true,
           repairAnnualFt: 0,
           repairPeriodMode: 'years', // 'months' | 'years' | 'km'
@@ -12857,12 +12890,19 @@
 
         const fmtFt = formatFtAmount;
         const fmtNum = formatGroupedInt;
-        const MAX_SERVICE_EFT_DIGITS = 6;
-        const MAX_SERVICE_EFT = 999999;
+        const MAX_SERVICE_EFT_DIGITS = 4;
+        const MAX_SERVICE_EFT = 9999;
+        const MAX_FIXED_EFT_DIGITS = 6;
+        const MAX_FIXED_EFT = 999999;
 
         const ftToServiceEft = (ft) => {
           const numeric = Math.round((Number(ft) || 0) / 1000);
           return Math.min(MAX_SERVICE_EFT, Math.max(0, numeric));
+        };
+
+        const ftToFixedEft = (ft) => {
+          const numeric = Math.round((Number(ft) || 0) / 1000);
+          return Math.min(MAX_FIXED_EFT, Math.max(0, numeric));
         };
 
         const sanitizeServiceEftInput = (rawValue) => sanitizeGroupedIntInput(rawValue, MAX_SERVICE_EFT_DIGITS, MAX_SERVICE_EFT);
@@ -12985,14 +13025,14 @@
           const originInfo = computeOriginCheckFee2026(st);
 
           const taxAnnualUsedFt = st.taxAuto
-            ? ftToServiceEft(taxInfo.annualFt) * 1000
-            : ftToServiceEft(st.taxAnnualFt) * 1000;
+            ? ftToFixedEft(taxInfo.annualFt) * 1000
+            : ftToFixedEft(st.taxAnnualFt) * 1000;
           const transferDutyUsedFt = st.transferDutyAuto ? transferInfo.amountFt : Math.max(0, Number(st.transferDutyFt) || 0);
           const originUsedFt = st.originAuto ? originInfo.amountFt : Math.max(0, Number(st.originFt) || 0);
           const docsUsedFt = Math.max(0, Number(st.docsFt) || 0);
           const initialServiceUsedFt = Math.max(0, Number(st.initialServiceFt) || 0);
 
-          const vignetteAnnualUsedFt = ftToServiceEft(st.vignetteAnnualFt) * 1000;
+          const vignetteAnnualUsedFt = ftToFixedEft(st.vignetteAnnualFt) * 1000;
 
           // Üzemanyag
           const annualKm = Math.max(0, Number(st.annualKm) || 0);
@@ -13059,9 +13099,9 @@
           const totalPurchaseCostFt = isPurchase ? (purchasePriceFt + oneOffTotalFt) : 0;
 
           // Rendszeres fenntartási tételek
-          const kgfbAnnualFt = ftToServiceEft(st.kgfbAnnualFt) * 1000;
-          const cascoAnnualFt = ftToServiceEft(st.cascoAnnualFt) * 1000;
-          const motAnnualFt = Math.round((ftToServiceEft(st.motPer2YearsFt) * 1000) / 2);
+          const kgfbAnnualFt = ftToFixedEft(st.kgfbAnnualFt) * 1000;
+          const cascoAnnualFt = ftToFixedEft(st.cascoAnnualFt) * 1000;
+          const motAnnualFt = Math.round((ftToFixedEft(st.motPer2YearsFt) * 1000) / 2);
 
           const computeServiceItemCost = (amountRaw, modeRaw, monthsRaw, yearsRaw, kmRaw) => {
             const amountFt = Math.max(0, Number(amountRaw) || 0);
@@ -13098,10 +13138,11 @@
           const serviceCalc = computeServiceItemCost(st.serviceAnnualFt, st.servicePeriodMode, st.servicePeriodMonths, st.servicePeriodYears, st.servicePeriodKm);
           const tiresCalc = computeServiceItemCost(st.tiresAnnualFt, st.tiresPeriodMode, st.tiresPeriodMonths, st.tiresPeriodYears, st.tiresPeriodKm);
           const winterTiresCalc = computeServiceItemCost(st.winterTiresAnnualFt, st.winterTiresPeriodMode, st.winterTiresPeriodMonths, st.winterTiresPeriodYears, st.winterTiresPeriodKm);
+          const batteryCalc = computeServiceItemCost(st.batteryAnnualFt, st.batteryPeriodMode, st.batteryPeriodMonths, st.batteryPeriodYears, st.batteryPeriodKm);
           const repairCalc = computeServiceItemCost(st.repairAnnualFt, st.repairPeriodMode, st.repairPeriodMonths, st.repairPeriodYears, st.repairPeriodKm);
-          const parkingMonthlyFt = ftToServiceEft(st.parkingMonthlyFt) * 1000;
+          const parkingMonthlyFt = ftToFixedEft(st.parkingMonthlyFt) * 1000;
           const parkingAnnualFt = parkingMonthlyFt * 12;
-          const washMonthlyFt = ftToServiceEft(st.washMonthlyFt) * 1000;
+          const washMonthlyFt = ftToFixedEft(st.washMonthlyFt) * 1000;
           const washAnnualFt = washMonthlyFt * 12;
 
           const recurringItems = [
@@ -13113,6 +13154,7 @@
             { key: 'service', group: 'maint', label: 'Időszakos szerviz, olajcsere', freqLabel: serviceCalc.freqLabel, active: Boolean(st.serviceActive), annualFt: serviceCalc.annualFt, monthlyFt: serviceCalc.monthlyFt },
             { key: 'tires', group: 'maint', label: 'Gumiabroncs, nyári / 4 évszakos', freqLabel: tiresCalc.freqLabel, active: Boolean(st.tiresActive), annualFt: tiresCalc.annualFt, monthlyFt: tiresCalc.monthlyFt },
             { key: 'winterTires', group: 'maint', label: 'Gumiabroncs, téli', freqLabel: winterTiresCalc.freqLabel, active: Boolean(st.winterTiresActive), annualFt: winterTiresCalc.annualFt, monthlyFt: winterTiresCalc.monthlyFt },
+            { key: 'battery', group: 'maint', label: 'Akkumulátor', freqLabel: batteryCalc.freqLabel, active: Boolean(st.batteryActive), annualFt: batteryCalc.annualFt, monthlyFt: batteryCalc.monthlyFt },
             { key: 'repair', group: 'maint', label: 'Váratlan javítási tartalék', freqLabel: repairCalc.freqLabel, active: Boolean(st.repairActive), annualFt: repairCalc.annualFt, monthlyFt: repairCalc.monthlyFt },
             { key: 'parking', group: 'other', label: 'Parkolás, garázs', freqLabel: 'Havi díj', active: Boolean(st.parkingActive), annualFt: parkingAnnualFt, monthlyFt: parkingMonthlyFt },
             { key: 'wash', group: 'other', label: 'Mosás, autókozmetika', freqLabel: 'Havi díj', active: Boolean(st.washActive), annualFt: washAnnualFt, monthlyFt: washMonthlyFt }
@@ -13137,7 +13179,7 @@
           // Egyedi fix fenntartási költségek (eFt-ra kerekítve)
           const customFixedDetails = {};
           (Array.isArray(st.customFixedItems) ? st.customFixedItems : []).forEach((it) => {
-            const amt = ftToServiceEft(it.amountFt) * 1000;
+            const amt = ftToFixedEft(it.amountFt) * 1000;
             const period = (it.period === 'monthly' || it.period === '2years') ? it.period : 'yearly';
             let annualFt = amt;
             let monthlyFt = Math.round(amt / 12);
@@ -13236,7 +13278,7 @@
             monthlyFixedFt,
             monthlyUsageFt,
             monthlyServiceFt,
-            serviceDetails: { service: serviceCalc, tires: tiresCalc, winterTires: winterTiresCalc, repair: repairCalc },
+            serviceDetails: { service: serviceCalc, tires: tiresCalc, winterTires: winterTiresCalc, battery: batteryCalc, repair: repairCalc },
             customServiceDetails,
             customFixedDetails,
             customUsageDetails,
@@ -13549,7 +13591,10 @@
           INITIAL_STATE,
           MAX_SERVICE_EFT_DIGITS,
           MAX_SERVICE_EFT,
+          MAX_FIXED_EFT_DIGITS,
+          MAX_FIXED_EFT,
           ftToServiceEft,
+          ftToFixedEft,
           sanitizeServiceEftInput,
           isZeroEmission,
           deriveVignetteCategory,
@@ -13572,8 +13617,11 @@
           FUEL_LABELS,
           INITIAL_STATE,
           MAX_SERVICE_EFT_DIGITS,
+          MAX_SERVICE_EFT,
+          MAX_FIXED_EFT_DIGITS,
+          MAX_FIXED_EFT,
           ftToServiceEft,
-          sanitizeServiceEftInput,
+          ftToFixedEft,
           computeOdometerStats,
           computeMetrics,
           parseJszpLinesToVehicleData,
@@ -13967,28 +14015,30 @@
 
           // 3. blokk
           setChecked('carCostTaxActive', state.taxActive);
-          setVal('carCostTaxAnnual', fmtNum(ftToServiceEft(state.taxAnnualFt)));
+          setVal('carCostTaxAnnual', fmtNum(ftToFixedEft(state.taxAnnualFt)));
           setChecked('carCostKgfbActive', state.kgfbActive);
-          setVal('carCostKgfbAnnual', fmtNum(ftToServiceEft(state.kgfbAnnualFt)));
+          setVal('carCostKgfbAnnual', fmtNum(ftToFixedEft(state.kgfbAnnualFt)));
           setChecked('carCostCascoActive', state.cascoActive);
-          setVal('carCostCascoAnnual', fmtNum(ftToServiceEft(state.cascoAnnualFt)));
+          setVal('carCostCascoAnnual', fmtNum(ftToFixedEft(state.cascoAnnualFt)));
           setChecked('carCostMotActive', state.motActive);
-          setVal('carCostMotPer2Years', fmtNum(ftToServiceEft(state.motPer2YearsFt)));
+          setVal('carCostMotPer2Years', fmtNum(ftToFixedEft(state.motPer2YearsFt)));
           setChecked('carCostVignetteActive', state.vignetteActive);
-          setVal('carCostVignetteAnnual', fmtNum(ftToServiceEft(state.vignetteAnnualFt)));
+          setVal('carCostVignetteAnnual', fmtNum(ftToFixedEft(state.vignetteAnnualFt)));
           setChecked('carCostServiceActive', state.serviceActive);
           setVal('carCostServiceAnnual', fmtNum(ftToServiceEft(state.serviceAnnualFt)));
           setChecked('carCostTiresActive', state.tiresActive);
           setVal('carCostTiresAnnual', fmtNum(ftToServiceEft(state.tiresAnnualFt)));
           setChecked('carCostWinterTiresActive', state.winterTiresActive);
           setVal('carCostWinterTiresAnnual', fmtNum(ftToServiceEft(state.winterTiresAnnualFt)));
+          setChecked('carCostBatteryActive', state.batteryActive);
+          setVal('carCostBatteryAnnual', fmtNum(ftToServiceEft(state.batteryAnnualFt)));
           setChecked('carCostRepairActive', state.repairActive);
           setVal('carCostRepairAnnual', fmtNum(ftToServiceEft(state.repairAnnualFt)));
           syncAllServicePeriodControls();
           setChecked('carCostParkingActive', state.parkingActive);
-          setVal('carCostParkingMonthly', fmtNum(ftToServiceEft(state.parkingMonthlyFt)));
+          setVal('carCostParkingMonthly', fmtNum(ftToFixedEft(state.parkingMonthlyFt)));
           setChecked('carCostWashActive', state.washActive);
-          setVal('carCostWashMonthly', fmtNum(ftToServiceEft(state.washMonthlyFt)));
+          setVal('carCostWashMonthly', fmtNum(ftToFixedEft(state.washMonthlyFt)));
           renderAllCustomLists();
         }
 
@@ -14074,7 +14124,7 @@
                   </select>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <input type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" data-car-field="amountEft" value="${amtEftStr}" aria-label="Egyedi szerviz tétel összege (eFt)"
+                  <input type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="5" autocomplete="off" data-car-field="amountEft" value="${amtEftStr}" aria-label="Egyedi szerviz tétel összege (eFt)"
                     class="w-24 sm:w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 ${amtClass}" />
                   <span class="text-xs font-semibold text-slate-400 w-7">eFt</span>
                 </div>
@@ -14096,7 +14146,7 @@
           wrap.innerHTML = items.map((it) => {
             const active = Boolean(it.active);
             const period = (it.period === 'monthly' || it.period === '2years') ? it.period : 'yearly';
-            const amtEftStr = fmtNum(ftToServiceEft(it.amountFt));
+            const amtEftStr = fmtNum(ftToFixedEft(it.amountFt));
             const amtClass = active ? 'text-slate-900' : 'line-through text-slate-400';
             return `
               <div data-car-custom-id="${escapeHtml(it.id)}" class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 ${getCustomRowClass(active)}">
@@ -14201,6 +14251,15 @@
             kmKey: 'winterTiresPeriodKm'
           },
           {
+            key: 'battery',
+            inputId: 'carCostBatteryPeriodVal',
+            selectId: 'carCostBatteryPeriodMode',
+            modeKey: 'batteryPeriodMode',
+            monthsKey: 'batteryPeriodMonths',
+            yearsKey: 'batteryPeriodYears',
+            kmKey: 'batteryPeriodKm'
+          },
+          {
             key: 'repair',
             inputId: 'carCostRepairPeriodVal',
             selectId: 'carCostRepairPeriodMode',
@@ -14255,7 +14314,7 @@
           // Auto mezők frissítése
           if (state.taxAuto) {
             state.taxAnnualFt = m.taxAnnualUsedFt;
-            setVal('carCostTaxAnnual', fmtNum(ftToServiceEft(m.taxAnnualUsedFt)));
+            setVal('carCostTaxAnnual', fmtNum(ftToFixedEft(m.taxAnnualUsedFt)));
           }
           if (state.transferDutyAuto) {
             state.transferDutyFt = m.transferDutyUsedFt;
@@ -14371,6 +14430,7 @@
           updateServiceSub('carCostServiceSub', m.serviceDetails.service);
           updateServiceSub('carCostTiresSub', m.serviceDetails.tires);
           updateServiceSub('carCostWinterTiresSub', m.serviceDetails.winterTires);
+          updateServiceSub('carCostBatterySub', m.serviceDetails.battery);
           updateServiceSub('carCostRepairSub', m.serviceDetails.repair);
           setText('carCostParkingSub', `Havi díj • ${fmtFt(Math.round(((Number(state.parkingMonthlyFt) || 0) * 12) / 1000), ' eFt/év')}`);
           setText('carCostWashSub', `Havi díj • ${fmtFt(Math.round(((Number(state.washMonthlyFt) || 0) * 12) / 1000), ' eFt/év')}`);
@@ -14514,7 +14574,16 @@
         function bindServiceEftInput(id, stateKey, onChangeExtra) {
           bindGroupedIntInput(id, stateKey, {
             maxDigits: MAX_SERVICE_EFT_DIGITS,
-            maxValue: 999999,
+            maxValue: MAX_SERVICE_EFT,
+            multiplier: 1000,
+            onChangeExtra
+          });
+        }
+
+        function bindFixedEftInput(id, stateKey, onChangeExtra) {
+          bindGroupedIntInput(id, stateKey, {
+            maxDigits: MAX_FIXED_EFT_DIGITS,
+            maxValue: MAX_FIXED_EFT,
             multiplier: 1000,
             onChangeExtra
           });
@@ -14982,9 +15051,9 @@
             bindNumeric('carConsumption', 'consumption');
             bindGroupedIntInput('carFuelPrice', 'fuelPrice', { maxDigits: 5, maxValue: 50000, multiplier: 1 });
 
-            // 3. blokk mezők (Fix fenntartás és Szerviz: pénzügyi ezres tagolású eFt mezők)
+            // 3. blokk mezők (Fix fenntartás: 6 jegyű eFt; Szerviz: max. 4 jegyű eFt)
             bindCheckbox('carCostTaxActive', 'taxActive');
-            bindServiceEftInput('carCostTaxAnnual', 'taxAnnualFt', () => { state.taxAuto = false; });
+            bindFixedEftInput('carCostTaxAnnual', 'taxAnnualFt', () => { state.taxAuto = false; });
             document.getElementById('btnCarTaxAuto')?.addEventListener('click', () => {
               state.taxAuto = true;
               state.userTouched = true;
@@ -14992,19 +15061,21 @@
               saveState();
             });
             bindCheckbox('carCostKgfbActive', 'kgfbActive');
-            bindServiceEftInput('carCostKgfbAnnual', 'kgfbAnnualFt');
+            bindFixedEftInput('carCostKgfbAnnual', 'kgfbAnnualFt');
             bindCheckbox('carCostCascoActive', 'cascoActive');
-            bindServiceEftInput('carCostCascoAnnual', 'cascoAnnualFt');
+            bindFixedEftInput('carCostCascoAnnual', 'cascoAnnualFt');
             bindCheckbox('carCostMotActive', 'motActive');
-            bindServiceEftInput('carCostMotPer2Years', 'motPer2YearsFt');
+            bindFixedEftInput('carCostMotPer2Years', 'motPer2YearsFt');
             bindCheckbox('carCostVignetteActive', 'vignetteActive');
-            bindServiceEftInput('carCostVignetteAnnual', 'vignetteAnnualFt');
+            bindFixedEftInput('carCostVignetteAnnual', 'vignetteAnnualFt');
             bindCheckbox('carCostServiceActive', 'serviceActive');
             bindServiceEftInput('carCostServiceAnnual', 'serviceAnnualFt');
             bindCheckbox('carCostTiresActive', 'tiresActive');
             bindServiceEftInput('carCostTiresAnnual', 'tiresAnnualFt');
             bindCheckbox('carCostWinterTiresActive', 'winterTiresActive');
             bindServiceEftInput('carCostWinterTiresAnnual', 'winterTiresAnnualFt');
+            bindCheckbox('carCostBatteryActive', 'batteryActive');
+            bindServiceEftInput('carCostBatteryAnnual', 'batteryAnnualFt');
             bindCheckbox('carCostRepairActive', 'repairActive');
             bindServiceEftInput('carCostRepairAnnual', 'repairAnnualFt');
 
@@ -15037,9 +15108,9 @@
             });
 
             bindCheckbox('carCostParkingActive', 'parkingActive');
-            bindServiceEftInput('carCostParkingMonthly', 'parkingMonthlyFt');
+            bindFixedEftInput('carCostParkingMonthly', 'parkingMonthlyFt');
             bindCheckbox('carCostWashActive', 'washActive');
-            bindServiceEftInput('carCostWashMonthly', 'washMonthlyFt');
+            bindFixedEftInput('carCostWashMonthly', 'washMonthlyFt');
 
             // Egyedi tételek felvétele minden gépjármű költségblokkba
             const focusNewCustomItem = (containerId, newId) => {
@@ -15169,14 +15240,14 @@
               });
             }
 
-            // Delegált eseménykezelés: Szerviz egyedi tételek (6 jegyű pénzügyi tagolt eFt összeggel)
+            // Delegált eseménykezelés: Szerviz egyedi tételek (max. 4 jegyű pénzügyi tagolt eFt összeggel)
             const servListEl = document.getElementById('carCustomServiceItems');
             if (servListEl) {
               attachDelegatedGroupedInt(servListEl, {
                 fieldName: 'amountEft',
                 getItemByRow: (row) => (state.customServiceItems || []).find(it => it.id === row.dataset.carCustomId),
                 maxDigits: MAX_SERVICE_EFT_DIGITS,
-                maxValue: 999999,
+                maxValue: MAX_SERVICE_EFT,
                 multiplier: 1000
               });
               servListEl.addEventListener('click', (e) => {
@@ -15253,8 +15324,8 @@
               attachDelegatedGroupedInt(fixedListEl, {
                 fieldName: 'amountEft',
                 getItemByRow: (row) => (state.customFixedItems || []).find(it => it.id === row.dataset.carCustomId),
-                maxDigits: MAX_SERVICE_EFT_DIGITS,
-                maxValue: 999999,
+                maxDigits: MAX_FIXED_EFT_DIGITS,
+                maxValue: MAX_FIXED_EFT,
                 multiplier: 1000
               });
               fixedListEl.addEventListener('click', (e) => {
@@ -15370,18 +15441,19 @@
             state.odometerKm = Math.min(9999999, Math.max(0, parseInt(state.odometerKm, 10) || 0));
             if (typeof state.odometerDate !== 'string') state.odometerDate = '';
 
-            state.taxAnnualFt = ftToServiceEft(state.taxAnnualFt) * 1000;
-            state.kgfbAnnualFt = ftToServiceEft(state.kgfbAnnualFt) * 1000;
-            state.cascoAnnualFt = ftToServiceEft(state.cascoAnnualFt) * 1000;
-            state.motPer2YearsFt = ftToServiceEft(state.motPer2YearsFt) * 1000;
-            state.vignetteAnnualFt = ftToServiceEft(state.vignetteAnnualFt) * 1000;
-            state.parkingMonthlyFt = ftToServiceEft(state.parkingMonthlyFt) * 1000;
+            state.taxAnnualFt = ftToFixedEft(state.taxAnnualFt) * 1000;
+            state.kgfbAnnualFt = ftToFixedEft(state.kgfbAnnualFt) * 1000;
+            state.cascoAnnualFt = ftToFixedEft(state.cascoAnnualFt) * 1000;
+            state.motPer2YearsFt = ftToFixedEft(state.motPer2YearsFt) * 1000;
+            state.vignetteAnnualFt = ftToFixedEft(state.vignetteAnnualFt) * 1000;
+            state.parkingMonthlyFt = ftToFixedEft(state.parkingMonthlyFt) * 1000;
             state.serviceAnnualFt = ftToServiceEft(state.serviceAnnualFt) * 1000;
             state.tiresAnnualFt = ftToServiceEft(state.tiresAnnualFt) * 1000;
             state.winterTiresAnnualFt = ftToServiceEft(state.winterTiresAnnualFt) * 1000;
+            state.batteryAnnualFt = ftToServiceEft(state.batteryAnnualFt) * 1000;
             state.repairAnnualFt = ftToServiceEft(state.repairAnnualFt) * 1000;
             state.washActive = saved.washActive !== undefined ? Boolean(saved.washActive) : true;
-            state.washMonthlyFt = ftToServiceEft(state.washMonthlyFt) * 1000;
+            state.washMonthlyFt = ftToFixedEft(state.washMonthlyFt) * 1000;
             SERVICE_PERIOD_ITEMS.forEach((cfg) => {
               state[cfg.modeKey] = (state[cfg.modeKey] === 'km' || state[cfg.modeKey] === 'years') ? state[cfg.modeKey] : 'months';
               state[cfg.monthsKey] = Math.min(240, Math.max(0, parseInt(state[cfg.monthsKey], 10) || 0));
@@ -15417,7 +15489,7 @@
                   active: it.active !== undefined ? Boolean(it.active) : true,
                   name: String(it.name || ''),
                   period: (it.period === 'monthly' || it.period === '2years') ? it.period : 'yearly',
-                  amountFt: ftToServiceEft(it.amountFt) * 1000
+                  amountFt: ftToFixedEft(it.amountFt) * 1000
                 }))
               : [];
             state.customUsageItems = Array.isArray(saved.customUsageItems)
@@ -15544,6 +15616,12 @@
       }
 
       const EMBEDDED_CHANGELOG = [
+        {
+          version: "v166",
+          releasedAt: "2026-12-03T23:37:47+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Szerviz költségek: max. 4 jegyű eFt összegmezők és Akkumulátor tétel (alapból 5 év)"
+        },
         {
           version: "v165",
           releasedAt: "2026-12-03T23:25:56+01:00",

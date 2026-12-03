@@ -552,6 +552,14 @@ export function runSmokeTests(assembledHtml) {
   carKgfbEl.dispatchEvent({ type: 'input', target: carKgfbEl });
   assert.equal(s1.window.GepjarmuModule.getState().kgfbAnnualFt, 125_000, 'Fixed cost input in eFt must store Ft * 1000');
 
+  assert.equal(s1.window.GepjarmuModule.getState().batteryPeriodMode, 'years', 'Battery default period mode must be years');
+  assert.equal(s1.window.GepjarmuModule.getState().batteryPeriodYears, 5, 'Battery default period must be 5 years');
+  const carBatteryEl = s1.document.getElementById('carCostBatteryAnnual');
+  carBatteryEl.value = '12345';
+  carBatteryEl.dispatchEvent({ type: 'input', target: carBatteryEl });
+  assert.equal(carBatteryEl.value, '1 234', 'Service cost eFt input must cap at 4 digits with thousand grouping');
+  assert.equal(s1.window.GepjarmuModule.getState().batteryAnnualFt, 1_234_000, 'Battery eFt input must store capped Ft * 1000');
+
   // Verify debounce queued a timer, then flush immediately via pagehide (simulating tab refresh)
   assert.ok(s1.pendingTimers.size > 0, 'Typing should schedule a debounced save timer');
   s1.dispatchWindowEvent('pagehide');
@@ -569,8 +577,11 @@ export function runSmokeTests(assembledHtml) {
   assert.equal(carAfterF5.motValidUntil, '2028-06-15', 'Gepjarmu motValidUntil must survive F5');
   assert.equal(carAfterF5.currentValueEft, 6500, 'Gepjarmu currentValueEft must survive F5');
   assert.equal(carAfterF5.kgfbAnnualFt, 125_000, 'Gepjarmu eFt fixed cost must survive F5');
+  assert.equal(carAfterF5.batteryAnnualFt, 1_234_000, 'Gepjarmu battery cost must survive F5');
+  assert.equal(carAfterF5.batteryPeriodYears, 5, 'Gepjarmu battery 5-year period must survive F5');
   assert.equal(s2.document.getElementById('carCurrentValueEft').value, '6 500', 'Gepjarmu monetary input must re-hydrate with thousand grouping');
   assert.equal(s2.document.getElementById('carCostKgfbAnnual').value, '125', 'Gepjarmu fixed cost must re-hydrate in eFt');
+  assert.equal(s2.document.getElementById('carCostBatteryAnnual').value, '1 234', 'Gepjarmu battery cost must re-hydrate formatted');
   assert.ok(!/type="date"/i.test(assembledHtml), 'No native type="date" inputs should remain');
   const savedAfterF5 = JSON.parse(storageMap.get('penzugyi_tervezo_state_v11'));
   assert.equal(savedAfterF5.monthlySavingsGoalEft, 175, 'Cashflow savings goal must survive F5');

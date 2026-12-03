@@ -273,7 +273,7 @@ function validateAssembledApp(html, includedSources) {
     { label: 'querySelector', re: /\bquerySelector(?:All)?\(\s*['"]#([A-Za-z_][A-Za-z0-9_-]*)(?=[\s.,:[>~+'"])/g },
     {
       label: 'domHelper',
-      re: /\b(?:setVal|setChecked|bindNumeric|bindGroupedIntInput|bindServiceEftInput|bindText|bindCheckbox)\(\s*['"]([A-Za-z_][A-Za-z0-9_-]*)['"]/g,
+      re: /\b(?:setVal|setChecked|bindNumeric|bindGroupedIntInput|bindServiceEftInput|bindFixedEftInput|bindText|bindCheckbox)\(\s*['"]([A-Za-z_][A-Za-z0-9_-]*)['"]/g,
     },
   ];
 
