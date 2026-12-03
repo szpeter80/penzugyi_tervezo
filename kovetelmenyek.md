@@ -11,9 +11,9 @@
   * Önálló HTML: négyjegyű, nullákkal kiegészített verzió (`public/penzugyi_tervezo_vXXXX.html`).
   * Felület, mentés, PDF: előnullák nélküli rövid formátum (`Program: vX | Adat: vY`).
   * Mentett PDF fájlnév: `ééééhhnn_óóppmp` időbélyegre végződik (pl. `penzugyi_terv_ugyfel_20261127_143025.pdf`).
-* **Verzió megjelenítése:** Statikus `Program: vX | Adat: vY` jelenik meg a hamburger menü alján, a Szerviz menü alján, a balra zárt képernyős láblécen (magyarázó szöveg nélkül), valamint a nyomtatás és a PDF minden oldalán; a mentett JSON/böngésző adat mindkettőt rögzíti.
+* **Verzió megjelenítése:** Statikus `Program: vX | Adat: vY` jelenik meg a hamburger menü alján, a Szerviz menü alján, a balra zárt képernyős láblécen (magyarázó szöveg nélkül), valamint a vektoros PDF minden oldalán; a mentett JSON/böngésző adat mindkettőt rögzíti.
 * **Changelog (`public/version.json`):** Minden kiadásnál új bejegyzés: `version`, másodpercre pontos `releasedAt`, `timezone: "Europe/Budapest"` és tömör `summary`.
-* **Moduláris forrás és build:** Minden módosítás az `app-src/` forrásfájlokban történik (`template.html`, `styles/main.css`, `html/*.html`, `js/01-*.js`–`08-*.js`). Az egyfájlos `public/penzugyi_tervezo_vXXXX.html` kimenetet a `npm run build:app` (`scripts/build-app.mjs`) állítja elő szintaxis- és ID-ütközés ellenőrzéssel, törölve a korábbi HTML-t; a `src/App.tsx` és az `index.html` mindig erre az aktuális verzióra mutat.
+* **Moduláris forrás és build:** Minden módosítás az `app-src/` forrásfájlokban történik (`template.html`, `styles/main.css`, `html/*.html`, `js/01-*.js`–`08-*.js`). Az egyfájlos `public/penzugyi_tervezo_vXXXX.html` kimenetet a `npm run build:app` (`scripts/build-app.mjs`) állítja elő automatikus ellenőrzésekkel (JS szintaxis, duplikált HTML ID-k, JS → HTML és `for`/`aria-*` ID-kereszthivatkozások, kötelező modulok, favicon, changelog-séma és adatvédelmi figyelmeztetés), szinkronizálja a `src/App.tsx` és `index.html` verzióhivatkozásait, és törli a korábbi HTML-t (opcionálisan `--bump "<összefoglaló>"` kapcsolóval a `public/version.json` verzióját és budapesti időbélyegű changelogját is lépteti).
 * **Tipográfia:** Egységesen `IBM Plex Sans`, üres közepű nullával (`"zero" 0`) és egymás alá igazodó számjegyekkel (`"tnum" 1`).
 * **Favicon:** Smaragdzöld lekerekített jelvényen fehér dollárjel vektoros SVG (`public/favicon.svg` a webes kerethez, beágyazott data-URI az önálló HTML-ben offline megnyitáshoz).
 * **TODO lista (`todo.md`):** A `TODO: ...` kéréseket kódmódosítás és verzióléptetés nélkül, sorszámozva és rövid technikai tervvel kell rögzíteni; megvalósításkor `[x]` + verziószámmal jelölendők.
@@ -99,12 +99,12 @@
 
 ---
 
-## 4. Nyomtatás és vektoros PDF
+## 4. Vektoros PDF export
 
-* **Technológia és visszaolvashatóság:** Natív vektoros PDF (`pdfmake` + vektoros SVG grafikon) kijelölhető szöveggel, amelyhez `pdf-lib` szabványos mellékletként (`penzugyi_terv_adat.json`) csatolja a teljes JSON mentést; a *PDF betöltés* innen visszaállítja a teljes tervet.
+* **Technológia és visszaolvashatóság:** Natív vektoros PDF (`pdfmake` + vektoros SVG grafikon) kijelölhető szöveggel, amelyhez `pdf-lib` szabványos mellékletként (`penzugyi_terv_adat.json`) csatolja a teljes JSON mentést; a *PDF betöltés* innen visszaállítja a teljes tervet. Külön offline/tartalék nyomtatható HTML előnézeti nézet nincs; ha a PDF-könyvtár nem érhető el vagy hiba történik, rövid hibaüzenet jelenik meg.
 * **1:1 felületi egyezés:** Csak a felületen is szereplő adatok jelennek meg (nincs külön *Aktív* oszlop: kikapcsolt/időszakon kívüli sor halvány és áthúzott).
 * **F/f lézernyomtató-barát stílus:** Fehér alap, 8 mm margó, `1.5px solid #000000` KPI-keretek, eltérő grafikon-vonalminták, azonos magasságú kártyasorok, pontos jobb oldali igazítás.
 * **Oldalszerkezet, fejléc és lábléc:**
   * *1. Adatok* borítóoldal: kéthasábos (*egy adat – egy sor*), gyermekek röviden (`2 (2018 Gyermek 1, 2021)`), alsó üres részen halvány geometrikus vízjel.
   * *2. Bevétel és kiadás tervező*, *3. Megtakarítás tervező*, *4. Lakáshitel kalkulátor* és kitöltött *5. Gépjármű költségtervező* mind új oldalon kezdődik (felesleges szekciófejléc-megjegyzések nélkül: nincs *Mértékegység: eFt*, *futamidő* vagy *Státusz*).
-  * Fejlécben hangsúlyos ügyfélnév + `ÓÓ:PP` *Készült* időbélyeg; minden oldalon ismétlődő lábléc ügyfélnévvel és `Program: vX | Adat: vY` (+ oldalszám PDF-ben), nyomtatási optimalizálásra utaló szöveg nélkül.
+  * Fejlécben hangsúlyos ügyfélnév + `ÓÓ:PP` *Készült* időbélyeg; minden oldalon ismétlődő lábléc ügyfélnévvel, oldalszámmal és `Program: vX | Adat: vY` jelöléssel, nyomtatási optimalizálásra utaló szöveg nélkül.

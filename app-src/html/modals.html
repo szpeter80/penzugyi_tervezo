@@ -1,27 +1,3 @@
-  <!-- TARTALÉK NYOMTATÁSI ELŐNÉZETI MODÁL (Ha a PDF CDN könyvtárak nem elérhetők vagy közvetlen nyomtatáskor) -->
-  <div id="printFallbackModal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
-    <div id="printFallbackCard" class="max-w-[840px] mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="no-print px-5 py-3.5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2">
-          <span class="text-sm font-bold">Nyomtatható A4 Kimutatás (8 mm margó)</span>
-          <span class="text-xs text-slate-400">(Használd a Nyomtatás / Mentés PDF-ként gombot)</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="btnFallbackWindowPrint" type="button"
-            class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white transition cursor-pointer">
-            Nyomtatás (window.print)
-          </button>
-          <button id="btnCloseFallbackModal" type="button"
-            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
-            Bezárás
-          </button>
-        </div>
-      </div>
-      <div id="printFallbackContent" class="p-3 sm:p-4 bg-white flex justify-center overflow-x-auto">
-      </div>
-    </div>
-  </div>
-
   <!-- ADATTÖRLÉS MEGERŐSÍTŐ MODÁL -->
   <div id="confirmClearAllModal" role="dialog" aria-modal="true" aria-labelledby="confirmClearAllTitle" aria-describedby="confirmClearAllDesc"
     class="no-print fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
