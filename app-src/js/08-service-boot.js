@@ -211,7 +211,7 @@
         }
         try {
           saveClientData();
-          saveState();
+          saveStateNow();
         } catch (_) {}
         try {
           await fetch(window.location.href, { cache: 'reload' });
@@ -680,5 +680,5 @@
         } finally {
           isHydratingState = false;
         }
-        saveState();
+        saveStateNow();
       });

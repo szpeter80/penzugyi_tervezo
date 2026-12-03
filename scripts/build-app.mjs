@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { runSmokeTests } from './smoke-test.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -358,6 +359,9 @@ function buildApp() {
   // Run comprehensive integrity & DOM ID cross-checks
   const stats = validateAssembledApp(html, includedSources);
 
+  // Run automated runtime calculation & F5 persistence smoke tests
+  const smokePassed = runSmokeTests(html);
+
   // Write single-file standalone output
   const outputFilename = `penzugyi_tervezo_${appFileVersion}.html`;
   const outputPath = path.join(PUBLIC_DIR, outputFilename);
@@ -377,7 +381,7 @@ function buildApp() {
 
   console.log(
     `[build-app] Built public/${outputFilename} (${appVersion} | Adat: ${dataVersion}) from ${includedSources.length} modules ` +
-    `(${stats.scriptCount} scripts OK, ${stats.staticIdCount} IDs / 0 dupes, ${stats.checkedJsIdCount} JS + ${stats.htmlRefCount} HTML ID refs OK).`
+    `(${stats.scriptCount} scripts OK, ${stats.staticIdCount} IDs / 0 dupes, ${stats.checkedJsIdCount} JS + ${stats.htmlRefCount} HTML ID refs OK, ${smokePassed.length} runtime tests OK: ${smokePassed.join(', ')}).`
   );
   if (syncedFiles.length > 0) {
     console.log(`[build-app] Synced wrapper file(s): ${syncedFiles.join(', ')}`);

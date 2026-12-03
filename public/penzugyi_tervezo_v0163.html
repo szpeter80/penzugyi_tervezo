@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v162)</title>
+  <title>Pénzügyi Tervező (v163)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%2310b981%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23047857%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%2714%27%20fill%3D%27url(%23bg)%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2724%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%270.18%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M32%2010.5V53.5%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%274.8%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M42.5%2022C41.5%2015%2021%2015%2021%2023.5C21%2031.5%2043%2032.5%2043%2040.5C43%2049%2022.5%2049%2021.5%2042%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E" />
 
   <!-- Tailwind CSS -->
@@ -475,9 +475,9 @@
 
           <!-- 3. Program és adat verzió (statikus szöveg) -->
           <div class="mt-1.5 pt-2 pb-1 px-3.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v162</strong></span>
+            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v163</strong></span>
             <span class="mx-1.5 text-slate-300">|</span>
-            <span>Adat: <strong id="menuDataVersion" class="font-semibold text-slate-600">v10</strong></span>
+            <span>Adat: <strong id="menuDataVersion" class="font-semibold text-slate-600">v11</strong></span>
           </div>
         </div>
       </div>
@@ -3030,9 +3030,9 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v162</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v163</strong></span>
       <span class="text-slate-300">|</span>
-      <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v10</strong></span>
+      <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v11</strong></span>
     </div>
   </footer>
 
@@ -3173,9 +3173,9 @@
       <div id="featureFlagsList" class="px-5 py-4 overflow-y-auto divide-y divide-slate-100"></div>
 
       <div class="px-5 py-2.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v162</strong></span>
+        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v163</strong></span>
         <span class="mx-1.5 text-slate-300">|</span>
-        <span>Adat: <strong id="serviceMenuDataVersion" class="font-semibold text-slate-600">v10</strong></span>
+        <span>Adat: <strong id="serviceMenuDataVersion" class="font-semibold text-slate-600">v11</strong></span>
       </div>
     </div>
   </div>
@@ -3254,16 +3254,170 @@
 
   <script>
     (function () {
+      // ═══════════════════════════════════════════════════════════════════════
+      // KÖZÖS SEGÉDFÜGGVÉNYEK (formázás, számbevitel, kurzorkezelés, alapműveletek)
+      // ═══════════════════════════════════════════════════════════════════════
+      function cloneData(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function generateId(prefix) {
+        return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function escapeHtml(str) {
+        if (str == null) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function pad2(n) {
+        const num = Number(n) || 0;
+        return num < 10 ? `0${num}` : String(num);
+      }
+
+      function slugifyClientName(name) {
+        return String(name || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '_')
+          .replace(/^_+|_+$/g, '') || 'uj_ugyfel';
+      }
+
+      // Egész szám formázása szóközös ezres tagolással
+      function formatGroupedInt(val) {
+        const num = Math.round(Number(val) || 0);
+        const sign = num < 0 ? '-' : '';
+        const absStr = Math.abs(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        return `${sign}${absStr}`;
+      }
+
+      function formatFtAmount(val, suffix = ' Ft') {
+        return `${formatGroupedInt(val)}${suffix}`;
+      }
+
+      function formatSignedFtAmount(val, suffix = ' Ft', minusChar = '−') {
+        const num = Math.round(Number(val) || 0);
+        const absStr = Math.abs(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        if (num > 0) return `+${absStr}${suffix}`;
+        if (num < 0) return `${minusChar}${absStr}${suffix}`;
+        return `0${suffix}`;
+      }
+
+      // Számformázás ezer forintban (eFt, max. 2 tizedesjegyig)
+      function formatEftNumber(val) {
+        const num = Number(val) || 0;
+        const isNeg = num < 0;
+        const absVal = Math.abs(num);
+        const rounded = Math.round(absVal * 100) / 100;
+        const parts = rounded.toString().split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        const formatted = parts.length > 1 ? `${parts[0]},${parts[1]}` : parts[0];
+        return `${isNeg ? '−' : ''}${formatted}`;
+      }
+
+      function formatEft(val) {
+        return `${formatEftNumber(val)} eFt`;
+      }
+
+      function formatSignedEft(val) {
+        const num = Number(val) || 0;
+        if (num > 0) return `+${formatEftNumber(num)} eFt`;
+        if (num < 0) return `−${formatEftNumber(Math.abs(num))} eFt`;
+        return '0 eFt';
+      }
+
+      function formatPct(val, decimals = 1) {
+        const num = Number(val) || 0;
+        return `${num.toFixed(decimals).replace('.', ',')}%`;
+      }
+
+      // Kurzormegtartó szóközös számbeviteli segédfüggvények
+      function countDigitsBefore(str, index) {
+        let count = 0;
+        const s = String(str || '');
+        const limit = Math.min(index, s.length);
+        for (let i = 0; i < limit; i++) {
+          if (s[i] >= '0' && s[i] <= '9') count++;
+        }
+        return count;
+      }
+
+      function setCaretByDigitOffset(inputEl, digitOffset) {
+        if (!inputEl || document.activeElement !== inputEl || typeof inputEl.setSelectionRange !== 'function') return;
+        const val = inputEl.value;
+        if (digitOffset <= 0) {
+          inputEl.setSelectionRange(0, 0);
+          return;
+        }
+        let seen = 0;
+        for (let i = 0; i < val.length; i++) {
+          if (val[i] >= '0' && val[i] <= '9') {
+            seen++;
+            if (seen === digitOffset) {
+              inputEl.setSelectionRange(i + 1, i + 1);
+              return;
+            }
+          }
+        }
+        inputEl.setSelectionRange(val.length, val.length);
+      }
+
+      function sanitizeGroupedIntInput(rawValue, maxDigits, maxValue) {
+        const digitsOnly = String(rawValue ?? '').replace(/\D/g, '').slice(0, maxDigits);
+        if (!digitsOnly) return { display: '', numeric: 0 };
+        const numeric = Math.min(maxValue, Math.max(0, parseInt(digitsOnly, 10) || 0));
+        return { display: formatGroupedInt(numeric), numeric };
+      }
+
+      const ALLOWED_NUMERIC_NAV_KEYS = new Set([
+        'Backspace', 'Delete', 'Tab', 'Escape', 'Enter',
+        'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'
+      ]);
+
+      function enforceDigitsOnlyKeydown(e) {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (ALLOWED_NUMERIC_NAV_KEYS.has(e.key)) return;
+        if (/^[0-9]$/.test(e.key)) return;
+        e.preventDefault();
+      }
+
+      function enforceDigitsOnlyBeforeInput(e) {
+        if (!e.inputType || e.inputType.startsWith('delete') || e.inputType.startsWith('history')) return;
+        if (e.inputType === 'insertFromPaste' || e.inputType === 'insertFromDrop') return;
+        if (typeof e.data === 'string' && /[^\d]/.test(e.data)) {
+          e.preventDefault();
+        }
+      }
+
+      function handleDigitsOnlyPaste(e, maxDigits) {
+        const input = e.target;
+        const pasted = (e.clipboardData || window.clipboardData)?.getData('text') || '';
+        const digitsOnly = pasted.replace(/[^\d]/g, '');
+        e.preventDefault();
+        if (!digitsOnly) return;
+        const start = typeof input.selectionStart === 'number' ? input.selectionStart : input.value.length;
+        const end = typeof input.selectionEnd === 'number' ? input.selectionEnd : input.value.length;
+        const combined = (input.value.slice(0, start) + digitsOnly + input.value.slice(end)).replace(/[^\d]/g, '').slice(0, maxDigits);
+        input.value = combined;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v162), fájlnévben "vxxxx" formátum (v0162)
-      const APP_VERSION_NUM = 162;
+      // Felületen "vX" formátum (v163), fájlnévben "vxxxx" formátum (v0163)
+      const APP_VERSION_NUM = 163;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
-      const DATA_VERSION_NUM = 10;
+      const DATA_VERSION_NUM = 11;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
+      const MIN_SUPPORTED_DATA_VERSION_NUM = 11;
 
-      const STORAGE_KEY = `penzugyi_tervezo_state_${APP_VERSION}`;
-      const LEGACY_STORAGE_KEYS = [1, 2, 3].map((d) => `penzugyi_tervezo_state_v${APP_VERSION_NUM - d}`);
+      const STORAGE_KEY = `penzugyi_tervezo_state_${DATA_VERSION}`;
       const TARGET_SAVINGS_EFT = 0; // Kezdeti havi rendszeres befektetés (0 eFt)
       const DEFAULT_SAVINGS_GOAL_NOTE = 'Havi rendszerességű befizetés a hosszú távú megtakarításba';
       const MAX_PERIOD_DIGITS = 5;
@@ -3323,62 +3477,24 @@
         return { display: String(numeric), numeric };
       }
 
-      const ALLOWED_NUMERIC_NAV_KEYS = new Set([
-        'Backspace', 'Delete', 'Tab', 'Escape', 'Enter',
-        'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'
-      ]);
-
-      function enforceDigitsOnlyKeydown(e) {
-        if (e.ctrlKey || e.metaKey || e.altKey) return;
-        if (ALLOWED_NUMERIC_NAV_KEYS.has(e.key)) return;
-        if (/^[0-9]$/.test(e.key)) return;
-        e.preventDefault();
-      }
-
-      function enforceDigitsOnlyBeforeInput(e) {
-        if (!e.inputType || e.inputType.startsWith('delete') || e.inputType.startsWith('history')) return;
-        if (e.inputType === 'insertFromPaste' || e.inputType === 'insertFromDrop') return;
-        if (typeof e.data === 'string' && /[^\d]/.test(e.data)) {
-          e.preventDefault();
-        }
-      }
-
-      function handleDigitsOnlyPaste(e, maxDigits) {
-        const input = e.target;
-        const pasted = (e.clipboardData || window.clipboardData)?.getData('text') || '';
-        const digitsOnly = pasted.replace(/[^\d]/g, '');
-        e.preventDefault();
-        if (!digitsOnly) return;
-        const start = typeof input.selectionStart === 'number' ? input.selectionStart : input.value.length;
-        const end = typeof input.selectionEnd === 'number' ? input.selectionEnd : input.value.length;
-        const combined = (input.value.slice(0, start) + digitsOnly + input.value.slice(end)).replace(/[^\d]/g, '').slice(0, maxDigits);
-        input.value = combined;
-        input.dispatchEvent(new Event('input', { bubbles: true }));
-      }
-
       function extractDataVersionNum(obj) {
-        if (!obj || typeof obj !== 'object') return 1;
+        if (!obj || typeof obj !== 'object') return 0;
         if (Number.isFinite(Number(obj.dataVersionNumber)) && Number(obj.dataVersionNumber) > 0) {
           return Number(obj.dataVersionNumber);
         }
         const rawVer = String(obj.dataVersion || '').trim();
         const m = rawVer.match(/(\d+)/);
-        return m ? (parseInt(m[1], 10) || 1) : 1;
+        return m ? (parseInt(m[1], 10) || 0) : 0;
       }
 
-      function normalizeCashflowItem(raw, idPrefix, sourceDataVersionNum = DATA_VERSION_NUM) {
+      function normalizeCashflowItem(raw, idPrefix) {
         const frequency = normalizeFrequency(raw && raw.frequency);
-        const freqMeta = FREQUENCY_MAP[frequency];
         const rawPeriod = (raw && raw.periodAmount !== undefined && raw.periodAmount !== null && raw.periodAmount !== '')
           ? raw.periodAmount
           : (raw ? raw.amount : 0);
         const periodAmount = Math.min(MAX_PERIOD_AMOUNT, Math.round(Math.max(0, Number(rawPeriod) || 0)));
         const monthlyPlan = computeMonthlyPlanEft(periodAmount, frequency);
-        let rawActual = raw ? raw.actual : null;
-        // v1–v4 mentésekben a Tény mező havi szintű volt; v5-től a Terv-vel azonos gyakoriságú
-        if (sourceDataVersionNum < 5 && rawActual !== null && rawActual !== undefined && String(rawActual).trim() !== '' && freqMeta && freqMeta.divisor > 1) {
-          rawActual = Math.round(Math.max(0, Number(rawActual) || 0) * freqMeta.divisor);
-        }
+        const rawActual = raw ? raw.actual : null;
         const item = {
           id: (raw && raw.id) || generateId(idPrefix),
           enabled: !raw || raw.enabled !== false,
@@ -3633,42 +3749,16 @@
         };
       }
 
-      // Adatok betöltése localStorage-ből (v1/v2 → v3 visszafelé kompatibilis migrációval)
+      // Adatok betöltése localStorage-ből (tiszta lap: Adat v11+)
       function loadState() {
         try {
-          let raw = localStorage.getItem(STORAGE_KEY);
-          let loadedFromLegacy = false;
-          if (!raw) {
-            for (const legacyKey of LEGACY_STORAGE_KEYS) {
-              raw = localStorage.getItem(legacyKey);
-              if (raw) {
-                loadedFromLegacy = true;
-                break;
-              }
-            }
-          }
-          if (!raw) {
-            let bestVer = -1;
-            let bestKey = null;
-            for (let i = 0; i < localStorage.length; i++) {
-              const k = localStorage.key(i);
-              const mKey = k && k.match(/^penzugyi_tervezo_state_v(\d+)$/);
-              if (mKey) {
-                const verNum = parseInt(mKey[1], 10);
-                if (verNum < APP_VERSION_NUM && verNum > bestVer) {
-                  bestVer = verNum;
-                  bestKey = k;
-                }
-              }
-            }
-            if (bestKey) {
-              raw = localStorage.getItem(bestKey);
-              if (raw) loadedFromLegacy = true;
-            }
-          }
+          const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return getDefaultData();
           const parsed = JSON.parse(raw);
           if (!parsed || !Array.isArray(parsed.incomes) || !Array.isArray(parsed.expenseGroups)) {
+            return getDefaultData();
+          }
+          if (extractDataVersionNum(parsed) < MIN_SUPPORTED_DATA_VERSION_NUM) {
             return getDefaultData();
           }
           if (typeof parsed.clientName !== 'string') {
@@ -3681,26 +3771,27 @@
             ? sanitizeOptionalCashflowAmount(parsed.monthlySavingsGoalActual, MAX_ACTUAL_DIGITS, MAX_ACTUAL_AMOUNT).numeric
             : null;
           parsed.monthlySavingsGoalNote = typeof parsed.monthlySavingsGoalNote === 'string'
-            ? (loadedFromLegacy && parsed.monthlySavingsGoalNote === '' ? DEFAULT_SAVINGS_GOAL_NOTE : parsed.monthlySavingsGoalNote)
+            ? parsed.monthlySavingsGoalNote
             : DEFAULT_SAVINGS_GOAL_NOTE;
-          const sourceDataVersionNum = extractDataVersionNum(parsed);
-          parsed.incomes = parsed.incomes.map(inc => normalizeCashflowItem(inc, 'inc', sourceDataVersionNum));
+          parsed.incomes = parsed.incomes.map(inc => normalizeCashflowItem(inc, 'inc'));
           parsed.expenseGroups = parsed.expenseGroups.map(grp => ({
             id: grp.id || generateId('grp'),
             name: String(grp.name || 'Kiadási csoport'),
             enabled: grp.enabled !== false,
             collapsed: Boolean(grp.collapsed),
-            items: Array.isArray(grp.items) ? grp.items.map(item => normalizeCashflowItem(item, 'exp', sourceDataVersionNum)) : []
+            items: Array.isArray(grp.items) ? grp.items.map(item => normalizeCashflowItem(item, 'exp')) : []
           }));
           parsed.appVersion = APP_VERSION;
+          parsed.appVersionNumber = APP_VERSION_NUM;
           parsed.dataVersion = DATA_VERSION;
+          parsed.dataVersionNumber = DATA_VERSION_NUM;
           return parsed;
         } catch (e) {
           return getDefaultData();
         }
       }
 
-      const CLIENT_DATA_KEY = 'penzugyi_tervezo_client_data_v1';
+      const CLIENT_DATA_KEY = `penzugyi_tervezo_client_data_${DATA_VERSION}`;
 
       function getDefaultClientData() {
         return {
@@ -3751,8 +3842,16 @@
       let undoRaf = null;
       let infoToastTimer = null;
       let isHydratingState = true;
+      let saveStateTimer = null;
+      let hasPendingSave = false;
+      const SAVE_STATE_DEBOUNCE_MS = 200;
 
-      function saveState() {
+      function saveStateNow() {
+        if (saveStateTimer) {
+          clearTimeout(saveStateTimer);
+          saveStateTimer = null;
+        }
+        hasPendingSave = false;
         if (isHydratingState) return;
         try {
           appState.appVersion = APP_VERSION;
@@ -3776,23 +3875,26 @@
         }
       }
 
-      function cloneData(obj) {
-        return JSON.parse(JSON.stringify(obj));
+      function saveState() {
+        if (isHydratingState) return;
+        hasPendingSave = true;
+        if (saveStateTimer) clearTimeout(saveStateTimer);
+        saveStateTimer = setTimeout(() => {
+          saveStateNow();
+        }, SAVE_STATE_DEBOUNCE_MS);
       }
 
-      function generateId(prefix) {
-        return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      function flushPendingSave() {
+        if (hasPendingSave) {
+          saveStateNow();
+        }
       }
 
-      function escapeHtml(str) {
-        if (str == null) return '';
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
+      window.addEventListener('pagehide', flushPendingSave);
+      window.addEventListener('beforeunload', flushPendingSave);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') flushPendingSave();
+      });
 
       // Ügyfél név és verziók megjelenítése és szinkronizálása
       function getEffectiveClientName() {
@@ -3808,15 +3910,6 @@
       function getDisplayClientName() {
         const trimmed = getEffectiveClientName();
         return trimmed.length > 0 ? trimmed : 'Névtelen ügyfél';
-      }
-
-      function slugifyClientName(name) {
-        return name
-          .normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '')
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, '_')
-          .replace(/^_+|_+$/g, '') || 'uj_ugyfel';
       }
 
       function syncVersionUI() {
@@ -3864,34 +3957,6 @@
         if (footerNameEl) {
           footerNameEl.textContent = displayNameText;
         }
-      }
-
-      // Számformázás ezer forintban (eFt)
-      function formatEftNumber(val) {
-        const num = Number(val) || 0;
-        const isNeg = num < 0;
-        const absVal = Math.abs(num);
-        const rounded = Math.round(absVal * 100) / 100;
-        const parts = rounded.toString().split('.');
-        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        const formatted = parts.length > 1 ? `${parts[0]},${parts[1]}` : parts[0];
-        return `${isNeg ? '−' : ''}${formatted}`;
-      }
-
-      function formatEft(val) {
-        return `${formatEftNumber(val)} eFt`;
-      }
-
-      function formatSignedEft(val) {
-        const num = Number(val) || 0;
-        if (num > 0) return `+${formatEftNumber(num)} eFt`;
-        if (num < 0) return `−${formatEftNumber(Math.abs(num))} eFt`;
-        return `0 eFt`;
-      }
-
-      function formatPct(val) {
-        const num = Number(val) || 0;
-        return `${num.toFixed(1).replace('.', ',')}%`;
       }
 
       function showInfoToast(message, position = 'bottom-left') {
@@ -5646,7 +5711,7 @@
         } else {
           appState = cloneData(undoSnapshot);
         }
-        saveState();
+        saveStateNow();
         renderAll();
         hideUndoBanner();
         showInfoToast('A korábbi adatok sikeresen visszaállítva.');
@@ -5704,7 +5769,7 @@
         if (window.MegtakaritasModule) window.MegtakaritasModule.resetState();
         if (window.HitelModule) window.HitelModule.resetState();
         if (window.GepjarmuModule) window.GepjarmuModule.resetState();
-        saveState();
+        saveStateNow();
 
         renderAll();
         renderClientDataForm();
@@ -5830,77 +5895,88 @@
           extractDataVersionNum(parsed),
           extractDataVersionNum(candidate)
         );
-        const importedAppVersionRaw = candidate.appVersionNumber || (parsed && parsed.appVersionNumber)
-          || candidate.appVersion || (parsed && parsed.appVersion) || '';
-        const importedAppVersionMatch = String(importedAppVersionRaw).match(/(\d+)/);
-        const importedAppVersionNum = importedAppVersionMatch ? parseInt(importedAppVersionMatch[1], 10) : 0;
-        appState = {
-          appVersion: APP_VERSION,
-          dataVersion: DATA_VERSION,
-          clientName: typeof candidate.clientName === 'string' ? candidate.clientName : '',
-          monthlySavingsGoalEft: Number.isFinite(Number(candidate.monthlySavingsGoalEft))
-            ? Math.max(0, Number(candidate.monthlySavingsGoalEft))
-            : TARGET_SAVINGS_EFT,
-          monthlySavingsGoalActual: (candidate.monthlySavingsGoalActual !== null && candidate.monthlySavingsGoalActual !== undefined && String(candidate.monthlySavingsGoalActual).trim() !== '')
-            ? sanitizeOptionalCashflowAmount(candidate.monthlySavingsGoalActual, MAX_ACTUAL_DIGITS, MAX_ACTUAL_AMOUNT).numeric
-            : null,
-          monthlySavingsGoalNote: typeof candidate.monthlySavingsGoalNote === 'string'
-            ? (candidate.monthlySavingsGoalNote === '' && importedAppVersionNum > 0 && importedAppVersionNum < 103
-                ? DEFAULT_SAVINGS_GOAL_NOTE
-                : candidate.monthlySavingsGoalNote)
-            : DEFAULT_SAVINGS_GOAL_NOTE,
-          activeTabId: VALID_TAB_IDS.has(parsed.activeTabId) ? parsed.activeTabId : activeTabId,
-          incomes: candidate.incomes.map(inc => normalizeCashflowItem(inc, 'inc', importedDataVersionNum)),
-          expenseGroups: candidate.expenseGroups.map(grp => ({
-            id: grp.id || generateId('grp'),
-            name: String(grp.name || 'Kiadási csoport'),
-            enabled: grp.enabled !== false,
-            collapsed: Boolean(grp.collapsed),
-            items: Array.isArray(grp.items) ? grp.items.map(item => normalizeCashflowItem(item, 'exp', importedDataVersionNum)) : []
-          }))
-        };
-        activeTabId = appState.activeTabId;
-
-        const savedClientDetails = {
-          ...(candidate.clientDetails || {}),
-          ...((parsed && parsed.clientDetails) || {})
-        };
-        const importedFullName = String(savedClientDetails.fullName || '').trim()
-          || String(candidate.clientName || (parsed && parsed.clientName) || '').trim();
-        clientData = {
-          ...getDefaultClientData(),
-          ...savedClientDetails,
-          fullName: importedFullName
-        };
-        saveClientData();
-        renderClientDataForm();
-
-        if (window.MegtakaritasModule) {
-          if (parsed && parsed.megtakaritasData) {
-            window.MegtakaritasModule.loadState(parsed.megtakaritasData);
-          } else if (typeof window.MegtakaritasModule.syncPeriodBoundsFromClient === 'function') {
-            window.MegtakaritasModule.syncPeriodBoundsFromClient();
-          }
+        if (importedDataVersionNum < MIN_SUPPORTED_DATA_VERSION_NUM) {
+          const foundLabel = importedDataVersionNum > 0 ? `v${importedDataVersionNum}` : 'ismeretlen';
+          showImportErrorModal(
+            'Nem támogatott régebbi adatverzió',
+            `Ez a mentés régebbi adatverzióval (${foundLabel}) készült. A jelenlegi verzió tiszta adatstruktúrát használ, ezért csak Adat: ${DATA_VERSION} vagy újabb mentések tölthetők vissza.`,
+            fileName
+          );
+          return false;
         }
 
-        if (window.HitelModule) {
-          if (parsed && parsed.hitelData) {
-            window.HitelModule.loadState(parsed.hitelData);
-          } else {
-            window.HitelModule.resetState();
-          }
-        }
-        if (window.GepjarmuModule) {
-          if (parsed && parsed.gepjarmuData) {
-            window.GepjarmuModule.loadState(parsed.gepjarmuData);
-          } else {
-            window.GepjarmuModule.resetState();
-          }
-        }
+        isHydratingState = true;
+        try {
+          appState = {
+            appVersion: APP_VERSION,
+            appVersionNumber: APP_VERSION_NUM,
+            dataVersion: DATA_VERSION,
+            dataVersionNumber: DATA_VERSION_NUM,
+            clientName: typeof candidate.clientName === 'string' ? candidate.clientName : '',
+            monthlySavingsGoalEft: Number.isFinite(Number(candidate.monthlySavingsGoalEft))
+              ? Math.max(0, Number(candidate.monthlySavingsGoalEft))
+              : TARGET_SAVINGS_EFT,
+            monthlySavingsGoalActual: (candidate.monthlySavingsGoalActual !== null && candidate.monthlySavingsGoalActual !== undefined && String(candidate.monthlySavingsGoalActual).trim() !== '')
+              ? sanitizeOptionalCashflowAmount(candidate.monthlySavingsGoalActual, MAX_ACTUAL_DIGITS, MAX_ACTUAL_AMOUNT).numeric
+              : null,
+            monthlySavingsGoalNote: typeof candidate.monthlySavingsGoalNote === 'string'
+              ? candidate.monthlySavingsGoalNote
+              : DEFAULT_SAVINGS_GOAL_NOTE,
+            activeTabId: VALID_TAB_IDS.has(parsed.activeTabId) ? parsed.activeTabId : activeTabId,
+            incomes: candidate.incomes.map(inc => normalizeCashflowItem(inc, 'inc')),
+            expenseGroups: candidate.expenseGroups.map(grp => ({
+              id: grp.id || generateId('grp'),
+              name: String(grp.name || 'Kiadási csoport'),
+              enabled: grp.enabled !== false,
+              collapsed: Boolean(grp.collapsed),
+              items: Array.isArray(grp.items) ? grp.items.map(item => normalizeCashflowItem(item, 'exp')) : []
+            }))
+          };
+          activeTabId = appState.activeTabId;
 
-        saveState();
-        renderAll();
-        switchTab(activeTabId);
+          const savedClientDetails = {
+            ...(candidate.clientDetails || {}),
+            ...((parsed && parsed.clientDetails) || {})
+          };
+          const importedFullName = String(savedClientDetails.fullName || '').trim()
+            || String(candidate.clientName || (parsed && parsed.clientName) || '').trim();
+          clientData = {
+            ...getDefaultClientData(),
+            ...savedClientDetails,
+            fullName: importedFullName
+          };
+          saveClientData();
+          renderClientDataForm();
+
+          if (window.MegtakaritasModule) {
+            if (parsed && parsed.megtakaritasData) {
+              window.MegtakaritasModule.loadState(parsed.megtakaritasData);
+            } else if (typeof window.MegtakaritasModule.syncPeriodBoundsFromClient === 'function') {
+              window.MegtakaritasModule.syncPeriodBoundsFromClient();
+            }
+          }
+
+          if (window.HitelModule) {
+            if (parsed && parsed.hitelData) {
+              window.HitelModule.loadState(parsed.hitelData);
+            } else {
+              window.HitelModule.resetState();
+            }
+          }
+          if (window.GepjarmuModule) {
+            if (parsed && parsed.gepjarmuData) {
+              window.GepjarmuModule.loadState(parsed.gepjarmuData);
+            } else {
+              window.GepjarmuModule.resetState();
+            }
+          }
+
+          renderAll();
+          switchTab(activeTabId);
+        } finally {
+          isHydratingState = false;
+        }
+        saveStateNow();
         const savedClientName = String(
           (parsed.clientDetails && parsed.clientDetails.fullName) ||
           candidate.clientName ||
@@ -6023,7 +6099,7 @@
             if (!parsed) {
               showImportErrorModal(
                 'A PDF nem tartalmaz adatmentést',
-                'Ez a PDF fájl nem tartalmaz beágyazott Pénzügyi Tervező adatmentést. Csak az alkalmazásból a „PDF mentés” gombbal letöltött (v47+ verziójú) PDF tölthető vissza.',
+                'Ez a PDF fájl nem tartalmaz beágyazott Pénzügyi Tervező adatmentést. Csak az alkalmazásból a „PDF mentés” gombbal letöltött (Adat: v11+ verziójú) PDF tölthető vissza.',
                 file.name
               );
               return;
@@ -6054,6 +6130,7 @@
         };
         reader.readAsText(file, 'utf-8');
       });
+
 
       // Segédfüggvény: 5-tel osztható kerek születésnapok (pl. 20, 25, 30 éves) a megtakarítási időszakon belül
       function getSavingsAgeMilestones(sim, birthDateStr) {
@@ -8330,7 +8407,7 @@
 
         activeTabId = tabId;
         updateAppFooterVisibility();
-        saveState();
+        saveStateNow();
 
         if (tabId === 'tab-megtakaritas') {
           if (window.MegtakaritasModule) {
@@ -8356,12 +8433,11 @@
 
 
   // ═══════════════════════════════════════════════════════════════════════
-  // MEGTAKARÍTÁS TERVEZŐ MODUL
+  // MEGTAKARÍTÁS TERVEZŐ – SZÁMÍTÁSI ÉS SZIMULÁCIÓS MOTOR
   // ═══════════════════════════════════════════════════════════════════════
-  const MegtakaritasModule = (function () {
-
-    // --- Kezdeti alapállapot (megegyezik az Adatok törlése utáni tiszta állapottal) ---
+  const MegtakaritasEngine = (function () {
     const VALID_INTEREST_PERIODS = [1, 3, 6, 12];
+
     function createCleanSavingsState() {
       const now = new Date();
       const nowYear = Math.min(2050, Math.max(2025, now.getFullYear()));
@@ -8386,66 +8462,31 @@
         maxYear: 2050
       };
     }
-    const INITIAL_STATE = createCleanSavingsState();
-    let isInitialized = false;
 
-    // --- Alkalmazás állapot ---
-    const state = {
-      clientName: INITIAL_STATE.clientName,
-      savingsGoalName: INITIAL_STATE.savingsGoalName,
-      initialCapital: INITIAL_STATE.initialCapital,
-      monthlyDeposit: INITIAL_STATE.monthlyDeposit,
-      monthlyDepositLinked: INITIAL_STATE.monthlyDepositLinked,
-      annualRate: INITIAL_STATE.annualRate,
-      interestPeriodMonths: INITIAL_STATE.interestPeriodMonths,
-      startYear: INITIAL_STATE.startYear,
-      startMonth: INITIAL_STATE.startMonth,
-      endYear: INITIAL_STATE.endYear,
-      endMonth: INITIAL_STATE.endMonth,
-      firstCreditYear: INITIAL_STATE.firstCreditYear,
-      firstCreditMonth: INITIAL_STATE.firstCreditMonth,
-      basePropertyPriceM: INITIAL_STATE.basePropertyPriceM,
-      inflationRates: { ...INITIAL_STATE.inflationRates },
-      oneTimeItems: [], // { id, year, month, type: 'deposit' | 'withdrawal', amountEft, enabled }
-      nextOneTimeId: 1,
-      xAxisDensity: 'auto', // 'auto' | 'all' | 'yearly'
-      hiddenDatasets: new Set()
-    };
-
-    let savingsChart = null;
-    let latestSimData = null;
-    let activeHoverIndex = null;
-
-    // --- Segédfüggvények ---
     function formatFt(val) {
-      const rounded = Math.round(val);
-      return rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' Ft';
+      return formatFtAmount(val, ' Ft');
     }
 
     function formatSignedFt(val) {
-      const rounded = Math.round(val);
-      const absStr = Math.abs(rounded).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-      if (rounded > 0) return `+${absStr} Ft`;
-      if (rounded < 0) return `−${absStr} Ft`;
-      return `0 Ft`;
+      return formatSignedFtAmount(val, ' Ft', '−');
     }
 
     function formatShortEft(val) {
-      const eft = Math.round(val / 1000);
-      const absStr = Math.abs(eft).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      const eft = Math.round((Number(val) || 0) / 1000);
+      const absStr = formatGroupedInt(Math.abs(eft));
       return (eft >= 0 ? '+' : '−') + absStr + ' eFt';
     }
 
     function formatMillionFt(val) {
-      const m = val / 1000000;
+      const m = (Number(val) || 0) / 1000000;
       if (Math.abs(m) >= 10) {
         return m.toFixed(1).replace('.', ',') + ' M Ft';
       }
       return m.toFixed(2).replace('.', ',') + ' M Ft';
     }
 
-    function pad2(n) {
-      return n < 10 ? '0' + n : '' + n;
+    function formatSavingsIntWithSpaces(num) {
+      return formatGroupedInt(Math.max(0, Math.round(Number(num) || 0)));
     }
 
     function toAbsoluteMonth(year, month) {
@@ -8473,6 +8514,243 @@
       }
     }
 
+    function formatDurationText(totalMonths) {
+      if (totalMonths === 0) return '0 hónap';
+      const years = Math.floor(totalMonths / 12);
+      const remMonths = totalMonths % 12;
+      const parts = [];
+      if (years > 0) parts.push(`${years} év`);
+      if (remMonths > 0) parts.push(`${remMonths} hónap`);
+      return `${parts.join(' ')} (${totalMonths} hó)`;
+    }
+
+    function runFinancialSimulation(state) {
+      const startAbs = toAbsoluteMonth(state.startYear, state.startMonth);
+      const endAbs = toAbsoluteMonth(state.endYear, state.endMonth);
+      const totalMonths = Math.max(0, endAbs - startAbs);
+
+      const oneTimeByMonth = new Map();
+      state.oneTimeItems.forEach(item => {
+        if (!item.enabled) return;
+        const abs = toAbsoluteMonth(item.year, item.month);
+        if (abs >= startAbs && abs <= endAbs) {
+          const sign = item.type === 'withdrawal' ? -1 : 1;
+          const amountFt = sign * (Number(item.amountEft) || 0) * 1000;
+          if (!oneTimeByMonth.has(abs)) {
+            oneTimeByMonth.set(abs, { netFt: 0, depositFt: 0, withdrawalFt: 0, count: 0 });
+          }
+          const entry = oneTimeByMonth.get(abs);
+          entry.netFt += amountFt;
+          if (amountFt > 0) entry.depositFt += amountFt;
+          if (amountFt < 0) entry.withdrawalFt += Math.abs(amountFt);
+          entry.count += 1;
+        }
+      });
+
+      const labels = [];
+      const metaPoints = [];
+      const balanceSeries = [];
+      const principalSeries = [];
+      const optimisticTargetSeries = [];
+      const realisticTargetSeries = [];
+      const pessimisticTargetSeries = [];
+      const oneTimeMarkers = [];
+
+      const baseTargetFt = state.basePropertyPriceM * 1000000;
+      const optAnnualRate = (Number(state.inflationRates.optimistic) || 0) / 100;
+      const realAnnualRate = (Number(state.inflationRates.realistic) || 0) / 100;
+      const pessAnnualRate = (Number(state.inflationRates.pessimistic) || 0) / 100;
+      const annualRate = state.annualRate / 100;
+      const interestPeriodMonths = getValidInterestPeriod(state.interestPeriodMonths);
+      const firstCreditAbs = toAbsoluteMonth(state.firstCreditYear, state.firstCreditMonth);
+      let creditCount = 0;
+      let firstActualCreditLabel = null;
+      let lastActualCreditLabel = null;
+
+      const startEvent = oneTimeByMonth.get(startAbs) || { netFt: 0, depositFt: 0, withdrawalFt: 0, count: 0 };
+      let currentBalance = Math.max(0, state.initialCapital + startEvent.netFt);
+      let netPrincipal = state.initialCapital + startEvent.netFt;
+      let accruedUncreditedInterest = 0;
+
+      for (let m = 0; m <= totalMonths; m++) {
+        const curAbs = startAbs + m;
+        const curYear = Math.floor(curAbs / 12);
+        const curMonth = (curAbs % 12) + 1;
+        const label = `${curYear}.${pad2(curMonth)}`;
+        const isCreditMonth = (m > 0 && curAbs >= firstCreditAbs && ((curAbs - firstCreditAbs) % interestPeriodMonths === 0));
+
+        let monthlyDepositApplied = 0;
+        let monthEvent = { netFt: 0, depositFt: 0, withdrawalFt: 0, count: 0 };
+        let creditedThisMonth = 0;
+
+        if (m === 0) {
+          monthEvent = startEvent;
+        } else {
+          const monthlyInterest = Math.max(0, currentBalance) * (annualRate / 12);
+          accruedUncreditedInterest += monthlyInterest;
+
+          monthlyDepositApplied = state.monthlyDeposit;
+          currentBalance += monthlyDepositApplied;
+          netPrincipal += monthlyDepositApplied;
+
+          if (oneTimeByMonth.has(curAbs)) {
+            monthEvent = oneTimeByMonth.get(curAbs);
+            currentBalance += monthEvent.netFt;
+            netPrincipal += monthEvent.netFt;
+          }
+
+          if (isCreditMonth) {
+            creditedThisMonth = accruedUncreditedInterest;
+            currentBalance += creditedThisMonth;
+            accruedUncreditedInterest = 0;
+            creditCount++;
+            if (!firstActualCreditLabel) firstActualCreditLabel = label;
+            lastActualCreditLabel = label;
+          }
+        }
+
+        const totalWithAccrued = currentBalance + accruedUncreditedInterest;
+        const yearsElapsed = m / 12;
+
+        labels.push(label);
+        balanceSeries.push(Math.round(currentBalance));
+        principalSeries.push(Math.round(netPrincipal));
+        optimisticTargetSeries.push(Math.round(baseTargetFt * Math.pow(1 + optAnnualRate, yearsElapsed)));
+        realisticTargetSeries.push(Math.round(baseTargetFt * Math.pow(1 + realAnnualRate, yearsElapsed)));
+        pessimisticTargetSeries.push(Math.round(baseTargetFt * Math.pow(1 + pessAnnualRate, yearsElapsed)));
+
+        oneTimeMarkers.push(monthEvent.count > 0 ? Math.round(currentBalance) : null);
+
+        metaPoints.push({
+          step: m,
+          year: curYear,
+          month: curMonth,
+          label,
+          isCreditMonth,
+          creditedThisMonth,
+          accruedUncreditedInterest,
+          totalWithAccrued,
+          monthlyDepositApplied,
+          oneTimeNetFt: monthEvent.netFt,
+          oneTimeDepositFt: monthEvent.depositFt,
+          oneTimeWithdrawalFt: monthEvent.withdrawalFt,
+          oneTimeCount: monthEvent.count
+        });
+      }
+
+      const finalBalance = balanceSeries[balanceSeries.length - 1] || 0;
+      const finalPrincipal = principalSeries[principalSeries.length - 1] || 0;
+      const finalTotalWithAccrued = metaPoints[metaPoints.length - 1]?.totalWithAccrued || finalBalance;
+      const totalCreditedInterest = finalBalance - finalPrincipal;
+      const uncreditedRemainder = finalTotalWithAccrued - finalBalance;
+
+      let totalOneTimeDeposit = 0;
+      let totalOneTimeWithdrawal = 0;
+      let activeOneTimeCount = 0;
+      state.oneTimeItems.forEach(item => {
+        if (!item.enabled) return;
+        const abs = toAbsoluteMonth(item.year, item.month);
+        if (abs < startAbs || abs > endAbs) return;
+        activeOneTimeCount++;
+        const ft = (Number(item.amountEft) || 0) * 1000;
+        if (item.type === 'withdrawal') totalOneTimeWithdrawal += ft;
+        else totalOneTimeDeposit += ft;
+      });
+
+      return {
+        totalMonths,
+        interestPeriodMonths,
+        firstCreditAbs,
+        monthsToFirstCredit: firstCreditAbs - startAbs,
+        creditCount,
+        firstActualCreditLabel,
+        lastActualCreditLabel,
+        labels,
+        metaPoints,
+        balanceSeries,
+        principalSeries,
+        optimisticTargetSeries,
+        realisticTargetSeries,
+        pessimisticTargetSeries,
+        oneTimeMarkers,
+        finalBalance,
+        finalPrincipal,
+        finalTotalWithAccrued,
+        totalCreditedInterest,
+        uncreditedRemainder,
+        totalOneTimeDeposit,
+        totalOneTimeWithdrawal,
+        netOneTimeFt: totalOneTimeDeposit - totalOneTimeWithdrawal,
+        activeOneTimeCount
+      };
+    }
+
+    return {
+      VALID_INTEREST_PERIODS,
+      createCleanSavingsState,
+      formatFt,
+      formatSignedFt,
+      formatShortEft,
+      formatMillionFt,
+      formatSavingsIntWithSpaces,
+      toAbsoluteMonth,
+      fromAbsoluteMonth,
+      getValidInterestPeriod,
+      getInterestPeriodLabels,
+      formatDurationText,
+      runFinancialSimulation
+    };
+  })();
+  window.MegtakaritasEngine = MegtakaritasEngine;
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // MEGTAKARÍTÁS TERVEZŐ – FELÜLET ÉS GRAFIKON MODUL
+  // ═══════════════════════════════════════════════════════════════════════
+  const MegtakaritasModule = (function () {
+    const {
+      VALID_INTEREST_PERIODS,
+      createCleanSavingsState,
+      formatFt,
+      formatSignedFt,
+      formatShortEft,
+      formatMillionFt,
+      formatSavingsIntWithSpaces,
+      toAbsoluteMonth,
+      fromAbsoluteMonth,
+      getValidInterestPeriod,
+      getInterestPeriodLabels,
+      formatDurationText
+    } = MegtakaritasEngine;
+    const INITIAL_STATE = createCleanSavingsState();
+    let isInitialized = false;
+    // --- Alkalmazás állapot ---
+    const state = {
+      clientName: INITIAL_STATE.clientName,
+      savingsGoalName: INITIAL_STATE.savingsGoalName,
+      initialCapital: INITIAL_STATE.initialCapital,
+      monthlyDeposit: INITIAL_STATE.monthlyDeposit,
+      monthlyDepositLinked: INITIAL_STATE.monthlyDepositLinked,
+      annualRate: INITIAL_STATE.annualRate,
+      interestPeriodMonths: INITIAL_STATE.interestPeriodMonths,
+      startYear: INITIAL_STATE.startYear,
+      startMonth: INITIAL_STATE.startMonth,
+      endYear: INITIAL_STATE.endYear,
+      endMonth: INITIAL_STATE.endMonth,
+      firstCreditYear: INITIAL_STATE.firstCreditYear,
+      firstCreditMonth: INITIAL_STATE.firstCreditMonth,
+      basePropertyPriceM: INITIAL_STATE.basePropertyPriceM,
+      inflationRates: { ...INITIAL_STATE.inflationRates },
+      oneTimeItems: [], // { id, year, month, type: 'deposit' | 'withdrawal', amountEft, enabled }
+      nextOneTimeId: 1,
+      xAxisDensity: 'auto', // 'auto' | 'all' | 'yearly'
+      hiddenDatasets: new Set()
+    };
+
+    let savingsChart = null;
+    let latestSimData = null;
+    let activeHoverIndex = null;
+
+    // --- Időszak segédfüggvények ---
     function getClientBirthYear() {
       const birthStr = (typeof clientData !== 'undefined' && clientData && typeof clientData.birthDate === 'string')
         ? clientData.birthDate.trim()
@@ -8536,15 +8814,7 @@
       state.firstCreditMonth = month;
     }
 
-    function formatDurationText(totalMonths) {
-      if (totalMonths === 0) return '0 hónap';
-      const years = Math.floor(totalMonths / 12);
-      const remMonths = totalMonths % 12;
-      const parts = [];
-      if (years > 0) parts.push(`${years} év`);
-      if (remMonths > 0) parts.push(`${remMonths} hónap`);
-      return `${parts.join(' ')} (${totalMonths} hó)`;
-    }
+
 
     function isPeriodPointInRange(year, month) {
       const abs = toAbsoluteMonth(year, month);
@@ -8770,45 +9040,8 @@
     const MAX_ONETIME_DIGITS = 5;
     const MAX_ONETIME_AMOUNT = 99999;
 
-    function formatSavingsIntWithSpaces(num) {
-      const n = Math.max(0, Math.round(Number(num) || 0));
-      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-    }
-
-    function countDigitsBefore(str, index) {
-      let count = 0;
-      const limit = Math.min(index, str.length);
-      for (let i = 0; i < limit; i++) {
-        if (str[i] >= '0' && str[i] <= '9') count++;
-      }
-      return count;
-    }
-
-    function setCaretByDigitOffset(inputEl, digitOffset) {
-      if (!inputEl || document.activeElement !== inputEl) return;
-      const val = inputEl.value;
-      if (digitOffset <= 0) {
-        inputEl.setSelectionRange(0, 0);
-        return;
-      }
-      let seen = 0;
-      for (let i = 0; i < val.length; i++) {
-        if (val[i] >= '0' && val[i] <= '9') {
-          seen++;
-          if (seen === digitOffset) {
-            inputEl.setSelectionRange(i + 1, i + 1);
-            return;
-          }
-        }
-      }
-      inputEl.setSelectionRange(val.length, val.length);
-    }
-
     function sanitizeOneTimeAmount(rawValue) {
-      const digitsOnly = String(rawValue ?? '').replace(/\D/g, '').slice(0, MAX_ONETIME_DIGITS);
-      if (!digitsOnly) return { display: '', numeric: 0 };
-      const numeric = Math.min(MAX_ONETIME_AMOUNT, parseInt(digitsOnly, 10) || 0);
-      return { display: formatSavingsIntWithSpaces(numeric), numeric };
+      return sanitizeGroupedIntInput(rawValue, MAX_ONETIME_DIGITS, MAX_ONETIME_AMOUNT);
     }
 
     function updateOneTimeItem(id, field, rawValue) {
@@ -8948,164 +9181,7 @@
 
     // --- Pénzügyi szimulációs motor ---
     function runFinancialSimulation() {
-      const startAbs = toAbsoluteMonth(state.startYear, state.startMonth);
-      const endAbs = toAbsoluteMonth(state.endYear, state.endMonth);
-      const totalMonths = Math.max(0, endAbs - startAbs);
-
-      const oneTimeByMonth = new Map();
-      state.oneTimeItems.forEach(item => {
-        if (!item.enabled) return;
-        const abs = toAbsoluteMonth(item.year, item.month);
-        if (abs >= startAbs && abs <= endAbs) {
-          const sign = item.type === 'withdrawal' ? -1 : 1;
-          const amountFt = sign * (Number(item.amountEft) || 0) * 1000;
-          if (!oneTimeByMonth.has(abs)) {
-            oneTimeByMonth.set(abs, { netFt: 0, depositFt: 0, withdrawalFt: 0, count: 0 });
-          }
-          const entry = oneTimeByMonth.get(abs);
-          entry.netFt += amountFt;
-          if (amountFt > 0) entry.depositFt += amountFt;
-          if (amountFt < 0) entry.withdrawalFt += Math.abs(amountFt);
-          entry.count += 1;
-        }
-      });
-
-      const labels = [];
-      const metaPoints = [];
-      const balanceSeries = [];
-      const principalSeries = [];
-      const optimisticTargetSeries = [];
-      const realisticTargetSeries = [];
-      const pessimisticTargetSeries = [];
-      const oneTimeMarkers = [];
-
-      const baseTargetFt = state.basePropertyPriceM * 1000000;
-      const optAnnualRate = (Number(state.inflationRates.optimistic) || 0) / 100;
-      const realAnnualRate = (Number(state.inflationRates.realistic) || 0) / 100;
-      const pessAnnualRate = (Number(state.inflationRates.pessimistic) || 0) / 100;
-      const annualRate = state.annualRate / 100;
-      const interestPeriodMonths = getValidInterestPeriod(state.interestPeriodMonths);
-      const firstCreditAbs = toAbsoluteMonth(state.firstCreditYear, state.firstCreditMonth);
-      let creditCount = 0;
-      let firstActualCreditLabel = null;
-      let lastActualCreditLabel = null;
-
-      const startEvent = oneTimeByMonth.get(startAbs) || { netFt: 0, depositFt: 0, withdrawalFt: 0, count: 0 };
-      let currentBalance = Math.max(0, state.initialCapital + startEvent.netFt);
-      let netPrincipal = state.initialCapital + startEvent.netFt;
-      let accruedUncreditedInterest = 0;
-
-      for (let m = 0; m <= totalMonths; m++) {
-        const curAbs = startAbs + m;
-        const curYear = Math.floor(curAbs / 12);
-        const curMonth = (curAbs % 12) + 1;
-        const label = `${curYear}.${pad2(curMonth)}`;
-        const isCreditMonth = (m > 0 && curAbs >= firstCreditAbs && ((curAbs - firstCreditAbs) % interestPeriodMonths === 0));
-
-        let monthlyDepositApplied = 0;
-        let monthEvent = { netFt: 0, depositFt: 0, withdrawalFt: 0, count: 0 };
-        let creditedThisMonth = 0;
-
-        if (m === 0) {
-          monthEvent = startEvent;
-        } else {
-          const monthlyInterest = Math.max(0, currentBalance) * (annualRate / 12);
-          accruedUncreditedInterest += monthlyInterest;
-
-          monthlyDepositApplied = state.monthlyDeposit;
-          currentBalance += monthlyDepositApplied;
-          netPrincipal += monthlyDepositApplied;
-
-          if (oneTimeByMonth.has(curAbs)) {
-            monthEvent = oneTimeByMonth.get(curAbs);
-            currentBalance += monthEvent.netFt;
-            netPrincipal += monthEvent.netFt;
-          }
-
-          if (isCreditMonth) {
-            creditedThisMonth = accruedUncreditedInterest;
-            currentBalance += creditedThisMonth;
-            accruedUncreditedInterest = 0;
-            creditCount++;
-            if (!firstActualCreditLabel) firstActualCreditLabel = label;
-            lastActualCreditLabel = label;
-          }
-        }
-
-        const totalWithAccrued = currentBalance + accruedUncreditedInterest;
-        const yearsElapsed = m / 12;
-
-        labels.push(label);
-        balanceSeries.push(Math.round(currentBalance));
-        principalSeries.push(Math.round(netPrincipal));
-        optimisticTargetSeries.push(Math.round(baseTargetFt * Math.pow(1 + optAnnualRate, yearsElapsed)));
-        realisticTargetSeries.push(Math.round(baseTargetFt * Math.pow(1 + realAnnualRate, yearsElapsed)));
-        pessimisticTargetSeries.push(Math.round(baseTargetFt * Math.pow(1 + pessAnnualRate, yearsElapsed)));
-
-        oneTimeMarkers.push(monthEvent.count > 0 ? Math.round(currentBalance) : null);
-
-        metaPoints.push({
-          step: m,
-          year: curYear,
-          month: curMonth,
-          label,
-          isCreditMonth,
-          creditedThisMonth,
-          accruedUncreditedInterest,
-          totalWithAccrued,
-          monthlyDepositApplied,
-          oneTimeNetFt: monthEvent.netFt,
-          oneTimeDepositFt: monthEvent.depositFt,
-          oneTimeWithdrawalFt: monthEvent.withdrawalFt,
-          oneTimeCount: monthEvent.count
-        });
-      }
-
-      const finalBalance = balanceSeries[balanceSeries.length - 1] || 0;
-      const finalPrincipal = principalSeries[principalSeries.length - 1] || 0;
-      const finalTotalWithAccrued = metaPoints[metaPoints.length - 1]?.totalWithAccrued || finalBalance;
-      const totalCreditedInterest = finalBalance - finalPrincipal;
-      const uncreditedRemainder = finalTotalWithAccrued - finalBalance;
-
-      let totalOneTimeDeposit = 0;
-      let totalOneTimeWithdrawal = 0;
-      let activeOneTimeCount = 0;
-      state.oneTimeItems.forEach(item => {
-        if (!item.enabled) return;
-        const abs = toAbsoluteMonth(item.year, item.month);
-        if (abs < startAbs || abs > endAbs) return;
-        activeOneTimeCount++;
-        const ft = (Number(item.amountEft) || 0) * 1000;
-        if (item.type === 'withdrawal') totalOneTimeWithdrawal += ft;
-        else totalOneTimeDeposit += ft;
-      });
-
-      return {
-        totalMonths,
-        interestPeriodMonths,
-        firstCreditAbs,
-        monthsToFirstCredit: firstCreditAbs - startAbs,
-        creditCount,
-        firstActualCreditLabel,
-        lastActualCreditLabel,
-        labels,
-        metaPoints,
-        balanceSeries,
-        principalSeries,
-        optimisticTargetSeries,
-        realisticTargetSeries,
-        pessimisticTargetSeries,
-        oneTimeMarkers,
-        finalBalance,
-        finalPrincipal,
-        finalTotalWithAccrued,
-        totalCreditedInterest,
-        uncreditedRemainder,
-        totalOneTimeDeposit,
-        totalOneTimeWithdrawal,
-        netOneTimeFt: totalOneTimeDeposit - totalOneTimeWithdrawal,
-        activeOneTimeCount
-      };
+      return MegtakaritasEngine.runFinancialSimulation(state);
     }
 
     // --- KPI-k és szövegek frissítése ---
@@ -9882,10 +9958,7 @@
     }
 
     function sanitizeSavingsEftInput(rawValue) {
-      const digitsOnly = String(rawValue ?? '').replace(/\D/g, '').slice(0, MAX_SAVINGS_EFT_DIGITS);
-      if (!digitsOnly) return { display: '', numeric: 0 };
-      const numeric = Math.min(MAX_SAVINGS_EFT, parseInt(digitsOnly, 10) || 0);
-      return { display: formatSavingsIntWithSpaces(numeric), numeric };
+      return sanitizeGroupedIntInput(rawValue, MAX_SAVINGS_EFT_DIGITS, MAX_SAVINGS_EFT);
     }
 
     function applyFormattedSavingsEft(inputEl, rawValue, digitsBefore, onNumericEftChange) {
@@ -10729,12 +10802,7 @@
         if (typeof saved.initialCapital === 'number') state.initialCapital = saved.initialCapital;
         if (typeof saved.monthlyDeposit === 'number') state.monthlyDeposit = saved.monthlyDeposit;
         const cashflowSnap = getCashflowCoverageSnapshot();
-        if (typeof saved.monthlyDepositLinked === 'boolean') {
-          state.monthlyDepositLinked = saved.monthlyDepositLinked;
-        } else {
-          // Régi mentés (v93 vagy régebbi): csak akkor marad kapcsolt, ha a két érték egyezik
-          state.monthlyDepositLinked = ftToSavingsEft(state.monthlyDeposit) === cashflowSnap.goalEft;
-        }
+        state.monthlyDepositLinked = saved.monthlyDepositLinked !== false;
         if (state.monthlyDepositLinked) {
           state.monthlyDeposit = cashflowSnap.goalEft * 1000;
         }
@@ -11035,18 +11103,11 @@
 
       // --- Segédfüggvények ---
       function formatFt(val, suffix = ' Ft') {
-        const num = Math.round(Number(val) || 0);
-        const sign = num < 0 ? '-' : '';
-        const absStr = Math.abs(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        return sign + absStr + suffix;
+        return formatFtAmount(val, suffix);
       }
 
       function formatSignedFt(val, suffix = ' Ft') {
-        const num = Math.round(Number(val) || 0);
-        const absStr = Math.abs(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        if (num > 0) return '+' + absStr + suffix;
-        if (num < 0) return '-' + absStr + suffix;
-        return '0' + suffix;
+        return formatSignedFtAmount(val, suffix, '-');
       }
 
       function formatEftVal(ftVal, suffix = ' eFt') {
@@ -11071,10 +11132,6 @@
       function formatShortMillion(val) {
         const m = (Number(val) || 0) / 1000000;
         return m.toFixed(1).replace('.', ',') + 'M Ft';
-      }
-
-      function formatPct(val, decimals = 1) {
-        return (Number(val) || 0).toFixed(decimals).replace('.', ',') + '%';
       }
 
       function parseFormattedInt(str) {
@@ -11551,10 +11608,6 @@
         if (!Number.isFinite(num) || num < 0) return 0;
         const roundedMft = Math.round(num * 10) / 10;
         return Math.round(roundedMft * 1000000);
-      }
-
-      function pad2(n) {
-        return String(n).padStart(2, '0');
       }
 
       function addOneMonth(year, month) {
@@ -12571,14 +12624,7 @@
         Object.assign(state, blank, saved);
 
         const linkedDate = getLinkedPurchaseYearMonth();
-        const hasSavedDate = Number.isFinite(Number(saved.purchaseYear)) && Number.isFinite(Number(saved.purchaseMonth));
-        if (typeof saved.purchaseDateLinked === 'boolean') {
-          state.purchaseDateLinked = saved.purchaseDateLinked;
-        } else if (hasSavedDate) {
-          state.purchaseDateLinked = (Number(saved.purchaseYear) === linkedDate.year && Number(saved.purchaseMonth) === linkedDate.month);
-        } else {
-          state.purchaseDateLinked = true;
-        }
+        state.purchaseDateLinked = saved.purchaseDateLinked !== false;
         if (state.purchaseDateLinked) {
           state.purchaseYear = linkedDate.year;
           state.purchaseMonth = linkedDate.month;
@@ -12587,50 +12633,30 @@
           state.purchaseMonth = Math.min(12, Math.max(1, Number(saved.purchaseMonth) || linkedDate.month));
         }
 
-        const linkedPriceFt = getLinkedPropertyPriceFt();
-        if (typeof saved.propertyPriceLinked === 'boolean') {
-          state.propertyPriceLinked = saved.propertyPriceLinked;
-        } else {
-          state.propertyPriceLinked = formatMft1(state.propertyPrice) === formatMft1(linkedPriceFt);
-        }
+        state.propertyPriceLinked = saved.propertyPriceLinked !== false;
         if (state.propertyPriceLinked) {
-          state.propertyPrice = linkedPriceFt;
+          state.propertyPrice = getLinkedPropertyPriceFt();
         }
 
-        const linkedFt = getLinkedSavingsEquityFt();
-        if (typeof saved.equityLinked === 'boolean') {
-          state.equityLinked = saved.equityLinked;
-        } else {
-          state.equityLinked = formatMft1(state.equityAmount) === formatMft1(linkedFt);
-        }
+        state.equityLinked = saved.equityLinked !== false;
         if (state.equityLinked) {
-          state.equityAmount = linkedFt;
+          state.equityAmount = getLinkedSavingsEquityFt();
         }
 
-        const linkedAge = getLinkedClientAge();
-        if (typeof saved.buyerAgeLinked === 'boolean') {
-          state.buyerAgeLinked = saved.buyerAgeLinked;
-        } else {
-          const savedAgeNum = state.buyerAge !== '' && state.buyerAge !== null ? Number(state.buyerAge) || 0 : 0;
-          state.buyerAgeLinked = savedAgeNum === linkedAge;
-        }
+        state.buyerAgeLinked = saved.buyerAgeLinked !== false;
         if (state.buyerAgeLinked) {
-          state.buyerAge = linkedAge;
+          state.buyerAge = getLinkedClientAge();
         }
+
         state.oneOffCosts = normalizeOneOffCosts(state.oneOffCosts);
         state.officialIncome = ftToEftClamped(state.officialIncome, MAX_INCOME_EFT) * 1000;
         state.cashIncome = ftToEftClamped(state.cashIncome, MAX_INCOME_EFT) * 1000;
         state.livingExpenses = ftToEftClamped(state.livingExpenses, MAX_INCOME_EFT) * 1000;
         const linkedCashflow = getLinkedCashflowValues();
         CASHFLOW_LINK_FIELDS.forEach(cfg => {
-          const targetFt = linkedCashflow[cfg.linkedValKey];
-          if (typeof saved[cfg.linkedKey] === 'boolean') {
-            state[cfg.linkedKey] = saved[cfg.linkedKey];
-          } else {
-            state[cfg.linkedKey] = state[cfg.stateKey] === targetFt;
-          }
+          state[cfg.linkedKey] = saved[cfg.linkedKey] !== false;
           if (state[cfg.linkedKey]) {
-            state[cfg.stateKey] = targetFt;
+            state[cfg.stateKey] = linkedCashflow[cfg.linkedValKey];
           }
         });
         state.monthlyExtraAmount = ftToEftClamped(state.monthlyExtraAmount) * 1000;
@@ -12677,9 +12703,9 @@
       window.HitelModule = HitelModule;
 
       // ═══════════════════════════════════════════════════════════════════════
-      // GÉPJÁRMŰ KÖLTSÉGTERVEZŐ MODUL (MEGLÉVŐ AUTÓ & VÁSÁRLÁS + JSZP PARSER)
+      // GÉPJÁRMŰ KÖLTSÉGTERVEZŐ – SZÁMÍTÁSI MOTOR ÉS JSZP PARSER
       // ═══════════════════════════════════════════════════════════════════════
-      const GepjarmuModule = (function () {
+      const GepjarmuEngine = (function () {
         const FUEL_LABELS = {
           benzin: 'Benzin',
           dizel: 'Gázolaj (Dízel)',
@@ -12794,16 +12820,9 @@
           customUsageItems: []
         };
 
-        let state = JSON.parse(JSON.stringify(INITIAL_STATE));
-        let initialized = false;
-        let pendingJszpParsed = null;
 
-        const fmtFt = (val, suffix = ' Ft') => {
-          const r = Math.round(Number(val) || 0);
-          return `${r.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')}${suffix}`;
-        };
-        const fmtNum = (val) => Math.round(Number(val) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-
+        const fmtFt = formatFtAmount;
+        const fmtNum = formatGroupedInt;
         const MAX_SERVICE_EFT_DIGITS = 6;
         const MAX_SERVICE_EFT = 999999;
 
@@ -12812,41 +12831,7 @@
           return Math.min(MAX_SERVICE_EFT, Math.max(0, numeric));
         };
 
-        const sanitizeServiceEftInput = (rawValue) => {
-          const digitsOnly = String(rawValue ?? '').replace(/\D/g, '').slice(0, MAX_SERVICE_EFT_DIGITS);
-          if (!digitsOnly) return { display: '', numeric: 0 };
-          const numeric = Math.min(MAX_SERVICE_EFT, parseInt(digitsOnly, 10) || 0);
-          return { display: fmtNum(numeric), numeric };
-        };
-
-        const countDigitsBefore = (str, index) => {
-          let count = 0;
-          const limit = Math.min(index, str.length);
-          for (let i = 0; i < limit; i++) {
-            if (str[i] >= '0' && str[i] <= '9') count++;
-          }
-          return count;
-        };
-
-        const setCaretByDigitOffset = (inputEl, digitsTarget) => {
-          if (document.activeElement !== inputEl) return;
-          const val = inputEl.value;
-          if (digitsTarget <= 0) {
-            inputEl.setSelectionRange(0, 0);
-            return;
-          }
-          let seen = 0;
-          for (let i = 0; i < val.length; i++) {
-            if (val[i] >= '0' && val[i] <= '9') {
-              seen++;
-              if (seen === digitsTarget) {
-                inputEl.setSelectionRange(i + 1, i + 1);
-                return;
-              }
-            }
-          }
-          inputEl.setSelectionRange(val.length, val.length);
-        };
+        const sanitizeServiceEftInput = (rawValue) => sanitizeGroupedIntInput(rawValue, MAX_SERVICE_EFT_DIGITS, MAX_SERVICE_EFT);
 
         function isZeroEmission(st) {
           const env = String(st.envClass || '').toUpperCase();
@@ -13521,6 +13506,50 @@
 
           return parseJszpLinesToVehicleData(pageRowsList);
         }
+
+        return {
+          FUEL_LABELS,
+          VIGNETTE_2026,
+          INITIAL_STATE,
+          MAX_SERVICE_EFT_DIGITS,
+          MAX_SERVICE_EFT,
+          ftToServiceEft,
+          sanitizeServiceEftInput,
+          isZeroEmission,
+          deriveVignetteCategory,
+          computeVehicleTax2026,
+          computeTransferDuty2026,
+          computeOriginCheckFee2026,
+          computeOdometerStats,
+          computeMetrics,
+          parseJszpLinesToVehicleData,
+          extractJszpFromPdfFile
+        };
+      })();
+      window.GepjarmuEngine = GepjarmuEngine;
+
+      // ═══════════════════════════════════════════════════════════════════════
+      // GÉPJÁRMŰ KÖLTSÉGTERVEZŐ – FELÜLET ÉS ESEMÉNYKEZELŐK
+      // ═══════════════════════════════════════════════════════════════════════
+      const GepjarmuModule = (function () {
+        const {
+          FUEL_LABELS,
+          INITIAL_STATE,
+          MAX_SERVICE_EFT_DIGITS,
+          ftToServiceEft,
+          sanitizeServiceEftInput,
+          computeOdometerStats,
+          computeMetrics,
+          parseJszpLinesToVehicleData,
+          extractJszpFromPdfFile
+        } = GepjarmuEngine;
+
+        let state = JSON.parse(JSON.stringify(INITIAL_STATE));
+        let initialized = false;
+        let pendingJszpParsed = null;
+
+        const fmtFt = formatFtAmount;
+        const fmtNum = formatGroupedInt;
 
         // --- ELLENŐRZŐ ELŐNÉZETI MODÁL (JSZP IMPORT) ---
         const JSZP_PREVIEW_FIELDS = [
@@ -15255,21 +15284,7 @@
             state.year = Math.min(9999, Math.max(0, parseInt(state.year, 10) || 0));
             state.odometerKm = Math.min(9999999, Math.max(0, parseInt(state.odometerKm, 10) || 0));
             if (typeof state.odometerDate !== 'string') state.odometerDate = '';
-            // Régi (v1–v7) matrica előválasztó migrációja kézi éves összegre
-            if (saved.vignettePreset && saved.vignettePreset !== 'custom' && saved.vignettePreset !== 'none' && !(Number(saved.vignetteAnnualFt) > 0)) {
-              const legacyCat = deriveVignetteCategory(state);
-              const legacyTbl = VIGNETTE_2026[legacyCat] || VIGNETTE_2026.D1;
-              if (legacyTbl[saved.vignettePreset] !== undefined) {
-                state.vignetteAnnualFt = legacyTbl[saved.vignettePreset];
-              }
-            }
-            delete state.vignettePreset;
-            // Régi (v1–v6) mentések visszafelé kompatibilis migrációja: éves gumiabroncs összeg megtartása 1 éves periódussal
-            if (saved.tiresPeriodMode === undefined && saved.tiresPeriodMonths === undefined && saved.tiresPeriodYears === undefined && Number(saved.tiresAnnualFt) > 0) {
-              state.tiresPeriodMode = 'years';
-              state.tiresPeriodYears = 1;
-              state.tiresPeriodMonths = 12;
-            }
+
             state.serviceAnnualFt = ftToServiceEft(state.serviceAnnualFt) * 1000;
             state.tiresAnnualFt = ftToServiceEft(state.tiresAnnualFt) * 1000;
             state.winterTiresAnnualFt = ftToServiceEft(state.winterTiresAnnualFt) * 1000;
@@ -15355,6 +15370,7 @@
       })();
       window.GepjarmuModule = GepjarmuModule;
 
+
       // ═══════════════════════════════════════════════════════════════
       // FEATURE FLAGS – FEJLÉC VERZIÓSZÁMRÓL NYITHATÓ
       // ═══════════════════════════════════════════════════════════════
@@ -15437,6 +15453,12 @@
       }
 
       const EMBEDDED_CHANGELOG = [
+        {
+          version: "v163",
+          releasedAt: "2026-12-03T20:26:39+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Kódoptimalizálás: közös segédmodul, nagy modulok kettébontása, Adat v11 tiszta lap, késleltetett mentés és automata build tesztek"
+        },
         {
           version: "v162",
           releasedAt: "2026-12-03T19:53:26+01:00",
@@ -15805,7 +15827,7 @@
         }
         try {
           saveClientData();
-          saveState();
+          saveStateNow();
         } catch (_) {}
         try {
           await fetch(window.location.href, { cache: 'reload' });
@@ -16274,7 +16296,7 @@
         } finally {
           isHydratingState = false;
         }
-        saveState();
+        saveStateNow();
       });
     })();
   </script>

@@ -1684,7 +1684,7 @@
         } else {
           appState = cloneData(undoSnapshot);
         }
-        saveState();
+        saveStateNow();
         renderAll();
         hideUndoBanner();
         showInfoToast('A korábbi adatok sikeresen visszaállítva.');
@@ -1742,7 +1742,7 @@
         if (window.MegtakaritasModule) window.MegtakaritasModule.resetState();
         if (window.HitelModule) window.HitelModule.resetState();
         if (window.GepjarmuModule) window.GepjarmuModule.resetState();
-        saveState();
+        saveStateNow();
 
         renderAll();
         renderClientDataForm();

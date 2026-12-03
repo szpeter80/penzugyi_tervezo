@@ -741,7 +741,7 @@
 
         activeTabId = tabId;
         updateAppFooterVisibility();
-        saveState();
+        saveStateNow();
 
         if (tabId === 'tab-megtakaritas') {
           if (window.MegtakaritasModule) {

@@ -1,7 +1,13 @@
 {
-  "version": 162,
-  "label": "v162",
+  "version": 163,
+  "label": "v163",
   "changelog": [
+    {
+      "version": "v163",
+      "releasedAt": "2026-12-03T20:26:39+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Kódoptimalizálás: közös segédmodul, nagy modulok kettébontása, Adat v11 tiszta lap, késleltetett mentés és automata build tesztek"
+    },
     {
       "version": "v162",
       "releasedAt": "2026-12-03T19:53:26+01:00",

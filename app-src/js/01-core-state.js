@@ -3,11 +3,11 @@
       const APP_VERSION_NUM = /* @build:APP_VERSION_NUM */ 0;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
-      const DATA_VERSION_NUM = 10;
+      const DATA_VERSION_NUM = 11;
       const DATA_VERSION = `v${DATA_VERSION_NUM}`;
+      const MIN_SUPPORTED_DATA_VERSION_NUM = 11;
 
-      const STORAGE_KEY = `penzugyi_tervezo_state_${APP_VERSION}`;
-      const LEGACY_STORAGE_KEYS = [1, 2, 3].map((d) => `penzugyi_tervezo_state_v${APP_VERSION_NUM - d}`);
+      const STORAGE_KEY = `penzugyi_tervezo_state_${DATA_VERSION}`;
       const TARGET_SAVINGS_EFT = 0; // Kezdeti havi rendszeres befektetés (0 eFt)
       const DEFAULT_SAVINGS_GOAL_NOTE = 'Havi rendszerességű befizetés a hosszú távú megtakarításba';
       const MAX_PERIOD_DIGITS = 5;
@@ -67,62 +67,24 @@
         return { display: String(numeric), numeric };
       }
 
-      const ALLOWED_NUMERIC_NAV_KEYS = new Set([
-        'Backspace', 'Delete', 'Tab', 'Escape', 'Enter',
-        'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'
-      ]);
-
-      function enforceDigitsOnlyKeydown(e) {
-        if (e.ctrlKey || e.metaKey || e.altKey) return;
-        if (ALLOWED_NUMERIC_NAV_KEYS.has(e.key)) return;
-        if (/^[0-9]$/.test(e.key)) return;
-        e.preventDefault();
-      }
-
-      function enforceDigitsOnlyBeforeInput(e) {
-        if (!e.inputType || e.inputType.startsWith('delete') || e.inputType.startsWith('history')) return;
-        if (e.inputType === 'insertFromPaste' || e.inputType === 'insertFromDrop') return;
-        if (typeof e.data === 'string' && /[^\d]/.test(e.data)) {
-          e.preventDefault();
-        }
-      }
-
-      function handleDigitsOnlyPaste(e, maxDigits) {
-        const input = e.target;
-        const pasted = (e.clipboardData || window.clipboardData)?.getData('text') || '';
-        const digitsOnly = pasted.replace(/[^\d]/g, '');
-        e.preventDefault();
-        if (!digitsOnly) return;
-        const start = typeof input.selectionStart === 'number' ? input.selectionStart : input.value.length;
-        const end = typeof input.selectionEnd === 'number' ? input.selectionEnd : input.value.length;
-        const combined = (input.value.slice(0, start) + digitsOnly + input.value.slice(end)).replace(/[^\d]/g, '').slice(0, maxDigits);
-        input.value = combined;
-        input.dispatchEvent(new Event('input', { bubbles: true }));
-      }
-
       function extractDataVersionNum(obj) {
-        if (!obj || typeof obj !== 'object') return 1;
+        if (!obj || typeof obj !== 'object') return 0;
         if (Number.isFinite(Number(obj.dataVersionNumber)) && Number(obj.dataVersionNumber) > 0) {
           return Number(obj.dataVersionNumber);
         }
         const rawVer = String(obj.dataVersion || '').trim();
         const m = rawVer.match(/(\d+)/);
-        return m ? (parseInt(m[1], 10) || 1) : 1;
+        return m ? (parseInt(m[1], 10) || 0) : 0;
       }
 
-      function normalizeCashflowItem(raw, idPrefix, sourceDataVersionNum = DATA_VERSION_NUM) {
+      function normalizeCashflowItem(raw, idPrefix) {
         const frequency = normalizeFrequency(raw && raw.frequency);
-        const freqMeta = FREQUENCY_MAP[frequency];
         const rawPeriod = (raw && raw.periodAmount !== undefined && raw.periodAmount !== null && raw.periodAmount !== '')
           ? raw.periodAmount
           : (raw ? raw.amount : 0);
         const periodAmount = Math.min(MAX_PERIOD_AMOUNT, Math.round(Math.max(0, Number(rawPeriod) || 0)));
         const monthlyPlan = computeMonthlyPlanEft(periodAmount, frequency);
-        let rawActual = raw ? raw.actual : null;
-        // v1–v4 mentésekben a Tény mező havi szintű volt; v5-től a Terv-vel azonos gyakoriságú
-        if (sourceDataVersionNum < 5 && rawActual !== null && rawActual !== undefined && String(rawActual).trim() !== '' && freqMeta && freqMeta.divisor > 1) {
-          rawActual = Math.round(Math.max(0, Number(rawActual) || 0) * freqMeta.divisor);
-        }
+        const rawActual = raw ? raw.actual : null;
         const item = {
           id: (raw && raw.id) || generateId(idPrefix),
           enabled: !raw || raw.enabled !== false,
@@ -377,42 +339,16 @@
         };
       }
 
-      // Adatok betöltése localStorage-ből (v1/v2 → v3 visszafelé kompatibilis migrációval)
+      // Adatok betöltése localStorage-ből (tiszta lap: Adat v11+)
       function loadState() {
         try {
-          let raw = localStorage.getItem(STORAGE_KEY);
-          let loadedFromLegacy = false;
-          if (!raw) {
-            for (const legacyKey of LEGACY_STORAGE_KEYS) {
-              raw = localStorage.getItem(legacyKey);
-              if (raw) {
-                loadedFromLegacy = true;
-                break;
-              }
-            }
-          }
-          if (!raw) {
-            let bestVer = -1;
-            let bestKey = null;
-            for (let i = 0; i < localStorage.length; i++) {
-              const k = localStorage.key(i);
-              const mKey = k && k.match(/^penzugyi_tervezo_state_v(\d+)$/);
-              if (mKey) {
-                const verNum = parseInt(mKey[1], 10);
-                if (verNum < APP_VERSION_NUM && verNum > bestVer) {
-                  bestVer = verNum;
-                  bestKey = k;
-                }
-              }
-            }
-            if (bestKey) {
-              raw = localStorage.getItem(bestKey);
-              if (raw) loadedFromLegacy = true;
-            }
-          }
+          const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return getDefaultData();
           const parsed = JSON.parse(raw);
           if (!parsed || !Array.isArray(parsed.incomes) || !Array.isArray(parsed.expenseGroups)) {
+            return getDefaultData();
+          }
+          if (extractDataVersionNum(parsed) < MIN_SUPPORTED_DATA_VERSION_NUM) {
             return getDefaultData();
           }
           if (typeof parsed.clientName !== 'string') {
@@ -425,26 +361,27 @@
             ? sanitizeOptionalCashflowAmount(parsed.monthlySavingsGoalActual, MAX_ACTUAL_DIGITS, MAX_ACTUAL_AMOUNT).numeric
             : null;
           parsed.monthlySavingsGoalNote = typeof parsed.monthlySavingsGoalNote === 'string'
-            ? (loadedFromLegacy && parsed.monthlySavingsGoalNote === '' ? DEFAULT_SAVINGS_GOAL_NOTE : parsed.monthlySavingsGoalNote)
+            ? parsed.monthlySavingsGoalNote
             : DEFAULT_SAVINGS_GOAL_NOTE;
-          const sourceDataVersionNum = extractDataVersionNum(parsed);
-          parsed.incomes = parsed.incomes.map(inc => normalizeCashflowItem(inc, 'inc', sourceDataVersionNum));
+          parsed.incomes = parsed.incomes.map(inc => normalizeCashflowItem(inc, 'inc'));
           parsed.expenseGroups = parsed.expenseGroups.map(grp => ({
             id: grp.id || generateId('grp'),
             name: String(grp.name || 'Kiadási csoport'),
             enabled: grp.enabled !== false,
             collapsed: Boolean(grp.collapsed),
-            items: Array.isArray(grp.items) ? grp.items.map(item => normalizeCashflowItem(item, 'exp', sourceDataVersionNum)) : []
+            items: Array.isArray(grp.items) ? grp.items.map(item => normalizeCashflowItem(item, 'exp')) : []
           }));
           parsed.appVersion = APP_VERSION;
+          parsed.appVersionNumber = APP_VERSION_NUM;
           parsed.dataVersion = DATA_VERSION;
+          parsed.dataVersionNumber = DATA_VERSION_NUM;
           return parsed;
         } catch (e) {
           return getDefaultData();
         }
       }
 
-      const CLIENT_DATA_KEY = 'penzugyi_tervezo_client_data_v1';
+      const CLIENT_DATA_KEY = `penzugyi_tervezo_client_data_${DATA_VERSION}`;
 
       function getDefaultClientData() {
         return {
@@ -495,8 +432,16 @@
       let undoRaf = null;
       let infoToastTimer = null;
       let isHydratingState = true;
+      let saveStateTimer = null;
+      let hasPendingSave = false;
+      const SAVE_STATE_DEBOUNCE_MS = 200;
 
-      function saveState() {
+      function saveStateNow() {
+        if (saveStateTimer) {
+          clearTimeout(saveStateTimer);
+          saveStateTimer = null;
+        }
+        hasPendingSave = false;
         if (isHydratingState) return;
         try {
           appState.appVersion = APP_VERSION;
@@ -520,23 +465,26 @@
         }
       }
 
-      function cloneData(obj) {
-        return JSON.parse(JSON.stringify(obj));
+      function saveState() {
+        if (isHydratingState) return;
+        hasPendingSave = true;
+        if (saveStateTimer) clearTimeout(saveStateTimer);
+        saveStateTimer = setTimeout(() => {
+          saveStateNow();
+        }, SAVE_STATE_DEBOUNCE_MS);
       }
 
-      function generateId(prefix) {
-        return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      function flushPendingSave() {
+        if (hasPendingSave) {
+          saveStateNow();
+        }
       }
 
-      function escapeHtml(str) {
-        if (str == null) return '';
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
+      window.addEventListener('pagehide', flushPendingSave);
+      window.addEventListener('beforeunload', flushPendingSave);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') flushPendingSave();
+      });
 
       // Ügyfél név és verziók megjelenítése és szinkronizálása
       function getEffectiveClientName() {
@@ -552,15 +500,6 @@
       function getDisplayClientName() {
         const trimmed = getEffectiveClientName();
         return trimmed.length > 0 ? trimmed : 'Névtelen ügyfél';
-      }
-
-      function slugifyClientName(name) {
-        return name
-          .normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '')
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, '_')
-          .replace(/^_+|_+$/g, '') || 'uj_ugyfel';
       }
 
       function syncVersionUI() {
@@ -608,34 +547,6 @@
         if (footerNameEl) {
           footerNameEl.textContent = displayNameText;
         }
-      }
-
-      // Számformázás ezer forintban (eFt)
-      function formatEftNumber(val) {
-        const num = Number(val) || 0;
-        const isNeg = num < 0;
-        const absVal = Math.abs(num);
-        const rounded = Math.round(absVal * 100) / 100;
-        const parts = rounded.toString().split('.');
-        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        const formatted = parts.length > 1 ? `${parts[0]},${parts[1]}` : parts[0];
-        return `${isNeg ? '−' : ''}${formatted}`;
-      }
-
-      function formatEft(val) {
-        return `${formatEftNumber(val)} eFt`;
-      }
-
-      function formatSignedEft(val) {
-        const num = Number(val) || 0;
-        if (num > 0) return `+${formatEftNumber(num)} eFt`;
-        if (num < 0) return `−${formatEftNumber(Math.abs(num))} eFt`;
-        return `0 eFt`;
-      }
-
-      function formatPct(val) {
-        const num = Number(val) || 0;
-        return `${num.toFixed(1).replace('.', ',')}%`;
       }
 
       function showInfoToast(message, position = 'bottom-left') {

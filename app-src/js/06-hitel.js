@@ -224,18 +224,11 @@
 
       // --- Segédfüggvények ---
       function formatFt(val, suffix = ' Ft') {
-        const num = Math.round(Number(val) || 0);
-        const sign = num < 0 ? '-' : '';
-        const absStr = Math.abs(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        return sign + absStr + suffix;
+        return formatFtAmount(val, suffix);
       }
 
       function formatSignedFt(val, suffix = ' Ft') {
-        const num = Math.round(Number(val) || 0);
-        const absStr = Math.abs(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        if (num > 0) return '+' + absStr + suffix;
-        if (num < 0) return '-' + absStr + suffix;
-        return '0' + suffix;
+        return formatSignedFtAmount(val, suffix, '-');
       }
 
       function formatEftVal(ftVal, suffix = ' eFt') {
@@ -260,10 +253,6 @@
       function formatShortMillion(val) {
         const m = (Number(val) || 0) / 1000000;
         return m.toFixed(1).replace('.', ',') + 'M Ft';
-      }
-
-      function formatPct(val, decimals = 1) {
-        return (Number(val) || 0).toFixed(decimals).replace('.', ',') + '%';
       }
 
       function parseFormattedInt(str) {
@@ -740,10 +729,6 @@
         if (!Number.isFinite(num) || num < 0) return 0;
         const roundedMft = Math.round(num * 10) / 10;
         return Math.round(roundedMft * 1000000);
-      }
-
-      function pad2(n) {
-        return String(n).padStart(2, '0');
       }
 
       function addOneMonth(year, month) {
@@ -1760,14 +1745,7 @@
         Object.assign(state, blank, saved);
 
         const linkedDate = getLinkedPurchaseYearMonth();
-        const hasSavedDate = Number.isFinite(Number(saved.purchaseYear)) && Number.isFinite(Number(saved.purchaseMonth));
-        if (typeof saved.purchaseDateLinked === 'boolean') {
-          state.purchaseDateLinked = saved.purchaseDateLinked;
-        } else if (hasSavedDate) {
-          state.purchaseDateLinked = (Number(saved.purchaseYear) === linkedDate.year && Number(saved.purchaseMonth) === linkedDate.month);
-        } else {
-          state.purchaseDateLinked = true;
-        }
+        state.purchaseDateLinked = saved.purchaseDateLinked !== false;
         if (state.purchaseDateLinked) {
           state.purchaseYear = linkedDate.year;
           state.purchaseMonth = linkedDate.month;
@@ -1776,50 +1754,30 @@
           state.purchaseMonth = Math.min(12, Math.max(1, Number(saved.purchaseMonth) || linkedDate.month));
         }
 
-        const linkedPriceFt = getLinkedPropertyPriceFt();
-        if (typeof saved.propertyPriceLinked === 'boolean') {
-          state.propertyPriceLinked = saved.propertyPriceLinked;
-        } else {
-          state.propertyPriceLinked = formatMft1(state.propertyPrice) === formatMft1(linkedPriceFt);
-        }
+        state.propertyPriceLinked = saved.propertyPriceLinked !== false;
         if (state.propertyPriceLinked) {
-          state.propertyPrice = linkedPriceFt;
+          state.propertyPrice = getLinkedPropertyPriceFt();
         }
 
-        const linkedFt = getLinkedSavingsEquityFt();
-        if (typeof saved.equityLinked === 'boolean') {
-          state.equityLinked = saved.equityLinked;
-        } else {
-          state.equityLinked = formatMft1(state.equityAmount) === formatMft1(linkedFt);
-        }
+        state.equityLinked = saved.equityLinked !== false;
         if (state.equityLinked) {
-          state.equityAmount = linkedFt;
+          state.equityAmount = getLinkedSavingsEquityFt();
         }
 
-        const linkedAge = getLinkedClientAge();
-        if (typeof saved.buyerAgeLinked === 'boolean') {
-          state.buyerAgeLinked = saved.buyerAgeLinked;
-        } else {
-          const savedAgeNum = state.buyerAge !== '' && state.buyerAge !== null ? Number(state.buyerAge) || 0 : 0;
-          state.buyerAgeLinked = savedAgeNum === linkedAge;
-        }
+        state.buyerAgeLinked = saved.buyerAgeLinked !== false;
         if (state.buyerAgeLinked) {
-          state.buyerAge = linkedAge;
+          state.buyerAge = getLinkedClientAge();
         }
+
         state.oneOffCosts = normalizeOneOffCosts(state.oneOffCosts);
         state.officialIncome = ftToEftClamped(state.officialIncome, MAX_INCOME_EFT) * 1000;
         state.cashIncome = ftToEftClamped(state.cashIncome, MAX_INCOME_EFT) * 1000;
         state.livingExpenses = ftToEftClamped(state.livingExpenses, MAX_INCOME_EFT) * 1000;
         const linkedCashflow = getLinkedCashflowValues();
         CASHFLOW_LINK_FIELDS.forEach(cfg => {
-          const targetFt = linkedCashflow[cfg.linkedValKey];
-          if (typeof saved[cfg.linkedKey] === 'boolean') {
-            state[cfg.linkedKey] = saved[cfg.linkedKey];
-          } else {
-            state[cfg.linkedKey] = state[cfg.stateKey] === targetFt;
-          }
+          state[cfg.linkedKey] = saved[cfg.linkedKey] !== false;
           if (state[cfg.linkedKey]) {
-            state[cfg.stateKey] = targetFt;
+            state[cfg.stateKey] = linkedCashflow[cfg.linkedValKey];
           }
         });
         state.monthlyExtraAmount = ftToEftClamped(state.monthlyExtraAmount) * 1000;
