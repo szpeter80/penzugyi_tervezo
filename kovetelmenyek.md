@@ -40,7 +40,7 @@
   * A *Szerviz menü* böngészőben menti az állapotait; nincs alcíme, tételleírása, webcím-blokkja, törlés gombja és alsó Bezárás gombja (`✕`, háttérkattintás vagy `Escape` zárja), alján `Program: vX | Adat: vY`.
   * Első eleme a letisztult (ikon, leírás és nyíl nélküli) **Változásjegyzék megtekintése** gomb → *Változásjegyzék* ablak (élő `version.json` + beépített tartalék, másodperces `Europe/Budapest` időbélyeg, időzóna-jelvény és alsó Bezárás gomb nélkül).
   * Frissítésfigyelés: alapértelmezetten 60 mp + fülre visszaváltáskor ellenőrzi a `version.json`-t; `fastUpdateCheck` (*Frissítés figyelése (1 mp)*) kapcsolóval 1 mp; új verziónál diszkrét sáv a modulsor alatt adatvesztés nélküli *Frissítés* gombbal.
-* **Tiszta indulás és személytelen helykitöltők:** Mentett adat nélküli első megnyitáskor és *Ügyfél adatok törlése* után azonos tiszta alapállapot indul (szövegek `""`, numerikusak `0`, kivéve a Lakáshitel rögzített gyári alapértékei). Minden placeholder személytelen (minta nevek, dátumok és autóadatok nélkül).
+* **Tiszta indulás és személytelen helykitöltők:** Mentett adat nélküli első megnyitáskor és *Ügyfél adatok törlése* után azonos tiszta alapállapot indul (szövegek `""`, numerikusak `0`, kivéve a Megtakarítás `3% / 5% / 7%` inflációja és `4%` éves hozama, valamint a Lakáshitel rögzített gyári alapértékei). Minden placeholder személytelen (minta nevek, dátumok és autóadatok nélkül).
 
 ---
 
@@ -84,9 +84,9 @@
   4. *Eseti be- és kifizetések:* `+x / −y eFt` vagy `—`, jelvény és alsó sor nélkül.
 * **Terv paraméterei panel** (jobbra keskeny sávba összecsukható), sorrend:
   1. *Megtakarítási cél:* név + `MFt` összeg egy sorban, alcímkék nélkül.
-  2. *Infláció:* alapból összecsukott blokk (fejlécben a 3 érték; lenyitva 3 forgatókönyv).
-  3. *Hozam és kamatperiódus:* alapból összecsukott blokk (`0%`–`40%`, `1`/`3`/`6`/`12` hó + első kamatforduló; kamat havonta időarányosan gyűlik és fordulókor tőkésedik).
-  4. *Megtakarítás időtartama:* év + hónap választók (legkorábbi év: születési év vagy `2025`).
+  2. *Infláció:* alapból összecsukott blokk (fejlécben a 3 érték; lenyitva 3 forgatókönyv; induló és törlés utáni gyári alapértékek: `3% / 5% / 7%`).
+  3. *Hozam és kamatperiódus:* alapból összecsukott blokk (`0%`–`40%`, induló és törlés utáni gyári alapérték: `4%`; `1`/`3`/`6`/`12` hó + első kamatforduló; kamat havonta időarányosan gyűlik és fordulókor tőkésedik).
+  4. *Megtakarítás időtartama:* év + hónap választók (legkorábbi év: születési év vagy `2025`; a *Vége* legördülők kizárólag a *Kezdete* utáni dátumokat kínálják fel, a kezdettel azonos vagy korábbi hónapok/évek nem szerepelnek köztük).
   5. *Befizetések:* csúszka nélküli, max. 5 jegyű, ezres tagolású `eFt` mezők (*Kezdőtőke* és **kapcsolt** *Havi befizetés* `monthlyDepositLinked` ← Rendszeres befektetés, semleges link ikonnal). Fedezethiánynál (üres költségtervezőt kivéve) csak a számérték piros.
   6. *Eseti be- és kifizetések (eFt):* fix típusú tételek, max. 5 jegy, ezres tagolás, nincs alsó összegző/össztörlés; üresen *„Nincs eseti be- vagy kifizetés rögzítve”*. Időszakváltás nem írja át a dátumokat; kilógó tétel sárga sor + figyelmeztetés az időtartam blokkban, és kimarad a számításból.
 * **Grafikon:** Nincs lebegő tooltip; fix 4×2-es kijelzősáv felette (1. sor: kiemelt *Teljes megtakarítás*, *Eseti be- / kifizetés*, *Nettó befizetett tőke*, *Jóváírt / Gyűlő kamat*; 2. sor: *Időpont*, *Optimista / Realista / Pesszimista cél*); függőleges kurzorvonal; 5-tel osztható kerek születésnapok szaggatott vonallal (külön jelmagyarázat nélkül); időtengely-vezérlők alul (átviteli gomb nélkül). Teljes képernyős nagyítás (`Escape`-pel zárható), álló mobilon (`< 768px`) automatikus 90°-os fekvő elforgatással.

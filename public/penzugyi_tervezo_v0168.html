@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v167)</title>
+  <title>Pénzügyi Tervező (v168)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%2310b981%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23047857%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%2714%27%20fill%3D%27url(%23bg)%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2724%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%270.18%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M32%2010.5V53.5%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%274.8%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M42.5%2022C41.5%2015%2021%2015%2021%2023.5C21%2031.5%2043%2032.5%2043%2040.5C43%2049%2022.5%2049%2021.5%2042%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E" />
 
   <!-- Tailwind CSS -->
@@ -475,7 +475,7 @@
 
           <!-- 3. Program és adat verzió (statikus szöveg) -->
           <div class="mt-1.5 pt-2 pb-1 px-3.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v167</strong></span>
+            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v168</strong></span>
             <span class="mx-1.5 text-slate-300">|</span>
             <span>Adat: <strong id="menuDataVersion" class="font-semibold text-slate-600">v11</strong></span>
           </div>
@@ -1035,21 +1035,21 @@
             <div id="kpiGoalPctOptRow" class="flex items-baseline justify-between gap-2">
               <span class="inline-flex items-center gap-1.5 text-slate-600 shrink-0">
                 <span class="w-3 border-t-2 border-dashed border-emerald-600 shrink-0"></span>
-                <span>Optimista <span id="kpiGoalPctOptRate" class="text-slate-400">(2%)</span></span>
+                <span>Optimista <span id="kpiGoalPctOptRate" class="text-slate-400">(3%)</span></span>
               </span>
               <span id="kpiGoalPctOpt" class="text-xs font-semibold text-slate-900 tabular-nums text-right">—</span>
             </div>
             <div id="kpiGoalPctRealRow" class="flex items-baseline justify-between gap-2">
               <span class="inline-flex items-center gap-1.5 text-slate-600 shrink-0">
                 <span class="w-3 border-t-2 border-dashed border-slate-800 shrink-0"></span>
-                <span>Realista <span id="kpiGoalPctRealRate" class="text-slate-400">(3%)</span></span>
+                <span>Realista <span id="kpiGoalPctRealRate" class="text-slate-400">(5%)</span></span>
               </span>
               <span id="kpiGoalPctReal" class="text-xs font-semibold text-slate-900 tabular-nums text-right">—</span>
             </div>
             <div id="kpiGoalPctPessRow" class="flex items-baseline justify-between gap-2">
               <span class="inline-flex items-center gap-1.5 text-slate-600 shrink-0">
                 <span class="w-3 border-t-2 border-dashed border-rose-600 shrink-0"></span>
-                <span>Pesszimista <span id="kpiGoalPctPessRate" class="text-slate-400">(5%)</span></span>
+                <span>Pesszimista <span id="kpiGoalPctPessRate" class="text-slate-400">(7%)</span></span>
               </span>
               <span id="kpiGoalPctPess" class="text-xs font-semibold text-slate-900 tabular-nums text-right">—</span>
             </div>
@@ -1256,7 +1256,7 @@
                 class="w-full flex items-center gap-1.5 text-left cursor-pointer group focus:outline-none">
                 <span class="text-xs font-semibold text-slate-700 shrink-0">Infláció</span>
                 <span id="inflationCollapsedSummary" class="inline-flex items-center text-xs font-semibold text-slate-700 tabular-nums whitespace-nowrap min-w-0">
-                  <span>(</span><span id="valInflationSummaryOpt" class="font-bold text-emerald-700">0%</span><span class="px-1">/</span><span id="valInflationSummaryReal" class="font-bold text-slate-700">0%</span><span class="px-1">/</span><span id="valInflationSummaryPess" class="font-bold text-rose-700">0%</span><span>)</span>
+                  <span>(</span><span id="valInflationSummaryOpt" class="font-bold text-emerald-700">3%</span><span class="px-1">/</span><span id="valInflationSummaryReal" class="font-bold text-slate-700">5%</span><span class="px-1">/</span><span id="valInflationSummaryPess" class="font-bold text-rose-700">7%</span><span>)</span>
                 </span>
                 <svg id="iconToggleInflation" class="ml-auto w-3.5 h-3.5 text-slate-400 group-hover:text-slate-700 shrink-0 transition-transform duration-150"
                   fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
@@ -1270,7 +1270,7 @@
                     <span class="truncate">Optimista</span>
                   </label>
                   <div class="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-md px-1.5 py-0.5 focus-within:border-emerald-500 focus-within:ring-1 focus-within:ring-emerald-200">
-                    <input id="inputInflationOptimistic" type="number" min="0" max="30" step="0.5" value="0"
+                    <input id="inputInflationOptimistic" type="number" min="0" max="30" step="0.5" value="3"
                       aria-label="Optimista éves infláció (%)"
                       class="w-full min-w-0 bg-transparent text-right text-xs font-bold text-slate-900 focus:outline-none tabular-nums" />
                     <span class="text-[11px] font-semibold text-slate-400 shrink-0">%</span>
@@ -1282,7 +1282,7 @@
                     <span class="truncate">Realista</span>
                   </label>
                   <div class="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-md px-1.5 py-0.5 focus-within:border-emerald-500 focus-within:ring-1 focus-within:ring-emerald-200">
-                    <input id="inputInflationRealistic" type="number" min="0" max="30" step="0.5" value="0"
+                    <input id="inputInflationRealistic" type="number" min="0" max="30" step="0.5" value="5"
                       aria-label="Realista éves infláció (%)"
                       class="w-full min-w-0 bg-transparent text-right text-xs font-bold text-slate-900 focus:outline-none tabular-nums" />
                     <span class="text-[11px] font-semibold text-slate-400 shrink-0">%</span>
@@ -1294,7 +1294,7 @@
                     <span class="truncate">Pesszimista</span>
                   </label>
                   <div class="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-md px-1.5 py-0.5 focus-within:border-emerald-500 focus-within:ring-1 focus-within:ring-emerald-200">
-                    <input id="inputInflationPessimistic" type="number" min="0" max="30" step="0.5" value="0"
+                    <input id="inputInflationPessimistic" type="number" min="0" max="30" step="0.5" value="7"
                       aria-label="Pesszimista éves infláció (%)"
                       class="w-full min-w-0 bg-transparent text-right text-xs font-bold text-slate-900 focus:outline-none tabular-nums" />
                     <span class="text-[11px] font-semibold text-slate-400 shrink-0">%</span>
@@ -1309,7 +1309,7 @@
                 class="w-full flex items-center gap-1.5 text-left cursor-pointer group focus:outline-none">
                 <span class="text-xs font-semibold text-slate-700 shrink-0">Hozam és kamatperiódus</span>
                 <span id="yieldCollapsedSummary" class="inline-flex items-center text-xs font-semibold text-slate-700 tabular-nums whitespace-nowrap min-w-0">
-                  <span>(</span><span id="valYieldSummaryRate" class="font-bold text-blue-700">0,0%</span><span class="px-1">/</span><span id="valYieldSummaryPeriod" class="font-bold text-slate-700">12 hó</span><span>)</span>
+                  <span>(</span><span id="valYieldSummaryRate" class="font-bold text-blue-700">4,0%</span><span class="px-1">/</span><span id="valYieldSummaryPeriod" class="font-bold text-slate-700">12 hó</span><span>)</span>
                 </span>
                 <svg id="iconToggleYield" class="ml-auto w-3.5 h-3.5 text-slate-400 group-hover:text-slate-700 shrink-0 transition-transform duration-150"
                   fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
@@ -1320,9 +1320,9 @@
                 <div class="space-y-1">
                   <div class="flex items-center justify-between text-xs">
                     <label for="sliderSavingsRate" class="font-medium text-slate-700">Éves hozam</label>
-                    <span id="valRate" class="font-bold text-blue-700">0,0%</span>
+                    <span id="valRate" class="font-bold text-blue-700">4,0%</span>
                   </div>
-                  <input id="sliderSavingsRate" type="range" min="0" max="40" step="0.25" value="0" class="w-full accent-emerald-600" />
+                  <input id="sliderSavingsRate" type="range" min="0" max="40" step="0.25" value="4" class="w-full accent-emerald-600" />
                 </div>
 
                 <div class="pt-1.5 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -3091,7 +3091,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v167</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v168</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v11</strong></span>
     </div>
@@ -3234,7 +3234,7 @@
       <div id="featureFlagsList" class="px-5 py-4 overflow-y-auto divide-y divide-slate-100"></div>
 
       <div class="px-5 py-2.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v167</strong></span>
+        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v168</strong></span>
         <span class="mx-1.5 text-slate-300">|</span>
         <span>Adat: <strong id="serviceMenuDataVersion" class="font-semibold text-slate-600">v11</strong></span>
       </div>
@@ -3470,8 +3470,8 @@
       }
 
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v167), fájlnévben "vxxxx" formátum (v0167)
-      const APP_VERSION_NUM = 167;
+      // Felületen "vX" formátum (v168), fájlnévben "vxxxx" formátum (v0168)
+      const APP_VERSION_NUM = 168;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 11;
@@ -8780,22 +8780,24 @@
       const now = new Date();
       const nowYear = Math.min(2050, Math.max(2025, now.getFullYear()));
       const nowMonth = now.getMonth() + 1;
+      const nextEndYear = nowMonth === 12 ? nowYear + 1 : nowYear;
+      const nextEndMonth = nowMonth === 12 ? 1 : nowMonth + 1;
       return {
         clientName: '',
         savingsGoalName: '',
         initialCapital: 0,
         monthlyDeposit: 0,
         monthlyDepositLinked: true,
-        annualRate: 0,
+        annualRate: 4,
         interestPeriodMonths: 12,
         startYear: nowYear,
         startMonth: nowMonth,
-        endYear: nowYear,
-        endMonth: nowMonth,
+        endYear: nextEndYear,
+        endMonth: nextEndMonth,
         firstCreditYear: Math.min(2051, nowYear + 1),
         firstCreditMonth: nowMonth,
         basePropertyPriceM: 0,
-        inflationRates: { optimistic: 0, realistic: 0, pessimistic: 0 },
+        inflationRates: { optimistic: 3, realistic: 5, pessimistic: 7 },
         minYear: 2025,
         maxYear: 2050
       };
@@ -9114,19 +9116,30 @@
       return { minYear, maxYear };
     }
 
+    function getMinEndDate() {
+      return fromAbsoluteMonth(toAbsoluteMonth(state.startYear, state.startMonth) + 1);
+    }
+
+    function ensureEndAfterStart() {
+      const startAbs = toAbsoluteMonth(state.startYear, state.startMonth);
+      const endAbs = toAbsoluteMonth(state.endYear, state.endMonth);
+      if (endAbs <= startAbs) {
+        const minEnd = fromAbsoluteMonth(startAbs + 1);
+        state.endYear = minEnd.year;
+        state.endMonth = minEnd.month;
+        return true;
+      }
+      return false;
+    }
+
     function clampPeriodToBirthYear() {
       const birthYear = getClientBirthYear();
-      if (birthYear === null) return false;
       let changed = false;
-      if (state.startYear < birthYear) {
+      if (birthYear !== null && state.startYear < birthYear) {
         state.startYear = birthYear;
         changed = true;
       }
-      const startAbs = toAbsoluteMonth(state.startYear, state.startMonth);
-      const endAbs = toAbsoluteMonth(state.endYear, state.endMonth);
-      if (endAbs < startAbs) {
-        state.endYear = state.startYear;
-        state.endMonth = state.startMonth;
+      if (ensureEndAfterStart()) {
         changed = true;
       }
       return changed;
@@ -9172,6 +9185,33 @@
     }
 
     // --- Időtartam és kamatforduló legördülők inicializálása és szinkronizálása ---
+    function populateEndPeriodSelectors() {
+      const endYearSel = document.getElementById('selectEndYear');
+      const endMonthSel = document.getElementById('selectEndMonth');
+      if (!endYearSel || !endMonthSel) return;
+
+      ensureEndAfterStart();
+      const { maxYear } = getPeriodYearBounds();
+      const minEnd = getMinEndDate();
+      const endMaxYear = Math.max(maxYear, minEnd.year, state.endYear);
+
+      let endYearOptions = '';
+      for (let y = minEnd.year; y <= endMaxYear; y++) {
+        endYearOptions += `<option value="${y}">${y}</option>`;
+      }
+      endYearSel.innerHTML = endYearOptions;
+
+      const minMonthForEndYear = state.endYear === minEnd.year ? minEnd.month : 1;
+      let endMonthOptions = '';
+      for (let m = minMonthForEndYear; m <= 12; m++) {
+        endMonthOptions += `<option value="${m}">${pad2(m)}</option>`;
+      }
+      endMonthSel.innerHTML = endMonthOptions;
+
+      endYearSel.value = state.endYear;
+      endMonthSel.value = state.endMonth;
+    }
+
     function populatePeriodSelectors() {
       const startYearSel = document.getElementById('selectStartYear');
       const endYearSel = document.getElementById('selectEndYear');
@@ -9180,20 +9220,21 @@
 
       if (!startYearSel || !endYearSel || !startMonthSel || !endMonthSel) return;
 
+      ensureEndAfterStart();
       const { minYear, maxYear } = getPeriodYearBounds();
-      let yearOptions = '';
+      let startYearOptions = '';
       for (let y = minYear; y <= maxYear; y++) {
-        yearOptions += `<option value="${y}">${y}</option>`;
+        startYearOptions += `<option value="${y}">${y}</option>`;
       }
-      startYearSel.innerHTML = yearOptions;
-      endYearSel.innerHTML = yearOptions;
+      startYearSel.innerHTML = startYearOptions;
 
       let monthOptions = '';
       for (let m = 1; m <= 12; m++) {
         monthOptions += `<option value="${m}">${pad2(m)}</option>`;
       }
       startMonthSel.innerHTML = monthOptions;
-      endMonthSel.innerHTML = monthOptions;
+
+      populateEndPeriodSelectors();
     }
 
     function populateFirstCreditSelectors() {
@@ -9245,17 +9286,18 @@
       let eY = parseInt(document.getElementById('selectEndYear').value, 10);
       let eM = parseInt(document.getElementById('selectEndMonth').value, 10);
 
+      if (!Number.isFinite(sY)) sY = state.startYear;
+      if (!Number.isFinite(sM)) sM = state.startMonth;
+      if (!Number.isFinite(eY)) eY = state.endYear;
+      if (!Number.isFinite(eM)) eM = state.endMonth;
+
       const startAbs = toAbsoluteMonth(sY, sM);
       const endAbs = toAbsoluteMonth(eY, eM);
 
-      if (endAbs < startAbs) {
-        if (changedEnd) {
-          sY = eY;
-          sM = eM;
-        } else {
-          eY = sY;
-          eM = sM;
-        }
+      if (endAbs <= startAbs) {
+        const minEnd = fromAbsoluteMonth(startAbs + 1);
+        eY = minEnd.year;
+        eM = minEnd.month;
       }
 
       state.startYear = sY;
@@ -9277,6 +9319,7 @@
         state.firstCreditMonth = nextFirst.month;
       }
 
+      populateEndPeriodSelectors();
       syncPeriodSelectors();
       populateFirstCreditSelectors();
       renderOneTimeList();
@@ -15915,6 +15958,12 @@
       }
 
       const EMBEDDED_CHANGELOG = [
+        {
+          version: "v168",
+          releasedAt: "2026-12-04T00:31:30+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Megtakarítás tervező: 3/5/7% alap infláció, 4% alap éves hozam és a kezdetnél későbbi záródátum-szűrés"
+        },
         {
           version: "v167",
           releasedAt: "2026-12-04T00:05:02+01:00",

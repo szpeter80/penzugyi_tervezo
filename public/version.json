@@ -1,7 +1,13 @@
 {
-  "version": 167,
-  "label": "v167",
+  "version": 168,
+  "label": "v168",
   "changelog": [
+    {
+      "version": "v168",
+      "releasedAt": "2026-12-04T00:31:30+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Megtakarítás tervező: 3/5/7% alap infláció, 4% alap éves hozam és a kezdetnél későbbi záródátum-szűrés"
+    },
     {
       "version": "v167",
       "releasedAt": "2026-12-04T00:05:02+01:00",

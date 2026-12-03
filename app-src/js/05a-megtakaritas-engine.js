@@ -8,22 +8,24 @@
       const now = new Date();
       const nowYear = Math.min(2050, Math.max(2025, now.getFullYear()));
       const nowMonth = now.getMonth() + 1;
+      const nextEndYear = nowMonth === 12 ? nowYear + 1 : nowYear;
+      const nextEndMonth = nowMonth === 12 ? 1 : nowMonth + 1;
       return {
         clientName: '',
         savingsGoalName: '',
         initialCapital: 0,
         monthlyDeposit: 0,
         monthlyDepositLinked: true,
-        annualRate: 0,
+        annualRate: 4,
         interestPeriodMonths: 12,
         startYear: nowYear,
         startMonth: nowMonth,
-        endYear: nowYear,
-        endMonth: nowMonth,
+        endYear: nextEndYear,
+        endMonth: nextEndMonth,
         firstCreditYear: Math.min(2051, nowYear + 1),
         firstCreditMonth: nowMonth,
         basePropertyPriceM: 0,
-        inflationRates: { optimistic: 0, realistic: 0, pessimistic: 0 },
+        inflationRates: { optimistic: 3, realistic: 5, pessimistic: 7 },
         minYear: 2025,
         maxYear: 2050
       };

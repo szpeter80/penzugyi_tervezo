@@ -71,19 +71,30 @@
       return { minYear, maxYear };
     }
 
+    function getMinEndDate() {
+      return fromAbsoluteMonth(toAbsoluteMonth(state.startYear, state.startMonth) + 1);
+    }
+
+    function ensureEndAfterStart() {
+      const startAbs = toAbsoluteMonth(state.startYear, state.startMonth);
+      const endAbs = toAbsoluteMonth(state.endYear, state.endMonth);
+      if (endAbs <= startAbs) {
+        const minEnd = fromAbsoluteMonth(startAbs + 1);
+        state.endYear = minEnd.year;
+        state.endMonth = minEnd.month;
+        return true;
+      }
+      return false;
+    }
+
     function clampPeriodToBirthYear() {
       const birthYear = getClientBirthYear();
-      if (birthYear === null) return false;
       let changed = false;
-      if (state.startYear < birthYear) {
+      if (birthYear !== null && state.startYear < birthYear) {
         state.startYear = birthYear;
         changed = true;
       }
-      const startAbs = toAbsoluteMonth(state.startYear, state.startMonth);
-      const endAbs = toAbsoluteMonth(state.endYear, state.endMonth);
-      if (endAbs < startAbs) {
-        state.endYear = state.startYear;
-        state.endMonth = state.startMonth;
+      if (ensureEndAfterStart()) {
         changed = true;
       }
       return changed;
@@ -129,6 +140,33 @@
     }
 
     // --- Időtartam és kamatforduló legördülők inicializálása és szinkronizálása ---
+    function populateEndPeriodSelectors() {
+      const endYearSel = document.getElementById('selectEndYear');
+      const endMonthSel = document.getElementById('selectEndMonth');
+      if (!endYearSel || !endMonthSel) return;
+
+      ensureEndAfterStart();
+      const { maxYear } = getPeriodYearBounds();
+      const minEnd = getMinEndDate();
+      const endMaxYear = Math.max(maxYear, minEnd.year, state.endYear);
+
+      let endYearOptions = '';
+      for (let y = minEnd.year; y <= endMaxYear; y++) {
+        endYearOptions += `<option value="${y}">${y}</option>`;
+      }
+      endYearSel.innerHTML = endYearOptions;
+
+      const minMonthForEndYear = state.endYear === minEnd.year ? minEnd.month : 1;
+      let endMonthOptions = '';
+      for (let m = minMonthForEndYear; m <= 12; m++) {
+        endMonthOptions += `<option value="${m}">${pad2(m)}</option>`;
+      }
+      endMonthSel.innerHTML = endMonthOptions;
+
+      endYearSel.value = state.endYear;
+      endMonthSel.value = state.endMonth;
+    }
+
     function populatePeriodSelectors() {
       const startYearSel = document.getElementById('selectStartYear');
       const endYearSel = document.getElementById('selectEndYear');
@@ -137,20 +175,21 @@
 
       if (!startYearSel || !endYearSel || !startMonthSel || !endMonthSel) return;
 
+      ensureEndAfterStart();
       const { minYear, maxYear } = getPeriodYearBounds();
-      let yearOptions = '';
+      let startYearOptions = '';
       for (let y = minYear; y <= maxYear; y++) {
-        yearOptions += `<option value="${y}">${y}</option>`;
+        startYearOptions += `<option value="${y}">${y}</option>`;
       }
-      startYearSel.innerHTML = yearOptions;
-      endYearSel.innerHTML = yearOptions;
+      startYearSel.innerHTML = startYearOptions;
 
       let monthOptions = '';
       for (let m = 1; m <= 12; m++) {
         monthOptions += `<option value="${m}">${pad2(m)}</option>`;
       }
       startMonthSel.innerHTML = monthOptions;
-      endMonthSel.innerHTML = monthOptions;
+
+      populateEndPeriodSelectors();
     }
 
     function populateFirstCreditSelectors() {
@@ -202,17 +241,18 @@
       let eY = parseInt(document.getElementById('selectEndYear').value, 10);
       let eM = parseInt(document.getElementById('selectEndMonth').value, 10);
 
+      if (!Number.isFinite(sY)) sY = state.startYear;
+      if (!Number.isFinite(sM)) sM = state.startMonth;
+      if (!Number.isFinite(eY)) eY = state.endYear;
+      if (!Number.isFinite(eM)) eM = state.endMonth;
+
       const startAbs = toAbsoluteMonth(sY, sM);
       const endAbs = toAbsoluteMonth(eY, eM);
 
-      if (endAbs < startAbs) {
-        if (changedEnd) {
-          sY = eY;
-          sM = eM;
-        } else {
-          eY = sY;
-          eM = sM;
-        }
+      if (endAbs <= startAbs) {
+        const minEnd = fromAbsoluteMonth(startAbs + 1);
+        eY = minEnd.year;
+        eM = minEnd.month;
       }
 
       state.startYear = sY;
@@ -234,6 +274,7 @@
         state.firstCreditMonth = nextFirst.month;
       }
 
+      populateEndPeriodSelectors();
       syncPeriodSelectors();
       populateFirstCreditSelectors();
       renderOneTimeList();

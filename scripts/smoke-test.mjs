@@ -386,6 +386,55 @@ export function runSmokeTests(assembledHtml) {
   assert.ok(bootRaw, 'Boot should persist initial state to penzugyi_tervezo_state_v11');
   const bootParsed = JSON.parse(bootRaw);
   assert.equal(bootParsed.dataVersion, 'v11');
+  assert.deepEqual(
+    { ...s1.window.MegtakaritasModule.getState().inflationRates },
+    { optimistic: 3, realistic: 5, pessimistic: 7 },
+    'Clean boot inflation rates must default to 3% / 5% / 7%'
+  );
+  assert.equal(s1.window.MegtakaritasModule.getState().annualRate, 4, 'Clean boot annual rate must default to 4%');
+  s1.window.MegtakaritasModule.resetState();
+  const resetSav = s1.window.MegtakaritasModule.getState();
+  assert.deepEqual(
+    { ...resetSav.inflationRates },
+    { optimistic: 3, realistic: 5, pessimistic: 7 },
+    'Reset inflation rates must default to 3% / 5% / 7%'
+  );
+  assert.equal(resetSav.annualRate, 4, 'Reset annual rate must default to 4%');
+  assert.ok(
+    (resetSav.endYear * 12 + resetSav.endMonth) > (resetSav.startYear * 12 + resetSav.startMonth),
+    'Reset end date must be strictly after start date'
+  );
+
+  // Verify end date selectors omit start date and any earlier dates
+  s1.window.MegtakaritasModule.loadState({
+    startYear: 2028,
+    startMonth: 6,
+    endYear: 2028,
+    endMonth: 6,
+  });
+  const afterSameMonth = s1.window.MegtakaritasModule.getState();
+  assert.equal(afterSameMonth.endYear, 2028);
+  assert.equal(afterSameMonth.endMonth, 7, 'End date equal to start must advance to start + 1 month');
+  const endYearHtmlJune = s1.document.getElementById('selectEndYear').innerHTML;
+  const endMonthHtmlJune = s1.document.getElementById('selectEndMonth').innerHTML;
+  assert.ok(!endYearHtmlJune.includes('value="2027"'), 'End year selector must omit years earlier than start');
+  assert.ok(endYearHtmlJune.includes('value="2028"'), 'End year selector must include start year when startMonth < 12');
+  assert.ok(!endMonthHtmlJune.includes('value="6"'), 'End month selector must omit start month in start year');
+  assert.ok(endMonthHtmlJune.includes('value="7"'), 'End month selector must start at startMonth + 1');
+
+  s1.window.MegtakaritasModule.loadState({
+    startYear: 2028,
+    startMonth: 12,
+    endYear: 2028,
+    endMonth: 12,
+  });
+  const afterDec = s1.window.MegtakaritasModule.getState();
+  assert.equal(afterDec.endYear, 2029, 'December start must advance end year to next year');
+  assert.equal(afterDec.endMonth, 1, 'December start must advance end month to January');
+  assert.ok(
+    !s1.document.getElementById('selectEndYear').innerHTML.includes('value="2028"'),
+    'December start must omit start year from end year selector'
+  );
   results.push('boot');
 
   // ── Test 2: Megtakarítás simulation engine math ─────────────────────────
