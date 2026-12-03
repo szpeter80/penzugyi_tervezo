@@ -72,8 +72,8 @@
             <div>
               <label for="carPurchasePriceEft" class="block text-[11px] font-semibold text-slate-600 mb-1">Jármű vételára</label>
               <div class="relative">
-                <input id="carPurchasePriceEft" type="number" min="0" max="999999" step="50" placeholder="0"
-                  class="w-full pl-3 pr-10 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+                <input id="carPurchasePriceEft" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" placeholder="0"
+                  class="w-full pl-3 pr-10 py-2 rounded-xl border border-slate-200 bg-white text-sm text-right text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">eFt</span>
               </div>
             </div>
@@ -107,8 +107,8 @@
             <div>
               <label for="carDownPaymentEft" class="block text-[11px] font-semibold text-slate-600 mb-1">Önerő</label>
               <div class="relative">
-                <input id="carDownPaymentEft" type="number" min="0" max="999999" step="50"
-                  class="w-full pl-3 pr-10 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+                <input id="carDownPaymentEft" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" placeholder="0"
+                  class="w-full pl-3 pr-10 py-2 rounded-xl border border-slate-200 bg-white text-sm text-right text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">eFt</span>
               </div>
             </div>
@@ -168,7 +168,7 @@
               kW és életkor alapján
             </div>
             <div class="ml-auto md:ml-0 w-40 flex items-center justify-end gap-1.5 shrink-0">
-              <input id="carOneOffTransferDutyFt" type="number" min="0" max="5000000" step="100"
+              <input id="carOneOffTransferDutyFt" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="9" autocomplete="off" value="0" aria-label="Vagyonszerzési illeték összege (Ft)"
                 class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
               <span class="text-xs font-semibold text-slate-400 w-7">Ft</span>
             </div>
@@ -186,7 +186,7 @@
               Hengerűrtartalom alapján
             </div>
             <div class="ml-auto md:ml-0 w-40 flex items-center justify-end gap-1.5 shrink-0">
-              <input id="carOneOffOriginFt" type="number" min="0" max="500000" step="25"
+              <input id="carOneOffOriginFt" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="8" autocomplete="off" value="0" aria-label="Eredetiségvizsgálat összege (Ft)"
                 class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
               <span class="text-xs font-semibold text-slate-400 w-7">Ft</span>
             </div>
@@ -204,7 +204,7 @@
               6 000 Ft, 6 000 Ft okmánydíj
             </div>
             <div class="ml-auto md:ml-0 w-40 flex items-center justify-end gap-1.5 shrink-0">
-              <input id="carOneOffDocsFt" type="number" min="0" max="200000" step="1000"
+              <input id="carOneOffDocsFt" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="8" autocomplete="off" value="0" aria-label="Új forgalmi engedély, törzskönyv összege (Ft)"
                 class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
               <span class="text-xs font-semibold text-slate-400 w-7">Ft</span>
             </div>
@@ -222,7 +222,7 @@
               Vétel előtti állapotfelmérés, olaj, szűrők, vezérlés
             </div>
             <div class="ml-auto md:ml-0 w-40 flex items-center justify-end gap-1.5 shrink-0">
-              <input id="carOneOffInitialServiceFt" type="number" min="0" max="5000000" step="5000"
+              <input id="carOneOffInitialServiceFt" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="9" autocomplete="off" value="0" aria-label="Átvizsgálás, kezdő szerviz összege (Ft)"
                 class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
               <span class="text-xs font-semibold text-slate-400 w-7">Ft</span>
             </div>
@@ -508,8 +508,8 @@
             <div class="flex items-center gap-2 sm:gap-2.5">
               <label for="carCurrentValueEft" class="w-[136px] sm:w-40 shrink-0 text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight">Becsült piaci érték</label>
               <div class="relative flex-1 min-w-0">
-                <input id="carCurrentValueEft" type="number" min="0" max="999999" step="10" placeholder="0"
-                  class="w-full pl-3 pr-10 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+                <input id="carCurrentValueEft" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" placeholder="0"
+                  class="w-full pl-3 pr-10 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-right text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">eFt</span>
               </div>
             </div>
@@ -750,14 +750,14 @@
                 Gépjárműadó (NAV)
               </label>
               <div class="flex items-center gap-1.5 shrink-0">
-                <input id="carCostTaxAnnual" type="number" min="0" max="5000000" step="100"
+                <input id="carCostTaxAnnual" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" value="0" aria-label="Gépjárműadó éves összege (eFt)"
                   class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
-                <span class="text-xs font-semibold text-slate-400 w-12">Ft/év</span>
+                <span class="text-xs font-semibold text-slate-400 w-14">eFt/év</span>
                 <button id="btnCarTaxAuto" type="button" title="Visszaállítás automatikus számításra"
                   class="px-2 py-1 rounded-md bg-sky-50 hover:bg-sky-100 text-[10.5px] font-bold text-sky-700 border border-sky-200 cursor-pointer shrink-0">Auto</button>
               </div>
               <div id="carCostTaxSub" class="text-xs text-slate-500 tabular-nums sm:ml-auto">
-                Éves díj • 0 Ft/hó
+                Éves díj • 0 eFt/hó
               </div>
               <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
             </div>
@@ -769,12 +769,12 @@
                 Kötelező biztosítás (KGFB)
               </label>
               <div class="flex items-center gap-1.5 shrink-0">
-                <input id="carCostKgfbAnnual" type="number" min="0" max="5000000" step="1000"
+                <input id="carCostKgfbAnnual" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" value="0" aria-label="Kötelező biztosítás éves összege (eFt)"
                   class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
-                <span class="text-xs font-semibold text-slate-400 w-12">Ft/év</span>
+                <span class="text-xs font-semibold text-slate-400 w-14">eFt/év</span>
               </div>
               <div id="carCostKgfbSub" class="text-xs text-slate-500 tabular-nums sm:ml-auto">
-                Éves díj • 0 Ft/hó
+                Éves díj • 0 eFt/hó
               </div>
               <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
             </div>
@@ -786,12 +786,12 @@
                 CASCO biztosítás
               </label>
               <div class="flex items-center gap-1.5 shrink-0">
-                <input id="carCostCascoAnnual" type="number" min="0" max="5000000" step="5000"
+                <input id="carCostCascoAnnual" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" value="0" aria-label="CASCO biztosítás éves összege (eFt)"
                   class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
-                <span class="text-xs font-semibold text-slate-400 w-12">Ft/év</span>
+                <span class="text-xs font-semibold text-slate-400 w-14">eFt/év</span>
               </div>
               <div id="carCostCascoSub" class="text-xs text-slate-500 tabular-nums sm:ml-auto">
-                Éves díj • 0 Ft/hó
+                Éves díj • 0 eFt/hó
               </div>
               <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
             </div>
@@ -803,12 +803,12 @@
                 Műszaki vizsga (2 évente)
               </label>
               <div class="flex items-center gap-1.5 shrink-0">
-                <input id="carCostMotPer2Years" type="number" min="0" max="500000" step="1000"
+                <input id="carCostMotPer2Years" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" value="0" aria-label="Műszaki vizsga 2 éves összege (eFt)"
                   class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
-                <span class="text-xs font-semibold text-slate-400 w-12">Ft/2év</span>
+                <span class="text-xs font-semibold text-slate-400 w-14">eFt/2év</span>
               </div>
               <div id="carCostMotSub" class="text-xs text-slate-500 tabular-nums sm:ml-auto">
-                2 éves ciklus • 0 Ft/hó
+                2 éves ciklus • 0 eFt/hó
               </div>
               <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
             </div>
@@ -820,11 +820,11 @@
                 Autópálya e-matrica
               </label>
               <div class="flex items-center gap-1.5 shrink-0">
-                <input id="carCostVignetteAnnual" type="number" min="0" max="1000000" step="10"
+                <input id="carCostVignetteAnnual" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" value="0" aria-label="Autópálya e-matrica éves összege (eFt)"
                   class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
-                <span class="text-xs font-semibold text-slate-400 w-12">Ft/év</span>
+                <span class="text-xs font-semibold text-slate-400 w-14">eFt/év</span>
               </div>
-              <div id="carCostVignetteSub" class="text-xs text-slate-500 tabular-nums sm:ml-auto">D1 • 0 Ft/hó</div>
+              <div id="carCostVignetteSub" class="text-xs text-slate-500 tabular-nums sm:ml-auto">D1 • 0 eFt/hó</div>
               <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
             </div>
 
@@ -835,12 +835,12 @@
                 Parkolás, garázs
               </label>
               <div class="flex items-center gap-1.5 shrink-0">
-                <input id="carCostParkingMonthly" type="number" min="0" max="500000" step="1000"
+                <input id="carCostParkingMonthly" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" value="0" aria-label="Parkolás, garázs havi összege (eFt)"
                   class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
-                <span class="text-xs font-semibold text-slate-400 w-12">Ft/hó</span>
+                <span class="text-xs font-semibold text-slate-400 w-14">eFt/hó</span>
               </div>
               <div id="carCostParkingSub" class="text-xs text-slate-500 tabular-nums sm:ml-auto">
-                Havi díj • 0 Ft/év
+                Havi díj • 0 eFt/év
               </div>
               <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
             </div>
@@ -852,12 +852,12 @@
                 Mosás, autókozmetika
               </label>
               <div class="flex items-center gap-1.5 shrink-0">
-                <input id="carCostWashMonthly" type="number" min="0" max="500000" step="1000"
+                <input id="carCostWashMonthly" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" value="0" aria-label="Mosás, autókozmetika havi összege (eFt)"
                   class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
-                <span class="text-xs font-semibold text-slate-400 w-12">Ft/hó</span>
+                <span class="text-xs font-semibold text-slate-400 w-14">eFt/hó</span>
               </div>
               <div id="carCostWashSub" class="text-xs text-slate-500 tabular-nums sm:ml-auto">
-                Havi díj • 0 Ft/év
+                Havi díj • 0 eFt/év
               </div>
               <div class="hidden sm:block w-8 shrink-0 no-print" aria-hidden="true"></div>
             </div>
@@ -930,7 +930,7 @@
                 Üzemanyag egységár
               </label>
               <div class="flex items-center gap-1.5 shrink-0">
-                <input id="carFuelPrice" type="number" min="0" max="5000" step="5" placeholder="0"
+                <input id="carFuelPrice" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="6" autocomplete="off" value="0" placeholder="0" aria-label="Üzemanyag egységár"
                   class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
                 <span id="carFuelPriceUnit" class="text-xs font-semibold text-slate-400 w-12">Ft/l</span>
               </div>

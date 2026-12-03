@@ -542,6 +542,16 @@ export function runSmokeTests(assembledHtml) {
   carMotEl.value = '2028-06-15';
   carMotEl.dispatchEvent({ type: 'input', target: carMotEl });
 
+  const carValEl = s1.document.getElementById('carCurrentValueEft');
+  carValEl.value = '6500';
+  carValEl.dispatchEvent({ type: 'input', target: carValEl });
+  assert.equal(carValEl.value, '6 500', 'Gepjarmu monetary inputs should apply thousand grouping');
+
+  const carKgfbEl = s1.document.getElementById('carCostKgfbAnnual');
+  carKgfbEl.value = '125';
+  carKgfbEl.dispatchEvent({ type: 'input', target: carKgfbEl });
+  assert.equal(s1.window.GepjarmuModule.getState().kgfbAnnualFt, 125_000, 'Fixed cost input in eFt must store Ft * 1000');
+
   // Verify debounce queued a timer, then flush immediately via pagehide (simulating tab refresh)
   assert.ok(s1.pendingTimers.size > 0, 'Typing should schedule a debounced save timer');
   s1.dispatchWindowEvent('pagehide');
@@ -557,6 +567,10 @@ export function runSmokeTests(assembledHtml) {
   assert.equal(carAfterF5.plate, 'XYZ-999', 'Gepjarmu plate must survive F5');
   assert.equal(carAfterF5.annualKm, 18000, 'Gepjarmu annualKm must survive F5');
   assert.equal(carAfterF5.motValidUntil, '2028-06-15', 'Gepjarmu motValidUntil must survive F5');
+  assert.equal(carAfterF5.currentValueEft, 6500, 'Gepjarmu currentValueEft must survive F5');
+  assert.equal(carAfterF5.kgfbAnnualFt, 125_000, 'Gepjarmu eFt fixed cost must survive F5');
+  assert.equal(s2.document.getElementById('carCurrentValueEft').value, '6 500', 'Gepjarmu monetary input must re-hydrate with thousand grouping');
+  assert.equal(s2.document.getElementById('carCostKgfbAnnual').value, '125', 'Gepjarmu fixed cost must re-hydrate in eFt');
   assert.ok(!/type="date"/i.test(assembledHtml), 'No native type="date" inputs should remain');
   const savedAfterF5 = JSON.parse(storageMap.get('penzugyi_tervezo_state_v11'));
   assert.equal(savedAfterF5.monthlySavingsGoalEft, 175, 'Cashflow savings goal must survive F5');

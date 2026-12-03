@@ -370,43 +370,46 @@
           setVal('carOdometerKm', Math.min(9999999, Math.max(0, parseInt(state.odometerKm, 10) || 0)));
 
           // 2. blokk
-          setVal('carCurrentValueEft', state.currentValueEft);
+          setVal('carCurrentValueEft', fmtNum(Math.max(0, Math.round(Number(state.currentValueEft) || 0))));
           ['carDepreciationPctOwned', 'carDepreciationPctPurchase'].forEach((id) => {
             const el = document.getElementById(id);
             if (el && el.type !== 'number') el.type = 'number';
           });
           setVal('carDepreciationPctOwned', state.depreciationPctOwned);
-          setVal('carPurchasePriceEft', state.purchasePriceEft);
+          setVal('carPurchasePriceEft', fmtNum(Math.max(0, Math.round(Number(state.purchasePriceEft) || 0))));
           setVal('carDepreciationPctPurchase', state.depreciationPctPurchase);
           setChecked('carFinTypeCash', state.financingType !== 'loan');
           setChecked('carFinTypeLoan', state.financingType === 'loan');
           const loanWrap = document.getElementById('carLoanFieldsWrap');
           if (loanWrap) loanWrap.classList.toggle('hidden', state.financingType !== 'loan');
-          setVal('carDownPaymentEft', state.downPaymentEft);
+          setVal('carDownPaymentEft', fmtNum(Math.max(0, Math.round(Number(state.downPaymentEft) || 0))));
           setVal('carLoanRatePct', state.loanRatePct);
           setVal('carLoanTermMonths', state.loanTermMonths);
 
           setChecked('carOneOffTransferDutyActive', state.transferDutyActive);
+          setVal('carOneOffTransferDutyFt', fmtNum(Math.max(0, Math.round(Number(state.transferDutyFt) || 0))));
           setChecked('carOneOffOriginActive', state.originActive);
+          setVal('carOneOffOriginFt', fmtNum(Math.max(0, Math.round(Number(state.originFt) || 0))));
           setChecked('carOneOffDocsActive', state.docsActive);
-          setVal('carOneOffDocsFt', state.docsFt);
+          setVal('carOneOffDocsFt', fmtNum(Math.max(0, Math.round(Number(state.docsFt) || 0))));
           setChecked('carOneOffInitialServiceActive', state.initialServiceActive);
-          setVal('carOneOffInitialServiceFt', state.initialServiceFt);
+          setVal('carOneOffInitialServiceFt', fmtNum(Math.max(0, Math.round(Number(state.initialServiceFt) || 0))));
 
           setVal('carAnnualKm', state.annualKm);
           setVal('carConsumption', state.consumption);
-          setVal('carFuelPrice', state.fuelPrice);
+          setVal('carFuelPrice', fmtNum(Math.max(0, Math.round(Number(state.fuelPrice) || 0))));
 
           // 3. blokk
           setChecked('carCostTaxActive', state.taxActive);
+          setVal('carCostTaxAnnual', fmtNum(ftToServiceEft(state.taxAnnualFt)));
           setChecked('carCostKgfbActive', state.kgfbActive);
-          setVal('carCostKgfbAnnual', state.kgfbAnnualFt);
+          setVal('carCostKgfbAnnual', fmtNum(ftToServiceEft(state.kgfbAnnualFt)));
           setChecked('carCostCascoActive', state.cascoActive);
-          setVal('carCostCascoAnnual', state.cascoAnnualFt);
+          setVal('carCostCascoAnnual', fmtNum(ftToServiceEft(state.cascoAnnualFt)));
           setChecked('carCostMotActive', state.motActive);
-          setVal('carCostMotPer2Years', state.motPer2YearsFt);
+          setVal('carCostMotPer2Years', fmtNum(ftToServiceEft(state.motPer2YearsFt)));
           setChecked('carCostVignetteActive', state.vignetteActive);
-          setVal('carCostVignetteAnnual', state.vignetteAnnualFt);
+          setVal('carCostVignetteAnnual', fmtNum(ftToServiceEft(state.vignetteAnnualFt)));
           setChecked('carCostServiceActive', state.serviceActive);
           setVal('carCostServiceAnnual', fmtNum(ftToServiceEft(state.serviceAnnualFt)));
           setChecked('carCostTiresActive', state.tiresActive);
@@ -417,9 +420,9 @@
           setVal('carCostRepairAnnual', fmtNum(ftToServiceEft(state.repairAnnualFt)));
           syncAllServicePeriodControls();
           setChecked('carCostParkingActive', state.parkingActive);
-          setVal('carCostParkingMonthly', state.parkingMonthlyFt);
+          setVal('carCostParkingMonthly', fmtNum(ftToServiceEft(state.parkingMonthlyFt)));
           setChecked('carCostWashActive', state.washActive);
-          setVal('carCostWashMonthly', state.washMonthlyFt);
+          setVal('carCostWashMonthly', fmtNum(ftToServiceEft(state.washMonthlyFt)));
           renderAllCustomLists();
         }
 
@@ -461,7 +464,7 @@
                     class="w-full bg-transparent hover:bg-white/75 focus:bg-white text-xs text-slate-600 focus:text-slate-900 px-1.5 sm:px-2 py-1.5 rounded-lg border border-transparent hover:border-slate-200 focus:border-sky-500 focus:outline-none transition" />
                 </div>
                 <div class="ml-auto md:ml-0 w-40 flex items-center justify-end gap-1.5 shrink-0">
-                  <input type="number" min="0" max="50000000" step="1000" data-car-field="amountFt" value="${Math.max(0, Number(it.amountFt) || 0)}"
+                  <input type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="10" autocomplete="off" data-car-field="amountFt" value="${fmtNum(Math.max(0, Math.round(Number(it.amountFt) || 0)))}"
                     aria-label="Egyedi beszerzési költség összege (Ft)"
                     class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 ${amtClass}" />
                   <span class="text-xs font-semibold text-slate-400 w-7">Ft</span>
@@ -527,6 +530,7 @@
           wrap.innerHTML = items.map((it) => {
             const active = Boolean(it.active);
             const period = (it.period === 'monthly' || it.period === '2years') ? it.period : 'yearly';
+            const amtEftStr = fmtNum(ftToServiceEft(it.amountFt));
             const amtClass = active ? 'text-slate-900' : 'line-through text-slate-400';
             return `
               <div data-car-custom-id="${escapeHtml(it.id)}" class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-2.5 ${getCustomRowClass(active)}">
@@ -536,18 +540,18 @@
                     class="w-full bg-transparent hover:bg-white/75 focus:bg-white text-xs sm:text-sm font-semibold text-slate-900 px-1.5 sm:px-2 py-1.5 rounded-lg border border-transparent hover:border-slate-200 focus:border-sky-500 focus:outline-none transition" />
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <input type="number" min="0" max="5000000" step="1000" data-car-field="amountFt" value="${Math.max(0, Number(it.amountFt) || 0)}"
-                    aria-label="Egyedi fix költség összege (Ft)"
+                  <input type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" data-car-field="amountEft" value="${amtEftStr}"
+                    aria-label="Egyedi fix költség összege (eFt)"
                     class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 ${amtClass}" />
                   <select data-car-field="period" aria-label="Egyedi fix költség gyakorisága"
                     class="px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 cursor-pointer shrink-0">
-                    <option value="yearly" ${period === 'yearly' ? 'selected' : ''}>Ft/év</option>
-                    <option value="monthly" ${period === 'monthly' ? 'selected' : ''}>Ft/hó</option>
-                    <option value="2years" ${period === '2years' ? 'selected' : ''}>Ft/2év</option>
+                    <option value="yearly" ${period === 'yearly' ? 'selected' : ''}>eFt/év</option>
+                    <option value="monthly" ${period === 'monthly' ? 'selected' : ''}>eFt/hó</option>
+                    <option value="2years" ${period === '2years' ? 'selected' : ''}>eFt/2év</option>
                   </select>
                 </div>
                 <div data-car-sub="1" class="text-xs text-slate-500 tabular-nums sm:ml-auto">
-                  Éves díj • 0 Ft/hó
+                  Éves díj • 0 eFt/hó
                 </div>
                 <div class="ml-auto sm:ml-0 w-8 flex items-center justify-end shrink-0 no-print">
                   ${renderCarDeleteBtnHtml('Egyedi fix fenntartási tétel törlése')}
@@ -573,7 +577,7 @@
                     class="w-full bg-transparent hover:bg-white/75 focus:bg-white text-xs sm:text-sm font-semibold text-slate-900 px-1.5 sm:px-2 py-1.5 rounded-lg border border-transparent hover:border-slate-200 focus:border-sky-500 focus:outline-none transition" />
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <input type="number" min="0" max="5000000" step="100" data-car-field="amountFt" value="${Math.max(0, Number(it.amountFt) || 0)}"
+                  <input type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="9" autocomplete="off" data-car-field="amountFt" value="${fmtNum(Math.max(0, Math.round(Number(it.amountFt) || 0)))}"
                     aria-label="Egyedi futásarányos költség összege (Ft)"
                     class="w-28 text-right px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 ${amtClass}" />
                   <select data-car-field="unit" aria-label="Egyedi futásarányos költség egysége"
@@ -685,15 +689,15 @@
           // Auto mezők frissítése
           if (state.taxAuto) {
             state.taxAnnualFt = m.taxAnnualUsedFt;
-            setVal('carCostTaxAnnual', m.taxAnnualUsedFt);
+            setVal('carCostTaxAnnual', fmtNum(ftToServiceEft(m.taxAnnualUsedFt)));
           }
           if (state.transferDutyAuto) {
             state.transferDutyFt = m.transferDutyUsedFt;
-            setVal('carOneOffTransferDutyFt', m.transferDutyUsedFt);
+            setVal('carOneOffTransferDutyFt', fmtNum(Math.round(m.transferDutyUsedFt)));
           }
           if (state.originAuto) {
             state.originFt = m.originUsedFt;
-            setVal('carOneOffOriginFt', m.originUsedFt);
+            setVal('carOneOffOriginFt', fmtNum(Math.round(m.originUsedFt)));
           }
 
           // KPI 1
@@ -785,12 +789,12 @@
           setText('carFuelMonthlyDisplay', fmtFt(m.monthlyFuelFt, ' Ft/hó'));
           setText('carFuelAnnualDisplay', fmtFt(m.annualFuelFt, ' Ft/év'));
 
-          // Blokk 3 alcímek
-          setText('carCostTaxSub', `${m.taxInfo.ruleText}${state.taxAuto ? ' (Auto)' : ''} • ${fmtFt(Math.round(m.taxAnnualUsedFt / 12), ' Ft/hó')}`);
-          setText('carCostKgfbSub', `Éves díj • ${fmtFt(Math.round((Number(state.kgfbAnnualFt) || 0) / 12), ' Ft/hó')}`);
-          setText('carCostCascoSub', `Éves díj • ${fmtFt(Math.round((Number(state.cascoAnnualFt) || 0) / 12), ' Ft/hó')}`);
-          setText('carCostMotSub', `${state.awd ? '4×4 felárral • ' : '2 éves ciklus • '}${fmtFt(Math.round((Number(state.motPer2YearsFt) || 0) / 24), ' Ft/hó')}`);
-          setText('carCostVignetteSub', `${m.vignetteCategory} kategória • ${fmtFt(Math.round(m.vignetteAnnualUsedFt / 12), ' Ft/hó')}`);
+          // Blokk 3 alcímek (eFt-ra kerekítve)
+          setText('carCostTaxSub', `${m.taxInfo.ruleText}${state.taxAuto ? ' (Auto)' : ''} • ${fmtFt(Math.round(m.taxAnnualUsedFt / 12000), ' eFt/hó')}`);
+          setText('carCostKgfbSub', `Éves díj • ${fmtFt(Math.round((Number(state.kgfbAnnualFt) || 0) / 12000), ' eFt/hó')}`);
+          setText('carCostCascoSub', `Éves díj • ${fmtFt(Math.round((Number(state.cascoAnnualFt) || 0) / 12000), ' eFt/hó')}`);
+          setText('carCostMotSub', `${state.awd ? '4×4 felárral • ' : '2 éves ciklus • '}${fmtFt(Math.round((Number(state.motPer2YearsFt) || 0) / 24000), ' eFt/hó')}`);
+          setText('carCostVignetteSub', `${m.vignetteCategory} kategória • ${fmtFt(Math.round(m.vignetteAnnualUsedFt / 12000), ' eFt/hó')}`);
           const updateServiceSub = (elId, detail) => {
             const el = document.getElementById(elId);
             if (!el) return;
@@ -802,8 +806,8 @@
           updateServiceSub('carCostTiresSub', m.serviceDetails.tires);
           updateServiceSub('carCostWinterTiresSub', m.serviceDetails.winterTires);
           updateServiceSub('carCostRepairSub', m.serviceDetails.repair);
-          setText('carCostParkingSub', `Havi díj • ${fmtFt((Number(state.parkingMonthlyFt) || 0) * 12, ' Ft/év')}`);
-          setText('carCostWashSub', `Havi díj • ${fmtFt((Number(state.washMonthlyFt) || 0) * 12, ' Ft/év')}`);
+          setText('carCostParkingSub', `Havi díj • ${fmtFt(Math.round(((Number(state.parkingMonthlyFt) || 0) * 12) / 1000), ' eFt/év')}`);
+          setText('carCostWashSub', `Havi díj • ${fmtFt(Math.round(((Number(state.washMonthlyFt) || 0) * 12) / 1000), ' eFt/év')}`);
 
           // Egyedi tételek havi/éves bontásának frissítése helyben (fókuszvesztés nélkül)
           document.querySelectorAll('#carCustomServiceItems [data-car-custom-id]').forEach((row) => {
@@ -849,12 +853,17 @@
           });
         }
 
-        function bindServiceEftInput(id, stateKey) {
+        function bindGroupedIntInput(id, stateKey, options) {
           const inputEl = document.getElementById(id);
           if (!inputEl) return;
+          const opts = options || {};
+          const maxDigits = opts.maxDigits || MAX_SERVICE_EFT_DIGITS;
+          const maxValue = opts.maxValue || (Math.pow(10, maxDigits) - 1);
+          const multiplier = opts.multiplier || 1;
+          const onChangeExtra = opts.onChangeExtra;
 
           const applyValue = (rawValue, digitsBefore) => {
-            const sanitized = sanitizeServiceEftInput(rawValue);
+            const sanitized = sanitizeGroupedIntInput(rawValue, maxDigits, maxValue);
             if (inputEl.value !== sanitized.display) {
               inputEl.value = sanitized.display;
             }
@@ -862,8 +871,10 @@
               const clamped = Math.min(digitsBefore, sanitized.display.replace(/\D/g, '').length);
               setCaretByDigitOffset(inputEl, clamped);
             }
-            state[stateKey] = sanitized.numeric * 1000;
+            const nextVal = sanitized.numeric * multiplier;
+            state[stateKey] = nextVal;
             state.userTouched = true;
+            if (onChangeExtra) onChangeExtra(nextVal);
             recalculateAndRender();
             saveState();
           };
@@ -892,7 +903,7 @@
             }
             const totalDigits = inputEl.value.replace(/\D/g, '').length;
             const selectedDigits = inputEl.value.slice(start, end).replace(/\D/g, '').length;
-            if (totalDigits - selectedDigits >= MAX_SERVICE_EFT_DIGITS) {
+            if (totalDigits - selectedDigits >= maxDigits) {
               e.preventDefault();
             }
           });
@@ -924,14 +935,122 @@
           });
 
           const finalize = () => {
-            const sanitized = sanitizeServiceEftInput(inputEl.value);
+            const sanitized = sanitizeGroupedIntInput(inputEl.value, maxDigits, maxValue);
             inputEl.value = fmtNum(sanitized.numeric);
-            state[stateKey] = sanitized.numeric * 1000;
+            state[stateKey] = sanitized.numeric * multiplier;
             recalculateAndRender();
             saveState();
           };
           inputEl.addEventListener('blur', finalize);
           inputEl.addEventListener('change', finalize);
+        }
+
+        function bindServiceEftInput(id, stateKey, onChangeExtra) {
+          bindGroupedIntInput(id, stateKey, {
+            maxDigits: MAX_SERVICE_EFT_DIGITS,
+            maxValue: 999999,
+            multiplier: 1000,
+            onChangeExtra
+          });
+        }
+
+        function attachDelegatedGroupedInt(containerEl, opts) {
+          if (!containerEl) return;
+          const { fieldName, getItemByRow, maxDigits, maxValue, multiplier } = opts;
+
+          const applyAmount = (inputEl, rawValue, digitsBefore) => {
+            const row = inputEl.closest('[data-car-custom-id]');
+            if (!row) return;
+            const item = getItemByRow(row);
+            if (!item) return;
+            const sanitized = sanitizeGroupedIntInput(rawValue, maxDigits, maxValue);
+            if (inputEl.value !== sanitized.display) {
+              inputEl.value = sanitized.display;
+            }
+            if (typeof digitsBefore === 'number') {
+              const clamped = Math.min(digitsBefore, sanitized.display.replace(/\D/g, '').length);
+              setCaretByDigitOffset(inputEl, clamped);
+            }
+            item.amountFt = sanitized.numeric * multiplier;
+            state.userTouched = true;
+            recalculateAndRender();
+            saveState();
+          };
+
+          containerEl.addEventListener('keydown', (e) => {
+            if (e.target.dataset.carField !== fieldName) return;
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            const inputEl = e.target;
+            const start = inputEl.selectionStart ?? inputEl.value.length;
+            const end = inputEl.selectionEnd ?? inputEl.value.length;
+            if (e.key === 'Backspace' && start === end && start > 0 && inputEl.value[start - 1] === ' ') {
+              e.preventDefault();
+              const nextRaw = inputEl.value.slice(0, Math.max(0, start - 2)) + inputEl.value.slice(start);
+              applyAmount(inputEl, nextRaw, countDigitsBefore(inputEl.value, Math.max(0, start - 2)));
+              return;
+            }
+            if (e.key === 'Delete' && start === end && start < inputEl.value.length && inputEl.value[start] === ' ') {
+              e.preventDefault();
+              const nextRaw = inputEl.value.slice(0, start) + inputEl.value.slice(start + 2);
+              applyAmount(inputEl, nextRaw, countDigitsBefore(inputEl.value, start));
+              return;
+            }
+            const allowedKeys = ['Backspace', 'Delete', 'Tab', 'Escape', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
+            if (allowedKeys.includes(e.key)) return;
+            if (!/^\d$/.test(e.key)) {
+              e.preventDefault();
+              return;
+            }
+            const totalDigits = inputEl.value.replace(/\D/g, '').length;
+            const selectedDigits = inputEl.value.slice(start, end).replace(/\D/g, '').length;
+            if (totalDigits - selectedDigits >= maxDigits) {
+              e.preventDefault();
+            }
+          });
+
+          containerEl.addEventListener('beforeinput', (e) => {
+            if (e.target.dataset.carField !== fieldName) return;
+            if (e.inputType && e.inputType.startsWith('insert') && typeof e.data === 'string' && !/^\d+$/.test(e.data)) {
+              e.preventDefault();
+            }
+          });
+
+          containerEl.addEventListener('paste', (e) => {
+            if (e.target.dataset.carField !== fieldName) return;
+            e.preventDefault();
+            const inputEl = e.target;
+            const text = (e.clipboardData || window.clipboardData)?.getData('text') || '';
+            const digits = text.replace(/\D/g, '');
+            const start = inputEl.selectionStart ?? inputEl.value.length;
+            const end = inputEl.selectionEnd ?? inputEl.value.length;
+            const digitsBefore = countDigitsBefore(inputEl.value, start) + digits.length;
+            const nextRaw = inputEl.value.slice(0, start) + digits + inputEl.value.slice(end);
+            applyAmount(inputEl, nextRaw, digitsBefore);
+          });
+
+          containerEl.addEventListener('focusin', (e) => {
+            if (e.target.dataset.carField === fieldName) e.target.select();
+          });
+
+          containerEl.addEventListener('focusout', (e) => {
+            if (e.target.dataset.carField !== fieldName) return;
+            const inputEl = e.target;
+            const sanitized = sanitizeGroupedIntInput(inputEl.value, maxDigits, maxValue);
+            inputEl.value = fmtNum(sanitized.numeric);
+            const row = inputEl.closest('[data-car-custom-id]');
+            const item = row && getItemByRow(row);
+            if (item) {
+              item.amountFt = sanitized.numeric * multiplier;
+              recalculateAndRender();
+              saveState();
+            }
+          });
+
+          containerEl.addEventListener('input', (e) => {
+            if (e.target.dataset.carField !== fieldName) return;
+            const start = e.target.selectionStart ?? e.target.value.length;
+            applyAmount(e.target, e.target.value, countDigitsBefore(e.target.value, start));
+          });
         }
 
         function bindText(id, stateKey, transform) {
@@ -1256,9 +1375,9 @@
             });
 
             // 2. blokk mezők
-            bindNumeric('carCurrentValueEft', 'currentValueEft');
+            bindGroupedIntInput('carCurrentValueEft', 'currentValueEft', { maxDigits: 6, maxValue: 999999, multiplier: 1 });
             bindNumeric('carDepreciationPctOwned', 'depreciationPctOwned');
-            bindNumeric('carPurchasePriceEft', 'purchasePriceEft');
+            bindGroupedIntInput('carPurchasePriceEft', 'purchasePriceEft', { maxDigits: 6, maxValue: 999999, multiplier: 1 });
             bindNumeric('carDepreciationPctPurchase', 'depreciationPctPurchase');
             document.querySelectorAll('input[name="carFinancingType"]').forEach(r => {
               r.addEventListener('change', () => {
@@ -1269,18 +1388,18 @@
                 saveState();
               });
             });
-            bindNumeric('carDownPaymentEft', 'downPaymentEft');
+            bindGroupedIntInput('carDownPaymentEft', 'downPaymentEft', { maxDigits: 6, maxValue: 999999, multiplier: 1 });
             bindNumeric('carLoanRatePct', 'loanRatePct');
             bindNumeric('carLoanTermMonths', 'loanTermMonths');
 
             bindCheckbox('carOneOffTransferDutyActive', 'transferDutyActive');
-            bindNumeric('carOneOffTransferDutyFt', 'transferDutyFt', () => { state.transferDutyAuto = false; });
+            bindGroupedIntInput('carOneOffTransferDutyFt', 'transferDutyFt', { maxDigits: 7, maxValue: 5000000, multiplier: 1, onChangeExtra: () => { state.transferDutyAuto = false; } });
             bindCheckbox('carOneOffOriginActive', 'originActive');
-            bindNumeric('carOneOffOriginFt', 'originFt', () => { state.originAuto = false; });
+            bindGroupedIntInput('carOneOffOriginFt', 'originFt', { maxDigits: 6, maxValue: 500000, multiplier: 1, onChangeExtra: () => { state.originAuto = false; } });
             bindCheckbox('carOneOffDocsActive', 'docsActive');
-            bindNumeric('carOneOffDocsFt', 'docsFt');
+            bindGroupedIntInput('carOneOffDocsFt', 'docsFt', { maxDigits: 6, maxValue: 200000, multiplier: 1 });
             bindCheckbox('carOneOffInitialServiceActive', 'initialServiceActive');
-            bindNumeric('carOneOffInitialServiceFt', 'initialServiceFt');
+            bindGroupedIntInput('carOneOffInitialServiceFt', 'initialServiceFt', { maxDigits: 7, maxValue: 5000000, multiplier: 1 });
 
             document.getElementById('btnCarResetTransferAuto')?.addEventListener('click', () => {
               state.transferDutyAuto = true;
@@ -1295,11 +1414,11 @@
 
             bindNumeric('carAnnualKm', 'annualKm');
             bindNumeric('carConsumption', 'consumption');
-            bindNumeric('carFuelPrice', 'fuelPrice');
+            bindGroupedIntInput('carFuelPrice', 'fuelPrice', { maxDigits: 5, maxValue: 50000, multiplier: 1 });
 
-            // 3. blokk mezők
+            // 3. blokk mezők (Fix fenntartás és Szerviz: pénzügyi ezres tagolású eFt mezők)
             bindCheckbox('carCostTaxActive', 'taxActive');
-            bindNumeric('carCostTaxAnnual', 'taxAnnualFt', () => { state.taxAuto = false; });
+            bindServiceEftInput('carCostTaxAnnual', 'taxAnnualFt', () => { state.taxAuto = false; });
             document.getElementById('btnCarTaxAuto')?.addEventListener('click', () => {
               state.taxAuto = true;
               state.userTouched = true;
@@ -1307,13 +1426,13 @@
               saveState();
             });
             bindCheckbox('carCostKgfbActive', 'kgfbActive');
-            bindNumeric('carCostKgfbAnnual', 'kgfbAnnualFt');
+            bindServiceEftInput('carCostKgfbAnnual', 'kgfbAnnualFt');
             bindCheckbox('carCostCascoActive', 'cascoActive');
-            bindNumeric('carCostCascoAnnual', 'cascoAnnualFt');
+            bindServiceEftInput('carCostCascoAnnual', 'cascoAnnualFt');
             bindCheckbox('carCostMotActive', 'motActive');
-            bindNumeric('carCostMotPer2Years', 'motPer2YearsFt');
+            bindServiceEftInput('carCostMotPer2Years', 'motPer2YearsFt');
             bindCheckbox('carCostVignetteActive', 'vignetteActive');
-            bindNumeric('carCostVignetteAnnual', 'vignetteAnnualFt');
+            bindServiceEftInput('carCostVignetteAnnual', 'vignetteAnnualFt');
             bindCheckbox('carCostServiceActive', 'serviceActive');
             bindServiceEftInput('carCostServiceAnnual', 'serviceAnnualFt');
             bindCheckbox('carCostTiresActive', 'tiresActive');
@@ -1352,9 +1471,9 @@
             });
 
             bindCheckbox('carCostParkingActive', 'parkingActive');
-            bindNumeric('carCostParkingMonthly', 'parkingMonthlyFt');
+            bindServiceEftInput('carCostParkingMonthly', 'parkingMonthlyFt');
             bindCheckbox('carCostWashActive', 'washActive');
-            bindNumeric('carCostWashMonthly', 'washMonthlyFt');
+            bindServiceEftInput('carCostWashMonthly', 'washMonthlyFt');
 
             // Egyedi tételek felvétele minden gépjármű költségblokkba
             const focusNewCustomItem = (containerId, newId) => {
@@ -1436,9 +1555,16 @@
               focusNewCustomItem('carCustomUsageItems', id);
             });
 
-            // Delegált eseménykezelés: Autóvásárlás egyedi tételek
+            // Delegált eseménykezelés: Autóvásárlás egyedi tételek (pénzügyi tagolt Ft)
             const purchListEl = document.getElementById('carCustomPurchaseItems');
             if (purchListEl) {
+              attachDelegatedGroupedInt(purchListEl, {
+                fieldName: 'amountFt',
+                getItemByRow: (row) => (state.customPurchaseItems || []).find(it => it.id === row.dataset.carCustomId),
+                maxDigits: 8,
+                maxValue: 50000000,
+                multiplier: 1
+              });
               purchListEl.addEventListener('click', (e) => {
                 const delBtn = e.target.closest('[data-car-action="delete"]');
                 if (!delBtn) return;
@@ -1459,7 +1585,6 @@
                 const field = e.target.dataset.carField;
                 if (field === 'name') item.name = e.target.value;
                 else if (field === 'note') item.note = e.target.value;
-                else if (field === 'amountFt') item.amountFt = Math.max(0, parseFloat(e.target.value) || 0);
                 else return;
                 state.userTouched = true;
                 recalculateAndRender();
@@ -1481,25 +1606,13 @@
             // Delegált eseménykezelés: Szerviz egyedi tételek (6 jegyű pénzügyi tagolt eFt összeggel)
             const servListEl = document.getElementById('carCustomServiceItems');
             if (servListEl) {
-              const applyCustomServiceEft = (inputEl, rawValue, digitsBefore) => {
-                const row = inputEl.closest('[data-car-custom-id]');
-                if (!row) return;
-                const item = (state.customServiceItems || []).find(it => it.id === row.dataset.carCustomId);
-                if (!item) return;
-                const sanitized = sanitizeServiceEftInput(rawValue);
-                if (inputEl.value !== sanitized.display) {
-                  inputEl.value = sanitized.display;
-                }
-                if (typeof digitsBefore === 'number') {
-                  const clamped = Math.min(digitsBefore, sanitized.display.replace(/\D/g, '').length);
-                  setCaretByDigitOffset(inputEl, clamped);
-                }
-                item.amountFt = sanitized.numeric * 1000;
-                state.userTouched = true;
-                recalculateAndRender();
-                saveState();
-              };
-
+              attachDelegatedGroupedInt(servListEl, {
+                fieldName: 'amountEft',
+                getItemByRow: (row) => (state.customServiceItems || []).find(it => it.id === row.dataset.carCustomId),
+                maxDigits: MAX_SERVICE_EFT_DIGITS,
+                maxValue: 999999,
+                multiplier: 1000
+              });
               servListEl.addEventListener('click', (e) => {
                 const delBtn = e.target.closest('[data-car-action="delete"]');
                 if (!delBtn) return;
@@ -1512,87 +1625,12 @@
                 recalculateAndRender();
                 saveState();
               });
-
-              servListEl.addEventListener('keydown', (e) => {
-                if (e.target.dataset.carField !== 'amountEft') return;
-                if (e.ctrlKey || e.metaKey || e.altKey) return;
-                const inputEl = e.target;
-                const start = inputEl.selectionStart ?? inputEl.value.length;
-                const end = inputEl.selectionEnd ?? inputEl.value.length;
-                if (e.key === 'Backspace' && start === end && start > 0 && inputEl.value[start - 1] === ' ') {
-                  e.preventDefault();
-                  const nextRaw = inputEl.value.slice(0, Math.max(0, start - 2)) + inputEl.value.slice(start);
-                  applyCustomServiceEft(inputEl, nextRaw, countDigitsBefore(inputEl.value, Math.max(0, start - 2)));
-                  return;
-                }
-                if (e.key === 'Delete' && start === end && start < inputEl.value.length && inputEl.value[start] === ' ') {
-                  e.preventDefault();
-                  const nextRaw = inputEl.value.slice(0, start) + inputEl.value.slice(start + 2);
-                  applyCustomServiceEft(inputEl, nextRaw, countDigitsBefore(inputEl.value, start));
-                  return;
-                }
-                const allowedKeys = ['Backspace', 'Delete', 'Tab', 'Escape', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
-                if (allowedKeys.includes(e.key)) return;
-                if (!/^\d$/.test(e.key)) {
-                  e.preventDefault();
-                  return;
-                }
-                const totalDigits = inputEl.value.replace(/\D/g, '').length;
-                const selectedDigits = inputEl.value.slice(start, end).replace(/\D/g, '').length;
-                if (totalDigits - selectedDigits >= MAX_SERVICE_EFT_DIGITS) {
-                  e.preventDefault();
-                }
-              });
-
-              servListEl.addEventListener('beforeinput', (e) => {
-                if (e.target.dataset.carField !== 'amountEft') return;
-                if (e.inputType && e.inputType.startsWith('insert') && typeof e.data === 'string' && !/^\d+$/.test(e.data)) {
-                  e.preventDefault();
-                }
-              });
-
-              servListEl.addEventListener('paste', (e) => {
-                if (e.target.dataset.carField !== 'amountEft') return;
-                e.preventDefault();
-                const inputEl = e.target;
-                const text = (e.clipboardData || window.clipboardData)?.getData('text') || '';
-                const digits = text.replace(/\D/g, '');
-                const start = inputEl.selectionStart ?? inputEl.value.length;
-                const end = inputEl.selectionEnd ?? inputEl.value.length;
-                const digitsBefore = countDigitsBefore(inputEl.value, start) + digits.length;
-                const nextRaw = inputEl.value.slice(0, start) + digits + inputEl.value.slice(end);
-                applyCustomServiceEft(inputEl, nextRaw, digitsBefore);
-              });
-
-              servListEl.addEventListener('focusin', (e) => {
-                if (e.target.dataset.carField === 'amountEft') e.target.select();
-              });
-
-              servListEl.addEventListener('focusout', (e) => {
-                if (e.target.dataset.carField !== 'amountEft') return;
-                const inputEl = e.target;
-                const sanitized = sanitizeServiceEftInput(inputEl.value);
-                inputEl.value = fmtNum(sanitized.numeric);
-                const row = inputEl.closest('[data-car-custom-id]');
-                const item = row && (state.customServiceItems || []).find(it => it.id === row.dataset.carCustomId);
-                if (item) {
-                  item.amountFt = sanitized.numeric * 1000;
-                  recalculateAndRender();
-                  saveState();
-                }
-              });
-
               servListEl.addEventListener('input', (e) => {
                 const row = e.target.closest('[data-car-custom-id]');
                 if (!row) return;
                 const item = (state.customServiceItems || []).find(it => it.id === row.dataset.carCustomId);
                 if (!item) return;
                 const field = e.target.dataset.carField;
-                if (field === 'amountEft') {
-                  const start = e.target.selectionStart ?? e.target.value.length;
-                  applyCustomServiceEft(e.target, e.target.value, countDigitsBefore(e.target.value, start));
-                  return;
-                }
                 if (field === 'name') {
                   item.name = e.target.value;
                 } else if (field === 'periodVal') {
@@ -1609,7 +1647,6 @@
                 recalculateAndRender();
                 saveState();
               });
-
               servListEl.addEventListener('change', (e) => {
                 const row = e.target.closest('[data-car-custom-id]');
                 if (!row) return;
@@ -1644,9 +1681,16 @@
               });
             }
 
-            // Delegált eseménykezelés: Fix fenntartási egyedi tételek
+            // Delegált eseménykezelés: Fix fenntartási egyedi tételek (6 jegyű pénzügyi tagolt eFt összeggel)
             const fixedListEl = document.getElementById('carCustomFixedItems');
             if (fixedListEl) {
+              attachDelegatedGroupedInt(fixedListEl, {
+                fieldName: 'amountEft',
+                getItemByRow: (row) => (state.customFixedItems || []).find(it => it.id === row.dataset.carCustomId),
+                maxDigits: MAX_SERVICE_EFT_DIGITS,
+                maxValue: 999999,
+                multiplier: 1000
+              });
               fixedListEl.addEventListener('click', (e) => {
                 const delBtn = e.target.closest('[data-car-action="delete"]');
                 if (!delBtn) return;
@@ -1664,9 +1708,7 @@
                 if (!row) return;
                 const item = (state.customFixedItems || []).find(it => it.id === row.dataset.carCustomId);
                 if (!item) return;
-                const field = e.target.dataset.carField;
-                if (field === 'name') item.name = e.target.value;
-                else if (field === 'amountFt') item.amountFt = Math.max(0, parseFloat(e.target.value) || 0);
+                if (e.target.dataset.carField === 'name') item.name = e.target.value;
                 else return;
                 state.userTouched = true;
                 recalculateAndRender();
@@ -1692,9 +1734,16 @@
               });
             }
 
-            // Delegált eseménykezelés: Futásarányos egyedi tételek
+            // Delegált eseménykezelés: Futásarányos egyedi tételek (pénzügyi tagolt Ft)
             const usageListEl = document.getElementById('carCustomUsageItems');
             if (usageListEl) {
+              attachDelegatedGroupedInt(usageListEl, {
+                fieldName: 'amountFt',
+                getItemByRow: (row) => (state.customUsageItems || []).find(it => it.id === row.dataset.carCustomId),
+                maxDigits: 7,
+                maxValue: 5000000,
+                multiplier: 1
+              });
               usageListEl.addEventListener('click', (e) => {
                 const delBtn = e.target.closest('[data-car-action="delete"]');
                 if (!delBtn) return;
@@ -1712,9 +1761,7 @@
                 if (!row) return;
                 const item = (state.customUsageItems || []).find(it => it.id === row.dataset.carCustomId);
                 if (!item) return;
-                const field = e.target.dataset.carField;
-                if (field === 'name') item.name = e.target.value;
-                else if (field === 'amountFt') item.amountFt = Math.max(0, parseFloat(e.target.value) || 0);
+                if (e.target.dataset.carField === 'name') item.name = e.target.value;
                 else return;
                 state.userTouched = true;
                 recalculateAndRender();
@@ -1757,12 +1804,18 @@
             state.odometerKm = Math.min(9999999, Math.max(0, parseInt(state.odometerKm, 10) || 0));
             if (typeof state.odometerDate !== 'string') state.odometerDate = '';
 
+            state.taxAnnualFt = ftToServiceEft(state.taxAnnualFt) * 1000;
+            state.kgfbAnnualFt = ftToServiceEft(state.kgfbAnnualFt) * 1000;
+            state.cascoAnnualFt = ftToServiceEft(state.cascoAnnualFt) * 1000;
+            state.motPer2YearsFt = ftToServiceEft(state.motPer2YearsFt) * 1000;
+            state.vignetteAnnualFt = ftToServiceEft(state.vignetteAnnualFt) * 1000;
+            state.parkingMonthlyFt = ftToServiceEft(state.parkingMonthlyFt) * 1000;
             state.serviceAnnualFt = ftToServiceEft(state.serviceAnnualFt) * 1000;
             state.tiresAnnualFt = ftToServiceEft(state.tiresAnnualFt) * 1000;
             state.winterTiresAnnualFt = ftToServiceEft(state.winterTiresAnnualFt) * 1000;
             state.repairAnnualFt = ftToServiceEft(state.repairAnnualFt) * 1000;
             state.washActive = saved.washActive !== undefined ? Boolean(saved.washActive) : true;
-            state.washMonthlyFt = Math.max(0, Number(state.washMonthlyFt) || 0);
+            state.washMonthlyFt = ftToServiceEft(state.washMonthlyFt) * 1000;
             SERVICE_PERIOD_ITEMS.forEach((cfg) => {
               state[cfg.modeKey] = (state[cfg.modeKey] === 'km' || state[cfg.modeKey] === 'years') ? state[cfg.modeKey] : 'months';
               state[cfg.monthsKey] = Math.min(240, Math.max(0, parseInt(state[cfg.monthsKey], 10) || 0));
@@ -1798,7 +1851,7 @@
                   active: it.active !== undefined ? Boolean(it.active) : true,
                   name: String(it.name || ''),
                   period: (it.period === 'monthly' || it.period === '2years') ? it.period : 'yearly',
-                  amountFt: Math.max(0, Number(it.amountFt) || 0)
+                  amountFt: ftToServiceEft(it.amountFt) * 1000
                 }))
               : [];
             state.customUsageItems = Array.isArray(saved.customUsageItems)

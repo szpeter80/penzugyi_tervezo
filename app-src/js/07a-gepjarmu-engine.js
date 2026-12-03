@@ -246,13 +246,15 @@
           const transferInfo = computeTransferDuty2026(st);
           const originInfo = computeOriginCheckFee2026(st);
 
-          const taxAnnualUsedFt = st.taxAuto ? taxInfo.annualFt : Math.max(0, Number(st.taxAnnualFt) || 0);
+          const taxAnnualUsedFt = st.taxAuto
+            ? ftToServiceEft(taxInfo.annualFt) * 1000
+            : ftToServiceEft(st.taxAnnualFt) * 1000;
           const transferDutyUsedFt = st.transferDutyAuto ? transferInfo.amountFt : Math.max(0, Number(st.transferDutyFt) || 0);
           const originUsedFt = st.originAuto ? originInfo.amountFt : Math.max(0, Number(st.originFt) || 0);
           const docsUsedFt = Math.max(0, Number(st.docsFt) || 0);
           const initialServiceUsedFt = Math.max(0, Number(st.initialServiceFt) || 0);
 
-          const vignetteAnnualUsedFt = Math.max(0, Number(st.vignetteAnnualFt) || 0);
+          const vignetteAnnualUsedFt = ftToServiceEft(st.vignetteAnnualFt) * 1000;
 
           // Üzemanyag
           const annualKm = Math.max(0, Number(st.annualKm) || 0);
@@ -319,9 +321,9 @@
           const totalPurchaseCostFt = isPurchase ? (purchasePriceFt + oneOffTotalFt) : 0;
 
           // Rendszeres fenntartási tételek
-          const kgfbAnnualFt = Math.max(0, Number(st.kgfbAnnualFt) || 0);
-          const cascoAnnualFt = Math.max(0, Number(st.cascoAnnualFt) || 0);
-          const motAnnualFt = Math.round(Math.max(0, Number(st.motPer2YearsFt) || 0) / 2);
+          const kgfbAnnualFt = ftToServiceEft(st.kgfbAnnualFt) * 1000;
+          const cascoAnnualFt = ftToServiceEft(st.cascoAnnualFt) * 1000;
+          const motAnnualFt = Math.round((ftToServiceEft(st.motPer2YearsFt) * 1000) / 2);
 
           const computeServiceItemCost = (amountRaw, modeRaw, monthsRaw, yearsRaw, kmRaw) => {
             const amountFt = Math.max(0, Number(amountRaw) || 0);
@@ -359,9 +361,9 @@
           const tiresCalc = computeServiceItemCost(st.tiresAnnualFt, st.tiresPeriodMode, st.tiresPeriodMonths, st.tiresPeriodYears, st.tiresPeriodKm);
           const winterTiresCalc = computeServiceItemCost(st.winterTiresAnnualFt, st.winterTiresPeriodMode, st.winterTiresPeriodMonths, st.winterTiresPeriodYears, st.winterTiresPeriodKm);
           const repairCalc = computeServiceItemCost(st.repairAnnualFt, st.repairPeriodMode, st.repairPeriodMonths, st.repairPeriodYears, st.repairPeriodKm);
-          const parkingMonthlyFt = Math.max(0, Number(st.parkingMonthlyFt) || 0);
+          const parkingMonthlyFt = ftToServiceEft(st.parkingMonthlyFt) * 1000;
           const parkingAnnualFt = parkingMonthlyFt * 12;
-          const washMonthlyFt = Math.max(0, Number(st.washMonthlyFt) || 0);
+          const washMonthlyFt = ftToServiceEft(st.washMonthlyFt) * 1000;
           const washAnnualFt = washMonthlyFt * 12;
 
           const recurringItems = [
@@ -394,25 +396,25 @@
             });
           });
 
-          // Egyedi fix fenntartási költségek
+          // Egyedi fix fenntartási költségek (eFt-ra kerekítve)
           const customFixedDetails = {};
           (Array.isArray(st.customFixedItems) ? st.customFixedItems : []).forEach((it) => {
-            const amt = Math.max(0, Number(it.amountFt) || 0);
+            const amt = ftToServiceEft(it.amountFt) * 1000;
             const period = (it.period === 'monthly' || it.period === '2years') ? it.period : 'yearly';
             let annualFt = amt;
             let monthlyFt = Math.round(amt / 12);
             let freqLabel = 'Éves díj';
-            let subText = `Éves díj • ${fmtFt(monthlyFt, ' Ft/hó')}`;
+            let subText = `Éves díj • ${fmtFt(Math.round(monthlyFt / 1000), ' eFt/hó')}`;
             if (period === 'monthly') {
               monthlyFt = amt;
               annualFt = amt * 12;
               freqLabel = 'Havi díj';
-              subText = `Havi díj • ${fmtFt(annualFt, ' Ft/év')}`;
+              subText = `Havi díj • ${fmtFt(Math.round(annualFt / 1000), ' eFt/év')}`;
             } else if (period === '2years') {
               annualFt = Math.round(amt / 2);
               monthlyFt = Math.round(amt / 24);
               freqLabel = '2 évente';
-              subText = `2 éves ciklus • ${fmtFt(monthlyFt, ' Ft/hó')}`;
+              subText = `2 éves ciklus • ${fmtFt(Math.round(monthlyFt / 1000), ' eFt/hó')}`;
             }
             customFixedDetails[it.id] = { annualFt, monthlyFt, freqLabel, subText };
             recurringItems.push({
