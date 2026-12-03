@@ -425,9 +425,9 @@
       </section>
 
       <!-- JÁRMŰ ÁLLAPOTA BLOKK (ÖSSZECSUKHATÓ) -->
-      <section id="carStatusBlock" aria-labelledby="headingCarStatus" class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
+      <section id="carStatusBlock" aria-labelledby="headingCarStatus" class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs">
         <!-- Blokk fejléc -->
-        <div id="carStatusHeader" class="px-4 sm:px-5 py-3 bg-slate-900/[0.03] border-b border-slate-200 flex items-center justify-between gap-2 sm:gap-3">
+        <div id="carStatusHeader" class="px-4 sm:px-5 py-3 bg-slate-900/[0.03] border-b border-slate-200 rounded-t-2xl flex items-center justify-between gap-2 sm:gap-3">
           <div class="flex items-center gap-2 min-w-0 flex-1 flex-wrap">
             <button id="btnToggleCarStatusData" type="button" aria-expanded="true" aria-controls="carStatusDataBody"
               title="Jármű állapota összecsukása"
@@ -450,14 +450,48 @@
         <div id="carStatusDataBody" class="p-4 sm:p-5 space-y-2.5">
           <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-5 gap-y-2.5 text-xs">
             <div class="flex items-center gap-2 sm:gap-2.5">
-              <label for="carMotValidUntil" class="w-[136px] sm:w-40 shrink-0 text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight">Műszaki érvényesség</label>
-              <input id="carMotValidUntil" type="date"
-                class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+              <label for="carMotValidUntilDisplay" class="w-[136px] sm:w-40 shrink-0 text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight">Műszaki érvényesség</label>
+              <div class="relative flex-1 min-w-0" data-hu-date-picker data-min-year="1990" data-max-year-offset="10" data-default-year="current">
+                <input id="carMotValidUntil" type="hidden" data-hu-date-value />
+                <input id="carMotValidUntilDisplay" type="text" data-hu-date-display inputmode="numeric" maxlength="10" autocomplete="off"
+                  placeholder="ÉÉÉÉ.HH.NN" aria-label="Műszaki érvényesség"
+                  class="w-full pl-3 pr-16 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+                <div class="absolute right-1.5 inset-y-0 flex items-center gap-0.5">
+                  <button type="button" data-hu-date-clear title="Dátum törlése" aria-label="Dátum törlése"
+                    class="hidden w-6 h-6 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                  </button>
+                  <button type="button" data-hu-date-toggle title="Naptár megnyitása" aria-label="Naptár megnyitása"
+                    class="w-7 h-7 rounded-lg text-slate-500 hover:text-sky-600 hover:bg-sky-50 flex items-center justify-center transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                  </button>
+                </div>
+                <div data-hu-date-popover class="hidden absolute right-0 md:left-0 md:right-auto top-full mt-1.5 z-40 w-[288px] max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-xl border border-slate-200 p-3 select-none"></div>
+              </div>
             </div>
             <div class="flex items-center gap-2 sm:gap-2.5">
-              <label for="carOdometerDate" class="w-[136px] sm:w-40 shrink-0 text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight">Km. óra leolvasva</label>
-              <input id="carOdometerDate" type="date" aria-label="Km. óra leolvasva" title="Km. óra leolvasva"
-                class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+              <label for="carOdometerDateDisplay" class="w-[136px] sm:w-40 shrink-0 text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight">Km. óra leolvasva</label>
+              <div class="relative flex-1 min-w-0" data-hu-date-picker data-min-year="1990" data-max-year-offset="1" data-default-year="current">
+                <input id="carOdometerDate" type="hidden" data-hu-date-value />
+                <input id="carOdometerDateDisplay" type="text" data-hu-date-display inputmode="numeric" maxlength="10" autocomplete="off"
+                  placeholder="ÉÉÉÉ.HH.NN" aria-label="Km. óra leolvasva" title="Km. óra leolvasva"
+                  class="w-full pl-3 pr-16 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white focus:bg-white text-sm text-slate-900 font-semibold tabular-nums focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition" />
+                <div class="absolute right-1.5 inset-y-0 flex items-center gap-0.5">
+                  <button type="button" data-hu-date-clear title="Dátum törlése" aria-label="Dátum törlése"
+                    class="hidden w-6 h-6 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                  </button>
+                  <button type="button" data-hu-date-toggle title="Naptár megnyitása" aria-label="Naptár megnyitása"
+                    class="w-7 h-7 rounded-lg text-slate-500 hover:text-sky-600 hover:bg-sky-50 flex items-center justify-center transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                  </button>
+                </div>
+                <div data-hu-date-popover class="hidden absolute right-0 md:left-0 md:right-auto top-full mt-1.5 z-40 w-[288px] max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-xl border border-slate-200 p-3 select-none"></div>
+              </div>
             </div>
             <div class="flex items-center gap-2 sm:gap-2.5">
               <label for="carOdometerKm" class="w-[136px] sm:w-40 shrink-0 text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight">Km. óra állása</label>

@@ -366,7 +366,7 @@
         const currentDay = now.getDate();
 
         document.querySelectorAll('[data-hu-date-picker]').forEach(wrapper => {
-          const hiddenInput = wrapper.querySelector('input[type="hidden"][data-client-field]');
+          const hiddenInput = wrapper.querySelector('input[type="hidden"][data-hu-date-value], input[type="hidden"][data-client-field]');
           const displayInput = wrapper.querySelector('[data-hu-date-display]');
           const toggleBtn = wrapper.querySelector('[data-hu-date-toggle]');
           const clearBtn = wrapper.querySelector('[data-hu-date-clear]');

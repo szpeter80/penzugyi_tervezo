@@ -241,6 +241,7 @@
           if (headerEl) {
             headerEl.classList.toggle('border-b', !isCollapsed);
             headerEl.classList.toggle('border-slate-200', !isCollapsed);
+            headerEl.classList.toggle('rounded-b-2xl', isCollapsed);
           }
           if (btnEl) {
             btnEl.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
@@ -365,6 +366,7 @@
           setVal('carAwd', state.awd ? 'yes' : 'no');
           setVal('carMotValidUntil', state.motValidUntil);
           setVal('carOdometerDate', state.odometerDate);
+          if (typeof syncAllHuDatePickers === 'function') syncAllHuDatePickers();
           setVal('carOdometerKm', Math.min(9999999, Math.max(0, parseInt(state.odometerKm, 10) || 0)));
 
           // 2. blokk

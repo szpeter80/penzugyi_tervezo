@@ -538,6 +538,10 @@ export function runSmokeTests(assembledHtml) {
   carKmEl.value = '18000';
   carKmEl.dispatchEvent({ type: 'input', target: carKmEl });
 
+  const carMotEl = s1.document.getElementById('carMotValidUntil');
+  carMotEl.value = '2028-06-15';
+  carMotEl.dispatchEvent({ type: 'input', target: carMotEl });
+
   // Verify debounce queued a timer, then flush immediately via pagehide (simulating tab refresh)
   assert.ok(s1.pendingTimers.size > 0, 'Typing should schedule a debounced save timer');
   s1.dispatchWindowEvent('pagehide');
@@ -552,6 +556,8 @@ export function runSmokeTests(assembledHtml) {
   assert.equal(carAfterF5.model, 'Octavia', 'Gepjarmu model must survive F5');
   assert.equal(carAfterF5.plate, 'XYZ-999', 'Gepjarmu plate must survive F5');
   assert.equal(carAfterF5.annualKm, 18000, 'Gepjarmu annualKm must survive F5');
+  assert.equal(carAfterF5.motValidUntil, '2028-06-15', 'Gepjarmu motValidUntil must survive F5');
+  assert.ok(!/type="date"/i.test(assembledHtml), 'No native type="date" inputs should remain');
   const savedAfterF5 = JSON.parse(storageMap.get('penzugyi_tervezo_state_v11'));
   assert.equal(savedAfterF5.monthlySavingsGoalEft, 175, 'Cashflow savings goal must survive F5');
   results.push('f5-persistence-5mod');

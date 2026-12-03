@@ -1,7 +1,13 @@
 {
-  "version": 163,
-  "label": "v163",
+  "version": 164,
+  "label": "v164",
   "changelog": [
+    {
+      "version": "v164",
+      "releasedAt": "2026-12-03T23:08:29+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Egységes magyar dátumválasztó (ÉÉÉÉ.HH.NN) a Gépjármű modulban is"
+    },
     {
       "version": "v163",
       "releasedAt": "2026-12-03T20:26:39+01:00",
