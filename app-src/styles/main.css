@@ -178,7 +178,8 @@
       column-gap: 0.45rem !important;
       flex-shrink: 0 !important;
     }
-    #savingsChartCard.chart-fs-landscape #chartHoverReadout > div:first-child {
+    #savingsChartCard.chart-fs-landscape #chartHoverReadout > div:first-child,
+    #savingsChartCard.chart-fs-landscape #readoutGoalStatusCard {
       padding: 0.12rem 0.35rem !important;
     }
     #savingsChartCard.chart-fs-landscape #chartHoverReadout .text-\[10\.5px\] {
@@ -190,7 +191,8 @@
       line-height: 1.15 !important;
       margin-top: 0.05rem !important;
     }
-    #savingsChartCard.chart-fs-landscape #readoutBalance {
+    #savingsChartCard.chart-fs-landscape #readoutBalance,
+    #savingsChartCard.chart-fs-landscape #readoutGoalStatus {
       font-size: 11.5px !important;
       line-height: 1.15 !important;
       margin-top: 0.05rem !important;

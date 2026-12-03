@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v168)</title>
+  <title>Pénzügyi Tervező (v169)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%2310b981%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23047857%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%2714%27%20fill%3D%27url(%23bg)%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2724%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%270.18%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M32%2010.5V53.5%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%274.8%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M42.5%2022C41.5%2015%2021%2015%2021%2023.5C21%2031.5%2043%2032.5%2043%2040.5C43%2049%2022.5%2049%2021.5%2042%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E" />
 
   <!-- Tailwind CSS -->
@@ -215,7 +215,8 @@
       column-gap: 0.45rem !important;
       flex-shrink: 0 !important;
     }
-    #savingsChartCard.chart-fs-landscape #chartHoverReadout > div:first-child {
+    #savingsChartCard.chart-fs-landscape #chartHoverReadout > div:first-child,
+    #savingsChartCard.chart-fs-landscape #readoutGoalStatusCard {
       padding: 0.12rem 0.35rem !important;
     }
     #savingsChartCard.chart-fs-landscape #chartHoverReadout .text-\[10\.5px\] {
@@ -227,7 +228,8 @@
       line-height: 1.15 !important;
       margin-top: 0.05rem !important;
     }
-    #savingsChartCard.chart-fs-landscape #readoutBalance {
+    #savingsChartCard.chart-fs-landscape #readoutBalance,
+    #savingsChartCard.chart-fs-landscape #readoutGoalStatus {
       font-size: 11.5px !important;
       line-height: 1.15 !important;
       margin-top: 0.05rem !important;
@@ -475,7 +477,7 @@
 
           <!-- 3. Program és adat verzió (statikus szöveg) -->
           <div class="mt-1.5 pt-2 pb-1 px-3.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v168</strong></span>
+            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v169</strong></span>
             <span class="mx-1.5 text-slate-300">|</span>
             <span>Adat: <strong id="menuDataVersion" class="font-semibold text-slate-600">v11</strong></span>
           </div>
@@ -1147,7 +1149,10 @@
           <!-- Fix pozíciójú, nem ugráló grafikon adat-kijelző sáv (a rajzon kívül, kurzorhoz kötve) -->
           <div id="chartHoverReadout" class="mb-2 px-2.5 py-2 rounded-xl bg-slate-50/90 border border-slate-200/80 grid grid-cols-2 sm:grid-cols-4 items-center gap-x-3 gap-y-1.5 text-xs">
             <div class="min-w-0 px-2 py-1 rounded-lg bg-emerald-50/90 border border-emerald-200/90">
-              <div class="text-[10.5px] font-bold text-emerald-800 leading-tight truncate">Teljes megtakarítás</div>
+              <div class="flex items-center justify-between gap-1.5 leading-tight">
+                <span class="text-[10.5px] font-bold text-emerald-800 truncate">Teljes megtakarítás</span>
+                <span id="readoutDate" class="text-[10.5px] font-bold text-emerald-700/85 tabular-nums shrink-0 whitespace-nowrap">2034.11</span>
+              </div>
               <div id="readoutBalance" class="mt-0.5 text-sm font-extrabold text-emerald-700 tabular-nums whitespace-nowrap">28 652 174 Ft</div>
             </div>
             <div class="min-w-0">
@@ -1162,12 +1167,9 @@
               <div id="readoutInterestLabel" class="text-[10.5px] font-semibold text-slate-500 leading-tight truncate">Jóváírt kamat</div>
               <div id="readoutInterest" class="mt-0.5 text-[13px] font-bold text-emerald-700 tabular-nums whitespace-nowrap">—</div>
             </div>
-            <div class="min-w-0">
-              <div class="flex items-center justify-between gap-1 text-[10.5px] font-semibold text-slate-500 leading-tight">
-                <span>Időpont</span>
-                <span id="readoutStepTag" class="text-[10px] font-semibold text-slate-400 truncate">Záró</span>
-              </div>
-              <div id="readoutDate" class="mt-0.5 text-[13px] font-bold text-slate-900 tabular-nums whitespace-nowrap">2034.11</div>
+            <div id="readoutGoalStatusCard" class="min-w-0 px-2 py-1 rounded-lg bg-slate-100/80 border border-slate-200/90">
+              <div id="readoutGoalStatusLabel" class="text-[10.5px] font-bold text-slate-600 leading-tight truncate">A cél megvalósulása</div>
+              <div id="readoutGoalStatus" class="mt-0.5 text-xs sm:text-[13px] font-extrabold text-slate-400 tabular-nums truncate">—</div>
             </div>
             <div class="min-w-0">
               <div class="text-[10.5px] font-semibold text-slate-500 leading-tight truncate">Optimista cél</div>
@@ -3091,7 +3093,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v168</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v169</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v11</strong></span>
     </div>
@@ -3234,7 +3236,7 @@
       <div id="featureFlagsList" class="px-5 py-4 overflow-y-auto divide-y divide-slate-100"></div>
 
       <div class="px-5 py-2.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v168</strong></span>
+        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v169</strong></span>
         <span class="mx-1.5 text-slate-300">|</span>
         <span>Adat: <strong id="serviceMenuDataVersion" class="font-semibold text-slate-600">v11</strong></span>
       </div>
@@ -3470,8 +3472,8 @@
       }
 
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v168), fájlnévben "vxxxx" formátum (v0168)
-      const APP_VERSION_NUM = 168;
+      // Felületen "vX" formátum (v169), fájlnévben "vxxxx" formátum (v0169)
+      const APP_VERSION_NUM = 169;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 11;
@@ -9769,33 +9771,79 @@
       if (!pt) return;
 
       const dateEl = document.getElementById('readoutDate');
-      const stepTagEl = document.getElementById('readoutStepTag');
       const balanceEl = document.getElementById('readoutBalance');
       const principalEl = document.getElementById('readoutPrincipal');
       const interestLabelEl = document.getElementById('readoutInterestLabel');
       const interestEl = document.getElementById('readoutInterest');
+      const goalStatusCardEl = document.getElementById('readoutGoalStatusCard');
+      const goalStatusLabelEl = document.getElementById('readoutGoalStatusLabel');
+      const goalStatusEl = document.getElementById('readoutGoalStatus');
       const optEl = document.getElementById('readoutOptimistic');
       const realEl = document.getElementById('readoutRealistic');
       const pessEl = document.getElementById('readoutPessimistic');
       const oneTimeEl = document.getElementById('readoutOneTime');
 
-      if (dateEl) dateEl.textContent = pt.label;
-      if (stepTagEl) {
+      const balanceVal = latestSimData.balanceSeries[targetIdx] || 0;
+      const realisticTargetVal = latestSimData.realisticTargetSeries[targetIdx] || 0;
+
+      if (dateEl) {
+        dateEl.textContent = pt.label;
         if (!isHover) {
-          stepTagEl.textContent = 'Záró';
-          stepTagEl.className = 'text-[10px] font-semibold text-slate-400 truncate';
+          dateEl.title = `Záró időpont (${pt.label})`;
         } else if (pt.isCreditMonth) {
           const periodLabels = getInterestPeriodLabels(latestSimData.interestPeriodMonths);
-          stepTagEl.textContent = `${periodLabels.adjCap} forduló`;
-          stepTagEl.className = 'text-[10px] font-semibold text-emerald-700 truncate';
+          dateEl.title = `${pt.label} • ${periodLabels.adjCap} kamatforduló`;
         } else {
-          stepTagEl.textContent = `${pt.step}. hó`;
-          stepTagEl.className = 'text-[10px] font-semibold text-slate-500 truncate';
+          dateEl.title = `${pt.label} • ${pt.step}. hónap`;
         }
       }
 
-      if (balanceEl) balanceEl.textContent = formatFt(latestSimData.balanceSeries[targetIdx] || 0);
+      if (balanceEl) balanceEl.textContent = formatFt(balanceVal);
       if (principalEl) principalEl.textContent = formatFt(latestSimData.principalSeries[targetIdx] || 0);
+
+      if (goalStatusEl) {
+        if (realisticTargetVal <= 0) {
+          goalStatusEl.textContent = '—';
+          goalStatusEl.className = 'mt-0.5 text-xs sm:text-[13px] font-extrabold text-slate-400 tabular-nums truncate';
+          if (goalStatusCardEl) {
+            goalStatusCardEl.className = 'min-w-0 px-2 py-1 rounded-lg bg-slate-100/80 border border-slate-200/90';
+            goalStatusCardEl.title = 'Realista cél összege nincs megadva';
+          }
+          if (goalStatusLabelEl) {
+            goalStatusLabelEl.className = 'text-[10.5px] font-bold text-slate-600 leading-tight truncate';
+          }
+        } else {
+          const pct = Math.round((balanceVal / realisticTargetVal) * 100);
+          const diffFt = balanceVal - realisticTargetVal;
+          const absDiffFt = Math.abs(diffFt);
+          const absDiffEft = Math.round(absDiffFt / 1000);
+          let statusText;
+          if (absDiffEft === 0) {
+            statusText = `${pct}% | teljesült`;
+          } else {
+            const amountStr = absDiffFt >= 1000000
+              ? `${(absDiffFt / 1000000).toFixed(1).replace('.', ',')} MFt`
+              : `${formatNumSpace(absDiffEft)} eFt`;
+            statusText = `${pct}% | ${amountStr} ${diffFt < 0 ? 'hiányzik' : 'többlet'}`;
+          }
+          const isShortfall = diffFt < 0 && absDiffEft > 0;
+          goalStatusEl.textContent = statusText;
+          goalStatusEl.className = isShortfall
+            ? 'mt-0.5 text-xs sm:text-[13px] font-extrabold text-rose-700 tabular-nums truncate'
+            : 'mt-0.5 text-xs sm:text-[13px] font-extrabold text-emerald-700 tabular-nums truncate';
+          if (goalStatusCardEl) {
+            goalStatusCardEl.className = isShortfall
+              ? 'min-w-0 px-2 py-1 rounded-lg bg-rose-50/85 border border-rose-200/90'
+              : 'min-w-0 px-2 py-1 rounded-lg bg-emerald-50/90 border border-emerald-200/90';
+            goalStatusCardEl.title = `${statusText} (Realista cél: ${formatFt(realisticTargetVal)} • ${pt.label})`;
+          }
+          if (goalStatusLabelEl) {
+            goalStatusLabelEl.className = isShortfall
+              ? 'text-[10.5px] font-bold text-rose-800 leading-tight truncate'
+              : 'text-[10.5px] font-bold text-emerald-800 leading-tight truncate';
+          }
+        }
+      }
 
       if (interestLabelEl && interestEl) {
         if (pt.isCreditMonth && pt.creditedThisMonth > 0) {
@@ -9814,7 +9862,7 @@
       }
 
       if (optEl) optEl.textContent = formatFt(latestSimData.optimisticTargetSeries[targetIdx] || 0);
-      if (realEl) realEl.textContent = formatFt(latestSimData.realisticTargetSeries[targetIdx] || 0);
+      if (realEl) realEl.textContent = formatFt(realisticTargetVal);
       if (pessEl) pessEl.textContent = formatFt(latestSimData.pessimisticTargetSeries[targetIdx] || 0);
 
       if (oneTimeEl) {
@@ -15958,6 +16006,12 @@
       }
 
       const EMBEDDED_CHANGELOG = [
+        {
+          version: "v169",
+          releasedAt: "2026-12-04T00:49:09+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Megtakarítás grafikon: A cél megvalósulása kártya (Realista cél) és időpont áthelyezése a Teljes megtakarítás mezőbe"
+        },
         {
           version: "v168",
           releasedAt: "2026-12-04T00:31:30+01:00",

@@ -166,7 +166,10 @@
           <!-- Fix pozíciójú, nem ugráló grafikon adat-kijelző sáv (a rajzon kívül, kurzorhoz kötve) -->
           <div id="chartHoverReadout" class="mb-2 px-2.5 py-2 rounded-xl bg-slate-50/90 border border-slate-200/80 grid grid-cols-2 sm:grid-cols-4 items-center gap-x-3 gap-y-1.5 text-xs">
             <div class="min-w-0 px-2 py-1 rounded-lg bg-emerald-50/90 border border-emerald-200/90">
-              <div class="text-[10.5px] font-bold text-emerald-800 leading-tight truncate">Teljes megtakarítás</div>
+              <div class="flex items-center justify-between gap-1.5 leading-tight">
+                <span class="text-[10.5px] font-bold text-emerald-800 truncate">Teljes megtakarítás</span>
+                <span id="readoutDate" class="text-[10.5px] font-bold text-emerald-700/85 tabular-nums shrink-0 whitespace-nowrap">2034.11</span>
+              </div>
               <div id="readoutBalance" class="mt-0.5 text-sm font-extrabold text-emerald-700 tabular-nums whitespace-nowrap">28 652 174 Ft</div>
             </div>
             <div class="min-w-0">
@@ -181,12 +184,9 @@
               <div id="readoutInterestLabel" class="text-[10.5px] font-semibold text-slate-500 leading-tight truncate">Jóváírt kamat</div>
               <div id="readoutInterest" class="mt-0.5 text-[13px] font-bold text-emerald-700 tabular-nums whitespace-nowrap">—</div>
             </div>
-            <div class="min-w-0">
-              <div class="flex items-center justify-between gap-1 text-[10.5px] font-semibold text-slate-500 leading-tight">
-                <span>Időpont</span>
-                <span id="readoutStepTag" class="text-[10px] font-semibold text-slate-400 truncate">Záró</span>
-              </div>
-              <div id="readoutDate" class="mt-0.5 text-[13px] font-bold text-slate-900 tabular-nums whitespace-nowrap">2034.11</div>
+            <div id="readoutGoalStatusCard" class="min-w-0 px-2 py-1 rounded-lg bg-slate-100/80 border border-slate-200/90">
+              <div id="readoutGoalStatusLabel" class="text-[10.5px] font-bold text-slate-600 leading-tight truncate">A cél megvalósulása</div>
+              <div id="readoutGoalStatus" class="mt-0.5 text-xs sm:text-[13px] font-extrabold text-slate-400 tabular-nums truncate">—</div>
             </div>
             <div class="min-w-0">
               <div class="text-[10.5px] font-semibold text-slate-500 leading-tight truncate">Optimista cél</div>

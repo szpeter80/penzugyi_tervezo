@@ -724,33 +724,79 @@
       if (!pt) return;
 
       const dateEl = document.getElementById('readoutDate');
-      const stepTagEl = document.getElementById('readoutStepTag');
       const balanceEl = document.getElementById('readoutBalance');
       const principalEl = document.getElementById('readoutPrincipal');
       const interestLabelEl = document.getElementById('readoutInterestLabel');
       const interestEl = document.getElementById('readoutInterest');
+      const goalStatusCardEl = document.getElementById('readoutGoalStatusCard');
+      const goalStatusLabelEl = document.getElementById('readoutGoalStatusLabel');
+      const goalStatusEl = document.getElementById('readoutGoalStatus');
       const optEl = document.getElementById('readoutOptimistic');
       const realEl = document.getElementById('readoutRealistic');
       const pessEl = document.getElementById('readoutPessimistic');
       const oneTimeEl = document.getElementById('readoutOneTime');
 
-      if (dateEl) dateEl.textContent = pt.label;
-      if (stepTagEl) {
+      const balanceVal = latestSimData.balanceSeries[targetIdx] || 0;
+      const realisticTargetVal = latestSimData.realisticTargetSeries[targetIdx] || 0;
+
+      if (dateEl) {
+        dateEl.textContent = pt.label;
         if (!isHover) {
-          stepTagEl.textContent = 'Záró';
-          stepTagEl.className = 'text-[10px] font-semibold text-slate-400 truncate';
+          dateEl.title = `Záró időpont (${pt.label})`;
         } else if (pt.isCreditMonth) {
           const periodLabels = getInterestPeriodLabels(latestSimData.interestPeriodMonths);
-          stepTagEl.textContent = `${periodLabels.adjCap} forduló`;
-          stepTagEl.className = 'text-[10px] font-semibold text-emerald-700 truncate';
+          dateEl.title = `${pt.label} • ${periodLabels.adjCap} kamatforduló`;
         } else {
-          stepTagEl.textContent = `${pt.step}. hó`;
-          stepTagEl.className = 'text-[10px] font-semibold text-slate-500 truncate';
+          dateEl.title = `${pt.label} • ${pt.step}. hónap`;
         }
       }
 
-      if (balanceEl) balanceEl.textContent = formatFt(latestSimData.balanceSeries[targetIdx] || 0);
+      if (balanceEl) balanceEl.textContent = formatFt(balanceVal);
       if (principalEl) principalEl.textContent = formatFt(latestSimData.principalSeries[targetIdx] || 0);
+
+      if (goalStatusEl) {
+        if (realisticTargetVal <= 0) {
+          goalStatusEl.textContent = '—';
+          goalStatusEl.className = 'mt-0.5 text-xs sm:text-[13px] font-extrabold text-slate-400 tabular-nums truncate';
+          if (goalStatusCardEl) {
+            goalStatusCardEl.className = 'min-w-0 px-2 py-1 rounded-lg bg-slate-100/80 border border-slate-200/90';
+            goalStatusCardEl.title = 'Realista cél összege nincs megadva';
+          }
+          if (goalStatusLabelEl) {
+            goalStatusLabelEl.className = 'text-[10.5px] font-bold text-slate-600 leading-tight truncate';
+          }
+        } else {
+          const pct = Math.round((balanceVal / realisticTargetVal) * 100);
+          const diffFt = balanceVal - realisticTargetVal;
+          const absDiffFt = Math.abs(diffFt);
+          const absDiffEft = Math.round(absDiffFt / 1000);
+          let statusText;
+          if (absDiffEft === 0) {
+            statusText = `${pct}% | teljesült`;
+          } else {
+            const amountStr = absDiffFt >= 1000000
+              ? `${(absDiffFt / 1000000).toFixed(1).replace('.', ',')} MFt`
+              : `${formatNumSpace(absDiffEft)} eFt`;
+            statusText = `${pct}% | ${amountStr} ${diffFt < 0 ? 'hiányzik' : 'többlet'}`;
+          }
+          const isShortfall = diffFt < 0 && absDiffEft > 0;
+          goalStatusEl.textContent = statusText;
+          goalStatusEl.className = isShortfall
+            ? 'mt-0.5 text-xs sm:text-[13px] font-extrabold text-rose-700 tabular-nums truncate'
+            : 'mt-0.5 text-xs sm:text-[13px] font-extrabold text-emerald-700 tabular-nums truncate';
+          if (goalStatusCardEl) {
+            goalStatusCardEl.className = isShortfall
+              ? 'min-w-0 px-2 py-1 rounded-lg bg-rose-50/85 border border-rose-200/90'
+              : 'min-w-0 px-2 py-1 rounded-lg bg-emerald-50/90 border border-emerald-200/90';
+            goalStatusCardEl.title = `${statusText} (Realista cél: ${formatFt(realisticTargetVal)} • ${pt.label})`;
+          }
+          if (goalStatusLabelEl) {
+            goalStatusLabelEl.className = isShortfall
+              ? 'text-[10.5px] font-bold text-rose-800 leading-tight truncate'
+              : 'text-[10.5px] font-bold text-emerald-800 leading-tight truncate';
+          }
+        }
+      }
 
       if (interestLabelEl && interestEl) {
         if (pt.isCreditMonth && pt.creditedThisMonth > 0) {
@@ -769,7 +815,7 @@
       }
 
       if (optEl) optEl.textContent = formatFt(latestSimData.optimisticTargetSeries[targetIdx] || 0);
-      if (realEl) realEl.textContent = formatFt(latestSimData.realisticTargetSeries[targetIdx] || 0);
+      if (realEl) realEl.textContent = formatFt(realisticTargetVal);
       if (pessEl) pessEl.textContent = formatFt(latestSimData.pessimisticTargetSeries[targetIdx] || 0);
 
       if (oneTimeEl) {

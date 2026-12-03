@@ -1,7 +1,13 @@
 {
-  "version": 168,
-  "label": "v168",
+  "version": 169,
+  "label": "v169",
   "changelog": [
+    {
+      "version": "v169",
+      "releasedAt": "2026-12-04T00:49:09+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Megtakarítás grafikon: A cél megvalósulása kártya (Realista cél) és időpont áthelyezése a Teljes megtakarítás mezőbe"
+    },
     {
       "version": "v168",
       "releasedAt": "2026-12-04T00:31:30+01:00",

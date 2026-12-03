@@ -460,6 +460,49 @@ export function runSmokeTests(assembledHtml) {
   assert.ok(sim.totalCreditedInterest > 1_500_000, 'Compound interest should exceed 1.5M Ft');
   assert.equal(sim.finalBalance, sim.finalPrincipal + sim.totalCreditedInterest);
   assert.ok(sim.realisticTargetSeries[60] > 60_000_000, '5% inflation over 5y should inflate 50M > 60M');
+
+  // Verify chart readout "A cél megvalósulása" (Realista) & date display
+  s1.window.MegtakaritasModule.loadState({
+    initialCapital: 1_000_000,
+    monthlyDeposit: 100_000,
+    monthlyDepositLinked: false,
+    annualRate: 4,
+    interestPeriodMonths: 12,
+    startYear: 2026,
+    startMonth: 1,
+    endYear: 2031,
+    endMonth: 1,
+    firstCreditYear: 2027,
+    firstCreditMonth: 1,
+    basePropertyPriceM: 20,
+    inflationRates: { optimistic: 3, realistic: 5, pessimistic: 7 },
+    oneTimeItems: [],
+  });
+  assert.equal(s1.document.getElementById('readoutDate').textContent, '2031.01', 'Readout date should display end month');
+  assert.ok(
+    s1.document.getElementById('readoutGoalStatus').textContent.includes('hiányzik'),
+    'Shortfall against Realistic target should display hiányzik'
+  );
+  s1.window.MegtakaritasModule.loadState({
+    initialCapital: 10_000_000,
+    monthlyDeposit: 200_000,
+    monthlyDepositLinked: false,
+    annualRate: 4,
+    interestPeriodMonths: 12,
+    startYear: 2026,
+    startMonth: 1,
+    endYear: 2031,
+    endMonth: 1,
+    firstCreditYear: 2027,
+    firstCreditMonth: 1,
+    basePropertyPriceM: 10,
+    inflationRates: { optimistic: 3, realistic: 5, pessimistic: 7 },
+    oneTimeItems: [],
+  });
+  assert.ok(
+    s1.document.getElementById('readoutGoalStatus').textContent.includes('többlet'),
+    'Surplus against Realistic target should display többlet'
+  );
   results.push('megtakaritas-sim');
 
   // ── Test 3: Hitel annuity / HFM / JTM math ──────────────────────────────
