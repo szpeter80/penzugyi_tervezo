@@ -1,7 +1,13 @@
 {
-  "version": 161,
-  "label": "v161",
+  "version": 162,
+  "label": "v162",
   "changelog": [
+    {
+      "version": "v162",
+      "releasedAt": "2026-12-03T19:53:26+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Gépjármű modul adatvesztésének javítása oldalfrissítéskor (indulási mentés védelem)"
+    },
     {
       "version": "v161",
       "releasedAt": "2026-12-03T19:33:10+01:00",

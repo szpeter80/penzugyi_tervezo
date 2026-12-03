@@ -424,7 +424,7 @@
       }
 
       // --- Fő pénzügyi és jogszabályi számítási motor ---
-      function recalculate() {
+      function recalculate(skipSave = false) {
         const P = Math.max(0, Number(state.propertyPrice) || 0);
         const E = Math.max(0, Number(state.equityAmount) || 0);
         const rate = Math.max(0, Number(state.interestRate) || 0);
@@ -723,7 +723,7 @@
           overallPill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-200';
         }
 
-        if (isInitialized) {
+        if (isInitialized && !skipSave) {
           saveState();
         }
       }
@@ -1827,7 +1827,7 @@
         populatePurchaseDateSelectors();
         syncInputsFromState();
         renderOneOffCosts();
-        recalculate();
+        recalculate(true);
       },
       resetState: function() {
         const blank = createBlankState();
@@ -1855,7 +1855,7 @@
         populatePurchaseDateSelectors();
         syncInputsFromState();
         renderOneOffCosts();
-        recalculate();
+        recalculate(true);
       }
     };
   })();

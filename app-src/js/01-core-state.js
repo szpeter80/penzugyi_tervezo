@@ -494,8 +494,10 @@
       let undoTimer = null;
       let undoRaf = null;
       let infoToastTimer = null;
+      let isHydratingState = true;
 
       function saveState() {
+        if (isHydratingState) return;
         try {
           appState.appVersion = APP_VERSION;
           appState.appVersionNumber = APP_VERSION_NUM;

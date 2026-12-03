@@ -657,22 +657,28 @@
 
       // Alkalmazás indítása
       window.addEventListener('DOMContentLoaded', () => {
-        updateStickyOffsets();
-        applyFeatureFlags();
-        renderAll();
-        renderClientDataForm();
-        syncClientNameUI();
-        if (window.MegtakaritasModule) {
-          window.MegtakaritasModule.init();
-          if (appState.megtakaritasData) window.MegtakaritasModule.loadState(appState.megtakaritasData);
+        isHydratingState = true;
+        try {
+          updateStickyOffsets();
+          applyFeatureFlags();
+          renderAll();
+          renderClientDataForm();
+          syncClientNameUI();
+          if (window.MegtakaritasModule) {
+            window.MegtakaritasModule.init();
+            if (appState.megtakaritasData) window.MegtakaritasModule.loadState(appState.megtakaritasData);
+          }
+          if (window.HitelModule) {
+            window.HitelModule.init();
+            if (appState.hitelData) window.HitelModule.loadState(appState.hitelData);
+          }
+          if (window.GepjarmuModule) {
+            window.GepjarmuModule.init();
+            if (appState.gepjarmuData) window.GepjarmuModule.loadState(appState.gepjarmuData);
+          }
+          switchTab(activeTabId);
+        } finally {
+          isHydratingState = false;
         }
-        if (window.HitelModule) {
-          window.HitelModule.init();
-          if (appState.hitelData) window.HitelModule.loadState(appState.hitelData);
-        }
-        if (window.GepjarmuModule) {
-          window.GepjarmuModule.init();
-          if (appState.gepjarmuData) window.GepjarmuModule.loadState(appState.gepjarmuData);
-        }
-        switchTab(activeTabId);
+        saveState();
       });
