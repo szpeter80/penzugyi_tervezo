@@ -109,5 +109,5 @@
 * **F/f lézernyomtató-barát stílus:** Fehér alap, 8 mm margó, `1.5px solid #000000` KPI-keretek, eltérő grafikon-vonalminták, azonos magasságú kártyasorok, pontos jobb oldali igazítás.
 * **Oldalszerkezet, fejléc és lábléc:**
   * *1. Adatok* borítóoldal: kéthasábos (*egy adat – egy sor*), gyermekek röviden (`2 (2018 Gyermek 1, 2021)`), alsó üres részen halvány geometrikus vízjel.
-  * *2. Bevétel és kiadás tervező*, *3. Megtakarítás tervező*, *4. Lakáshitel kalkulátor* és kitöltött *5. Gépjármű költségtervező* mind új oldalon kezdődik (felesleges szekciófejléc-megjegyzések nélkül: nincs *Mértékegység: eFt*, *futamidő* vagy *Státusz*).
+  * A modulok a felület sorrendjében következnek, mindegyik új oldalon, folyamatos sorszámozással (kihagyás nélkül): kitöltött *Gépjármű költségtervező*, *Bevétel és kiadás tervező*, *Megtakarítás tervező* és *Lakáshitel kalkulátor* (felesleges szekciófejléc-megjegyzések nélkül: nincs *Mértékegység: eFt*, *futamidő* vagy *Státusz*).
   * Fejlécben hangsúlyos ügyfélnév + `ÓÓ:PP` *Készült* időbélyeg; minden oldalon ismétlődő lábléc ügyfélnévvel, oldalszámmal és `Program: vX | Adat: vY` jelöléssel, nyomtatási optimalizálásra utaló szöveg nélkül.

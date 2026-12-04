@@ -540,14 +540,188 @@
           ]
         });
 
+        let nextSectionNum = 2;
+
         // ════════════════════════════════════════════════════════════════
-        // 2. SZEKCIÓ: BEVÉTEL ÉS KIADÁS TERVEZŐ
+        // GÉPJÁRMŰ KÖLTSÉGTERVEZŐ (új oldalon, közvetlenül az Adatok után, ha kitöltött)
+        // ════════════════════════════════════════════════════════════════
+        const carReport = window.GepjarmuModule && typeof window.GepjarmuModule.getReportData === 'function'
+          ? window.GepjarmuModule.getReportData()
+          : null;
+        if (carReport && carReport.shouldIncludeInReport) {
+          const cs = carReport.state;
+          const cm = carReport.metrics;
+          const isPurch = cs.mode === 'purchase';
+          const vehTitle = [cs.make, cs.model].filter(Boolean).join(' ') || 'Megadott gépjármű';
+          const plateTag = cs.plate ? ` (${cs.plate})` : '';
+
+          content.push({
+            pageBreak: 'before',
+            unbreakable: true,
+            margin: [0, 0, 0, 8],
+            stack: [
+              sectionHeadingBlock(String(nextSectionNum++), `Gépjármű költségtervező (${isPurch ? 'Autó vásárlása' : 'Meglévő autó'})`, '', false),
+              buildKpiRow([
+                [
+                  { text: 'Havi fenntartási költség', fontSize: 7.5, bold: true, color: '#444444' },
+                  { text: fmtFt(cm.monthlyCashFt, ' Ft/hó'), fontSize: 12, bold: true, color: '#000000', margin: [0, 3, 0, 4] },
+                  { text: [{ text: 'Éves költség: ', color: '#444444' }, { text: fmtFt(Math.round(cm.annualCashFt / 1000), ' eFt'), bold: true }], fontSize: 7.2 }
+                ]
+              ], 56)
+            ]
+          });
+
+          if (isPurch) {
+            const oneOffBody = [
+              [
+                { text: 'Autóvásárlás adatai', bold: true, fillColor: '#f2f2f2' },
+                { text: 'Összeg', bold: true, alignment: 'right', fillColor: '#f2f2f2' }
+              ]
+            ];
+            cm.oneOffItems.forEach(it => {
+              const col = it.active ? '#000000' : '#888888';
+              const dec = it.active ? undefined : 'lineThrough';
+              oneOffBody.push([
+                { text: it.label, bold: true, color: col, decoration: dec },
+                { text: fmtFt(it.amountFt), bold: true, alignment: 'right', color: col, decoration: dec, noWrap: true }
+              ]);
+            });
+            oneOffBody.push([
+              { text: 'Induló költségek összesen (vételár nélkül)', bold: true, fillColor: '#f8f8f8' },
+              { text: fmtFt(cm.oneOffTotalFt), bold: true, alignment: 'right', fillColor: '#f8f8f8', noWrap: true }
+            ]);
+            content.push({
+              unbreakable: true,
+              margin: [0, 0, 0, 8],
+              fontSize: 7.7,
+              table: {
+                headerRows: 1,
+                widths: ['*', 110],
+                body: oneOffBody
+              },
+              layout: dataTableLayout
+            });
+          }
+
+          content.push({
+            unbreakable: true,
+            margin: [0, 0, 0, 8],
+            stack: [
+              { text: `Jármű törzsadatai – ${vehTitle}${plateTag}`, fontSize: 8.6, bold: true, color: '#000000', margin: [0, 0, 0, 3] },
+              {
+                fontSize: 7.6,
+                table: {
+                  widths: [85, '*', 85, '*', 80, '*'],
+                  body: [
+                    [
+                      { text: 'Gyártási év', fillColor: '#f5f5f5', color: '#333333' }, { text: String(cs.year || '—'), bold: true },
+                      { text: 'Teljesítmény', fillColor: '#f5f5f5', color: '#333333' }, { text: `${cs.powerKw || 0} kW (${Math.round((cs.powerKw || 0) * 1.3596)} LE)`, bold: true },
+                      { text: 'Üzemanyag', fillColor: '#f5f5f5', color: '#333333' }, { text: cm.fuelLabel, bold: true }
+                    ],
+                    [
+                      { text: 'Hengerűrtartalom', fillColor: '#f5f5f5', color: '#333333' }, { text: cs.displacementCc ? `${fmtNumSp(cs.displacementCc)} cm³` : '—', bold: true },
+                      { text: 'Kategória / Ülések', fillColor: '#f5f5f5', color: '#333333' }, { text: `${cs.category} / ${cs.seats || '—'} fő (${cm.vignetteCategory})`, bold: true },
+                      { text: 'Körny. osztály', fillColor: '#f5f5f5', color: '#333333' }, { text: cs.envClass || '—', bold: true }
+                    ],
+                    [
+                      { text: 'Váltó / 4×4', fillColor: '#f5f5f5', color: '#333333' }, { text: `${cs.transmission === 'automatic' ? 'Automata' : 'Mechanikus'} / ${cs.awd ? '4×4' : '2WD'}`, bold: true },
+                      { text: 'Össztömeg', fillColor: '#f5f5f5', color: '#333333' }, { text: cs.grossWeightKg ? `${fmtNumSp(cs.grossWeightKg)} kg` : '—', bold: true },
+                      { text: 'Fogyasztás / Ár', fillColor: '#f5f5f5', color: '#333333' }, { text: `${String(cs.consumption || 0).replace('.', ',')} ${cm.isEv ? 'kWh' : 'l'}/100 • ${fmtNumSp(cs.fuelPrice)} Ft`, bold: true }
+                    ]
+                  ]
+                },
+                layout: dataTableLayout
+              }
+            ]
+          });
+
+          content.push({
+            unbreakable: true,
+            margin: [0, 0, 0, 8],
+            stack: [
+              { text: 'Jármű állapota', fontSize: 8.6, bold: true, color: '#000000', margin: [0, 0, 0, 3] },
+              {
+                fontSize: 7.6,
+                table: {
+                  widths: [86, '*', 78, '*', 68, '*'],
+                  body: [
+                    [
+                      { text: 'Műszaki érvényesség', fillColor: '#f5f5f5', color: '#333333' }, { text: cs.motValidUntil ? String(cs.motValidUntil).replace(/-/g, '.') : '—', bold: true, noWrap: true },
+                      { text: 'Km. óra leolvasva', fillColor: '#f5f5f5', color: '#333333' }, { text: cs.odometerDate ? String(cs.odometerDate).replace(/-/g, '.') : '—', bold: true, noWrap: true },
+                      { text: 'Km. óra állása', fillColor: '#f5f5f5', color: '#333333' }, { text: cs.odometerKm ? `${fmtNumSp(cs.odometerKm)} km` : '—', bold: true, noWrap: true }
+                    ]
+                  ]
+                },
+                layout: dataTableLayout
+              }
+            ]
+          });
+
+          const carCostBody = [
+            [
+              { text: 'Rendszeres fenntartási, üzemeltetési költségek', bold: true, fillColor: '#f2f2f2' },
+              { text: 'Gyakoriság / alap', bold: true, fillColor: '#f2f2f2' },
+              { text: 'Éves összeg', bold: true, alignment: 'right', fillColor: '#f2f2f2' },
+              { text: 'Havi bontás', bold: true, alignment: 'right', fillColor: '#f2f2f2' }
+            ],
+            [
+              { text: 'Üzemanyag / töltés', bold: true },
+              { text: `${fmtNumSp(cs.annualKm)} km/év alapján`, color: '#333333' },
+              { text: fmtFt(cm.annualFuelFt, ' Ft/év'), alignment: 'right', noWrap: true },
+              { text: fmtFt(cm.monthlyFuelFt, ' Ft/hó'), bold: true, alignment: 'right', noWrap: true }
+            ]
+          ];
+          if (cm.monthlyLoanFt > 0) {
+            carCostBody.push([
+              { text: 'Autóhitel / lízing törlesztő', bold: true },
+              { text: `${cs.loanTermMonths} hó, ${String(cs.loanRatePct).replace('.', ',')}%`, color: '#333333' },
+              { text: fmtFt(cm.monthlyLoanFt * 12, ' Ft/év'), alignment: 'right', noWrap: true },
+              { text: fmtFt(cm.monthlyLoanFt, ' Ft/hó'), bold: true, alignment: 'right', noWrap: true }
+            ]);
+          }
+          cm.recurringItems.forEach(item => {
+            const col = item.active ? '#000000' : '#888888';
+            const dec = item.active ? undefined : 'lineThrough';
+            carCostBody.push([
+              { text: item.label, bold: true, color: col, decoration: dec },
+              { text: item.freqLabel, color: item.active ? '#333333' : '#888888', decoration: dec },
+              { text: fmtFt(item.annualFt, ' Ft/év'), alignment: 'right', color: col, decoration: dec, noWrap: true },
+              { text: fmtFt(item.monthlyFt, ' Ft/hó'), bold: true, alignment: 'right', color: col, decoration: dec, noWrap: true }
+            ]);
+          });
+          carCostBody.push([
+            { text: 'Tényleges fenntartási kiadás összesen', colSpan: 2, bold: true, fillColor: '#f2f2f2' }, {},
+            { text: fmtFt(cm.annualCashFt, ' Ft/év'), bold: true, alignment: 'right', fillColor: '#f2f2f2', noWrap: true },
+            { text: fmtFt(cm.monthlyCashFt, ' Ft/hó'), bold: true, alignment: 'right', fillColor: '#f2f2f2', noWrap: true }
+          ]);
+          carCostBody.push([
+            { text: `Teljes tulajdonlási költség (TCO, ${cm.depreciationExemptByAge ? '15 év felett értékvesztés nélkül' : `${String(cm.depreciationPctUsed).replace('.', ',')}% értékvesztéssel`})`, colSpan: 2, bold: true, color: '#333333', fillColor: '#f8f8f8' }, {},
+            { text: fmtFt(cm.annualTcoFt, ' Ft/év'), bold: true, alignment: 'right', fillColor: '#f8f8f8', noWrap: true },
+            { text: fmtFt(cm.monthlyTcoFt, ' Ft/hó'), bold: true, alignment: 'right', fillColor: '#f8f8f8', noWrap: true }
+          ]);
+
+          content.push({
+            unbreakable: true,
+            margin: [0, 0, 0, 6],
+            fontSize: 7.7,
+            table: {
+              headerRows: 1,
+              dontBreakRows: true,
+              widths: ['*', 125, 92, 86],
+              body: carCostBody
+            },
+            layout: dataTableLayout
+          });
+        }
+
+        // ════════════════════════════════════════════════════════════════
+        // BEVÉTEL ÉS KIADÁS TERVEZŐ
         // ════════════════════════════════════════════════════════════════
         content.push({
           pageBreak: 'before',
           unbreakable: true,
           stack: [
-            sectionHeadingBlock('2', 'Bevétel és kiadás tervező', '', false),
+            sectionHeadingBlock(String(nextSectionNum++), 'Bevétel és kiadás tervező', '', false),
             buildKpiRow([
               [
                 { text: '1. Havi bevétel', fontSize: 7.5, bold: true, color: '#444444' },
@@ -818,7 +992,7 @@
             pageBreak: 'before',
             unbreakable: true,
             stack: [
-              sectionHeadingBlock('3', 'Megtakarítás tervező', '', false),
+              sectionHeadingBlock(String(nextSectionNum++), 'Megtakarítás tervező', '', false),
               buildKpiRow([
                 [
                   { text: '1. Megtakarítási cél', fontSize: 7.5, bold: true, color: '#444444' },
@@ -1036,7 +1210,7 @@
             pageBreak: 'before',
             unbreakable: true,
             stack: [
-              sectionHeadingBlock('4', 'Lakáshitel kalkulátor', '', false),
+              sectionHeadingBlock(String(nextSectionNum++), 'Lakáshitel kalkulátor', '', false),
               buildKpiRow([
                 [
                   { text: '1. Szükséges hitelösszeg', fontSize: 7.5, bold: true, color: '#444444' },
@@ -1223,176 +1397,6 @@
                 ])
               ], ['*'], { minHeight: 46, margin: [0, 0, 0, 0] })
             ]
-          });
-        }
-
-        // 5. GÉPJÁRMŰ KÖLTSÉGTERVEZŐ (új oldalon, ha kitöltött)
-        const carReport = window.GepjarmuModule && typeof window.GepjarmuModule.getReportData === 'function'
-          ? window.GepjarmuModule.getReportData()
-          : null;
-        if (carReport && carReport.shouldIncludeInReport) {
-          const cs = carReport.state;
-          const cm = carReport.metrics;
-          const isPurch = cs.mode === 'purchase';
-          const vehTitle = [cs.make, cs.model].filter(Boolean).join(' ') || 'Megadott gépjármű';
-          const plateTag = cs.plate ? ` (${cs.plate})` : '';
-
-          content.push({
-            pageBreak: 'before',
-            unbreakable: true,
-            margin: [0, 0, 0, 8],
-            stack: [
-              sectionHeadingBlock('5', `Gépjármű költségtervező (${isPurch ? 'Autó vásárlása' : 'Meglévő autó'})`, '', false),
-              buildKpiRow([
-                [
-                  { text: 'Havi fenntartási költség', fontSize: 7.5, bold: true, color: '#444444' },
-                  { text: fmtFt(cm.monthlyCashFt, ' Ft/hó'), fontSize: 12, bold: true, color: '#000000', margin: [0, 3, 0, 4] },
-                  { text: [{ text: 'Éves költség: ', color: '#444444' }, { text: fmtFt(Math.round(cm.annualCashFt / 1000), ' eFt'), bold: true }], fontSize: 7.2 }
-                ]
-              ], 56)
-            ]
-          });
-
-          if (isPurch) {
-            const oneOffBody = [
-              [
-                { text: 'Autóvásárlás adatai', bold: true, fillColor: '#f2f2f2' },
-                { text: 'Összeg', bold: true, alignment: 'right', fillColor: '#f2f2f2' }
-              ]
-            ];
-            cm.oneOffItems.forEach(it => {
-              const col = it.active ? '#000000' : '#888888';
-              const dec = it.active ? undefined : 'lineThrough';
-              oneOffBody.push([
-                { text: it.label, bold: true, color: col, decoration: dec },
-                { text: fmtFt(it.amountFt), bold: true, alignment: 'right', color: col, decoration: dec, noWrap: true }
-              ]);
-            });
-            oneOffBody.push([
-              { text: 'Induló költségek összesen (vételár nélkül)', bold: true, fillColor: '#f8f8f8' },
-              { text: fmtFt(cm.oneOffTotalFt), bold: true, alignment: 'right', fillColor: '#f8f8f8', noWrap: true }
-            ]);
-            content.push({
-              unbreakable: true,
-              margin: [0, 0, 0, 8],
-              fontSize: 7.7,
-              table: {
-                headerRows: 1,
-                widths: ['*', 110],
-                body: oneOffBody
-              },
-              layout: dataTableLayout
-            });
-          }
-
-          content.push({
-            unbreakable: true,
-            margin: [0, 0, 0, 8],
-            stack: [
-              { text: `Jármű törzsadatai – ${vehTitle}${plateTag}`, fontSize: 8.6, bold: true, color: '#000000', margin: [0, 0, 0, 3] },
-              {
-                fontSize: 7.6,
-                table: {
-                  widths: [85, '*', 85, '*', 80, '*'],
-                  body: [
-                    [
-                      { text: 'Gyártási év', fillColor: '#f5f5f5', color: '#333333' }, { text: String(cs.year || '—'), bold: true },
-                      { text: 'Teljesítmény', fillColor: '#f5f5f5', color: '#333333' }, { text: `${cs.powerKw || 0} kW (${Math.round((cs.powerKw || 0) * 1.3596)} LE)`, bold: true },
-                      { text: 'Üzemanyag', fillColor: '#f5f5f5', color: '#333333' }, { text: cm.fuelLabel, bold: true }
-                    ],
-                    [
-                      { text: 'Hengerűrtartalom', fillColor: '#f5f5f5', color: '#333333' }, { text: cs.displacementCc ? `${fmtNumSp(cs.displacementCc)} cm³` : '—', bold: true },
-                      { text: 'Kategória / Ülések', fillColor: '#f5f5f5', color: '#333333' }, { text: `${cs.category} / ${cs.seats || '—'} fő (${cm.vignetteCategory})`, bold: true },
-                      { text: 'Körny. osztály', fillColor: '#f5f5f5', color: '#333333' }, { text: cs.envClass || '—', bold: true }
-                    ],
-                    [
-                      { text: 'Váltó / 4×4', fillColor: '#f5f5f5', color: '#333333' }, { text: `${cs.transmission === 'automatic' ? 'Automata' : 'Mechanikus'} / ${cs.awd ? '4×4' : '2WD'}`, bold: true },
-                      { text: 'Össztömeg', fillColor: '#f5f5f5', color: '#333333' }, { text: cs.grossWeightKg ? `${fmtNumSp(cs.grossWeightKg)} kg` : '—', bold: true },
-                      { text: 'Fogyasztás / Ár', fillColor: '#f5f5f5', color: '#333333' }, { text: `${String(cs.consumption || 0).replace('.', ',')} ${cm.isEv ? 'kWh' : 'l'}/100 • ${fmtNumSp(cs.fuelPrice)} Ft`, bold: true }
-                    ]
-                  ]
-                },
-                layout: dataTableLayout
-              }
-            ]
-          });
-
-          content.push({
-            unbreakable: true,
-            margin: [0, 0, 0, 8],
-            stack: [
-              { text: 'Jármű állapota', fontSize: 8.6, bold: true, color: '#000000', margin: [0, 0, 0, 3] },
-              {
-                fontSize: 7.6,
-                table: {
-                  widths: [86, '*', 78, '*', 68, '*'],
-                  body: [
-                    [
-                      { text: 'Műszaki érvényesség', fillColor: '#f5f5f5', color: '#333333' }, { text: cs.motValidUntil ? String(cs.motValidUntil).replace(/-/g, '.') : '—', bold: true, noWrap: true },
-                      { text: 'Km. óra leolvasva', fillColor: '#f5f5f5', color: '#333333' }, { text: cs.odometerDate ? String(cs.odometerDate).replace(/-/g, '.') : '—', bold: true, noWrap: true },
-                      { text: 'Km. óra állása', fillColor: '#f5f5f5', color: '#333333' }, { text: cs.odometerKm ? `${fmtNumSp(cs.odometerKm)} km` : '—', bold: true, noWrap: true }
-                    ]
-                  ]
-                },
-                layout: dataTableLayout
-              }
-            ]
-          });
-
-          const carCostBody = [
-            [
-              { text: 'Rendszeres fenntartási, üzemeltetési költségek', bold: true, fillColor: '#f2f2f2' },
-              { text: 'Gyakoriság / alap', bold: true, fillColor: '#f2f2f2' },
-              { text: 'Éves összeg', bold: true, alignment: 'right', fillColor: '#f2f2f2' },
-              { text: 'Havi bontás', bold: true, alignment: 'right', fillColor: '#f2f2f2' }
-            ],
-            [
-              { text: 'Üzemanyag / töltés', bold: true },
-              { text: `${fmtNumSp(cs.annualKm)} km/év alapján`, color: '#333333' },
-              { text: fmtFt(cm.annualFuelFt, ' Ft/év'), alignment: 'right', noWrap: true },
-              { text: fmtFt(cm.monthlyFuelFt, ' Ft/hó'), bold: true, alignment: 'right', noWrap: true }
-            ]
-          ];
-          if (cm.monthlyLoanFt > 0) {
-            carCostBody.push([
-              { text: 'Autóhitel / lízing törlesztő', bold: true },
-              { text: `${cs.loanTermMonths} hó, ${String(cs.loanRatePct).replace('.', ',')}%`, color: '#333333' },
-              { text: fmtFt(cm.monthlyLoanFt * 12, ' Ft/év'), alignment: 'right', noWrap: true },
-              { text: fmtFt(cm.monthlyLoanFt, ' Ft/hó'), bold: true, alignment: 'right', noWrap: true }
-            ]);
-          }
-          cm.recurringItems.forEach(item => {
-            const col = item.active ? '#000000' : '#888888';
-            const dec = item.active ? undefined : 'lineThrough';
-            carCostBody.push([
-              { text: item.label, bold: true, color: col, decoration: dec },
-              { text: item.freqLabel, color: item.active ? '#333333' : '#888888', decoration: dec },
-              { text: fmtFt(item.annualFt, ' Ft/év'), alignment: 'right', color: col, decoration: dec, noWrap: true },
-              { text: fmtFt(item.monthlyFt, ' Ft/hó'), bold: true, alignment: 'right', color: col, decoration: dec, noWrap: true }
-            ]);
-          });
-          carCostBody.push([
-            { text: 'Tényleges fenntartási kiadás összesen', colSpan: 2, bold: true, fillColor: '#f2f2f2' }, {},
-            { text: fmtFt(cm.annualCashFt, ' Ft/év'), bold: true, alignment: 'right', fillColor: '#f2f2f2', noWrap: true },
-            { text: fmtFt(cm.monthlyCashFt, ' Ft/hó'), bold: true, alignment: 'right', fillColor: '#f2f2f2', noWrap: true }
-          ]);
-          carCostBody.push([
-            { text: `Teljes tulajdonlási költség (TCO, ${cm.depreciationExemptByAge ? '15 év felett értékvesztés nélkül' : `${String(cm.depreciationPctUsed).replace('.', ',')}% értékvesztéssel`})`, colSpan: 2, bold: true, color: '#333333', fillColor: '#f8f8f8' }, {},
-            { text: fmtFt(cm.annualTcoFt, ' Ft/év'), bold: true, alignment: 'right', fillColor: '#f8f8f8', noWrap: true },
-            { text: fmtFt(cm.monthlyTcoFt, ' Ft/hó'), bold: true, alignment: 'right', fillColor: '#f8f8f8', noWrap: true }
-          ]);
-
-          content.push({
-            unbreakable: true,
-            margin: [0, 0, 0, 6],
-            fontSize: 7.7,
-            table: {
-              headerRows: 1,
-              dontBreakRows: true,
-              widths: ['*', 125, 92, 86],
-              body: carCostBody
-            },
-            layout: dataTableLayout
           });
         }
 
