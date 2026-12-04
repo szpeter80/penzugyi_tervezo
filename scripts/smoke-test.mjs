@@ -543,6 +543,37 @@ export function runSmokeTests(assembledHtml) {
   assert.ok(s1.document.getElementById('rowReqIncomeBank').className.includes('line-through'));
   assert.ok(s1.document.getElementById('descJtm').innerHTML.includes('5 évig fix'));
 
+  // Negative monthly free cashflow while legally compliant: Cash-Flow card + header badge + all 4 KPIs turn red, statutory status stays Hitelképes
+  s1.window.HitelModule.loadState({
+    propertyPrice: 50_000_000,
+    propertyPriceLinked: false,
+    equityAmount: 15_000_000,
+    equityLinked: false,
+    interestRate: 6.5,
+    termYears: 20,
+    ratePeriod: 'fixed_10',
+    purchaseYear: 2027,
+    purchaseMonth: 6,
+    purchaseDateLinked: false,
+    buyerAge: 35,
+    buyerAgeLinked: false,
+    officialIncome: 800_000,
+    officialIncomeLinked: false,
+    cashIncome: 0,
+    cashIncomeLinked: false,
+    livingExpenses: 650_000, // 650k + ~261k installment > 800k income -> negative free cashflow
+    livingExpensesLinked: false,
+    bankJtmBufferPct: 45,
+  });
+  const hitelNegCf = s1.window.HitelModule.getReportData();
+  assert.ok(hitelNegCf.metrics.netRealCashflow < 0);
+  assert.equal(hitelNegCf.metrics.overallStatusText, 'Hitelképes', 'Statutory status must remain independent of negative household cashflow');
+  assert.ok(s1.document.getElementById('cardCashflow').className.includes('border-rose-200'));
+  assert.ok(s1.document.getElementById('badgeCashflow').className.includes('bg-rose-600'));
+  for (const kpiId of ['kpiCardLoan', 'kpiCardMonthly', 'kpiCardInitialCash', 'kpiCardTotalRepayment']) {
+    assert.ok(s1.document.getElementById(kpiId).className.includes('border-rose-500'), `${kpiId} should have red error style on negative cashflow`);
+  }
+
   s1.window.HitelModule.loadState({
     propertyPrice: 50_000_000,
     propertyPriceLinked: false,
@@ -577,6 +608,9 @@ export function runSmokeTests(assembledHtml) {
   assert.equal(hitelReport.metrics.isBankJtmOverMnb, false);
   assert.ok(!s1.document.getElementById('inputBankJtmBufferWrap').className.includes('border-rose-500'));
   assert.ok(!s1.document.getElementById('rowReqIncomeBank').className.includes('line-through'));
+  assert.ok(!s1.document.getElementById('cardCashflow').className.includes('border-rose-200'));
+  assert.ok(!s1.document.getElementById('kpiCardInitialCash').className.includes('border-rose-500'));
+  assert.ok(!s1.document.getElementById('kpiCardTotalRepayment').className.includes('border-rose-500'));
   results.push('hitel-math');
 
   // ── Test 4: Gépjármű 2026 tax/duty/TCO + JSZP parser ────────────────────

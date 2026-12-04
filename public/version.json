@@ -1,7 +1,13 @@
 {
-  "version": 172,
-  "label": "v172",
+  "version": 173,
+  "label": "v173",
   "changelog": [
+    {
+      "version": "v173",
+      "releasedAt": "2026-12-04T01:48:39+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Lakáshitel kalkulátor: negatív havi szabad egyenlegnél piros hibaállapot a Cash-Flow blokkon, jelvényen és a felső 4 KPI-n"
+    },
     {
       "version": "v172",
       "releasedAt": "2026-12-04T01:34:28+01:00",

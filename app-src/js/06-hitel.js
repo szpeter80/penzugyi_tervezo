@@ -512,11 +512,12 @@
         const monthlyExtra = state.monthlyExtraActive ? Math.max(0, Number(state.monthlyExtraAmount) || 0) : 0;
         const totalMonthlyOutflow = livingExp + monthlyInstallment + monthlyExtra + dutyMonthly12;
         const netRealCashflow = totalRealIncome - totalMonthlyOutflow;
+        const isCashflowNeg = netRealCashflow < 0;
 
         // --- DOM frissítése: KPI Kártyák ---
         const kpiCardLoan = document.getElementById('kpiCardLoan');
         if (kpiCardLoan) {
-          kpiCardLoan.className = `${isHfmOk ? 'bg-white border-slate-200/90' : 'bg-rose-50/65 border-rose-500'} rounded-2xl border shadow-2xs p-3 flex flex-col relative overflow-hidden transition-colors`;
+          kpiCardLoan.className = `${(isHfmOk && !isCashflowNeg) ? 'bg-white border-slate-200/90' : 'bg-rose-50/65 border-rose-500'} rounded-2xl border shadow-2xs p-3 flex flex-col relative overflow-hidden transition-colors`;
         }
         document.getElementById('kpiLoanAmount').textContent = formatFt(loanAmount);
         document.getElementById('kpiEffectiveEquity').textContent = formatFt(effectiveEquity);
@@ -528,7 +529,7 @@
 
         const kpiCardMonthly = document.getElementById('kpiCardMonthly');
         if (kpiCardMonthly) {
-          kpiCardMonthly.className = `${isJtmMnbOk ? 'bg-white border-slate-200/90' : 'bg-rose-50/65 border-rose-500'} rounded-2xl border shadow-2xs p-3 flex flex-col relative overflow-hidden transition-colors`;
+          kpiCardMonthly.className = `${(isJtmMnbOk && !isCashflowNeg) ? 'bg-white border-slate-200/90' : 'bg-rose-50/65 border-rose-500'} rounded-2xl border shadow-2xs p-3 flex flex-col relative overflow-hidden transition-colors`;
         }
         document.getElementById('kpiMonthlyPayment').textContent = formatFt(monthlyInstallment, ' Ft/hó');
         document.getElementById('kpiMaxLegalInstallment').textContent = formatFt(maxLegalInstallment);
@@ -543,11 +544,19 @@
               : 'text-rose-700'
         }`;
 
+        const kpiCardInitialCash = document.getElementById('kpiCardInitialCash');
+        if (kpiCardInitialCash) {
+          kpiCardInitialCash.className = `${!isCashflowNeg ? 'bg-white border-slate-200/90' : 'bg-rose-50/65 border-rose-500'} rounded-2xl border shadow-2xs p-3 flex flex-col relative overflow-hidden transition-colors`;
+        }
         document.getElementById('kpiTotalInitialCash').textContent = formatFt(totalInitialCash);
         document.getElementById('kpiOneOffBadge').textContent = `+${formatFt(upfrontOneOffCashNeeded)}`;
         document.getElementById('kpiEquityModeShort').textContent =
           state.equityMode === 'pure' ? 'További forrásból' : 'Megtakarításból';
 
+        const kpiCardTotalRepayment = document.getElementById('kpiCardTotalRepayment');
+        if (kpiCardTotalRepayment) {
+          kpiCardTotalRepayment.className = `${!isCashflowNeg ? 'bg-white border-slate-200/90' : 'bg-rose-50/65 border-rose-500'} rounded-2xl border shadow-2xs p-3 flex flex-col relative overflow-hidden transition-colors`;
+        }
         document.getElementById('kpiTotalRepayment').textContent = formatFt(totalRepayment);
         document.getElementById('kpiTotalInterestBadge').textContent = formatFt(totalInterest);
         document.getElementById('kpiTermMonthsShort').textContent = `${totalMonths} hónap`;
@@ -724,10 +733,24 @@
         const badgeCashflow = document.getElementById('badgeCashflow');
         badgeCashflow.textContent = formatSignedEftVal(netRealCashflow, ' eFt/hó');
         badgeCashflow.className = `px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border tabular-nums shrink-0 ${
-          netRealCashflow >= 0
+          !isCashflowNeg
             ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
-            : 'bg-rose-100 text-rose-800 border-rose-200'
+            : 'bg-rose-600 text-white border-rose-600'
         }`;
+        const cardCashflow = document.getElementById('cardCashflow');
+        if (cardCashflow) {
+          cardCashflow.className = `lg:col-span-7 p-3 rounded-xl border space-y-2.5 flex flex-col justify-between transition-colors ${
+            isCashflowNeg
+              ? 'border-rose-200 bg-rose-50/40'
+              : 'border-slate-200/80 bg-slate-50/80'
+          }`;
+        }
+        const lblCashflowCardTitle = document.getElementById('lblCashflowCardTitle');
+        if (lblCashflowCardTitle) {
+          lblCashflowCardTitle.className = `text-[11px] font-bold uppercase tracking-wider ${
+            isCashflowNeg ? 'text-rose-700' : 'text-slate-500'
+          }`;
+        }
 
         document.getElementById('cfTotalIncomeTop').textContent = `${formatEftVal(totalRealIncome)} (100%)`;
         document.getElementById('cfIncomeVal').textContent = `+${formatEftVal(totalRealIncome)}`;
