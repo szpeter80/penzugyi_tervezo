@@ -1,7 +1,13 @@
 {
-  "version": 173,
-  "label": "v173",
+  "version": 174,
+  "label": "v174",
   "changelog": [
+    {
+      "version": "v174",
+      "releasedAt": "2026-12-04T02:05:40+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "PDF export: Cash-Flow blokk fejlécéből a jobb oldali szabad egyenleg eltávolítása"
+    },
     {
       "version": "v173",
       "releasedAt": "2026-12-04T01:48:39+01:00",

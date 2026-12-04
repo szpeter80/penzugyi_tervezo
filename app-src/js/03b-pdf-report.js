@@ -1250,13 +1250,7 @@
             unbreakable: true,
             margin: [0, 0, 0, 8],
             stack: [
-              {
-                margin: [0, 0, 0, 4],
-                columns: [
-                  { text: 'Jövedelem, megélhetés és valós háztartási Cash-Flow', fontSize: 8.8, bold: true, color: '#000000', width: '*' },
-                  { text: `[${fmtSignedFt(Math.round(m.netRealCashflow / 1000), ' eFt/hó')}]`, fontSize: 7.6, bold: true, color: '#000000', width: 'auto', alignment: 'right' }
-                ]
-              },
+              { text: 'Jövedelem, megélhetés és valós háztartási Cash-Flow', fontSize: 8.8, bold: true, color: '#000000', margin: [0, 0, 0, 4] },
               buildEqualHeightCardRow([
                 {
                   fontSize: 7.5,

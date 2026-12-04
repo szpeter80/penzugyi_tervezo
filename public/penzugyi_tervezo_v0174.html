@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v173)</title>
+  <title>Pénzügyi Tervező (v174)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%2310b981%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23047857%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%2714%27%20fill%3D%27url(%23bg)%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2724%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%270.18%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M32%2010.5V53.5%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%274.8%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M42.5%2022C41.5%2015%2021%2015%2021%2023.5C21%2031.5%2043%2032.5%2043%2040.5C43%2049%2022.5%2049%2021.5%2042%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E" />
 
   <!-- Tailwind CSS -->
@@ -477,7 +477,7 @@
 
           <!-- 3. Program és adat verzió (statikus szöveg) -->
           <div class="mt-1.5 pt-2 pb-1 px-3.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v173</strong></span>
+            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v174</strong></span>
             <span class="mx-1.5 text-slate-300">|</span>
             <span>Adat: <strong id="menuDataVersion" class="font-semibold text-slate-600">v11</strong></span>
           </div>
@@ -3096,7 +3096,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v173</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v174</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v11</strong></span>
     </div>
@@ -3239,7 +3239,7 @@
       <div id="featureFlagsList" class="px-5 py-4 overflow-y-auto divide-y divide-slate-100"></div>
 
       <div class="px-5 py-2.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v173</strong></span>
+        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v174</strong></span>
         <span class="mx-1.5 text-slate-300">|</span>
         <span>Adat: <strong id="serviceMenuDataVersion" class="font-semibold text-slate-600">v11</strong></span>
       </div>
@@ -3475,8 +3475,8 @@
       }
 
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v173), fájlnévben "vxxxx" formátum (v0173)
-      const APP_VERSION_NUM = 173;
+      // Felületen "vX" formátum (v174), fájlnévben "vxxxx" formátum (v0174)
+      const APP_VERSION_NUM = 174;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 11;
@@ -7727,13 +7727,7 @@
             unbreakable: true,
             margin: [0, 0, 0, 8],
             stack: [
-              {
-                margin: [0, 0, 0, 4],
-                columns: [
-                  { text: 'Jövedelem, megélhetés és valós háztartási Cash-Flow', fontSize: 8.8, bold: true, color: '#000000', width: '*' },
-                  { text: `[${fmtSignedFt(Math.round(m.netRealCashflow / 1000), ' eFt/hó')}]`, fontSize: 7.6, bold: true, color: '#000000', width: 'auto', alignment: 'right' }
-                ]
-              },
+              { text: 'Jövedelem, megélhetés és valós háztartási Cash-Flow', fontSize: 8.8, bold: true, color: '#000000', margin: [0, 0, 0, 4] },
               buildEqualHeightCardRow([
                 {
                   fontSize: 7.5,
@@ -16130,6 +16124,12 @@
       }
 
       const EMBEDDED_CHANGELOG = [
+        {
+          version: "v174",
+          releasedAt: "2026-12-04T02:05:40+01:00",
+          timezone: "Europe/Budapest",
+          summary: "PDF export: Cash-Flow blokk fejlécéből a jobb oldali szabad egyenleg eltávolítása"
+        },
         {
           version: "v173",
           releasedAt: "2026-12-04T01:48:39+01:00",
