@@ -17,7 +17,7 @@
           equityLinked: true,
           equityMode: 'pure',
           interestRate: 6,
-          termYears: 0,
+          termYears: 25,
           ratePeriod: 'fixed_10',
           maxBankAge: 70,
           buyerAge: 0,

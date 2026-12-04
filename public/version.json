@@ -1,7 +1,13 @@
 {
-  "version": 170,
-  "label": "v170",
+  "version": 171,
+  "label": "v171",
   "changelog": [
+    {
+      "version": "v171",
+      "releasedAt": "2026-12-04T01:19:14+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Lakáshitel kalkulátor: alapértelmezett futamidő 25 évre állítása"
+    },
     {
       "version": "v170",
       "releasedAt": "2026-12-04T01:16:57+01:00",

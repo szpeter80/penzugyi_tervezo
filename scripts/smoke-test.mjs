@@ -506,6 +506,9 @@ export function runSmokeTests(assembledHtml) {
   results.push('megtakaritas-sim');
 
   // ── Test 3: Hitel annuity / HFM / JTM math ──────────────────────────────
+  assert.equal(s1.window.HitelModule.getState().termYears, 25, 'Default Hitel termYears should be 25');
+  s1.window.HitelModule.resetState();
+  assert.equal(s1.window.HitelModule.getState().termYears, 25, 'Reset Hitel termYears should be 25');
   s1.window.HitelModule.loadState({
     propertyPrice: 50_000_000,
     propertyPriceLinked: false,
