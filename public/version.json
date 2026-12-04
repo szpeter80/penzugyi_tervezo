@@ -1,7 +1,13 @@
 {
-  "version": 171,
-  "label": "v171",
+  "version": 172,
+  "label": "v172",
   "changelog": [
+    {
+      "version": "v172",
+      "releasedAt": "2026-12-04T01:34:28+01:00",
+      "timezone": "Europe/Budapest",
+      "summary": "Lakáshitel kalkulátor: Banki belső JTM > MNB limit piros kiemelés és áthúzás, valamint MNB JTM kamatperiódus magyarázat"
+    },
     {
       "version": "v171",
       "releasedAt": "2026-12-04T01:19:14+01:00",

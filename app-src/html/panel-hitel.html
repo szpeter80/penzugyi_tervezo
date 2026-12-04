@@ -196,10 +196,10 @@
               <label for="inputBankJtmBuffer" title="A bank saját, óvatosabb belső terhelhetőségi küszöbe. Nem jogszabály, bankonként eltérhet." class="font-medium text-slate-600 text-xs">
                 Banki belső JTM scoring limit
               </label>
-              <div class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 shrink-0">
+              <div id="inputBankJtmBufferWrap" class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 shrink-0 transition-colors">
                 <input id="inputBankJtmBuffer" type="text" inputmode="numeric" maxlength="2" value="45"
-                  class="w-8 text-right font-bold text-slate-800 focus:outline-none tabular-nums" />
-                <span class="text-xs text-slate-400 shrink-0">%</span>
+                  class="w-8 bg-transparent text-right font-bold text-slate-800 focus:outline-none tabular-nums" />
+                <span id="inputBankJtmBufferUnit" class="text-xs text-slate-400 shrink-0">%</span>
               </div>
             </div>
           </div>
@@ -580,7 +580,7 @@
             <div class="space-y-1">
               <div class="flex justify-between text-[11px] font-semibold">
                 <span title="JTM: a havi törlesztők aránya az igazolt nettó jövedelemhez képest.">Igazolt JTM: <strong id="valJtmActual" class="font-mono text-rose-700">97,3%</strong></span>
-                <span title="Az MNB jogszabályi korlátja; a bank ennél szigorúbb saját limitet is alkalmazhat.">MNB limit: <strong id="valJtmLimit" class="font-mono text-slate-800">50,0%</strong> <span class="text-slate-400 font-normal">(Banki: <span id="lblBankJtmLimit">45%</span>)</span></span>
+                <span title="Az MNB jogszabályi korlátja; a bank ennél szigorúbb saját limitet is alkalmazhat.">MNB limit: <strong id="valJtmLimit" class="font-mono text-slate-800">50,0%</strong> <span id="wrapBankJtmLimit" class="text-slate-400 font-normal">(Banki: <span id="lblBankJtmLimit">45%</span>)</span></span>
               </div>
               <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
                 <div id="barJtmFill" class="h-full bg-rose-500 transition-all duration-300" style="width: 100%"></div>
@@ -596,11 +596,14 @@
                 <span class="text-slate-600">Szükséges nettó bér (MNB <span id="lblMnbPctShort">50%</span>):</span>
                 <strong id="valReqIncomeMnb" class="font-mono text-rose-700">0 eFt/hó</strong>
               </div>
-              <div class="flex justify-between">
-                <span class="text-slate-600">Szükséges nettó bér (Banki <span id="lblBankPctShort">45%</span>):</span>
+              <div id="rowReqIncomeBank" class="flex justify-between">
+                <span id="lblReqIncomeBankRow" class="text-slate-600">Szükséges nettó bér (Banki <span id="lblBankPctShort">45%</span>):</span>
                 <strong id="valReqIncomeBank" class="font-mono text-amber-700">0 eFt/hó</strong>
               </div>
             </div>
+            <p id="descJtm" class="text-[10.5px] text-slate-600 leading-snug">
+              —
+            </p>
           </div>
 
           <!-- Életkori korlát a futamidő végén -->

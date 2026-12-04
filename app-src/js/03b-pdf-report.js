@@ -1385,9 +1385,40 @@
                   { text: m.hfmDescText || '', fontSize: 7.2, color: '#333333' }
                 ]),
                 ruleBoxCell('MNB JTM & Banki Scoring', m.jtmBadgeText, [
-                  { text: [{ text: 'Igazolt JTM: ', color: '#333333' }, { text: dispJtm, bold: true }, { text: '  |  MNB limit: ', color: '#333333' }, { text: `${fmtPct1(m.mnbJtmLimitPct)} (Banki: ${m.bankJtmLimitPct}%)`, bold: true }], fontSize: 7.4, margin: [0, 0, 0, 1.5] },
+                  {
+                    text: [
+                      { text: 'Igazolt JTM: ', color: '#333333' },
+                      { text: dispJtm, bold: true },
+                      { text: '  |  MNB limit: ', color: '#333333' },
+                      { text: fmtPct1(m.mnbJtmLimitPct), bold: true },
+                      { text: ' ' },
+                      {
+                        text: `(Banki: ${m.bankJtmLimitPct}%)`,
+                        bold: !m.isBankJtmOverMnb,
+                        color: m.isBankJtmOverMnb ? '#888888' : '#000000',
+                        decoration: m.isBankJtmOverMnb ? 'lineThrough' : undefined
+                      }
+                    ],
+                    fontSize: 7.4,
+                    margin: [0, 0, 0, 1.5]
+                  },
                   { text: [{ text: 'Igazolt bérrel max. hitel: ', color: '#333333' }, { text: formatEft(Math.round(m.maxLoanCurrentIncome / 1000)), bold: true }], fontSize: 7.4, margin: [0, 0, 0, 1.5] },
-                  { text: [{ text: `Szükséges nettó bér (MNB ${m.mnbJtmLimitPct}% / Banki ${m.bankJtmLimitPct}%): `, color: '#333333' }, { text: `${formatEft(Math.round(m.reqIncomeMnb / 1000))} / ${formatEft(Math.round(m.reqIncomeBank / 1000))}`, bold: true }], fontSize: 7.4 }
+                  {
+                    text: [
+                      { text: `Szükséges nettó bér — MNB (${m.mnbJtmLimitPct}%): `, color: '#333333' },
+                      { text: formatEft(Math.round(m.reqIncomeMnb / 1000)), bold: true },
+                      { text: '  |  ', color: '#888888' },
+                      {
+                        text: `Banki (${m.bankJtmLimitPct}%): ${formatEft(Math.round(m.reqIncomeBank / 1000))}`,
+                        bold: !m.isBankJtmOverMnb,
+                        color: m.isBankJtmOverMnb ? '#888888' : '#000000',
+                        decoration: m.isBankJtmOverMnb ? 'lineThrough' : undefined
+                      }
+                    ],
+                    fontSize: 7.4,
+                    margin: [0, 0, 0, 2]
+                  },
+                  { text: m.jtmDescText || '', fontSize: 7.1, color: '#333333' }
                 ])
               ], ['*', '*'], { minHeight: 60, margin: [0, 0, 0, 6] }),
               buildEqualHeightCardRow([

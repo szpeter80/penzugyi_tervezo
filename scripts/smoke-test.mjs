@@ -509,6 +509,40 @@ export function runSmokeTests(assembledHtml) {
   assert.equal(s1.window.HitelModule.getState().termYears, 25, 'Default Hitel termYears should be 25');
   s1.window.HitelModule.resetState();
   assert.equal(s1.window.HitelModule.getState().termYears, 25, 'Reset Hitel termYears should be 25');
+
+  // Banki belső JTM limit (45%) > MNB limit (35%, fixed_5 < 800k income): red editbox + strikethrough + MNB takes precedence
+  s1.window.HitelModule.loadState({
+    propertyPrice: 40_000_000,
+    propertyPriceLinked: false,
+    equityAmount: 10_000_000,
+    equityLinked: false,
+    interestRate: 6,
+    termYears: 20,
+    ratePeriod: 'fixed_5',
+    purchaseYear: 2027,
+    purchaseMonth: 6,
+    purchaseDateLinked: false,
+    buyerAge: 35,
+    buyerAgeLinked: false,
+    officialIncome: 550_000, // MNB limit 35% -> ~192.5k Ft/hó; installment ~215k (~39% JTM: >35% MNB, <45% Bank)
+    officialIncomeLinked: false,
+    cashIncome: 0,
+    cashIncomeLinked: false,
+    livingExpenses: 200_000,
+    livingExpensesLinked: false,
+    bankJtmBufferPct: 45,
+  });
+  const hitelOverMnb = s1.window.HitelModule.getReportData();
+  assert.equal(hitelOverMnb.metrics.mnbJtmLimitPct, 35);
+  assert.equal(hitelOverMnb.metrics.isBankJtmOverMnb, true);
+  assert.equal(hitelOverMnb.metrics.isJtmMnbOk, false);
+  assert.equal(hitelOverMnb.metrics.isJtmBankOk, false, 'MNB statutory limit must override higher bank limit');
+  assert.equal(hitelOverMnb.metrics.jtmBadgeText, 'NEM FELEL MEG');
+  assert.ok(s1.document.getElementById('inputBankJtmBufferWrap').className.includes('border-rose-500'));
+  assert.ok(s1.document.getElementById('wrapBankJtmLimit').className.includes('line-through'));
+  assert.ok(s1.document.getElementById('rowReqIncomeBank').className.includes('line-through'));
+  assert.ok(s1.document.getElementById('descJtm').innerHTML.includes('5 évig fix'));
+
   s1.window.HitelModule.loadState({
     propertyPrice: 50_000_000,
     propertyPriceLinked: false,
@@ -516,6 +550,7 @@ export function runSmokeTests(assembledHtml) {
     equityLinked: false,
     interestRate: 6.5,
     termYears: 20,
+    ratePeriod: 'fixed_10',
     purchaseYear: 2027,
     purchaseMonth: 6,
     purchaseDateLinked: false,
@@ -539,6 +574,9 @@ export function runSmokeTests(assembledHtml) {
     `Expected ~261k annuity installment, got ${hitelReport.metrics.monthlyInstallment}`
   );
   assert.equal(hitelReport.metrics.overallStatusText, 'Hitelképes');
+  assert.equal(hitelReport.metrics.isBankJtmOverMnb, false);
+  assert.ok(!s1.document.getElementById('inputBankJtmBufferWrap').className.includes('border-rose-500'));
+  assert.ok(!s1.document.getElementById('rowReqIncomeBank').className.includes('line-through'));
   results.push('hitel-math');
 
   // ── Test 4: Gépjármű 2026 tax/duty/TCO + JSZP parser ────────────────────

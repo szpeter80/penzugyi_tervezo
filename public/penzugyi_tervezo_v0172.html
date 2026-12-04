@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pénzügyi Tervező (v171)</title>
+  <title>Pénzügyi Tervező (v172)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%2310b981%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23047857%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%2714%27%20fill%3D%27url(%23bg)%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2724%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%270.18%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M32%2010.5V53.5%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%274.8%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M42.5%2022C41.5%2015%2021%2015%2021%2023.5C21%2031.5%2043%2032.5%2043%2040.5C43%2049%2022.5%2049%2021.5%2042%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E" />
 
   <!-- Tailwind CSS -->
@@ -477,7 +477,7 @@
 
           <!-- 3. Program és adat verzió (statikus szöveg) -->
           <div class="mt-1.5 pt-2 pb-1 px-3.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v171</strong></span>
+            <span>Program: <strong id="menuAppVersion" class="font-semibold text-slate-600">v172</strong></span>
             <span class="mx-1.5 text-slate-300">|</span>
             <span>Adat: <strong id="menuDataVersion" class="font-semibold text-slate-600">v11</strong></span>
           </div>
@@ -1680,10 +1680,10 @@
               <label for="inputBankJtmBuffer" title="A bank saját, óvatosabb belső terhelhetőségi küszöbe. Nem jogszabály, bankonként eltérhet." class="font-medium text-slate-600 text-xs">
                 Banki belső JTM scoring limit
               </label>
-              <div class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 shrink-0">
+              <div id="inputBankJtmBufferWrap" class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2.5 py-0.5 shrink-0 transition-colors">
                 <input id="inputBankJtmBuffer" type="text" inputmode="numeric" maxlength="2" value="45"
-                  class="w-8 text-right font-bold text-slate-800 focus:outline-none tabular-nums" />
-                <span class="text-xs text-slate-400 shrink-0">%</span>
+                  class="w-8 bg-transparent text-right font-bold text-slate-800 focus:outline-none tabular-nums" />
+                <span id="inputBankJtmBufferUnit" class="text-xs text-slate-400 shrink-0">%</span>
               </div>
             </div>
           </div>
@@ -2064,7 +2064,7 @@
             <div class="space-y-1">
               <div class="flex justify-between text-[11px] font-semibold">
                 <span title="JTM: a havi törlesztők aránya az igazolt nettó jövedelemhez képest.">Igazolt JTM: <strong id="valJtmActual" class="font-mono text-rose-700">97,3%</strong></span>
-                <span title="Az MNB jogszabályi korlátja; a bank ennél szigorúbb saját limitet is alkalmazhat.">MNB limit: <strong id="valJtmLimit" class="font-mono text-slate-800">50,0%</strong> <span class="text-slate-400 font-normal">(Banki: <span id="lblBankJtmLimit">45%</span>)</span></span>
+                <span title="Az MNB jogszabályi korlátja; a bank ennél szigorúbb saját limitet is alkalmazhat.">MNB limit: <strong id="valJtmLimit" class="font-mono text-slate-800">50,0%</strong> <span id="wrapBankJtmLimit" class="text-slate-400 font-normal">(Banki: <span id="lblBankJtmLimit">45%</span>)</span></span>
               </div>
               <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
                 <div id="barJtmFill" class="h-full bg-rose-500 transition-all duration-300" style="width: 100%"></div>
@@ -2080,11 +2080,14 @@
                 <span class="text-slate-600">Szükséges nettó bér (MNB <span id="lblMnbPctShort">50%</span>):</span>
                 <strong id="valReqIncomeMnb" class="font-mono text-rose-700">0 eFt/hó</strong>
               </div>
-              <div class="flex justify-between">
-                <span class="text-slate-600">Szükséges nettó bér (Banki <span id="lblBankPctShort">45%</span>):</span>
+              <div id="rowReqIncomeBank" class="flex justify-between">
+                <span id="lblReqIncomeBankRow" class="text-slate-600">Szükséges nettó bér (Banki <span id="lblBankPctShort">45%</span>):</span>
                 <strong id="valReqIncomeBank" class="font-mono text-amber-700">0 eFt/hó</strong>
               </div>
             </div>
+            <p id="descJtm" class="text-[10.5px] text-slate-600 leading-snug">
+              —
+            </p>
           </div>
 
           <!-- Életkori korlát a futamidő végén -->
@@ -3093,7 +3096,7 @@
     <div class="font-medium text-slate-600 flex flex-wrap items-center gap-2">
       <span>Pénzügyi terv - <span id="footerClientName" class="font-semibold text-slate-800">—</span> részére</span>
       <span class="text-slate-300">|</span>
-      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v171</strong></span>
+      <span>Program: <strong id="footerAppVersion" class="font-semibold text-slate-700">v172</strong></span>
       <span class="text-slate-300">|</span>
       <span>Adat: <strong id="footerDataVersion" class="font-semibold text-slate-700">v11</strong></span>
     </div>
@@ -3236,7 +3239,7 @@
       <div id="featureFlagsList" class="px-5 py-4 overflow-y-auto divide-y divide-slate-100"></div>
 
       <div class="px-5 py-2.5 border-t border-slate-100 text-[11px] font-medium text-slate-400 select-none">
-        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v171</strong></span>
+        <span>Program: <strong id="serviceMenuAppVersion" class="font-semibold text-slate-600">v172</strong></span>
         <span class="mx-1.5 text-slate-300">|</span>
         <span>Adat: <strong id="serviceMenuDataVersion" class="font-semibold text-slate-600">v11</strong></span>
       </div>
@@ -3472,8 +3475,8 @@
       }
 
       // Program verzió és tárolt adat verzió elkülönített kezelése
-      // Felületen "vX" formátum (v171), fájlnévben "vxxxx" formátum (v0171)
-      const APP_VERSION_NUM = 171;
+      // Felületen "vX" formátum (v172), fájlnévben "vxxxx" formátum (v0172)
+      const APP_VERSION_NUM = 172;
       const APP_VERSION = `v${APP_VERSION_NUM}`;
       const APP_FILE_VERSION = `v${String(APP_VERSION_NUM).padStart(4, '0')}`;
       const DATA_VERSION_NUM = 11;
@@ -7859,9 +7862,40 @@
                   { text: m.hfmDescText || '', fontSize: 7.2, color: '#333333' }
                 ]),
                 ruleBoxCell('MNB JTM & Banki Scoring', m.jtmBadgeText, [
-                  { text: [{ text: 'Igazolt JTM: ', color: '#333333' }, { text: dispJtm, bold: true }, { text: '  |  MNB limit: ', color: '#333333' }, { text: `${fmtPct1(m.mnbJtmLimitPct)} (Banki: ${m.bankJtmLimitPct}%)`, bold: true }], fontSize: 7.4, margin: [0, 0, 0, 1.5] },
+                  {
+                    text: [
+                      { text: 'Igazolt JTM: ', color: '#333333' },
+                      { text: dispJtm, bold: true },
+                      { text: '  |  MNB limit: ', color: '#333333' },
+                      { text: fmtPct1(m.mnbJtmLimitPct), bold: true },
+                      { text: ' ' },
+                      {
+                        text: `(Banki: ${m.bankJtmLimitPct}%)`,
+                        bold: !m.isBankJtmOverMnb,
+                        color: m.isBankJtmOverMnb ? '#888888' : '#000000',
+                        decoration: m.isBankJtmOverMnb ? 'lineThrough' : undefined
+                      }
+                    ],
+                    fontSize: 7.4,
+                    margin: [0, 0, 0, 1.5]
+                  },
                   { text: [{ text: 'Igazolt bérrel max. hitel: ', color: '#333333' }, { text: formatEft(Math.round(m.maxLoanCurrentIncome / 1000)), bold: true }], fontSize: 7.4, margin: [0, 0, 0, 1.5] },
-                  { text: [{ text: `Szükséges nettó bér (MNB ${m.mnbJtmLimitPct}% / Banki ${m.bankJtmLimitPct}%): `, color: '#333333' }, { text: `${formatEft(Math.round(m.reqIncomeMnb / 1000))} / ${formatEft(Math.round(m.reqIncomeBank / 1000))}`, bold: true }], fontSize: 7.4 }
+                  {
+                    text: [
+                      { text: `Szükséges nettó bér — MNB (${m.mnbJtmLimitPct}%): `, color: '#333333' },
+                      { text: formatEft(Math.round(m.reqIncomeMnb / 1000)), bold: true },
+                      { text: '  |  ', color: '#888888' },
+                      {
+                        text: `Banki (${m.bankJtmLimitPct}%): ${formatEft(Math.round(m.reqIncomeBank / 1000))}`,
+                        bold: !m.isBankJtmOverMnb,
+                        color: m.isBankJtmOverMnb ? '#888888' : '#000000',
+                        decoration: m.isBankJtmOverMnb ? 'lineThrough' : undefined
+                      }
+                    ],
+                    fontSize: 7.4,
+                    margin: [0, 0, 0, 2]
+                  },
+                  { text: m.jtmDescText || '', fontSize: 7.1, color: '#333333' }
                 ])
               ], ['*', '*'], { minHeight: 60, margin: [0, 0, 0, 6] }),
               buildEqualHeightCardRow([
@@ -11608,6 +11642,20 @@
         return highIncome ? 30 : 25;
       }
 
+      function buildMnbJtmDesc(officialIncome, ratePeriod, mnbJtmLimitPct, asHtml = false) {
+        const highIncome = officialIncome >= 800000;
+        const b = (txt) => (asHtml ? `<strong>${txt}</strong>` : txt);
+        if (ratePeriod === 'fixed_5') {
+          return highIncome
+            ? `5 évig fix kamatperiódusnál az MNB limit ${b(`${mnbJtmLimitPct}%`)} (800 eFt/hó-tól; alatta 35%). Legalább 10 éves vagy végig fix kamatnál ${b('60%')} (alatta 50%).`
+            : `5 évig fix kamatperiódusnál az MNB limit ${b(`${mnbJtmLimitPct}%`)} (800 eFt/hó alatt; 800 eFt-tól 40%). Legalább 10 éves vagy végig fix kamatnál ${b('50%')} (800 eFt-tól 60%).`;
+        }
+        const periodLabel = ratePeriod === 'fixed_all' ? 'Végig fix' : '10 évig fix';
+        return highIncome
+          ? `${periodLabel} kamatperiódusnál az MNB limit ${b(`${mnbJtmLimitPct}%`)} (800 eFt/hó-tól; alatta 50%). 5 évig fix kamatnál ${b('40%')} (alatta 35%).`
+          : `${periodLabel} kamatperiódusnál az MNB limit ${b(`${mnbJtmLimitPct}%`)} (800 eFt/hó alatt; 800 eFt-tól 60%). 5 évig fix kamatnál ${b('35%')} (800 eFt-tól 40%).`;
+      }
+
       // --- Eseti költség tétel összegének kiszámítása ---
       function getOneOffItemAmount(item, propertyPrice) {
         if (!item.active) return 0;
@@ -11794,8 +11842,9 @@
         const reqIncomeMnb = mnbJtmLimitPct > 0 ? monthlyInstallment / (mnbJtmLimitPct / 100) : 0;
         const reqIncomeBank = bankJtmLimitPct > 0 ? monthlyInstallment / (bankJtmLimitPct / 100) : 0;
 
+        const isBankJtmOverMnb = bankJtmLimitPct > mnbJtmLimitPct;
         const isJtmMnbOk = actualJtmPct <= mnbJtmLimitPct;
-        const isJtmBankOk = actualJtmPct <= bankJtmLimitPct;
+        const isJtmBankOk = isJtmMnbOk && (isBankJtmOverMnb || actualJtmPct <= bankJtmLimitPct);
 
         // 6. Életkori korlát lejáratkor
         const maturityAge = hasAge ? age + term : 0;
@@ -11941,6 +11990,52 @@
         document.getElementById('lblBankPctShort').textContent = `${bankJtmLimitPct}%`;
         document.getElementById('valReqIncomeMnb').textContent = formatEftVal(reqIncomeMnb, ' eFt/hó');
         document.getElementById('valReqIncomeBank').textContent = formatEftVal(reqIncomeBank, ' eFt/hó');
+
+        // Ha a banki belső JTM limit meghaladja az MNB jogszabályi limitet:
+        // 1) editbox piros kiemelés, 2) banki számítás áthúzása a JTM blokkban
+        const bankJtmOverTip = isBankJtmOverMnb
+          ? `A banki belső JTM limit (${bankJtmLimitPct}%) meghaladja a jogszabályi MNB limitet (${mnbJtmLimitPct}%), ezért az MNB korlát a mérvadó.`
+          : '';
+        const bankJtmWrapEl = document.getElementById('inputBankJtmBufferWrap');
+        const bankJtmInputEl = document.getElementById('inputBankJtmBuffer');
+        const bankJtmUnitEl = document.getElementById('inputBankJtmBufferUnit');
+        if (bankJtmWrapEl) {
+          bankJtmWrapEl.className = `flex items-center gap-1.5 border rounded-lg px-2.5 py-0.5 shrink-0 transition-colors ${
+            isBankJtmOverMnb ? 'bg-rose-50/65 border-rose-500' : 'bg-white border-slate-300'
+          }`;
+          bankJtmWrapEl.title = bankJtmOverTip;
+        }
+        if (bankJtmInputEl) {
+          bankJtmInputEl.className = `w-8 bg-transparent text-right font-bold focus:outline-none tabular-nums ${
+            isBankJtmOverMnb ? 'text-rose-700' : 'text-slate-800'
+          }`;
+          bankJtmInputEl.title = bankJtmOverTip;
+        }
+        if (bankJtmUnitEl) {
+          bankJtmUnitEl.className = `text-xs shrink-0 ${isBankJtmOverMnb ? 'text-rose-500' : 'text-slate-400'}`;
+        }
+        const wrapBankJtmLimitEl = document.getElementById('wrapBankJtmLimit');
+        if (wrapBankJtmLimitEl) {
+          wrapBankJtmLimitEl.className = `text-slate-400 font-normal${isBankJtmOverMnb ? ' line-through' : ''}`;
+          wrapBankJtmLimitEl.title = bankJtmOverTip;
+        }
+        const rowReqIncomeBankEl = document.getElementById('rowReqIncomeBank');
+        const lblReqIncomeBankRowEl = document.getElementById('lblReqIncomeBankRow');
+        const valReqIncomeBankEl = document.getElementById('valReqIncomeBank');
+        if (rowReqIncomeBankEl) {
+          rowReqIncomeBankEl.className = `flex justify-between${isBankJtmOverMnb ? ' line-through text-slate-400 opacity-65' : ''}`;
+          rowReqIncomeBankEl.title = bankJtmOverTip;
+        }
+        if (lblReqIncomeBankRowEl) {
+          lblReqIncomeBankRowEl.className = isBankJtmOverMnb ? 'text-slate-400' : 'text-slate-600';
+        }
+        if (valReqIncomeBankEl) {
+          valReqIncomeBankEl.className = `font-mono ${isBankJtmOverMnb ? 'text-slate-400' : 'text-amber-700'}`;
+        }
+        const descJtmEl = document.getElementById('descJtm');
+        if (descJtmEl) {
+          descJtmEl.innerHTML = buildMnbJtmDesc(officialInc, state.ratePeriod, mnbJtmLimitPct, true);
+        }
 
         // --- Oszlop 3: 3. Életkori korlát kártya ---
         const cardAge = document.getElementById('cardAge');
@@ -13001,8 +13096,9 @@
         const missingFunds = Math.max(0, loanAmount - maxLoanOverall);
         const reqIncomeMnb = mnbJtmLimitPct > 0 ? monthlyInstallment / (mnbJtmLimitPct / 100) : 0;
         const reqIncomeBank = bankJtmLimitPct > 0 ? monthlyInstallment / (bankJtmLimitPct / 100) : 0;
+        const isBankJtmOverMnb = bankJtmLimitPct > mnbJtmLimitPct;
         const isJtmMnbOk = actualJtmPct <= mnbJtmLimitPct;
-        const isJtmBankOk = actualJtmPct <= bankJtmLimitPct;
+        const isJtmBankOk = isJtmMnbOk && (isBankJtmOverMnb || actualJtmPct <= bankJtmLimitPct);
 
         const maturityAge = hasAge ? age + term : 0;
         const isAgeOk = !hasAge || maturityAge <= maxAge;
@@ -13020,6 +13116,7 @@
           ? `Diszkontált HBÉ érték: ${formatEftVal(hbeAmount)}. A fedezeti arány a 80%-os MNB limit alatt van.`
           : `Diszkontált HBÉ érték: ${formatEftVal(hbeAmount)}. ${formatEftVal(loanAmount - maxLoanHfm)} többlet önerő vagy pótfedezet szükséges!`;
         const jtmBadgeText = isJtmBankOk ? 'MEGFELEL' : (isJtmMnbOk ? 'MNB OK / BANKI HATÁRES.' : 'NEM FELEL MEG');
+        const jtmDescText = buildMnbJtmDesc(officialInc, state.ratePeriod, mnbJtmLimitPct, false);
         let ageBadgeText = 'MEGFELEL';
         let ageDescText = `A lejáratkori életkor (${maturityAge} év) minden hazai bank életkori feltételének megfelel.`;
         if (!hasAge) {
@@ -13044,10 +13141,10 @@
             monthlyInstallment, totalMonths, totalRepayment, totalInterest,
             hbeAmount, hbeDiscount, ltvPricePct, ltvAppraisedPct, maxLoanHfm, isHfmOk,
             officialInc, cashInc, livingExp, monthlyExtra, totalRealIncome, netRealCashflow,
-            mnbJtmLimitPct, bankJtmLimitPct, actualJtmPct, maxLegalInstallment, maxLoanCurrentIncome, maxLoanOverall, missingFunds,
+            mnbJtmLimitPct, bankJtmLimitPct, isBankJtmOverMnb, actualJtmPct, maxLegalInstallment, maxLoanCurrentIncome, maxLoanOverall, missingFunds,
             reqIncomeMnb, reqIncomeBank, isJtmMnbOk, isJtmBankOk,
             hasAge, age, maxAge, maturityAge, isAgeOk,
-            hfmBadgeText, hfmDescText, jtmBadgeText, ageBadgeText, ageDescText, overallStatusText
+            hfmBadgeText, hfmDescText, jtmBadgeText, jtmDescText, ageBadgeText, ageDescText, overallStatusText
           }
         };
       },
@@ -16010,6 +16107,12 @@
       }
 
       const EMBEDDED_CHANGELOG = [
+        {
+          version: "v172",
+          releasedAt: "2026-12-04T01:34:28+01:00",
+          timezone: "Europe/Budapest",
+          summary: "Lakáshitel kalkulátor: Banki belső JTM > MNB limit piros kiemelés és áthúzás, valamint MNB JTM kamatperiódus magyarázat"
+        },
         {
           version: "v171",
           releasedAt: "2026-12-04T01:19:14+01:00",

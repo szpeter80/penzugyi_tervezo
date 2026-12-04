@@ -296,6 +296,20 @@
         return highIncome ? 30 : 25;
       }
 
+      function buildMnbJtmDesc(officialIncome, ratePeriod, mnbJtmLimitPct, asHtml = false) {
+        const highIncome = officialIncome >= 800000;
+        const b = (txt) => (asHtml ? `<strong>${txt}</strong>` : txt);
+        if (ratePeriod === 'fixed_5') {
+          return highIncome
+            ? `5 évig fix kamatperiódusnál az MNB limit ${b(`${mnbJtmLimitPct}%`)} (800 eFt/hó-tól; alatta 35%). Legalább 10 éves vagy végig fix kamatnál ${b('60%')} (alatta 50%).`
+            : `5 évig fix kamatperiódusnál az MNB limit ${b(`${mnbJtmLimitPct}%`)} (800 eFt/hó alatt; 800 eFt-tól 40%). Legalább 10 éves vagy végig fix kamatnál ${b('50%')} (800 eFt-tól 60%).`;
+        }
+        const periodLabel = ratePeriod === 'fixed_all' ? 'Végig fix' : '10 évig fix';
+        return highIncome
+          ? `${periodLabel} kamatperiódusnál az MNB limit ${b(`${mnbJtmLimitPct}%`)} (800 eFt/hó-tól; alatta 50%). 5 évig fix kamatnál ${b('40%')} (alatta 35%).`
+          : `${periodLabel} kamatperiódusnál az MNB limit ${b(`${mnbJtmLimitPct}%`)} (800 eFt/hó alatt; 800 eFt-tól 60%). 5 évig fix kamatnál ${b('35%')} (800 eFt-tól 40%).`;
+      }
+
       // --- Eseti költség tétel összegének kiszámítása ---
       function getOneOffItemAmount(item, propertyPrice) {
         if (!item.active) return 0;
@@ -482,8 +496,9 @@
         const reqIncomeMnb = mnbJtmLimitPct > 0 ? monthlyInstallment / (mnbJtmLimitPct / 100) : 0;
         const reqIncomeBank = bankJtmLimitPct > 0 ? monthlyInstallment / (bankJtmLimitPct / 100) : 0;
 
+        const isBankJtmOverMnb = bankJtmLimitPct > mnbJtmLimitPct;
         const isJtmMnbOk = actualJtmPct <= mnbJtmLimitPct;
-        const isJtmBankOk = actualJtmPct <= bankJtmLimitPct;
+        const isJtmBankOk = isJtmMnbOk && (isBankJtmOverMnb || actualJtmPct <= bankJtmLimitPct);
 
         // 6. Életkori korlát lejáratkor
         const maturityAge = hasAge ? age + term : 0;
@@ -629,6 +644,52 @@
         document.getElementById('lblBankPctShort').textContent = `${bankJtmLimitPct}%`;
         document.getElementById('valReqIncomeMnb').textContent = formatEftVal(reqIncomeMnb, ' eFt/hó');
         document.getElementById('valReqIncomeBank').textContent = formatEftVal(reqIncomeBank, ' eFt/hó');
+
+        // Ha a banki belső JTM limit meghaladja az MNB jogszabályi limitet:
+        // 1) editbox piros kiemelés, 2) banki számítás áthúzása a JTM blokkban
+        const bankJtmOverTip = isBankJtmOverMnb
+          ? `A banki belső JTM limit (${bankJtmLimitPct}%) meghaladja a jogszabályi MNB limitet (${mnbJtmLimitPct}%), ezért az MNB korlát a mérvadó.`
+          : '';
+        const bankJtmWrapEl = document.getElementById('inputBankJtmBufferWrap');
+        const bankJtmInputEl = document.getElementById('inputBankJtmBuffer');
+        const bankJtmUnitEl = document.getElementById('inputBankJtmBufferUnit');
+        if (bankJtmWrapEl) {
+          bankJtmWrapEl.className = `flex items-center gap-1.5 border rounded-lg px-2.5 py-0.5 shrink-0 transition-colors ${
+            isBankJtmOverMnb ? 'bg-rose-50/65 border-rose-500' : 'bg-white border-slate-300'
+          }`;
+          bankJtmWrapEl.title = bankJtmOverTip;
+        }
+        if (bankJtmInputEl) {
+          bankJtmInputEl.className = `w-8 bg-transparent text-right font-bold focus:outline-none tabular-nums ${
+            isBankJtmOverMnb ? 'text-rose-700' : 'text-slate-800'
+          }`;
+          bankJtmInputEl.title = bankJtmOverTip;
+        }
+        if (bankJtmUnitEl) {
+          bankJtmUnitEl.className = `text-xs shrink-0 ${isBankJtmOverMnb ? 'text-rose-500' : 'text-slate-400'}`;
+        }
+        const wrapBankJtmLimitEl = document.getElementById('wrapBankJtmLimit');
+        if (wrapBankJtmLimitEl) {
+          wrapBankJtmLimitEl.className = `text-slate-400 font-normal${isBankJtmOverMnb ? ' line-through' : ''}`;
+          wrapBankJtmLimitEl.title = bankJtmOverTip;
+        }
+        const rowReqIncomeBankEl = document.getElementById('rowReqIncomeBank');
+        const lblReqIncomeBankRowEl = document.getElementById('lblReqIncomeBankRow');
+        const valReqIncomeBankEl = document.getElementById('valReqIncomeBank');
+        if (rowReqIncomeBankEl) {
+          rowReqIncomeBankEl.className = `flex justify-between${isBankJtmOverMnb ? ' line-through text-slate-400 opacity-65' : ''}`;
+          rowReqIncomeBankEl.title = bankJtmOverTip;
+        }
+        if (lblReqIncomeBankRowEl) {
+          lblReqIncomeBankRowEl.className = isBankJtmOverMnb ? 'text-slate-400' : 'text-slate-600';
+        }
+        if (valReqIncomeBankEl) {
+          valReqIncomeBankEl.className = `font-mono ${isBankJtmOverMnb ? 'text-slate-400' : 'text-amber-700'}`;
+        }
+        const descJtmEl = document.getElementById('descJtm');
+        if (descJtmEl) {
+          descJtmEl.innerHTML = buildMnbJtmDesc(officialInc, state.ratePeriod, mnbJtmLimitPct, true);
+        }
 
         // --- Oszlop 3: 3. Életkori korlát kártya ---
         const cardAge = document.getElementById('cardAge');
@@ -1689,8 +1750,9 @@
         const missingFunds = Math.max(0, loanAmount - maxLoanOverall);
         const reqIncomeMnb = mnbJtmLimitPct > 0 ? monthlyInstallment / (mnbJtmLimitPct / 100) : 0;
         const reqIncomeBank = bankJtmLimitPct > 0 ? monthlyInstallment / (bankJtmLimitPct / 100) : 0;
+        const isBankJtmOverMnb = bankJtmLimitPct > mnbJtmLimitPct;
         const isJtmMnbOk = actualJtmPct <= mnbJtmLimitPct;
-        const isJtmBankOk = actualJtmPct <= bankJtmLimitPct;
+        const isJtmBankOk = isJtmMnbOk && (isBankJtmOverMnb || actualJtmPct <= bankJtmLimitPct);
 
         const maturityAge = hasAge ? age + term : 0;
         const isAgeOk = !hasAge || maturityAge <= maxAge;
@@ -1708,6 +1770,7 @@
           ? `Diszkontált HBÉ érték: ${formatEftVal(hbeAmount)}. A fedezeti arány a 80%-os MNB limit alatt van.`
           : `Diszkontált HBÉ érték: ${formatEftVal(hbeAmount)}. ${formatEftVal(loanAmount - maxLoanHfm)} többlet önerő vagy pótfedezet szükséges!`;
         const jtmBadgeText = isJtmBankOk ? 'MEGFELEL' : (isJtmMnbOk ? 'MNB OK / BANKI HATÁRES.' : 'NEM FELEL MEG');
+        const jtmDescText = buildMnbJtmDesc(officialInc, state.ratePeriod, mnbJtmLimitPct, false);
         let ageBadgeText = 'MEGFELEL';
         let ageDescText = `A lejáratkori életkor (${maturityAge} év) minden hazai bank életkori feltételének megfelel.`;
         if (!hasAge) {
@@ -1732,10 +1795,10 @@
             monthlyInstallment, totalMonths, totalRepayment, totalInterest,
             hbeAmount, hbeDiscount, ltvPricePct, ltvAppraisedPct, maxLoanHfm, isHfmOk,
             officialInc, cashInc, livingExp, monthlyExtra, totalRealIncome, netRealCashflow,
-            mnbJtmLimitPct, bankJtmLimitPct, actualJtmPct, maxLegalInstallment, maxLoanCurrentIncome, maxLoanOverall, missingFunds,
+            mnbJtmLimitPct, bankJtmLimitPct, isBankJtmOverMnb, actualJtmPct, maxLegalInstallment, maxLoanCurrentIncome, maxLoanOverall, missingFunds,
             reqIncomeMnb, reqIncomeBank, isJtmMnbOk, isJtmBankOk,
             hasAge, age, maxAge, maturityAge, isAgeOk,
-            hfmBadgeText, hfmDescText, jtmBadgeText, ageBadgeText, ageDescText, overallStatusText
+            hfmBadgeText, hfmDescText, jtmBadgeText, jtmDescText, ageBadgeText, ageDescText, overallStatusText
           }
         };
       },
